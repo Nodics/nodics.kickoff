@@ -50,8 +50,8 @@ require("node:test").test(
   () => {
     const assert = require("node:assert/strict");
     for (const [owner, code, version] of [
-      ["circa.ewaste", "content", "0.0.2"],
-      ["agora.apparel", "agoraApparelContentCatalog", "0.0.10"],
+      ["circa.ewaste", "content", "0.0.0"],
+      ["agora.apparel", "agoraApparelContentCatalog", "0.0.0"],
     ]) {
       const section = require(
         path.join(repoRoot, "modules", owner, "data/manifest.json"),

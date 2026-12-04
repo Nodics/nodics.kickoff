@@ -1,6 +1,22 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/data/sample-v001/outlet-access/records/circaMerchantOutletScopeData @description Restricts existing demo merchant operators to exact Store redemption scopes. Role assignment remains a separate Profile operation. @layer data @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/outlet-access/records/circaMerchantOutletScopeData
+ * @description Restricts existing demo merchant operators to exact Store redemption scopes. Role assignment remains a separate Profile operation.
+ * @owner circa.ewaste
+ * @layer data
+ * @override A separately reviewed owner release can supply replacement records for this selection and its original destination.
+ */
 module.exports = {
   retailCafe: {
     code: "circa-retail-operator-greenperks-cafe",

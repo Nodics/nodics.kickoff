@@ -31,6 +31,7 @@ test("project baseline adopts framework validation for v001 files, checksums and
   const owner = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/src/service/project/defaultProjectDataManifestService"));
   const result = owner.validateUnreleasedBaseline({ projectRoot: root, dependencyRoots: [frameworkRoot] });
   assert.equal(result.effects, false);
+  for (const section of result.sections) assert.equal(section.version, '0.0.0', section.module + ':' + section.section);
   assert(result.sections.length > 10);
 });
 

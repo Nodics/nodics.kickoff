@@ -2,7 +2,7 @@
   "applicationCode": "agora",
   "baseline": {
     "releaseCode": "agora.apparel:agoraApparelContentCatalog",
-    "releaseVersion": "0.0.10",
+    "releaseVersion": "0.0.0",
     "sourceVersion": "0"
   },
   "presentationTemplate": "commerceStorefront",

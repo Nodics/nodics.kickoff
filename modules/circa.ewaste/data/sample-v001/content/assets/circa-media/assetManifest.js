@@ -10,7 +10,13 @@
  */
 
 'use strict';
-/** @module circa.ewaste/data/content/assetManifest @description Declares original sample media and selected brand variants. @layer assets @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/content/assets/circa-media/assetManifest
+ * @description Declares original sample media and selected brand variants.
+ * @owner circa.ewaste
+ * @layer data
+ * @override Use a separately reviewed media manifest when changing asset membership or source hashes.
+ */
 module.exports = [
     {
         "mediaCode": "circa-asset-camera",

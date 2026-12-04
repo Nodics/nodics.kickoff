@@ -30,9 +30,9 @@ const apparel = require('../modules/agora.apparel/package.json').name;
 const modules = [apparel];
 const environment = 'kickoffLocal';
 const operationalSamples = {
-  'agora.apparel:agoraApparelStoreReference': '0.0.3',
+  'agora.apparel:agoraApparelStoreReference': '0.0.0',
   'agora.apparel:agoraApparelOpeningStock': '0.0.0',
-  'agora.apparel:agoraApparelPromotionSetup': '0.0.1',
+  'agora.apparel:agoraApparelPromotionSetup': '0.0.0',
 };
 
 test('Staged Sample and Media tooling read the effective owner profiles from the isolated projection', async () => {
@@ -192,7 +192,7 @@ test('each application imports an independent operational Store before its Stage
     await assert.rejects(service.preparePlan({ tenant: 'default', releaseRequest: { dataType: 'sample',
       modules: [name] } }), /Requested data release is unavailable/);
     await assert.rejects(service.preflight({ ...request, releaseRequest: { ...request.releaseRequest,
-      expectedReleases: { [release.releaseCode]: '0.0.0' } } }), /Data release changed after selection/);
+      expectedReleases: { [release.releaseCode]: '0.0.1' } } }), /Data release changed after selection/);
     const validation = await service.preflight(request);
     assert.equal(validation.data.validation.ready, true);
     assert.equal(validation.data.validation.importExecuted, false);

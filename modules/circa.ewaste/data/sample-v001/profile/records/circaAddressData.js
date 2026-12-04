@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module circa.ewaste/data/profile/circaAddressData @description Supplies explicit local Circa sample address records. @layer data @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/profile/records/circaAddressData
+ * @description Supplies explicit local Circa sample address records.
+ * @owner circa.ewaste
+ * @layer data
+ * @override A separately reviewed owner release can supply replacement records for this selection and its original destination.
+ */
 module.exports = {
     "record0": {
         "code": "cc-dxb-01-address",

@@ -9,7 +9,7 @@
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaE07Budget",
-        "version": "0.0.1",
+        "version": "0.0.0",
         "checksum": "7e5e21c14aeadae5bb60b53fc603cb12571fa6eaccc96be7e27ab713deba72e9"
       }
     },
@@ -22,7 +22,7 @@
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaE07Budget",
-        "version": "0.0.1",
+        "version": "0.0.0",
         "checksum": "7e5e21c14aeadae5bb60b53fc603cb12571fa6eaccc96be7e27ab713deba72e9"
       }
     }

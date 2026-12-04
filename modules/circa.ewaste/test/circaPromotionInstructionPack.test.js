@@ -88,7 +88,7 @@ test("each issuer has a budget-only original and exact replay-only issuance of 1
       assert.equal(campaign.policyFingerprint, publication.fingerprint(policy));
       assert.deepEqual(issuance.campaigns.find(item => item.promotionCode === row.code), { ...campaign,
         admissionContribution: { moduleName: "circa.ewaste", releaseCode: `circa.ewaste:circa${title}Budget`,
-          version: "0.0.1", checksum: checksum(budgetSection) } });
+          version: budgetSection.version, checksum: checksum(budgetSection) } });
       covered.push(row.code);
     }
     for (const intent of issuance.couponBatches) {
@@ -102,7 +102,7 @@ test("each issuer has a budget-only original and exact replay-only issuance of 1
       assert.equal(section.selectionPolicy, "EXPLICIT");
       assert.equal(section.lifecycle, "OPERATIONAL_VERSIONED");
       assert.equal(section.destinationRole, "COMMERCE");
-      assert.equal(section.version, "0.0.1");
+      assert.equal(section.version, "0.0.0");
       assert.deepEqual(section.environmentScope, ["ALL"]);
       assert.equal(Object.keys(section.files).length, 1);
       for (const [file, hash] of Object.entries(section.files)) assert.equal(sha(fs.readFileSync(path.join(dataRoot, file))), hash);

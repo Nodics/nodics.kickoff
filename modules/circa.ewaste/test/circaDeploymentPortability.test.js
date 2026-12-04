@@ -52,7 +52,13 @@ test("current sources form one v001 baseline with exact checksums and no retaine
     else assert.ok(["LOCAL", "ALL"].includes(section.environmentScope[0]) && section.environmentScope.length === 1, code);
   }
   for (const code of network) {
-    assert.deepEqual(manifest.sections[code + "-docker"].files, manifest.sections[code].files);
+    const nativeFiles = Object.keys(manifest.sections[code].files);
+    const siblingFiles = Object.keys(manifest.sections[code + "-docker"].files);
+    assert.deepEqual(nativeFiles.map(file => file.replace("/reviewed-reference/", "/")).sort(), siblingFiles.sort());
+    for (const file of nativeFiles) {
+      const sibling = file.replace("/reviewed-reference/", "/");
+      assert.deepEqual(require(path.join(__dirname, "../data", file)), require(path.join(__dirname, "../data", sibling)), code);
+    }
   }
 });
 

@@ -62,7 +62,7 @@ test("Local reminder uses selected runtimes and IN_APP-only owner selection", ()
   const owner = require(path.join(frameworkRoot,
     "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties"));
   const authored = require("../envs/kickoffLocal/commerceServer/config/properties");
-  assert.equal(authored.digitalCore.couponReminders?.leadTimeSeconds, undefined);
+  assert.equal(authored.digitalCore?.couponReminders?.leadTimeSeconds, undefined);
   assert.equal(p.leadTimeSeconds, owner.digitalCore.couponReminders.leadTimeSeconds);
   assert.equal(p.delivery.channel, "IN_APP");
   const approvals = reviewedReceiverApproval("commerceReceiverApprovals").policies;

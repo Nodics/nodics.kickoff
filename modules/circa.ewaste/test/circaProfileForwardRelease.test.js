@@ -38,7 +38,7 @@ test("imported customers satisfy Profile self-read ownership after authenticatio
 
 test("profile sample remains the credential-creation release", () => {
   const release = manifest.sections.profile;
-  assert.equal(release.version, "0.0.1");
+  assert.equal(release.version, "0.0.0");
   assert.equal(release.sourceRoot, "sample-v001");
   assert.equal(release.selectionPolicy, "EXPLICIT");
   assert.equal(release.lifecycle, "REFERENCE");

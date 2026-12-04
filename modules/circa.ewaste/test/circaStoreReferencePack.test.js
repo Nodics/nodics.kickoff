@@ -37,7 +37,7 @@ const selection = (codes = ["circa.ewaste:store"]) => ({
   releaseRequest: {
     dataType: "sample",
     releaseCodes: codes,
-    expectedReleases: Object.fromEntries(codes.map((code) => [code, "0.0.1"])),
+    expectedReleases: Object.fromEntries(codes.map((code) => [code, manifest.sections.store.version])),
   },
 });
 async function fixture(t, options = {}) {
@@ -70,7 +70,7 @@ async function fixture(t, options = {}) {
 test("Store-only v001 reference selection retains identities, hashes and required ordering", () => {
   const pack = manifest.sections.store;
   for (const [field, value] of Object.entries({
-    version: "0.0.1",
+    version: "0.0.0",
     sourceRoot: "sample-v001",
     selectionPolicy: "EXPLICIT",
     lifecycle: "REFERENCE",

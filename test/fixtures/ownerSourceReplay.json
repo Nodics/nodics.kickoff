@@ -203,5 +203,208 @@
     "offset": 0,
     "length": 351,
     "originalText": "/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */\n"
+  },
+  "modules/circa.ewaste/data/sample-v001/commerce/records/circaPriceRowData.js": {
+    "originalSha256": "2891c9b75bbd5e54369072a514f0fd942107e88cd43592802e64bd991da17b1d",
+    "documentedSha256": "e688452529e634f2e87cb129ca8bf5de38319577166bfb0c70eb2240c3badb8a",
+    "offset": 2,
+    "length": 348,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */"
+  },
+  "modules/circa.ewaste/data/sample-v001/commerce/records/circaProductData.js": {
+    "originalSha256": "02e16f381a9ddef97339b73225a9a9aef45e42a9673a60ff360aab899f89579f",
+    "documentedSha256": "bc1caf436f3643e87bf80667702c4e44ac8a9714820aef990f8539273d286625",
+    "offset": 2,
+    "length": 348,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */"
+  },
+  "modules/circa.ewaste/data/sample-v001/commerce/records/circaProductVariantData.js": {
+    "originalSha256": "1de86bd31536cca38ee71739f41ac91de06f907b3a78c9bd40febc170b6e2f0e",
+    "documentedSha256": "e0d56664ccc021e2a23f55d4c89a25816b8ba0b94ba958bb2fc01c8a91bbee82",
+    "offset": 2,
+    "length": 348,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */"
+  },
+  "modules/circa.ewaste/data/sample-v001/commerce/records/circaPriceBookData.js": {
+    "originalSha256": "29de0bf1c22f1181c6f53c51ce5872c11e47db45c98c48add9ed02bef79986ea",
+    "documentedSha256": "72354ec40a9fb791be4603416dfca1a30b4eb789943210f10577d91b3c38b4c2",
+    "offset": 2,
+    "length": 348,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */"
+  },
+  "modules/circa.ewaste/data/sample-v001/commerce/records/circaTaxPolicyData.js": {
+    "originalSha256": "2a6adc07c13a413184b0bab90297505076fb28b4f19441e3b9914fed20a3f2b4",
+    "documentedSha256": "0e0cb7ecc93e57919fc8e99aa1e3ef3ae53a9b065b4f47b6129ab9312e77b3bc",
+    "offset": 2,
+    "length": 348,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */"
+  },
+  "modules/circa.ewaste/data/sample-v001/store/records/circaStoreData.js": {
+    "originalSha256": "40a3bcc4a6558f415ff59492e32c407975e37f47d96fb10ae7cbaa01f9477548",
+    "documentedSha256": "d8b2e6891592141763535e9743259d439718ce01ede4b0149b2815e5c3df6c77",
+    "offset": 2,
+    "length": 348,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */"
+  },
+  "modules/agora.apparel/data/sample-v001/store/records/agoraApparelSalesChannelData.js": {
+    "originalSha256": "5bf6976af3d069472e9fdc256c894c52fdf4e09be995bafd10d440a1446a49d7",
+    "documentedSha256": "1b44b5c7b3350e232913cf7fd747b6f382c77c6ea760ca79ac1d18b07b28296a",
+    "offset": 2,
+    "length": 685,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */\n\"use strict\";\n\n/** @description Agora Apparel operational SalesChannel. @owner agora.apparel"
+  },
+  "modules/agora.apparel/data/sample-v001/store/records/agoraApparelStoreData.js": {
+    "originalSha256": "ade30494e71c2824dba211fd49422192ae592360e27b98bd6302de0e03e998f9",
+    "documentedSha256": "65347d7a29a47e8d2549a805cf7cda4d84e8f097b91ce6027be8bfab8a4521f2",
+    "offset": 2,
+    "length": 671,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */\n\"use strict\";\n\n/** @description Agora Apparel operational Store. @owner agora.apparel"
+  },
+  "modules/agora.apparel/data/sample-v001/store/records/agoraApparelPointOfServiceData.js": {
+    "originalSha256": "25bb3ca23041b32bafe59896fcb8ea191d0a831d721a0db3e01907102617be09",
+    "documentedSha256": "fa5592a18a52bfd910439dec0ece0ef9c75bf334b15c07910fecf32e7f9457a5",
+    "offset": 2,
+    "length": 689,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */\n\"use strict\";\n\n/** @description Agora Apparel operational PointOfService. @owner agora.apparel"
+  },
+  "modules/agora.apparel/data/sample-v001/store/headers/agoraApparelStoreReferenceHeader.js": {
+    "originalSha256": "e2f262a6a3f9735e30166d474b5a90a343b7eeb0879bb173055308d89579ede3",
+    "documentedSha256": "563a3df52f4e6b9cec0cfda03ff2a8b2ec03413e1ca884f50180079a0c53d4db",
+    "offset": 2,
+    "length": 670,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */\n\"use strict\";\n\n/** @description Imports Agora Apparel operational selling locations. @owner agora.apparel"
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelProductData.js": {
+    "originalSha256": "edd88ef7d1a843dd84971a127b3a209f5b20c305a95be113c24f9017e2cafbb7",
+    "documentedSha256": "37572234d48ef8f44b8616e74bc8e6a9ef69371f8ad162393fd9c58e65eab2b1",
+    "offset": 616,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelPriceBookData.js": {
+    "originalSha256": "78841d9123423df546874dfa2aa780778cca031495929f47933c44cb7b45d6c1",
+    "documentedSha256": "a1e81f16eb41a12e7332c70663ec9f36879c07c6167bee68c47a5846c01bca7d",
+    "offset": 618,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelProductLocalizationData.js": {
+    "originalSha256": "ad7e1b5fabfcca2cd50c3c9e65cfd351c4982d1242fd785261e4ac02b4b21ba7",
+    "documentedSha256": "2560345641af76bb2337b0aa58f36bd4da8f9858331437cf398f6ebc940c8ec8",
+    "offset": 628,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelProductVariantLocalizationData.js": {
+    "originalSha256": "1c8418658a42a583169d6b6959a9e66d5e23278cde2fecc6b74cdaaf58dafead",
+    "documentedSha256": "d5f6674f704722f5958cf90b07e91ddbc771d71ed7c2c661581ff493b1009b7c",
+    "offset": 635,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelTaxPolicyData.js": {
+    "originalSha256": "21501a0923962b981b243236be54a93c5c1035892f21205ff5e896d54446924d",
+    "documentedSha256": "77add1537ef92a63ae2f118a14c94aafa8532f2735787007cc6883313efbb638",
+    "offset": 618,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelPriceRowData.js": {
+    "originalSha256": "ae15c2733c96c07c09512b61e487236db6612dd2b21eb2349a820241ea15b052",
+    "documentedSha256": "b0675da4a26e0dd7434bc748d2ee0a6f3f59e900f80c60ca09ccf254143dd770",
+    "offset": 617,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelProductVariantData.js": {
+    "originalSha256": "af06f421ddc43ae2c8572657406f202c2ad7137f57f4a10b7d78f57f4ffb6a60",
+    "documentedSha256": "5b6a8438d668eb243c07077a7b31522531eaec98fa6cee4239f1ae0aaae16c9b",
+    "offset": 623,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelVariantProfileData.js": {
+    "originalSha256": "a2b4a113eeb40885eb14d48442e58ed55fa5f5c33e17e28799abd1c927519e36",
+    "documentedSha256": "e3e70fd53000459005e3db269b53c17ecd50f8076422f38e516b7eb0b392f75f",
+    "offset": 623,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelPromotionData.js": {
+    "originalSha256": "0027fb1e7ee54eaeff74ab051826e7989c9233583e20d48695f5ef5b46fbf382",
+    "documentedSha256": "a7aee09339502fb8caabcfd9ac42d3a88accc8660999d5c48fc46b222bb96061",
+    "offset": 618,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelCategoryData.js": {
+    "originalSha256": "34c2d06ffbd43a4deb0306a36d82b0b142f84ac25f03e98b8af1bd5208fac849",
+    "documentedSha256": "886a80aa17f51fe6590479413eff6e68d46b093ef54446354c551f02503ec447",
+    "offset": 617,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelStyleData.js": {
+    "originalSha256": "50142ed96b9930ed21aaa92e5a1bd1968b29c84a90c46b0d20bee1392efbfeec",
+    "documentedSha256": "f51dc21f37ba0c4ba905b5c7bfb47d6c84880ebe4eb2baf33f69a6e70c6ddff6",
+    "offset": 614,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelCategoryLocalizationData.js": {
+    "originalSha256": "30078164be00c2b30c5ddf61f052b357d3df751c34d35f2f0710ba647ed64c5b",
+    "documentedSha256": "f0b080b2c6b94236f6ff691272f71d4ce4258b2b95c0d4c67c4aa18d26bca52a",
+    "offset": 629,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/records/commerceSearch/agoraApparelCommerceSearchRuleData.js": {
+    "originalSha256": "4eda811766c653fc3f7b4768d3bd08625258b98fdd84423b55295041e9de4cee",
+    "documentedSha256": "9d5073394725d62707448bee09512b8e2b833ddaf6ec04649ea6ed855626eeb0",
+    "offset": 627,
+    "length": 143,
+    "originalText": ""
+  },
+  "modules/circa.ewaste/data/sample-v001/outlet-access/records/circaMerchantOutletScopeData.js": {
+    "originalSha256": "e996668088ae93b28ff553eaaaadfd3e2f9e1d2ada5db39548a7c6b53f7b5c80",
+    "documentedSha256": "2a57d82ca13f535620578a44ce8c33ead663b508332b5c599480664ca1caa16c",
+    "offset": 2,
+    "length": 773,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */\n\"use strict\";\n/** @module circa.ewaste/data/sample-v001/outlet-access/records/circaMerchantOutletScopeData @description Restricts existing demo merchant operators to exact Store redemption scopes. Role assignment remains a separate Profile operation. @layer data @owner circa.ewaste"
+  },
+  "modules/circa.ewaste/data/sample-v001/outlet-access/headers/circaOutletAccessHeader.js": {
+    "originalSha256": "ef1f070e67ff2e4a9ceb2ea12ab3bcdb3c171981597e55593809880adeff5c45",
+    "documentedSha256": "4e789b504f087fc47cdea096b3c245e5452eb49551240a34cdbc7f6551a7507f",
+    "offset": 2,
+    "length": 724,
+    "originalText": " Nodics. Copyright (c) 2026. Governed by the root LICENSE. */\n\"use strict\";\n/** @module circa.ewaste/data/sample-v001/outlet-access/headers/circaOutletAccessHeader @description Explicitly installs reviewed demo outlet scopes without replaying staff or credentials. @layer data @owner circa.ewaste"
+  },
+  "modules/agora.apparel/data/sample-v001/content/headers/agoraApparelContentHeader.js": {
+    "originalSha256": "d60d881b8202ce6343b5ef011ed15d3a3d3e088f4b92e51f9218d599a03e9c0d",
+    "documentedSha256": "a5919dbebb68ea55b27913808995c4999aa08bacc33a5628c6fa25b898ddfef3",
+    "offset": 585,
+    "length": 1,
+    "originalText": "-header\n"
+  },
+  "modules/agora.apparel/data/sample-v001/content/assets/agora-cms-media/assetManifest.js": {
+    "originalSha256": "31ed68c77c978a63638212b06c5dffe08e7379a5111ba940a023ce7e5c11fc87",
+    "documentedSha256": "132a489cee2bc62418d3d0b2d1b2b080ebad7a2a70da6eb6b70493b1caa7bf81",
+    "offset": 600,
+    "length": 4,
+    "originalText": "assets"
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/headers/agoraApparelCatalogHeader.js": {
+    "originalSha256": "c1c2520f82b817f59fbbebf7d5e17c952862717537c5cc025639209bb616c539",
+    "documentedSha256": "2bc7bb7aa42e2acbbe0edfb2b1336895f9ecdc715f2b3cc46f357eed20f6e2d6",
+    "offset": 565,
+    "length": 1,
+    "originalText": "-header\n"
+  },
+  "modules/agora.apparel/data/sample-v001/commerce/headers/commerceSearch/agoraApparelCommerceSearchHeader.js": {
+    "originalSha256": "256592807d7cff076b909149ca713d45c644a3fcb13581c5924f64a13ada4b96",
+    "documentedSha256": "a9f3bf255b418b92b3b4e0484dfcc66fc5f2642606f3adcf65bafe020f1b4b53",
+    "offset": 587,
+    "length": 1,
+    "originalText": "-header\n"
   }
 }

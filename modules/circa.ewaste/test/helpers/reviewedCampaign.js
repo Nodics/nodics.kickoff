@@ -27,10 +27,16 @@ const reviewedFile = require.resolve("../fixtures/history/circaPromotionReviewed
 
 /** Leaves the operational factory's live-source admission active outside the test. */
 function useReviewedCampaign(context) {
-  const reviewed = exactFixtureSource(reviewedFile, fixture.sourcePins.campaigns.sha256);
+  const sources = new Map([[liveFile, exactFixtureSource(reviewedFile, fixture.sourcePins.campaigns.sha256)]]);
+  for (const [key, pin] of Object.entries(fixture.sourcePins)) {
+    if (key === "campaigns" || key === "reviewedPolicy") continue;
+    const file = path.resolve(__dirname, "../..", pin.path);
+    sources.set(file, exactFixtureSource(file, pin.sha256));
+  }
   const readFile = fs.readFileSync;
   context.mock.method(fs, "readFileSync", (file, options) => {
-    if (file !== liveFile) return readFile(file, options);
+    const reviewed = sources.get(file);
+    if (!reviewed) return readFile(file, options);
     const encoding = typeof options === "string" ? options : options?.encoding;
     return encoding ? reviewed.toString(encoding) : Buffer.from(reviewed);
   });

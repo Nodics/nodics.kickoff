@@ -10,7 +10,13 @@
  */
 
 'use strict';
-/** @module circa.ewaste/data/content/circaMediaData @description Hydrates declared sample images through Media provider storage. @layer data @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/content/records/circaMediaData
+ * @description Hydrates declared sample images through Media provider storage.
+ * @owner circa.ewaste
+ * @layer data
+ * @override A separately reviewed owner release can supply replacement records for this selection and its original destination.
+ */
 const assets = require('../assets/circa-media/assetManifest');
 module.exports = Object.fromEntries(assets.map((asset, index) => ['record' + index, {
     code: asset.mediaCode, name: asset.name, description: asset.description,

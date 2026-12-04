@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module circa.ewaste/data/loyalty/header @description Imports the Circa sample section through owning generated services. @layer data-header @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/loyalty/headers/circaLoyaltySampleHeader
+ * @description Imports the Circa sample section through owning generated services.
+ * @owner circa.ewaste
+ * @layer data
+ * @override A separately reviewed import header may vary these bindings under the owning release and its original destination.
+ */
 module.exports = {
     "loyaltyProgram": {
         "circaLoyaltyProgramData": {

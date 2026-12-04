@@ -14,7 +14,7 @@
 /**
  * @module modules/agora.apparel/data/sample-v001/commerce/headers/commerceSearch/agoraApparelCommerceSearchHeader
  * @description Defines Kickoff project-owned import header records for this data pack.
- * @layer data-header
+ * @layer data
  * @owner agora.apparel
  * @override Customer projects may extend or replace this artifact in their own project layer.
  */

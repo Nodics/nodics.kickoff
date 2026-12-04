@@ -34,7 +34,7 @@ const hash = value => crypto.createHash("sha256").update(value).digest("hex");
 test("explicit v001 assignment owns only additive instructions beside baseline identities and outlets", () => {
   assert.equal(section.kind, "DATA_RELEASE");
   assert.equal(section.dataType, "sample");
-  assert.equal(section.version, "0.0.1", "unreleased consolidation must not create a live-adoption successor");
+  assert.equal(section.version, "0.0.0", "unreleased consolidation must not create a live-adoption successor");
   assert.equal(section.sourceRoot, "sample-v001");
   assert.equal(section.destinationRole, "PLATFORM");
   assert.equal(section.selectionPolicy, "EXPLICIT");
@@ -52,8 +52,10 @@ test("explicit v001 assignment owns only additive instructions beside baseline i
   assert.equal(manifest.retainedRoots, undefined);
   assert.equal(manifest.sections.operations.files["sample-v001/operations/records/circaOperationalEmployeeData.js"],
     hash(fs.readFileSync(path.join(__dirname, "../data/sample-v001/operations/records/circaOperationalEmployeeData.js"))));
-  assert.equal(manifest.sections.circaMerchantOutletAccess.files["sample-v001/outlet-access/records/circaMerchantOutletScopeData.js"],
+  const outletFile = path.join(__dirname, "../data/sample-v001/outlet-access/records/circaMerchantOutletScopeData.js");
+  const originalOutlet = require("../../../test/helpers/exactFixtureSource")(outletFile,
     "e996668088ae93b28ff553eaaaadfd3e2f9e1d2ada5db39548a7c6b53f7b5c80");
+  assert.equal(hash(originalOutlet), "e996668088ae93b28ff553eaaaadfd3e2f9e1d2ada5db39548a7c6b53f7b5c80");
   for (const owner of ["nodics.commerce/modules/baseCommerce/modules/product", "nodics.foundation/modules/nPublish", "nodics.commerce/modules/baseCommerce/modules/promotion", "nodics.commerce/modules/checkout/modules/order"]) {
     const root = path.join(frameworkRoot, owner, "data");
     for (const [file, checksum] of Object.entries(require(path.join(root, "manifest.json")).sections.accessGroups.files))

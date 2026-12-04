@@ -49,7 +49,7 @@ test("new instructions preserve all reviewed identities, fingerprints, budgets a
     assert.match(row.policyFingerprint, /^[a-f0-9]{64}$/);
     assert.deepEqual(issuance.campaigns.find(item => item.promotionCode === row.promotionCode), {
       ...instruction, admissionContribution: { moduleName: "circa.ewaste",
-        releaseCode: "circa.ewaste:circaGreenPerksFixedExpiryBudget", version: "0.0.1", checksum: checksum("Budget") }
+        releaseCode: "circa.ewaste:circaGreenPerksFixedExpiryBudget", version: section("Budget").version, checksum: checksum("Budget") }
     });
     assert.deepEqual(issuance.couponBatches.find(item => item.promotionCode === row.promotionCode), {
       promotionCode: row.promotionCode, batchCode: row.batchCode, quantity: 100, commandReference: "issue-" + row.promotionCode

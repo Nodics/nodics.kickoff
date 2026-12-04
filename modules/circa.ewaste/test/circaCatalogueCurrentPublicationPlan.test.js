@@ -56,7 +56,7 @@ test("single v001 catalogue retains 46 roots with initial Product sealing and no
   }
   const section = manifest.sections.circaCataloguePublicationPlan;
   assert.equal(section.sourceRoot, "sample-v001");
-  assert.equal(section.version, "0.0.1");
+  assert.equal(section.version, "0.0.0");
   const file = "sample-v001/publication/catalogue/records/publicationPlan.json";
   assert.deepEqual(Object.keys(section.files), [file]);
   assert.equal(

@@ -25,21 +25,41 @@ const root = path.resolve(__dirname, "..");
 const receivers = ["platformServer", "processServer", "commerceServer", "commerceStagedServer",
   "wcmsStagedServer", "wasteServer"];
 const planCode = "circa-native-reviewed";
-const selectedFile = "test/evidence/setup-observation/circa-native-reviewed-revision-25.json";
+const selectedFile = "test/evidence/setup-observation/circa-native-reviewed-revision-28.json";
 const bytes = fs.readFileSync(path.join(root, "modules/circa.ewaste", selectedFile));
 const plan = JSON.parse(bytes);
 const checksum = crypto.createHash("sha256").update(bytes).digest("hex");
-test("sealed revision 25 and the independent reviewed catalogue stay exact outside config", () => {
-  assert.equal(selectedFile, "test/evidence/setup-observation/circa-native-reviewed-revision-25.json");
-  assert.equal(checksum, "181cb76a194d553264c09cacb41c45d27c98541849db2afb3779e7d395ac95a0");
-  assert.equal(plan.revision, 25);
+test("adopted revision 28 and the independent reviewed catalogue stay exact outside config", () => {
+  assert.equal(selectedFile, "test/evidence/setup-observation/circa-native-reviewed-revision-28.json");
+  assert.equal(checksum, "3a4212ef191d22a0a71495a012d26973782856582b2a4a9fca6a9eee20103f97");
+  assert.equal(plan.revision, 28);
+  const reviewed = fs.readFileSync(path.join(root, "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-26.json"));
+  assert.equal(crypto.createHash("sha256").update(reviewed).digest("hex"), "7446f90df5165f1ed0e75dffb63387de48ed389d7940351b50be9a3a4988b8b0");
+  const prior = JSON.parse(reviewed);
+  const original = fs.readFileSync(path.join(root, "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-27.json"));
+  assert.equal(crypto.createHash("sha256").update(original).digest("hex"), "5e2ca030a0c77d7b3304afa400c4e1cd82c21f30c3b7de1f0ccbeced883e79f9");
+  const retained = JSON.parse(original);
+  assert.deepEqual(retained, { ...prior, revision: 27, baseline: { ...prior.baseline,
+    descriptorDigest: "2c270c694de449ce50cfba5edf475e8251575079bca9fc737d9ce5a8796f54eb" } });
+  const { stages, baseline, revision, ...selection } = plan;
+  assert.deepEqual({ ...selection, stages: retained.stages, baseline: retained.baseline, revision: retained.revision }, retained);
+  assert.deepEqual({ ...baseline, descriptorDigest: retained.baseline.descriptorDigest }, retained.baseline);
+  for (const [index, stage] of stages.entries()) {
+    const before = retained.stages[index];
+    if (!stage.release) { assert.deepEqual(stage, before); continue; }
+    assert.equal(stage.release.version, "0.0.0");
+    assert.deepEqual({ ...stage, release: { ...stage.release, version: before.release.version,
+      checksum: before.release.checksum, prerequisites: before.release.prerequisites } }, before);
+    const identity = pin => [pin.moduleName, pin.sectionCode, pin.partition];
+    assert.deepEqual(stage.release.prerequisites.map(identity), before.release.prerequisites.map(identity));
+  }
   assert.equal(plan.stages.length, 93);
   assert.equal(plan.profileDigest, "3b040154325c997dd8696a2710716729a1c9e2d4e6d0f05284f4b70d82c3a88c");
   const catalogue = fs.readFileSync(path.join(root, "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-catalogue.json"));
   assert.equal(crypto.createHash("sha256").update(catalogue).digest("hex"),
     "58833871e8a8e922666a3f0b341a9efe6ba709450ea32ae0dcad24ee8242af80");
   assert.equal(JSON.parse(catalogue).items.length, 46);
-  for (const name of ["circa-native-reviewed-revision-25.json", "circa-native-reviewed-catalogue.json"])
+  for (const name of ["circa-native-reviewed-revision-28.json", "circa-native-reviewed-catalogue.json"])
     assert.equal(fs.existsSync(path.join(root, "modules/circa.ewaste/config/setup-observation", name)), false);
 });
 
@@ -51,8 +71,8 @@ test("governed Commerce adoption is explicit and stays outside the sealed Circa 
   const manifest = require(path.join(source, "manifest.json"));
   let draftRelease;
   for (const [sectionCode, installer, version] of [
-    ["loyaltyCreditSourceApprovals", "LOYALTY_SAMPLE_CREDIT_APPROVALS", "0.0.1"],
-    ["publicationDeliveryPolicyDrafts", "PUBLICATION_DELIVERY_POLICY_DRAFTS", "0.0.2"],
+    ["loyaltyCreditSourceApprovals", "LOYALTY_SAMPLE_CREDIT_APPROVALS", "0.0.0"],
+    ["publicationDeliveryPolicyDrafts", "PUBLICATION_DELIVERY_POLICY_DRAFTS", "0.0.0"],
   ]) {
     const release = imports.discoverManifestRelease({ moduleName: "kickoffCore", sectionCode }, "sample");
     assert.equal(release.version, version);
@@ -462,6 +482,9 @@ test("Local catalogue publication selects its reviewed approved successors witho
 });
 
 test("Native revision 25 changes only the 35 approved copy successors and pins their exact receipts", () => {
+  const originalBytes = fs.readFileSync(path.join(root, "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-25.json"));
+  assert.equal(crypto.createHash("sha256").update(originalBytes).digest("hex"), "181cb76a194d553264c09cacb41c45d27c98541849db2afb3779e7d395ac95a0");
+  const plan = JSON.parse(originalBytes);
   const previous = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-24.json");
   assert.equal(plan.revision, previous.revision + 1);
   assert.deepEqual(plan.baseline, previous.baseline);

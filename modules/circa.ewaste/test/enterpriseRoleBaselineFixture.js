@@ -61,8 +61,11 @@ function visit(owner, code) {
   }
   return release;
 }
-// Independent pre-migration role scope remains pinned by the sealed 93-stage plan.
-const setup = require("./evidence/setup-observation/circa-native-reviewed-revision-25.json").stages.slice(50, 76);
+// Match the current release pins and independently preserve the original role-stage scope.
+const original = require("./evidence/setup-observation/circa-native-reviewed-revision-25.json").stages.slice(50, 76);
+const setup = require("./evidence/setup-observation/circa-native-reviewed-revision-28.json").stages.slice(50, 76);
+const scope = ({ release, ...stage }) => ({ ...stage, releaseCode: release.releaseCode, owner: release.moduleName, section: release.sectionCode });
+require("node:assert/strict").deepEqual(setup.map(scope), original.map(scope));
 if (setup.length !== 26 || setup[0].code !== "digitalCore:enterpriseParticipationAccess" ||
     setup.at(-1).code !== "digitalCore:enterpriseRoles") throw Error("Sealed role scope changed");
 for (const stage of setup) {

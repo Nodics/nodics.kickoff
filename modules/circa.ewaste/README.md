@@ -66,7 +66,7 @@ receipts; they do not mandate legacy access definitions or authorize data replay
 The refactored source uses owner-contributed definitions and optional demo
 assignments. Current installed state requires separate authorized verification.
 
-Current source selects `waste-policy` and `customer-workspace` at `0.0.2` from
+Current source selects `waste-policy` and `customer-workspace` at `0.0.0` from
 `sample-v001`, independently of framework-owned core references. Policy samples
 are materialized records, not partial overrides composed from a Circa core lane.
 Old core selections survive only in historical evidence and receipts, never as
@@ -173,7 +173,7 @@ or recovering an installed environment.
 
 ### Predefined Demo Accounts
 
-The operations release 0.0.3 uses Profile's `ensureReferenceAll` for employees.
+The operations release 0.0.0 uses Profile's `ensureReferenceAll` for employees.
 It preserves existing credentials, roles and identity fields; separate reviewed
 Profile commands own role changes. Native observation revision 24 restores this
 exact previously installed release pin without replaying employee data or
@@ -238,9 +238,9 @@ assets, wallets, orders, coupons, media and locations. Sample records are
 intended for explicitly selected fresh demonstration deployments; they must not be
 reimported over real transaction history.
 
-The EXPLICIT `waste-policy` 0.0.2 sample contains complete demo policy records.
-The eWaste `core-reference` 0.0.2 release remains a separate core reference selection.
-The required `waste` 0.0.2 sample contains no taxonomy/profile writes and is for
+The EXPLICIT `waste-policy` 0.0.0 sample contains complete demo policy records.
+The eWaste `core-reference` 0.0.0 release remains a separate core reference selection.
+The required `waste` 0.0.0 sample contains no taxonomy/profile writes and is for
 separately verified fresh environments only.
 See [source and installed adoption boundaries](llm/contracts/circa-application.md#current-source-selection-and-retained-history).
 
@@ -273,7 +273,7 @@ actual Telegram end-to-end qualification.
 
 Location recovery distinguishes unavailable and expired readings. Desktop capture may fall back to browser geolocation; arrival requires fresh usable coordinates and direct distance within the configured inclusive radius. Accuracy is optional observation metadata, never an arrival gate. A failed check preserves saved evidence and cannot confirm arrival.
 
-The `customer-workspace` 0.0.2 sample release adds `/account/waste` WCMS composition for
+The `customer-workspace` 0.0.0 sample release adds `/account/waste` WCMS composition for
 customer listing, Quick view and full item detail, with no transactional samples.
 It owns the banner, labels and detail section order. Customer initialization
 includes this release before publishing the Circa site. Existing installations
@@ -365,13 +365,18 @@ catalogue. A later payload change requires governed review of the sealed profile
 
 ## Sealed setup evidence placement
 
-The selected revision-25 envelope and independent reviewed catalogue live under
-`test/evidence/setup-observation/` in this module:
-`circa-native-reviewed-revision-25.json` and `circa-native-reviewed-catalogue.json`.
-Keep the 93 ordered stages, revision 25 and exact file bytes immutable. The
-Circa Sample selects its reviewed preparation and binds nPublish to the source
-module, evidence path and checksum. nPublish reads revision 25 from the verified
-envelope. The runtime inherits the selection when it includes the Sample.
+The Circa Sample selects `test/evidence/setup-observation/circa-native-reviewed-revision-28.json`.
+Its SHA-256 is `3a4212ef191d22a0a71495a012d26973782856582b2a4a9fca6a9eee20103f97`.
+nPublish resolves that envelope through the existing module reference. The 93 ordered stages
+use documented owner release sources. The independent catalogue retains its original checksum.
+
+Revision 26 is retained as the reviewed source envelope. Revision 27 corrects its WCMS Staged baseline digest.
+Both revisions have the same 93 stage entries.
+
+Revision 25 remains in the same directory at its original checksum
+`181cb76a194d553264c09cacb41c45d27c98541849db2afb3779e7d395ac95a0`.
+The `history/revision-25-replay-index.json` and `history/revision-25-source-replay.tar.gz`
+retain the exact 150 release sections and Media assets used to verify it.
 The independent catalogue stays separate from the original importable sample
 publication plan and the existing selected runtime publication intent. Its
 presence is not a default, approval, current readiness, a new release or

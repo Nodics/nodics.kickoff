@@ -9,7 +9,7 @@
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaLoopCycleBudget",
-        "version": "0.0.1",
+        "version": "0.0.0",
         "checksum": "5b935a9bdc342723bc4ee2724f9ecc8448611da3516f7cea5add8991715bf4c0"
       }
     }

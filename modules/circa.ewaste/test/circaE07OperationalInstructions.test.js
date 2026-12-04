@@ -77,7 +77,7 @@ test("issuance references the exact new budget checksum and never selects prior 
     rootCode: row.promotionCode, policyFingerprint: row.policyFingerprint, commandReference: "opening-" + row.promotionCode }));
   assert.deepEqual(budget.campaigns, expected);
   assert.deepEqual(issuance.campaigns, expected.map(row => ({ ...row, admissionContribution: {
-    moduleName: "circa.ewaste", releaseCode: "circa.ewaste:circaE07Budget", version: "0.0.1", checksum: checksum(section("Budget"))
+    moduleName: "circa.ewaste", releaseCode: "circa.ewaste:circaE07Budget", version: section("Budget").version, checksum: checksum(section("Budget"))
   } })));
   assert.deepEqual(issuance.couponBatches, selected.records.map(row => ({ promotionCode: row.promotionCode,
     batchCode: row.batchCode, quantity: 100, commandReference: "issue-" + row.promotionCode })));
@@ -89,7 +89,7 @@ test("issuance references the exact new budget checksum and never selects prior 
   for (const phase of ["Budget", "Issuance"]) {
     const s = section(phase);
     assert.equal(s.sourceRoot, "sample-v001");
-    assert.equal(s.version, phase === "Budget" ? "0.0.1" : "0.0.0");
+    assert.equal(s.version, "0.0.0");
     assert.equal(s.selectionPolicy, "EXPLICIT"); assert.deepEqual(s.environmentScope, ["LOCAL"]);
     assert.equal(s.installer, "PROMOTION_CAMPAIGN_ISSUANCE"); assert.equal(s.destinationRole, "COMMERCE");
     assert.equal(s.lifecycle, "OPERATIONAL_VERSIONED"); assert.equal(s.publicationPolicy, "NONE");

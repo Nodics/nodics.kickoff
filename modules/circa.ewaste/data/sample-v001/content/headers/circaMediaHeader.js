@@ -10,5 +10,11 @@
  */
 
 'use strict';
-/** @module circa.ewaste/data/content/circaMediaHeader @description Imports governed Media sample assets. @layer data-header @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/content/headers/circaMediaHeader
+ * @description Imports governed Media sample assets.
+ * @owner circa.ewaste
+ * @layer data
+ * @override A separately reviewed import header may vary these bindings under the owning release and its original destination.
+ */
 module.exports = { media: { circaMediaData: { options: { enabled: true, schemaName: 'media', operation: 'saveAll', dataFilePrefix: 'circaMediaData' }, query: { code: '$code' } } } };

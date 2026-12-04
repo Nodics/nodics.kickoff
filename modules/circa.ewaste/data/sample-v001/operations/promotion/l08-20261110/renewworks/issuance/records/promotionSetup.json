@@ -9,7 +9,7 @@
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaRenewWorksL08Budget",
-        "version": "0.0.1",
+        "version": "0.0.0",
         "checksum": "fe6873f5d61e0af8b1491e7fe5f7caacaf8ba43f4185326d4a7ee2e5efe00624"
       }
     },
@@ -22,7 +22,7 @@
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaRenewWorksL08Budget",
-        "version": "0.0.1",
+        "version": "0.0.0",
         "checksum": "fe6873f5d61e0af8b1491e7fe5f7caacaf8ba43f4185326d4a7ee2e5efe00624"
       }
     }

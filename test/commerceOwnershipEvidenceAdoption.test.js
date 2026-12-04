@@ -324,7 +324,7 @@ test("Local deployment grants retain original scope while adding only required r
   }
   assert.equal(
     require("../envs/kickoffLocal/commerceServer/config/properties").digitalCore
-      .ownershipEvidence,
+      ?.ownershipEvidence,
     undefined,
   );
 });
@@ -400,7 +400,7 @@ test("native asset sale grants preserve signed deployment identities with receiv
     runtimePermissions.wasteServer.includes("waste.asset.sale.transfer"),
     false,
   );
-  assert.equal(require("../envs/kickoffLocal/commerceServer/config/properties").digitalCore.digitalOwnership, undefined);
+  assert.equal(require("../envs/kickoffLocal/commerceServer/config/properties").digitalCore?.digitalOwnership, undefined);
   assert.equal(selected.commerce.digitalCore.digitalOwnership.qualified, null);
   assert.equal(selected.waste.eWaste.marketplace.digitalOwnership.qualified, null);
 
@@ -852,7 +852,7 @@ test("Local listing handoff reads the exact adopted Waste Store without executin
   assert.equal(release.owningDomain, "eWaste");
   assert.equal(release.destinationRole, "WASTE");
   assert.deepEqual(release.environmentScope, ["LOCAL"]);
-  assert.equal(release.version, "0.0.1");
+  assert.equal(release.version, "0.0.0");
   for (const [file, checksum] of Object.entries(release.files))
     assert.equal(createHash("sha256").update(readFileSync(path.join(data, file))).digest("hex"), checksum, file);
   const { circaMarketplace } = require(path.join(data,

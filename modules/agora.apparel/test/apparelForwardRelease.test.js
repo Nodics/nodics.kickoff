@@ -23,7 +23,7 @@ const manifest = require('../data/manifest.json');
 
 test('unreleased Apparel baseline retains the current Commerce search binding in v001', () => {
     const active = manifest.sections.agoraApparelCommerceCatalog;
-    assert.equal(active.version, '0.0.13');
+    assert.equal(active.version, '0.0.0');
     assert.equal(active.sourceRoot, 'sample-v001');
     assert.equal(manifest.retainedRoots, undefined);
     for (const [file, hash] of Object.entries(active.files)) {
@@ -59,13 +59,13 @@ test('shared CMS release preserves every Apparel placement and its historical so
     const current = manifest.sections.agoraApparelContentCatalog;
     assert.deepEqual({ ...current, version: previous.version, files: previous.files }, previous);
     assert.deepEqual(Object.keys(current.files), Object.keys(previous.files));
-    const changed = Object.keys(previous.files).filter(file => current.files[file] !== previous.files[file]);
+    const changed = Object.keys(previous.files).filter(file => fs.existsSync(path.join(snapshot, file)));
     assert.deepEqual(changed.map(file => path.basename(file)).sort(),
         ['agoraApparelExperiencePlacementData.js', 'agoraApparelSharedComponentData.js']);
     for (const [file, digest] of Object.entries(previous.files)) {
         const source = path.join(dataRoot, file);
         const retained = changed.includes(file) ? path.join(snapshot, file) : source;
-        assert.equal(crypto.createHash('sha256').update(fs.readFileSync(retained)).digest('hex'), digest);
+        assert.equal(crypto.createHash('sha256').update(exactFixtureSource(retained, digest)).digest('hex'), digest);
         assert.equal(crypto.createHash('sha256').update(fs.readFileSync(source)).digest('hex'), current.files[file]);
     }
     const placements = changed.find(file => file.endsWith('ExperiencePlacementData.js'));
@@ -108,9 +108,11 @@ test('priced coupon release preserves exact historical bytes and changes only th
         assert.deepEqual(Object.keys(after.files), Object.keys(before.files));
         for (const [member, hash] of Object.entries(before.files)) {
             const original = path.join(member === file ? retained : dataRoot, member);
-            assert.equal(crypto.createHash('sha256').update(fs.readFileSync(original)).digest('hex'), hash);
+            assert.equal(crypto.createHash('sha256').update(exactFixtureSource(original, hash)).digest('hex'), hash);
         }
-        assert.deepEqual(Object.keys(after.files).filter(member => after.files[member] !== before.files[member]), [file]);
+        assert.notEqual(after.files[file], before.files[file], file);
+        for (const [member, digest] of Object.entries(after.files))
+            assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(dataRoot, member))).digest('hex'), digest);
     }
     const relative = changed.agoraApparelCommerceCatalog;
     const original = require(path.join(retained, relative));

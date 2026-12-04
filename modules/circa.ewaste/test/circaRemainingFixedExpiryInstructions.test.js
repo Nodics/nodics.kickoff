@@ -96,7 +96,7 @@ test("planned draft normalization yields exact version-three publication and bud
       assert.deepEqual(budget.campaigns.find(item => item.promotionCode === row.promotionCode), command);
       assert.deepEqual(issuance.campaigns.find(item => item.promotionCode === row.promotionCode), { ...command,
         admissionContribution: { moduleName: "circa.ewaste", releaseCode: "circa.ewaste:circa" + title + "RemainingFixedExpiryBudget",
-          version: "0.0.1", checksum: checksum(section(title, "Budget")) } });
+          version: section(title, "Budget").version, checksum: checksum(section(title, "Budget")) } });
       assert.deepEqual(issuance.couponBatches.find(item => item.promotionCode === row.promotionCode), {
         promotionCode: row.promotionCode, batchCode: row.batchCode, quantity: 100, commandReference: "issue-" + row.promotionCode });
       assert.notEqual(publication.fingerprint({ ...policy, revision: 4 }), row.policyFingerprint);
@@ -108,7 +108,7 @@ test("planned draft normalization yields exact version-three publication and bud
 test("six new releases are exact-byte Local explicit v001 selections without grants or copied budgets", () => {
   for (const [title] of groups) for (const phase of ["PublicationPlan", "Budget", "Issuance"]) {
     const s = section(title, phase);
-    assert.equal(s.sourceRoot, "sample-v001"); assert.equal(s.version, "0.0.1");
+    assert.equal(s.sourceRoot, "sample-v001"); assert.equal(s.version, "0.0.0");
     assert.equal(s.selectionPolicy, "EXPLICIT"); assert.deepEqual(s.environmentScope, ["LOCAL"]);
     for (const [file, hash] of Object.entries(s.files)) assert.equal(sha(fs.readFileSync(path.join(root, "data", file))), hash);
     if (phase !== "PublicationPlan") {

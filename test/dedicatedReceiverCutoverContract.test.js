@@ -31,7 +31,7 @@ const selections = [
     "dedicatedWcmsStagedDeliverySelections", "dedicatedWcmsStagedPublishRuntimeEnterprises"],
 ];
 
-function signedRequest(tenant, releaseCode, version = "0.0.1") {
+function signedRequest(tenant, releaseCode, version = "0.0.0") {
   return {
     tenant,
     authData: {

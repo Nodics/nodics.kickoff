@@ -26,7 +26,7 @@ test("Apparel publishes catalog policy without operational records", (t) => {
   const root = path.resolve(__dirname, "../modules/agora.apparel/data");
   const manifest = require(path.join(root, "manifest.json"));
   const active = manifest.sections.agoraApparelCommerceCatalog;
-  assert.equal(active.version, "0.0.13");
+  assert.equal(active.version, "0.0.0");
   assert.equal(active.destinationRole, "COMMERCE_STAGED");
   assert.equal(active.lifecycle, "PUBLISHABLE");
   releases.validateRetainedRoots(root, manifest);

@@ -307,7 +307,7 @@ const scenarios = Object.freeze([
             assert.notEqual(CONFIG.get('publishEnabled'), true);
             assert.equal(CONFIG.get('runtimeRole').code, 'WCMS_ONLINE');
             assert.equal(CONFIG.get('cms').publication.runtimeRole, 'ONLINE');
-            assert.equal(CONFIG.get('cms').publication.enabled, true);
+            assert.equal(CONFIG.get('cms').publication.enabled, null, 'WCMS Online resolves immutable delivery from the receiver approval');
             assert.equal(CONFIG.get('database').default.mongodb.master.databaseName, 'kickoffLocalWcmsOnline');
             assert.equal(NODICS.isModuleActive('vDatabase'), false);
             assert.equal(NODICS.isModuleActive('vMongodb'), false);

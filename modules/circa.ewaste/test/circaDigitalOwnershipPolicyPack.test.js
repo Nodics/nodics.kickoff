@@ -36,7 +36,7 @@ test("separate explicit local v001 policy pack passes Waste contribution and dec
   assert.equal(owner.validateManifestSection(section), section);
   assert.equal(section.selectionPolicy, "EXPLICIT");
   assert.equal(section.sourceRoot, "sample-v001");
-  assert.equal(section.version, "0.0.1");
+  assert.equal(section.version, "0.0.0");
   assert.equal(section.lifecycle, "REFERENCE");
   assert.deepEqual(section.environmentScope, ["ALL"]);
   const entries = owner.validateHeader(header);

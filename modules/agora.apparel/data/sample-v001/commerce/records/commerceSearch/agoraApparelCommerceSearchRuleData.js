@@ -17,6 +17,7 @@
  * @owner agora.apparel
  * @lifecycle PUBLISHABLE
  * @destination COMMERCE_STAGED
+ * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
 module.exports = Object.freeze({
   record0: {

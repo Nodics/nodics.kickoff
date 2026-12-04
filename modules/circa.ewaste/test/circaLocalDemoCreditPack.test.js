@@ -38,7 +38,7 @@ test("credit is separate explicit portable sample data, not a rewritten wallet r
   const section = manifest.sections.circaLocalDemoCredit;
   assert.equal(section.dataType, "sample");
   assert.equal(section.sourceRoot, "sample-v001");
-  assert.equal(section.version, "0.0.1");
+  assert.equal(section.version, "0.0.0");
   assert.equal(section.selectionPolicy, "EXPLICIT");
   assert.equal(section.lifecycle, "OPERATIONAL_VERSIONED");
   assert.equal(section.destinationRole, "LOYALTY");

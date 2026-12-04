@@ -52,7 +52,7 @@ test('Fulfillment method reference is an explicit Operational owner release cont
     const release = owner.discoverManifestRelease({ moduleName: 'kickoffCore', sectionCode: 'customerFulfillmentMethods' }, 'sample');
     assert.equal(release.selectionPolicy, 'EXPLICIT');
     assert.equal(release.destinationRole, 'COMMERCE');
-    assert.equal(release.version, '0.0.1');
+    assert.equal(release.version, '0.0.0');
     assert.equal(owner.validateDestination(release), true);
     for (const [file, hash] of Object.entries(source.files)) {
         const bytes = fs.readFileSync(path.join(__dirname, '../modules/kickoffCore/data', file));

@@ -49,7 +49,7 @@ test("four exact scopes reference existing issuer staff and Store owners", () =>
 test("scope release is explicit native Local v001 and leaves installed operations bytes intact", () => {
   const section = manifest.sections.circaMerchantOutletAccess;
   assert.equal(section.kind, "DATA_RELEASE");
-  assert.equal(section.version, "0.0.1");
+  assert.equal(section.version, "0.0.0");
   assert.equal(section.sourceRoot, "sample-v001");
   assert.equal(section.selectionPolicy, "EXPLICIT");
   assert.equal(section.destinationRole, "PLATFORM");

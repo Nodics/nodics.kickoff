@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module circa.ewaste/data/loyalty/circaLoyaltyRewardTypeData @description Supplies explicit local Circa sample loyaltyRewardType records. @layer data @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/loyalty/records/circaLoyaltyRewardTypeData
+ * @description Supplies explicit local Circa sample loyaltyRewardType records.
+ * @owner circa.ewaste
+ * @layer data
+ * @override A separately reviewed owner release can supply replacement records for this selection and its original destination.
+ */
 module.exports = {
     "record0": {
         "code": "circaCarbon",

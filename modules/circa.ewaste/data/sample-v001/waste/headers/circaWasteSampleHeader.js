@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @description Fresh-install sample transactions; references belong to the required Circa policy successor. @owner circa.ewaste @layer data-header */
+/**
+ * @module circa.ewaste/data/sample-v001/waste/headers/circaWasteSampleHeader
+ * @description Fresh-install sample transactions; references belong to the required Circa policy successor.
+ * @owner circa.ewaste
+ * @layer data
+ * @override A separately reviewed import header may vary these bindings under the owning release and its original destination.
+ */
 module.exports = {
     "wasteCollection": {
         "circaWasteCollectionPointData": {

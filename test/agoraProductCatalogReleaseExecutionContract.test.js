@@ -63,7 +63,7 @@ test("Agora Apparel commerce catalog release follows Commerce Staged nImport exe
   assert(release, "agoraApparelCommerceCatalog release should be discoverable");
   assert.equal(release.dataType, "sample");
   assert.equal(release.sourceRoot, "sample-v001");
-  assert.equal(release.version, "0.0.13");
+  assert.equal(release.version, "0.0.0");
   assert.equal(release.lifecycle, "PUBLISHABLE");
   assert.equal(release.destinationRole, "COMMERCE_STAGED");
   assert.deepEqual(release.environmentScope, [

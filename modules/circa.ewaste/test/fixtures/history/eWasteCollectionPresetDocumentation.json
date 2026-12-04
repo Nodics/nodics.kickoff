@@ -1,0 +1,7 @@
+{
+  "originalSha256": "f5fabc7c03f682c9f3a120945959b6947612c3676a50971bbc452d3bfc741cc1",
+  "documentedSha256": "6201f5d16a4163c2bfcf856912c9caff3e74a4bbaf658ac1b1c3779922a796ea",
+  "offset": 369,
+  "length": 322,
+  "originalText": " @module eWaste/data/core-v001/records/eWasteCollectionPresetData @description Provides reusable e-waste collection preset records for nodics.waste. @layer data @owner eWaste"
+}

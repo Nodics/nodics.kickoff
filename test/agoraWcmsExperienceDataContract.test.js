@@ -102,8 +102,12 @@ for (const application of ['apparel']) {
         const selected = require(path.join(data, 'manifest.json')).sections;
         const fs = require('node:fs');
         const { createHash } = require('node:crypto');
-        const oldFile = relative => fs.existsSync(path.join(historical, relative))
-            ? path.join(historical, relative) : path.join(data, relative);
+        const oldFile = relative => [
+            path.join(historical, relative),
+            path.join(root, 'test/fixtures/beforePricedCouponOffers', relative),
+            path.join(root, 'test/fixtures/contentBeforeSharedComponentRepair', relative),
+            path.join(data, relative),
+        ].find(file => fs.existsSync(file));
         for (const [code, section] of Object.entries(previous)) {
             const active = selected[code];
             assert.deepEqual(Object.keys(active.files), Object.keys(section.files), code);

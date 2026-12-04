@@ -1250,7 +1250,8 @@ require("node:test")(
       for (const port of [3300, 3600]) {
         assert(allowedOrigins.includes(`http://localhost:${port}`), server);
       }
-      assert.equal(deniedOrigins.includes("http://localhost:3200"), server === "processServer");
+      assert.equal(allowedOrigins.includes("http://localhost:3200"), server === "wcmsOnlineServer");
+      assert.equal(deniedOrigins.includes("http://localhost:3200"), false);
     }
   },
 );

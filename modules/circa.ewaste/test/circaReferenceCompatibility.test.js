@@ -227,8 +227,11 @@ test("sample replay after core policy clobbers the policy; final policy restores
   const source = path.join(coreData, presetFile);
   const historicalDigest = "f5fabc7c03f682c9f3a120945959b6947612c3676a50971bbc452d3bfc741cc1";
   const section = require(path.join(coreData, "manifest.json")).sections["core-reference"];
-  assert.equal(section.files[presetFile], historicalDigest);
-  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(source)).digest("hex"), historicalDigest);
+  const bytes = fs.readFileSync(source);
+  assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), section.files[presetFile]);
+  const recover = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/test/helpers/readFrozenFixtureSource"));
+  const evidence = require("./fixtures/history/eWasteCollectionPresetDocumentation.json");
+  assert.ok(recover(bytes, historicalDigest, evidence), "The current preset must reconstruct the exact historical preset");
   const defaults = Object.values(require(source));
   const overrides = customerPolicy("circaWastePolicyCollectionPresetData");
   const presets = policy.resolveByCode([

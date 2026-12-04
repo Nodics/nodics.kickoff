@@ -53,7 +53,7 @@ test("Local Circa channel and Profile enrollment reuse the same application meta
 test("Circa delivers an explicit Local Profile Sample and keeps the bot token outside the manifest", () => {
   const release = manifest.sections.circaTelegramExternalApplication;
   assert.equal(release.sourceRoot, "sample-v001");
-  assert.equal(release.version, "0.0.1");
+  assert.equal(release.version, "0.0.0");
   assert.equal(release.selectionPolicy, "EXPLICIT");
   assert.deepEqual(release.environmentScope, ["LOCAL"]);
   assert.equal(release.owningDomain, "profile");
@@ -69,7 +69,7 @@ test("Circa delivers an explicit Local Profile Sample and keeps the bot token ou
 
 test("Circa browser signup is an independent approved Profile Sample using current deployment aliases", () => {
   const release = manifest.sections.circaCustomerBrowserSignup;
-  assert.equal(release.version, "0.0.1");
+  assert.equal(release.version, "0.0.0");
   assert.equal(release.sourceRoot, "sample-v001");
   assert.equal(release.selectionPolicy, "EXPLICIT");
   assert.deepEqual(release.environmentScope, ["LOCAL"]);

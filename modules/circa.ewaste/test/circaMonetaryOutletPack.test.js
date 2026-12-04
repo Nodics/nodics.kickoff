@@ -58,7 +58,7 @@ test("nine explicit portable additions retain current payload hashes and separat
     assert.equal(section.kind, "DATA_RELEASE");
     assert.equal(section.dataType, "sample");
     assert.equal(section.sourceRoot, "sample-v001");
-    assert.equal(section.version, "0.0.1");
+    assert.equal(section.version, "0.0.0");
     assert.equal(section.selectionPolicy, "EXPLICIT");
     assert.equal(section.versioningPolicy, "IMMUTABLE");
     assert.deepEqual(section.environmentScope, ["ALL"]);
@@ -348,7 +348,7 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
   const plan = JSON.parse(fs.readFileSync(path.resolve(__dirname, "..", selectedPlan.path), "utf8"));
   assert.equal(predecessor.revision, 3);
   assert.equal(previousObservation.revision, 7);
-  assert.equal(plan.revision, 25);
+  assert.equal(plan.revision, 28);
   assert(plan.revision > previousObservation.revision);
   const retained = require("./evidence/setup-observation/history/circa-native-reviewed-revision-4.json");
   const historical = require("./evidence/setup-observation/history/circa-native-reviewed-revision-18.json");

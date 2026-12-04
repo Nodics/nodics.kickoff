@@ -66,15 +66,7 @@ data/
   files concise.
 - Project, environment, and server contributions load after product modules by
   index and customize services through the standard merge process.
-- Before the first production release, follow the Framework Release 0
-  owner-baseline contract for Init, Core, Sample and CMS data. When an owner
-  has multiple releases of the same dataset, ship its latest payload as
-  `0.0.0` in the applicable `v001` source tree. Keep independently selected
-  datasets separate and keep historical and deliberately versioned test
-  releases outside shipping data. Exact signed setup pins keep their
-  reviewed version and checksum until their owners approve a replacement. Preserve installed receipts and use the
-  governed initialization and adoption paths for installed environments.
-  Production releases use normal version governance.
+- Follow the current Framework data-authoring guidance in its `.github/CONTRIBUTING.md` when preparing Init, Core and Sample data. The owner's manifest selects the release. Preserve installed receipts and signed scopes.
 - Add environments and servers only when Nodics Kickoff owns those runnable
   topologies.
 - Keep runtime clean/build behavior scoped to the effective module graph for the

@@ -14,7 +14,7 @@
 /**
  * @module modules/agora.apparel/data/sample-v001/content/assets/agora-cms-media/assetManifest
  * @description Declares agora.apparel-owned Agora media assets that must be uploaded to WCMS Staged before CMS publication.
- * @layer assets
+ * @layer data
  * @owner agora.apparel
  * @override Customer projects may replace these sample assets with their own approved commerce media.
  */

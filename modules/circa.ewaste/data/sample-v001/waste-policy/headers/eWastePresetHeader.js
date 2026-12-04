@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @description Circa immutable forward contribution using nImport source-key inheritance. @owner circa.ewaste @layer data-header */
+/**
+ * @module circa.ewaste/data/sample-v001/waste-policy/headers/eWastePresetHeader
+ * @description Circa immutable forward contribution using nImport source-key inheritance.
+ * @owner circa.ewaste
+ * @layer data
+ * @override A separately reviewed import header may vary these bindings under the owning release and its original destination.
+ */
 module.exports = {
     "wasteMaterial": {
         "eWasteCategoryData": {
