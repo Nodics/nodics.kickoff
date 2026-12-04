@@ -1,6 +1,18 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test @description Source-only mock sample selection and actual runtime inheritance; no installed adoption. @owner circa.ewaste @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test @description Source-only mock sample selection and actual runtime inheritance; no installed adoption. @owner circa.ewaste @layer test */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -12,15 +24,17 @@ const root = path.resolve(__dirname, "../data");
 const sample = "sample-v001/partner-reward-mock/";
 const hash = file => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex");
 
-test("E11 Local overrides only two values and inherits every mock provider default", () => {
-  const local = require("../../../envs/kickoffLocal/config/properties").loyalty.partnerRewardConversion;
+test("E11 Native Commerce inherits Wallet admission for governed Local simulation", () => {
+  const shared = require("../../../envs/kickoffLocal/config/properties");
+  const commerce = require("../../../envs/kickoffLocal/commerceServer/config/properties");
   const owner = require(path.join(frameworkRoot, "nodics.loyalty/modules/loyaltyWallet/config/properties")).loyalty.partnerRewardConversion;
-  assert.deepEqual(local, { enabled: true, mock: { enabled: true } });
-  assert.equal(owner.enabled, false);
-  assert.equal(owner.mock.enabled, false);
-  assert.deepEqual(loadRuntime("commerceServer", "kickoffLocal").loyalty.partnerRewardConversion,
-    { ...owner, enabled: true, mock: { ...owner.mock, enabled: true } });
-  assert.deepEqual(loadRuntime("loyaltyServer", "kickoffDockerLocal").loyalty.partnerRewardConversion, owner);
+  assert.equal(shared.loyalty?.partnerRewardConversion, undefined);
+  assert.equal(commerce.loyalty?.partnerRewardConversion, undefined);
+  assert.equal(owner.mock.enabled, null);
+  const runtime = loadRuntime("commerceServer", "kickoffLocal");
+  assert.equal(runtime.environment.class, "LOCAL");
+  assert.deepEqual(runtime.loyalty.partnerRewardConversion, owner);
+  assert.equal(loadRuntime("commerceStagedServer", "kickoffLocal").loyalty?.partnerRewardConversion, undefined);
 });
 
 test("E11 sample selects only the two simulated business bindings with current hashes", () => {
@@ -29,7 +43,7 @@ test("E11 sample selects only the two simulated business bindings with current h
   assert.equal(section.kind, "DATA_RELEASE");
   assert.equal(section.dataType, "sample");
   assert.equal(section.sourceRoot, "sample-v001");
-  assert.equal(section.version, "0.0.1");
+  assert.equal(section.version, "0.0.0");
   assert.equal(section.destinationRole, "LOYALTY");
   assert.equal(section.lifecycle, "REFERENCE");
   assert.equal(section.owningDomain, "loyaltyWallet");
@@ -74,6 +88,6 @@ test("canonical release discovery resolves the exact E11 selector without import
   const matches = releases.filter(row => row.releaseCode === "circa.ewaste:circaPartnerRewardMock");
   assert.equal(matches.length, 1);
   assert.ok(!matches[0].invalidManifest);
-  assert.equal(matches[0].version, "0.0.1");
+  assert.equal(matches[0].version, "0.0.0");
   assert.equal(state.imports.length, 0);
 });

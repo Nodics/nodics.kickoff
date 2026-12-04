@@ -1,6 +1,6 @@
 # kickoffCore LLM Contracts
 
-`kickoffCore` is a placeholder for project-owned core behavior. Do not use it to bypass framework ownership.
+`kickoffCore` carries the shared project documentation selection and reference data for explicit adoption. Its data manifest identifies each release and receiving owner. Profile, Workflow, Store and the other receiving modules validate and apply their own decisions.
 
 Profile owns the installation's shared internal service account. Each runtime
 declares its identity and requests modules from the canonical deployment graph.
@@ -8,34 +8,40 @@ The seven-runtime source gate is `test/runtimeAssignmentDataPack.test.js`.
 
 ## Commerce Acceptance Publication Bindings
 
-The project selects owner evidence for each apparel, electronics and telco
-catalogue; Product owns the acceptance invariants. For each selected Product,
-Pricing, Promotion, Inventory, Tax and Media owner, configuration must expose
-`code`, `rootCode`, `sourceVersion` and `targetVersion` through the existing
-`NODICS_AGORA_<DOMAIN>_<OWNER>_PUBLICATION_*` environment bindings. All bindings
-default to empty. Supply values from the normally approved Online lifecycle,
-never from intended versions, source release metadata or fabricated receipts.
+The Commerce Staged acceptance command reads the selected catalogue from
+`test/fixtures/acceptance.json` and the environment's fixture through
+nTooling's `projectRuntimeAcceptance`. Product verifies Online publication
+evidence for Product, Pricing, Promotion, Inventory, Tax and Media. Each
+receipt identifies its publication code, root, source version and target
+version. The target can be a graph digest.
 
-Product's target identity can be an immutable graph digest rather than its
-source version. A missing target binding remains a prerequisite failure even
-when the other three fields are configured. A later deployment may replace its
-own binding through nConfig without changing framework acceptance. The existing
-`test/projectAcceptanceFixtures.test.js` checks all eighteen owner selections,
-empty defaults, target overrides and source/target independence in native and
-Docker Local. This source check does not prove installed approval or delivery.
+Product requires a distinct approved receipt for every expected Product root.
+The Apparel fixture leaves that list empty until the owner supplies complete
+evidence. A single receipt cannot qualify the catalogue. For the other five
+Apparel owners the fixture binds individual fields through
+`NODICS_AGORA_APPAREL_<OWNER>_PUBLICATION_*`. Missing bindings resolve to an
+empty string and qualification stops. Native Local fixture coverage lives in
+`test/projectAcceptanceFixtures.test.js`. The running receiver reads its
+business policy through the normal Framework and Store owners.
 
 ## Local Search Reset Inventory
 
-Both Commerce profiles select Product localized and search projections alongside
-Discovery and Commerce Search projections. These selections authorize the
-nSystem tenant-document reset only, not physical index deletion. Physical reset
-requires a separately qualified offline nTooling/nSearch provider operation.
+Native startup selects no live-reset profiles or model/index deletion scope.
+The retired role inventories and exact model/index assertions are historical
+reference evidence in `test/fixtures/nativeLiveResetScopeBeforeRetirement.json`.
+Tests compare selected search configuration to that frozen scope without loading
+it as runtime properties. Framework capabilities retain their inert inventories;
+nSystem and BackOffice retain their disabled defaults. A deliberately selected
+future live record reset must provide its own bounded runtime policy.
+Offline maintenance uses the existing nTooling/database/cache/search owners and
+explicit operator scope; historical evidence grants no deletion authority.
 
 ## Agora operational contributions
 
-Each selected Agora domain contributes its own explicit Store reference release
-to COMMERCE. Apparel also contributes its opening stock and promotion setup
-instructions, executed by their owners after publication.
+The current Agora group contains `agoraCore`, `agoraCatalog` and `agoraWeb`.
+The `agora.apparel` project Sample supplies the explicit Store reference release
+to operational Commerce. Inventory receives its opening stock and Promotion
+executes its campaign setup after the required publication evidence exists.
 
 ## Internal service calls after placement changes
 

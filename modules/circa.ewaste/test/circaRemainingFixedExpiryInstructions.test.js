@@ -1,9 +1,22 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaRemainingFixedExpiryInstructions @description Verifies three approved replacement selections and exact owner pins with isolated ports, never installed approval or financial authority. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaRemainingFixedExpiryInstructions @description Verifies three approved replacement selections and exact owner pins with isolated ports, never installed approval or financial authority. @layer test @owner circa.ewaste */
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
-const root = path.resolve(__dirname, ".."), framework = path.resolve(root, "../../../nodics.ai");
+const root = path.resolve(__dirname, "..");
+const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const owner = path.join(framework, "nodics.commerce/modules/baseCommerce/modules/promotion");
 const publication = require(path.join(owner, "src/service/defaultPromotionPublicationService"));
 const draft = require(path.join(owner, "src/service/defaultPromotionDraftService"));

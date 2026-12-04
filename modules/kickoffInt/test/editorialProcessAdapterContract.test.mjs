@@ -9,6 +9,15 @@
 
  */
 
+/**
+ * @module kickoffInt/test/editorialProcessAdapterContract.test
+ * @description Checks that native Process inherits transport and selects Editorial through Workflow owner approval.
+ * @layer test
+ * @owner kickoffInt
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
+
+
 /** Verifies the reference runtimes select the framework's remote Editorial protocol. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -19,73 +28,38 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const {
+  activeModuleNames,
   frameworkRoot,
   loadRuntime,
+  reviewedReceiverApproval,
 } = require("../../../test/helpers/configuration.js");
-test("Local and Docker Process select protocol names and deployment connections", () => {
-  for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-    const config = loadRuntime("processServer", environment);
-    assert.deepEqual(config.runtimeRole, {
-      code: "PROCESS",
-      publication: "OPERATIONAL",
-    });
-    assert.equal(config.activeModules.modules.includes("kickoffInt"), true);
-    assert.equal(config.activeModules.modules.includes("workflow"), true);
-    assert.deepEqual(
-      config.data.dataReleases.contributions.filter(
-        (item) => item.moduleName === "editorial",
-      ),
-      [{ moduleName: "editorial", sections: ["editorialWorkflows"] }],
-    );
-    assert.deepEqual(
-      config.data.dataReleases.contributions.filter(item => item.moduleName === "rulesApi"),
-      [{ moduleName: "rulesApi", sections: ["rulesPolicyApproval"] }],
-    );
-    assert.deepEqual(config.process.definitionContributions.ownershipTransitions, []);
-    assert.deepEqual(config.process.actionAdapters.allowedActions, [
-      "nodics.process.noop",
-      "editorial.applyDecision",
-      "editorial.publishApproved",
-      "cms.applyPublicationDecision",
-      ...(environment === "kickoffDockerLocal" ? ["media.applyPublicationDecision"] : []),
-      "rulesApi.applyDecision",
-      ...(environment === "kickoffLocal"
-        ? [
-            "product.applyPublicationDecision",
-            "pricing.applyPublicationDecision",
-            "promotion.applyPublicationDecision",
-            "inventory.applyPublicationDecision",
-            "tax.applyPublicationDecision",
-            "media.applyPublicationDecision",
-            "profile.applyEmployeeApplicationDecision",
-            "digitalCore.couponExpirySweep",
-          ]
-        : []),
-    ]);
-    assert.equal(
-      config.process.publicationDecisionCallback.target.moduleName,
-      "cms",
-    );
-    assert.equal(
-      config.process.publicationDecisionCallback.target.connectionName,
-      "cmsStaged",
-    );
-    assert.equal(
-      config.process.remoteActions.targets.editorial.connectionName,
-      "cmsStaged",
-    );
-    assert.equal(config.editorialProcessAdapter, undefined);
-    assert.equal(config.activeModules.modules.includes("editorial"), false);
-  }
-  assert.equal(
-    fs.existsSync(
-      new URL(
-        "../src/service/defaultKickoffEditorialProcessAdapterService.js",
-        import.meta.url,
-      ),
-    ),
-    false,
-  );
+test("Native Process inherits transport and selects Editorial through Workflow owner approval", () => {
+  const config = loadRuntime("processServer", "kickoffLocal");
+  assert.deepEqual(config.runtimeRole, { code: "PROCESS", publication: "OPERATIONAL" });
+  assert.equal(config.activeModules.modules.includes("kickoffInt"), true);
+  assert.equal(activeModuleNames(config).includes("workflow"), true);
+  assert.equal(activeModuleNames(config).includes("editorial"), false);
+  assert.deepEqual(config.process.definitionContributions.ownershipTransitions, []);
+  assert.deepEqual(config.process.actionAdapters.allowedActions, ["nodics.process.noop"]);
+  assert.deepEqual(config.process.remoteActions.targets, {});
+  assert.equal(config.process.publicationDecisionCallback.target.moduleName, "cms");
+  assert.deepEqual(config.process.publicationDecisionCallback.target.targetAuthority, {
+    publication: "STAGED",
+  });
+  assert.equal(config.process.publicationDecisionCallback.target.connectionName, undefined);
+  assert.equal(config.editorialProcessAdapter, undefined);
+  const approval = reviewedReceiverApproval("processWorkflowActionApprovals");
+  assert.deepEqual(approval.receiver, {
+    project: "nodics.kickoff", environment: "kickoffLocal", server: "processServer",
+  });
+  const policy = approval.policies.find(item => item.scopeCode === "deployedActionAdapters");
+  assert.equal(policy.moduleName, "workflow");
+  assert.deepEqual(policy.entries.filter(key => key.startsWith("editorial.")), [
+    "editorial.applyDecision", "editorial.publishApproved",
+  ]);
+  assert.equal(fs.existsSync(new URL(
+    "../src/service/defaultKickoffEditorialProcessAdapterService.js", import.meta.url,
+  )), false);
 });
 
 test("Kickoff consumes neutral Editorial graphs without assigning a queue", () => {
@@ -101,41 +75,37 @@ test("Kickoff consumes neutral Editorial graphs without assigning a queue", () =
       "nodics.process/modules/workflow/src/service/definition/defaultProcessDefinitionContributionService.js",
     ),
   );
-  for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-    const config = loadRuntime("processServer", environment);
-    assert.deepEqual(
-      config.process.definitionContributions.reviewerAssignments,
-      {},
-    );
-    assert.equal(
-      fs.existsSync(
-        new URL(
-          "../../../envs/" +
-            environment +
-            "/processServer/src/service/defaultProcessDefinitionContributionService.js",
-          import.meta.url,
-        ),
+  const environment = "kickoffLocal";
+  const config = loadRuntime("processServer", environment);
+  assert.deepEqual(config.process.definitionContributions.reviewerAssignments, {});
+  assert.equal(
+    fs.existsSync(
+      new URL(
+        "../../../envs/" +
+          environment +
+          "/processServer/src/service/defaultProcessDefinitionContributionService.js",
+        import.meta.url,
       ),
-      false,
-    );
-    const adapter = {
-      ...owner,
-      getPolicy: () => config.process.definitionContributions,
-    };
-    const effective = payload.definitions.map((definition) =>
-      adapter.customizeDefinition(structuredClone(definition), {
-        moduleName: "editorial",
-      }),
-    );
-    assert.deepEqual(effective, payload.definitions);
-    const unrelated = structuredClone(payload.definitions[0]);
-    assert.deepEqual(
-      adapter.customizeDefinition(unrelated, { moduleName: "other" }),
-      payload.definitions[0],
-    );
-    assert.equal(config.runtimeRole.code, "PROCESS");
-    assert.equal(config.activeModules.modules.includes("editorial"), false);
-  }
+    ),
+    false,
+  );
+  const adapter = {
+    ...owner,
+    getPolicy: () => config.process.definitionContributions,
+  };
+  const effective = payload.definitions.map((definition) =>
+    adapter.customizeDefinition(structuredClone(definition), {
+      moduleName: "editorial",
+    }),
+  );
+  assert.deepEqual(effective, payload.definitions);
+  const unrelated = structuredClone(payload.definitions[0]);
+  assert.deepEqual(
+    adapter.customizeDefinition(unrelated, { moduleName: "other" }),
+    payload.definitions[0],
+  );
+  assert.equal(config.runtimeRole.code, "PROCESS");
+  assert.equal(config.activeModules.modules.includes("editorial"), false);
   assert.equal(
     payload.definitions[0].graph.nodes.find(
       (node) => node.code === "editorialReview",
@@ -144,7 +114,7 @@ test("Kickoff consumes neutral Editorial graphs without assigning a queue", () =
   );
 });
 
-test("actual Local/Docker package projection and selected profiles never automatically install future Editorial definitions", () => {
+test("Native owner recipe discovery never automatically installs an EXPLICIT Editorial release", () => {
   const probe = `
     const path = require('node:path');
     const input = JSON.parse(process.argv[1]);
@@ -154,6 +124,7 @@ test("actual Local/Docker package projection and selected profiles never automat
       const registration = require(path.join(input.frameworkRoot, 'nodics.foundation/modules/nService/src/service/module/defaultModuleRegistrationAgentService'));
       const releases = require(path.join(input.frameworkRoot, 'nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService'));
       global.SERVICE = { ...global.SERVICE,
+        DefaultProcessActionAdapterRegistryService: require(path.join(input.frameworkRoot, 'nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService')),
         DefaultProcessDefinitionContributionService: require(path.join(input.frameworkRoot, 'nodics.process/modules/workflow/src/service/definition/defaultProcessDefinitionContributionService')),
         DefaultSchemaAuthoringPolicyService: require(path.join(input.frameworkRoot, 'nodics.foundation/modules/nDatabase/database/src/service/schema/defaultSchemaAuthoringPolicyService')),
         DefaultCustomerRegistrationService: require(path.join(input.frameworkRoot, 'nodics.platform/modules/profile/src/service/customer/defaultCustomerRegistrationService')) };
@@ -168,7 +139,13 @@ test("actual Local/Docker package projection and selected profiles never automat
           profiles.push(await service.buildInitializationProfile(code, profile, { tenant: 'default' }));
       }
       const startup = await service.installStartupReleases({ tenant: 'default', modules: NODICS.getActiveModules().filter(name => name === 'editorial') });
+      const registry = SERVICE.DefaultProcessActionAdapterRegistryService;
+      const key = "editorial.applyDecision";
+      const copied = Object.hasOwn(CONFIG.get("process")?.actionAdapters?.definitions || {}, key);
+      const target = input.server === "processServer" && registry.ownerDefinition(key)?.remote;
+      const callbackTarget = target ? registry.resolveRemoteTarget(target) : null;
       process.stdout.write(JSON.stringify({
+        callbackTarget, copied,
         role: CONFIG.get('runtimeRole').code,
         startupEnabled: service.configuration().types.init.enabled !== false &&
           service.configuration().types.init.startupExecution !== false,
@@ -185,89 +162,86 @@ test("actual Local/Docker package projection and selected profiles never automat
       }));
     })().catch(error => { console.error(error); process.exitCode = 1; });
   `;
-  for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-    for (const [server, role] of [
-      ["processServer", "PROCESS"],
-      ["wcmsStagedServer", "WCMS_STAGED"],
-      ["wcmsOnlineServer", "WCMS_ONLINE"],
-    ]) {
-      const result = JSON.parse(
-        execFileSync(
-          process.execPath,
-          [
-            "-e",
-            probe,
-            JSON.stringify({
-              projectRoot: fileURLToPath(new URL("../../../", import.meta.url)),
-              frameworkRoot,
-              environment,
-              server,
-            }),
-          ],
-          {
-            encoding: "utf8",
-            timeout: 30000,
-            maxBuffer: 16 * 1024 * 1024,
-            env: {
-              ...process.env,
-              NODICS_BOOTSTRAP_ADMIN_PASSWORD: "test-admin-password-12345",
-              NODICS_BOOTSTRAP_SERVICE_PASSWORD: "test-service-password-12345",
-              NODICS_BOOTSTRAP_SERVICE_API_KEY:
-                "test-service-api-key-value-12345678901234567890",
-            },
+  const environment = "kickoffLocal";
+  for (const [server, role] of [
+    ["processServer", "PROCESS"],
+    ["wcmsStagedServer", "WCMS_STAGED"],
+    ["wcmsOnlineServer", "WCMS_ONLINE"],
+  ]) {
+    const result = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [
+          "-e",
+          probe,
+          JSON.stringify({
+            projectRoot: fileURLToPath(new URL("../../../", import.meta.url)),
+            frameworkRoot,
+            environment,
+            server,
+          }),
+        ],
+        {
+          encoding: "utf8",
+          timeout: 30000,
+          maxBuffer: 16 * 1024 * 1024,
+          env: {
+            ...process.env,
+            NODICS_BOOTSTRAP_ADMIN_PASSWORD: "test-admin-password-12345",
+            NODICS_BOOTSTRAP_SERVICE_PASSWORD: "test-service-password-12345",
+            NODICS_BOOTSTRAP_SERVICE_API_KEY:
+              "test-service-api-key-value-12345678901234567890",
           },
-        ),
-      );
-      assert.equal(result.role, role);
-      if (environment === "kickoffLocal" && server === "processServer")
-        assert.deepEqual(result.availableReminderReleases, ["couponReminderSchedule", "couponReminderTrigger", "couponReminderWorkflow"]);
-      const optional = result.packages.find(
-        (pack) => pack.code === "editorial:editorialWorkflows",
-      );
-      if (optional) {
-        assert.equal(optional.required, false);
-        assert.equal(optional.trigger, "USER");
-        const baseline = result.packages.find(
-          (pack) => pack.code === "editorial:init-v001",
-        );
-        assert.equal(baseline.required, true);
-        assert.equal(baseline.trigger, "ACTIVATION");
-      }
+        },
+      ),
+    );
+    assert.equal(result.role, role);
+    if (server === "processServer") {
+      assert.deepEqual(result.availableReminderReleases, ["couponReminderSchedule", "couponReminderTrigger", "couponReminderWorkflow"]);
+      assert.equal(result.editorialActive, false);
+      assert.equal(result.copied, false);
+      assert.deepEqual(result.callbackTarget, {
+        connectionName: "wcmsStaged",
+        targetAuthority: { publication: "STAGED", server: "wcmsStagedServer", environment },
+      });
+    }
+    const optional = result.packages.find(
+      (pack) => pack.code === "editorial:editorialWorkflows",
+    );
+    assert.ok(optional, role + " must expose the owner-declared optional Editorial workflow");
+    assert.equal(optional.required, false);
+    assert.equal(optional.trigger, "USER");
+    const baseline = result.packages.find(pack => pack.code === "editorial:init-v001");
+    assert.ok(baseline, role + " must expose the Editorial activation baseline");
+    assert.equal(baseline.required, true);
+    assert.equal(baseline.trigger, "ACTIVATION");
+    assert.equal(
+      result.discoverable,
+      role === "PROCESS" || result.editorialActive,
+    );
+    for (const profile of result.profiles)
       assert.equal(
-        result.discoverable,
-        role === "PROCESS" || result.editorialActive,
-      );
-      if (server === "processServer") {
-        assert.equal(
-          result.editorialActive,
-          environment === "kickoffDockerLocal",
-          "Docker currently discovers Editorial transitively; inactivity is not the opt-in guard",
-        );
-      }
-      for (const profile of result.profiles)
-        assert.equal(
-          profile.codes.includes("editorial:editorialWorkflows"),
-          false,
-        );
-      assert.equal(
-        (result.startup.plannedCodes || []).includes(
-          "editorial:editorialWorkflows",
-        ),
+        profile.codes.includes("editorial:editorialWorkflows"),
         false,
       );
-      if (server === "wcmsStagedServer") {
-        if (result.startupEnabled) {
-          assert.equal(
-            (result.startup.plannedCodes || []).includes("editorial:init-v001"),
-            result.foundationAdmitted,
-          );
-        } else {
-          assert.deepEqual(
-            result.startup,
-            { skipped: true, reason: "INIT_DISABLED" },
-            "Disabled startup imports cannot be inferred from discoverable profiles",
-          );
-        }
+    assert.equal(
+      (result.startup.plannedCodes || []).includes(
+        "editorial:editorialWorkflows",
+      ),
+      false,
+    );
+    if (server === "wcmsStagedServer") {
+      if (result.startupEnabled) {
+        assert.equal(
+          (result.startup.plannedCodes || []).includes("editorial:init-v001"),
+          result.foundationAdmitted,
+        );
+      } else {
+        assert.deepEqual(
+          result.startup,
+          { skipped: true, reason: "INIT_DISABLED" },
+          "Disabled startup imports cannot be inferred from discoverable profiles",
+        );
       }
     }
   }

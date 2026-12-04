@@ -1,6 +1,18 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaCatalogueCurrentPublicationPlan @description Checks the effective customer catalogue against canonical setup status with isolated owner evidence ports, not native publication proof. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaCatalogueCurrentPublicationPlan @description Checks the effective customer catalogue against canonical setup status with isolated owner evidence ports, not native publication proof. @layer test @owner circa.ewaste */
 const test = require("node:test"),
   assert = require("node:assert/strict");
 const path = require("node:path"),
@@ -62,6 +74,7 @@ function fixture(t) {
     SERVICE: global.SERVICE,
     CONFIG: global.CONFIG,
     CLASSES: global.CLASSES,
+    UTILS: global.UTILS,
   };
   t.after(() => {
     for (const [key, value] of Object.entries(saved))
@@ -94,6 +107,7 @@ function fixture(t) {
           ? config
           : undefined,
   };
+  global.UTILS = require(path.join(frameworkRoot, "nodics.foundation/modules/nDatabase/database/src/utils/utils"));
   global.CLASSES = {
     NodicsError: class extends Error {
       constructor(code) {
@@ -115,15 +129,12 @@ function fixture(t) {
       get: async (request) => {
         assert.equal(request.options.skipItemCache, true);
         reads.push(request.query.rootCode);
-        return {
-          result: structuredClone(
-            publications.filter((row) =>
-              Object.entries(request.query).every(
-                ([key, value]) => row[key] === value,
-              ),
-            ),
-          ),
-        };
+        assert.equal(request.tenant, "default");
+        assert.equal(request.authData.entCode, "GREENPERKS_ONLINE");
+        const rows = publications.filter((row) =>
+          Object.entries(request.query).every(([key, value]) => row[key] === value),
+        );
+        return { code: "SUC_FIND_00000", count: rows.length, result: structuredClone(rows) };
       },
     },
     DefaultPublicationLifecycleService: {

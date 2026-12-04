@@ -1,0 +1,127 @@
+{
+  "originalReleaseChecksum": "94fc721504783329f7ff06767fe6d1619bcafab3c0242bf40e3eab875b4434e0",
+  "currentReleaseChecksum": "f5427e2e91367251ee2aeda28fe377b66bf2fea14b4866d916150573b5e4b3f5",
+  "version": "0.0.0",
+  "members": {
+    "data/docs-v001/assets/documentation/assetManifest.js": {
+      "originalSha256": "f26db9cc3bdd4ffc4958908bf73f4fbc9f637ee12f81f314808f4c10f1612d0a",
+      "documentedSha256": "e580b210ee100c3624a83a951a8e07e3b04300baf4e20a83f50807a6040d5890",
+      "offset": 369,
+      "length": 245
+    },
+    "data/docs-v001/headers/kickoffDocumentationRelease002ContentPackHeader.js": {
+      "originalSha256": "b6a4381264b969dbe5c9b721fab722918c8d4b99806fbb2a346b1cbf4318c98e",
+      "documentedSha256": "a7aaf7b996970ab3bdcb1644fdf6c22e5830ed268d3d14847729d88709ec1309",
+      "offset": 369,
+      "length": 266
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002AccessPolicyData.js": {
+      "originalSha256": "73b637a9da2e5aebbe90acbdd39b6658353cac4635b13fa22ada7c6b4025adbf",
+      "documentedSha256": "e3fa4a31dc95219b5cbd584aeebf6029bf7505fe76274d21e077a1ca48e75e99",
+      "offset": 369,
+      "length": 279
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js": {
+      "originalSha256": "4f93520f1d012105ed7c759fd4dbe37938e7e0c4178e8cd7a0e0413e0090ed6c",
+      "documentedSha256": "c094bf3f1c3e82de621f6855597a6efffbbfb4c24617f73f12b2e1e1323159bd",
+      "offset": 369,
+      "length": 276
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002DashboardData.js": {
+      "originalSha256": "b4b0be9d2a9bb1bd48598b1976e792b02d07d1b9e79e86f5cb4e60f73a46f820",
+      "documentedSha256": "1e2a1f8b810ed7f002c6adfcea260283299cbe91d594903666664c0ee50832f8",
+      "offset": 369,
+      "length": 276
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002MediaData.js": {
+      "originalSha256": "e8e767e3bf98de4340313ea113069ea0868e700e2e4e59f9787d090a62b42f7c",
+      "documentedSha256": "86143451532aacaf35192a65bf50b8a8c8288ba2b0b3e95e4097c403c9b8c28f",
+      "offset": 369,
+      "length": 272
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002NavigationData.js": {
+      "originalSha256": "cf54360d7fc4bab4638c73fe3f8f2caa3e7489335b33e718973158102ebcb32f",
+      "documentedSha256": "5cdd381441e79e86e6455ef1d1d91eb515d7573be225d94802bcf3a17283aa7b",
+      "offset": 369,
+      "length": 277
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002NodeData.js": {
+      "originalSha256": "3be5a815b3584c5328332e57a1635bb484582f64f597af0c7c08d511d9f1bd0a",
+      "documentedSha256": "4868aa983993152140d9a60bcc77c6a0a15b4f0d9b97d83bd3bcec2ad35bbdb7",
+      "offset": 369,
+      "length": 271
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002PageData.js": {
+      "originalSha256": "d00514a4e30096213750f861481c300b892482b42af50b4f51a304fa21a9f716",
+      "documentedSha256": "c4e9a92e59baa2e1d8c3fc8576cb107f567697717d8e42b2cd55acd9600d6757",
+      "offset": 369,
+      "length": 271
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002PageMetadataData.js": {
+      "originalSha256": "105f65421719f4465f09da3ec9d4f705f68cc3b154933228f6e56c4908fac4c6",
+      "documentedSha256": "05b171f105b11d8a80037bcbc99cb8660ed57e6fdb9214a88d3bc6f15770874c",
+      "offset": 369,
+      "length": 279
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002ProductData.js": {
+      "originalSha256": "151c6517747c4bcc4996fb8e2787c235954b21f8eae8d72b55f1235b443062d1",
+      "documentedSha256": "944551f3d775499ae81f4da88ae2f7dd6520a929177d90cf40e294956aa321e5",
+      "offset": 369,
+      "length": 274
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002PublicationStateData.js": {
+      "originalSha256": "803d19b5a414c916723ff16487db3f09c24845884601823fdb18cc8e5f544e26",
+      "documentedSha256": "9edf69bcb49636873ec70bcfa9fb8ec7a527eca61c32dbf22a3d13507fcbe0ce",
+      "offset": 369,
+      "length": 283
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002RendererData.js": {
+      "originalSha256": "7bda0c6d4b554fa7b38b265a03c38be93d6ea10950faabb0aebf0621b95a6151",
+      "documentedSha256": "da34455b95fc66aeedebe5fabb976079b3144180c48e7d239251b4905c2c99bf",
+      "offset": 369,
+      "length": 275
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002RouteData.js": {
+      "originalSha256": "912cf940a0e80777205037a6dd71685b313d5644e3d4e0e739c03ae7a25fdffb",
+      "documentedSha256": "46b1541d6e6c9a3576ca48dabb81ac14df40e31c077c82de7044962775e37ad9",
+      "offset": 369,
+      "length": 272
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002SearchMetadataData.js": {
+      "originalSha256": "aa3cfcb37bc16202ebef50289c5c99dea6dcab8c2f1f809c2f1152a6ea69d8a7",
+      "documentedSha256": "c8f5da0e2fc724bfff8ed8cc95cc019c6dec819e87d99b2c6edd3f42fc617829",
+      "offset": 369,
+      "length": 281
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002SiteData.js": {
+      "originalSha256": "fba884d64fbff0d3e6672ea46505386c8f070f678585a8e3f4509ef9a3e1727b",
+      "documentedSha256": "6dbb55447d3c12338eb371c66b52ba0e0dd1e70fa0d291b0c33d65825e604bef",
+      "offset": 369,
+      "length": 271
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002SlotData.js": {
+      "originalSha256": "b3e5a94b27a25683d7ebd16c2d87b8545fb53457062a254c10836cf68af1d7a0",
+      "documentedSha256": "0b0440ce0a86e9733cf6fc2ea5e34bd78e085500297b7d6babba8d7362344c67",
+      "offset": 369,
+      "length": 271
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002TemplateData.js": {
+      "originalSha256": "66f2fb1be98187e90f8100ab7d7cc17d9cf7e441fa7d964458015ad2f2021b01",
+      "documentedSha256": "a48404659fa0439d6830ecebfd767356ec6e480e0a29cbcdbf25272b950f080b",
+      "offset": 369,
+      "length": 275
+    },
+    "data/docs-v001/records/documentation/kickoffDocumentationRelease002TypeCodeData.js": {
+      "originalSha256": "0e008dbe668223b0a298e1386c9c527871c1f1e7037dce64ba421ea911b0e5f2",
+      "documentedSha256": "cfebb0a3c0d57a3c1b78d24538925ccc97168d055e065def14ebbdb94cc93128",
+      "offset": 369,
+      "length": 275
+    },
+    "test/fixtures/kickoffDocumentationLegacyNavigationCleanupData.js": {
+      "originalSha256": "80b8990d5f1e4b0b85cf3484f8e0b1f471d19ed9b52189dcda0585c737f0b0aa",
+      "documentedSha256": "df9f062e76774fec94dba1294f65d8957763ccd4ba617aef692e8c9ee592fbe2",
+      "offset": 369,
+      "length": 257
+    }
+  }
+}

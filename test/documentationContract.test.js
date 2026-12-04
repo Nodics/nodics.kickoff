@@ -9,6 +9,15 @@
 
  */
 
+/**
+ * @module nodics.kickoff/test/documentationContract.test
+ * @description Verifies the Kickoff CMS pack, historical navigation, source digests and employee reader projection.
+ * @layer test
+ * @owner nodics.kickoff
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
+
+
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
@@ -169,6 +178,62 @@ for (const text of wasteVerificationCopies) {
   ])
     assert(text.includes(clause), "Waste verification must explain: " + clause);
 }
+// The shipped partner guide and its public search copies must point to current owner inputs.
+for (const document of catalogue.documents) {
+  for (const pointer of document.sourceEvidence) {
+    assert(fs.existsSync(path.resolve(root, pointer)), document.id + " source evidence: " + pointer);
+  }
+}
+for (const code of ["kickoff.overview", "kickoff.local-runtime", "kickoff.local-setup-to-live",
+  "kickoff.deployment-qualification", "kickoff.functional-journeys"]) {
+  const page = documentsById.get(code);
+  const article = componentRecords.find(row => row.properties?.code === code);
+  const metadata = pageMetadataRecords.find(row => row.documentId === code);
+  const navigation = componentRecords.flatMap(row => row.properties?.items || []).find(item => item.code === code);
+  const copies = searchMetadataRecords.filter(row => row.title === page.title);
+  assert.equal(copies.length, 2, code + " must have page and navigation search records");
+  assert.deepEqual(copies.map(row => row.searchText), [page.body, page.body]);
+  assert.equal(navigation.searchText, page.title + " " + page.summary + " " + page.body);
+  assert.equal(article.properties.searchText, page.body);
+  assert.equal(metadata.sourceChecksum, documentationContract.sha256(page.body));
+  assert.equal(metadata.sourceWordCount, documentationContract.countWords(page.body));
+}
+for (const code of ["kickoff.local-runtime", "kickoff.local-setup-to-live", "kickoff.functional-journeys"]) {
+  const page = documentsById.get(code);
+  assert.match(page.body, /https:\/\/localhost:3100/);
+  assert.doesNotMatch(page.body, /http:\/\/localhost:(?:3100|3600|4340)\b|^Password\s*:/im);
+}
+const inheritanceGuide = documentsById.get("kickoff.configuration-inheritance");
+const deploymentGuide = documentsById.get("kickoff.local-runtime");
+const retiredAdvice = [
+  /allowInsecureLoopback\s*:\s*true/,
+  /profileTenantProvisioning\.localRuntimeRemoteModuleExtensions/,
+  /NODICS_LOCAL_(?:PRIVATE_CAPTURE_QUALIFIED|REGISTRATION_(?:INVENTORY|CLAIM_INDEX)_QUALIFIED)/,
+  /npm run docker-local:/,
+];
+for (const page of [inheritanceGuide, deploymentGuide, documentsById.get("kickoff.local-publishing-operations")]) {
+  const article = componentRecords.find((entry) => entry.properties?.code === page.id);
+  const navigation = componentRecords.flatMap((entry) => entry.properties?.items || []).find((item) => item.code === page.id);
+  const searches = searchMetadataRecords.filter((entry) => entry.title === page.title);
+  assert.equal(searches.length, 2);
+  assert.deepEqual(searches.map((entry) => entry.searchText), [page.body, page.body]);
+  assert.equal(article.properties.searchText, page.body);
+  assert.equal(article.properties.source.checksum, documentationContract.sha256(page.body));
+  assert.equal(article.properties.source.wordCount, documentationContract.countWords(page.body));
+  assert.equal(navigation.searchText, page.title + " " + page.summary + " " + page.body);
+  for (const obsolete of retiredAdvice) assert.doesNotMatch(page.body, obsolete);
+}
+const overview = documentsById.get("kickoff.overview").body;
+const agoraGroup = require(path.join(frameworkRoot, "nodics.accelerators/modules/agora/package.json"));
+for (const member of agoraGroup.requiredModules) assert.ok(overview.includes(member), member);
+const nativeRuntime = documentsById.get("kickoff.local-runtime").body;
+assert.ok(nativeRuntime.includes("seven backend runtimes"));
+assert.equal(configuration.loadEnvironment("kickoffLocal").topology.groups.backends.length, 7);
+assert.doesNotMatch(nativeRuntime, /Current native source declares ten|all ten selected (?:ports|backends)/i);
+assert.doesNotMatch(nativeRuntime, /envs\/kickoffLocal\/src\/search\/indexes\.js/);
+const setup = documentsById.get("kickoff.local-setup-to-live").body;
+assert.ok(setup.includes("npm run configure:framework -- --environment=kickoffLocal"));
+assert.doesNotMatch(setup, /npm run docs:check\s*\n\s*npm run docs:check/);
 const runtimeDocument = documentsById.get("kickoff.local-runtime");
 const runtimeMetadata = pageMetadataRecords.find(
   (page) => page.documentId === runtimeDocument.id,
@@ -266,7 +331,9 @@ assert.strictEqual(catalogue.pack, "nodics.kickoff");
 assert.strictEqual(manifestEnvelope.contractVersion, 2);
 assert.strictEqual(manifestEnvelope.module, "nodics.kickoff");
 assert.strictEqual(manifest.pack, "nodics.kickoff");
+assert.strictEqual(manifest.version, "0.0.0");
 assert.strictEqual(manifest.version, catalogue.version);
+assert(catalogue.documents.every((document) => document.version === manifest.version));
 assert.strictEqual(
   manifest.sourceAuthority,
   "data/docs-v001/records/documentation",
@@ -278,6 +345,8 @@ assert.strictEqual(manifest.pages, catalogue.documents.length);
 assert.strictEqual(contentPack.enabled, true);
 assert.equal(release.available, true);
 assert.equal(release.manifest.pack, catalogue.pack);
+assert.equal(release.version, manifest.version);
+assert.equal(release.checksum, manifest.releaseChecksum);
 assert.equal(
   release.contentPath,
   path.join(root, "data", manifest.contentPath),
@@ -360,7 +429,14 @@ for (const family of ["Page", "Route", "Component", "Media", "PageMetadata"]) {
     "Consolidated baseline retains stable " + family + " references",
   );
 }
+const stagedTargets = new Map([
+  ...productRecords, ...navigationRecords, ...accessPolicyRecords,
+  ...nodeRecords, ...dashboardRecords, ...pageMetadataRecords, ...searchMetadataRecords,
+].map((record) => [record.code, record]));
 for (const record of selectedRecords("PublicationState")) {
+  const target = stagedTargets.get(record.targetCode);
+  assert(target, "Publication target must be in the source pack: " + record.targetCode);
+  assert.equal(record.checksum, documentationContract.sha256(JSON.stringify(target)), record.targetCode);
   assert.equal(record.stagedVersion, manifest.version);
   assert.equal(record.lifecycleState, "STAGED");
   for (const key of [
@@ -375,20 +451,46 @@ for (const record of selectedRecords("PublicationState")) {
     assert.equal(record[key], undefined, "Source must not fabricate " + key);
   }
 }
-for (const [file, hash] of Object.entries(
-  require("./fixtures/kickoffDocumentationRelease001.json").sections.documentation.generatedHashes,
-)) {
+const inlineReplay = require("./fixtures/kickoffDocumentationInlineReplay.json");
+const recoverSource = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/test/helpers/readFrozenFixtureSource"));
+function verifiedOriginal(file, checksum) {
+  const member = fs.readFileSync(path.join(root, file));
+  const recovered = recoverSource(member, checksum, inlineReplay.members[file]);
+  assert.ok(recovered, file + " must retain the original release bytes");
+  return recovered;
+}
+const originalMembers = {};
+for (const [file, current] of Object.entries(manifest.generatedHashes)) {
+  const member = "data/" + file;
+  assert.equal(documentationContract.sha256(fs.readFileSync(path.join(root, member))), current, member);
+  const original = inlineReplay.members[member]?.originalSha256 || current;
+  originalMembers[file] = documentationContract.sha256(verifiedOriginal(member, original));
+}
+assert.equal(documentationContract.releaseChecksum(originalMembers), inlineReplay.originalReleaseChecksum);
+assert.equal(manifest.releaseChecksum, inlineReplay.currentReleaseChecksum);
+const predecessor = require("./fixtures/kickoffDocumentationRelease001.json").sections.documentation;
+const oldCleanup = "docs-v001/records/documentation/kickoffDocumentationLegacyNavigationCleanupData.js";
+assert.equal(
+  documentationContract.sha256(verifiedOriginal("test/fixtures/" + path.basename(oldCleanup), predecessor.generatedHashes[oldCleanup])),
+  predecessor.generatedHashes[oldCleanup],
+);
+const shippingHeader = Object.keys(manifest.generatedHashes).find((name) => name.includes("/headers/"));
+const navigationImports = Object.values(require(path.join(root, "data", shippingHeader)).cms)
+  .filter((entry) => entry.options.schemaName === "cmsDocumentationNode");
+assert(navigationImports.some((entry) => entry.options.operation === "saveAll"));
+assert(navigationImports.every((entry) => entry.options.operation !== "remove"),
+  "The Kickoff documentation import must preserve existing project navigation");
+for (const [file, hash] of Object.entries(predecessor.generatedHashes)) {
   if (!file.includes("/assets/")) continue;
   assert.equal(
     documentationContract.sha256(
-      fs.readFileSync(path.join(root, "data", file)),
+      verifiedOriginal("data/" + file, hash),
     ),
     hash,
-    "Shared asset bytes remain unchanged: " + file,
+    "Shared asset bytes reproduce the original release: " + file,
   );
-  assert.equal(manifest.generatedHashes[file], hash, "Assets are reused unchanged");
+  assert.equal(originalMembers[file], hash, "The same asset belongs to both releases");
 }
-assert.equal(manifest.version, "0.0.3");
 assert(pageMetadataRecords.every((row) => row.lifecycleState === "STAGED"));
 const projection = documentationService.renderProjection({
   documentation: {
@@ -430,18 +532,24 @@ projection.pages.forEach((page) => {
     page.documentId + " must resolve to its generated CMS page",
   );
 });
-for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-  const runtime = configuration.loadRuntime("platformServer", environment);
-  const savedConfig = global.CONFIG;
+{
+  const runtime = configuration.loadRuntime("platformServer", "kickoffLocal");
+  const savedConfig = global.CONFIG, savedNodics = global.NODICS, savedServices = global.SERVICE;
   try {
-    global.CONFIG = { get: (key) => runtime[key] };
+    const initialization = runtime.backofficeApplicationInitialization;
+    const documentation = Object.fromEntries(Object.entries(initialization.profiles).filter(([, profile]) =>
+      profile.type === "DOCUMENTATION_BUNDLE"));
+    global.CONFIG = { get: key => key === "backofficeApplicationInitialization"
+      ? { ...initialization, profiles: documentation } : runtime[key] };
+    global.NODICS = { getEnvironmentPath: () => root };
+    global.SERVICE = { ...savedServices, DefaultContentPackService: contentPackService };
     const profiles = initializationService
       .profiles()
       .filter((profile) => profile.code === "kickoffdocs");
     assert.strictEqual(
       profiles.length,
       1,
-      environment + " must discover exactly one project documentation profile",
+      "Native Platform must discover exactly one project documentation profile",
     );
     const profile = profiles[0];
     assert.strictEqual(profile.type, "DOCUMENTATION_BUNDLE");
@@ -463,6 +571,8 @@ for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
     );
   } finally {
     global.CONFIG = savedConfig;
+    global.NODICS = savedNodics;
+    global.SERVICE = savedServices;
   }
 }
 assert.equal(productRecords[0].ownerFunctionalModule, catalogue.pack);

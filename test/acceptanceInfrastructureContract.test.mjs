@@ -1,4 +1,22 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @module nodics.kickoff/test/acceptanceInfrastructureContract.test
+ * @description Checks that project verification includes its configuration, Commerce and Circa adoption tests.
+ * @layer test
+ * @owner nodics.kickoff
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
+
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +27,7 @@ import test from 'node:test';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const require = createRequire(import.meta.url);
 const scripts = require('../package.json').scripts;
-const foundation = path.dirname(require.resolve('nodics.foundation/package.json'));
+const foundation = path.join(require("./helpers/configuration").frameworkRoot, "nodics.foundation");
 const registry = require(path.join(foundation, 'modules/nTooling/src/service/defaultToolingCommandService')).loadCommands(root);
 const commands = require(path.join(foundation, 'modules/nTooling/src/service/command/defaultProjectCommandService')).resolveCommands(root);
 
@@ -34,7 +52,6 @@ test('project verification includes its configuration, Commerce and Circa adopti
     'test/runtimeDeliverySchemaAdoption.test.js',
     'test/wasteManagementAcceptanceCommandContract.test.js',
     'test/wcmsExperienceRuntimeCompositionContract.test.js',
-    'test/dockerLocalRuntimePrepare.test.js',
     'modules/kickoffInt/test/editorialProcessAdapterContract.test.mjs',
   ]) assert(scripts['test:qualification'].split(/\s+/).includes(file), file);
   for (const [suite, files] of Object.entries({
@@ -45,7 +62,7 @@ test('project verification includes its configuration, Commerce and Circa adopti
     assert(steps.includes('npm run ' + suite), suite);
     for (const file of files) assert(scripts[suite].split(/\s+/).includes(file), file);
   }
-  assert.equal(scripts['test:circa'], 'node --test modules/circa.ewaste/test/*.test.js');
+  assert.equal(scripts['test:circa'], 'node --test modules/circa.ewaste/test/*.test.js modules/circa.ewaste/test/*.test.mjs');
   assert.equal(require('../modules/circa.ewaste/package.json').scripts, undefined,
     'The reference data pack has no executable lifecycle; project validation owns its tests');
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/verification.yml'), 'utf8');
@@ -116,9 +133,9 @@ test('media and data aliases retain application selectors only', () => {
     assert.equal(commands[name].home, 'project');
   }
   assert.equal(scripts['acceptance:agora-cms-media-seed'],
-    'nodics project:run acceptance:media-seed --manifest-modules=agora.apparel,agora.electronics,agora.telco');
+    'nodics project:run acceptance:media-seed --manifest-modules=agora.apparel');
   assert.equal(scripts['acceptance:nexus-cms-media-seed'],
     'nodics project:run acceptance:media-seed --manifest-modules=nexus.web');
   assert.equal(scripts['acceptance:agora-commerce-data'],
-    'nodics project:run acceptance:staged-sample-data --target-role=COMMERCE_STAGED --release-modules=agora.apparel,agora.electronics,agora.telco');
+    'nodics project:run acceptance:staged-sample-data --target-role=COMMERCE_STAGED --release-modules=agora.apparel');
 });

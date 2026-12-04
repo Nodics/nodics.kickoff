@@ -11,5 +11,11 @@
 
 'use strict';
 
-/** @module kickoffLocal/commerceServer/config/prescripts @layer environment-server-config @owner nodics.kickoff */
+/**
+ * @module kickoffLocal/commerceServer/config/prescripts
+ * @description Reserves the extension point for commerceServer pre-start scripts. This file contributes no entries.
+ * @layer config
+ * @owner commerceServer
+ * @override Later configuration layers can contribute entries at this extension point.
+ */
 module.exports = {};

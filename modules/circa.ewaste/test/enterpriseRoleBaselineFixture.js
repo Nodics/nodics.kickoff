@@ -1,11 +1,33 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/enterpriseRoleBaselineFixture @description Test-only discovery of sealed owner identity dependencies, not a runtime role resolver. @owner circa.ewaste @layer test */
+/**
+ * @module circa.ewaste/test/enterpriseRoleBaselineFixture
+ * @description Test-only discovery of sealed owner identity dependencies, not a runtime role resolver.
+ * @owner circa.ewaste
+ * @layer test
+ * @override Place a project-specific fixture in the project test tree and import it from the tests that require it.
+ */
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const { frameworkRoot } = require("../../../test/helpers/configuration");
 const modules = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/src/service/context/defaultModuleLlmContextUtilsService")).scanModules(frameworkRoot);
 const roots = Object.fromEntries(modules.map(m => [m.name, m.path]));
 roots["circa.ewaste"] = path.resolve(__dirname, "..");
+const importRoot = roots.import;
+const releasePolicy = require(path.join(importRoot, "config/properties")).data.dataReleases;
+const releaseReader = {
+  ...require(path.join(importRoot, "src/service/release/defaultDataReleaseService")),
+  configuration: () => releasePolicy,
+};
 const hash = value => crypto.createHash("sha256").update(value).digest("hex");
 const releases = new Map(), roles = {}, groups = {}, permissions = {};
 function visit(owner, code) {
@@ -13,8 +35,8 @@ function visit(owner, code) {
   if (releases.has(key)) return releases.get(key);
   const section = require(path.join(roots[owner], "data/manifest.json")).sections[code];
   if (!section) throw Error("Missing release " + key);
-  const prerequisites = (section.prerequisites || []).map(r => ({moduleName:r.moduleName, sectionCode:r.sectionCode, version:r.version, checksum:r.checksum, ...(r.partition ? {partition:r.partition} : {})}));
-  const checksum = hash(Object.keys(section.files).sort().map(file => file + ":" + section.files[file]).join("|") + (prerequisites.length ? "|prerequisites:" + JSON.stringify(prerequisites) : ""));
+  const prerequisites = releaseReader.validatePrerequisites(section.prerequisites);
+  const checksum = releaseReader.releaseFileChecksum(section.files, prerequisites);
   const release = {owner, code, section, checksum};
   releases.set(key, release);
   for (const ref of prerequisites) {
@@ -39,8 +61,18 @@ function visit(owner, code) {
   }
   return release;
 }
-const setup = require("../../../config/circa-setup-data-packages.json");
-for (const pack of setup.filter(pack => pack.order === 90)) visit(...pack.code.split(":"));
+// Independent pre-migration role scope remains pinned by the sealed 93-stage plan.
+const setup = require("./evidence/setup-observation/circa-native-reviewed-revision-25.json").stages.slice(50, 76);
+if (setup.length !== 26 || setup[0].code !== "digitalCore:enterpriseParticipationAccess" ||
+    setup.at(-1).code !== "digitalCore:enterpriseRoles") throw Error("Sealed role scope changed");
+for (const stage of setup) {
+  const reference = stage.release;
+  const actual = visit(reference.moduleName, reference.sectionCode);
+  if (stage.code !== actual.owner + ":" + actual.code || reference.releaseCode !== stage.code ||
+      actual.section.version !== reference.version || actual.checksum !== reference.checksum) {
+    throw Error("Drifted sealed role release " + stage.code);
+  }
+}
 visit("circa.ewaste", "circaCommerceStaffAssignments");
 // Existing native Waste administrator ancestry is part of the demo employee composition.
 visit("wasteCore", "accessGroups");

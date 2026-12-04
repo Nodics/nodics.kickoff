@@ -11,7 +11,7 @@
 
 "use strict";
 
-/** @module kickoffLocal/wasteServer @description Declares the reference customer Waste Management server lifecycle. @layer environment-server @owner nodics.kickoff @override Customer projects own their topology. */
+/** @module kickoffLocal/wasteServer @description Declares the reference customer Waste Management server lifecycle. @layer module @owner wasteServer @override Customer projects own their topology. */
 module.exports = {
   /**
    * Initializes this Kickoff lifecycle boundary.

@@ -36,24 +36,23 @@ test("project baseline adopts framework validation for v001 files, checksums and
 
 
 
-test("Local and Docker administration consume customer profiles without domain services", () => {
-  const { loadRuntime, activeModuleNames } = require("./helpers/configuration");
-  for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-    const platform = loadRuntime("platformServer", environment);
-    const modules = activeModuleNames(platform);
-    for (const domain of ["apparel", "electronics", "telco"]) {
-      assert(modules.includes("agora." + domain));
-      assert(!modules.includes(domain), "Content discovery must not activate Commerce domain services");
-      const profile = platform.backofficeApplicationInitialization.profiles["agora" + domain];
-      assert.equal(profile.dataPackages[1].manifestModule, "agora." + domain);
-      const metadata = require(path.join(root, "modules", "agora." + domain, "package.json"));
-      assert.deepEqual(metadata.nodics.extends, [domain]);
-      assert(Number(metadata.index) > 1000, "Application properties retain customer-layer precedence");
-    }
-    assert.equal(platform.backofficeApplicationInitialization.profiles.frameworkdocs.enabled, true);
-    const online = loadRuntime("wcmsOnlineServer", environment);
-    assert(!activeModuleNames(online).some(name => name.startsWith("agora.")));
+test("Native Platform consumes the Apparel Sample without activating its domain services", () => {
+  const { loadRuntime, activeModuleNames, applicationProfile } = require("./helpers/configuration");
+  const platform = loadRuntime("platformServer");
+  const modules = activeModuleNames(platform);
+  const metadata = require("../modules/agora.apparel/package.json");
+  assert(modules.includes(metadata.name));
+  for (const serviceModule of ["agora", "agoraCore", "agoraCatalog", "agoraWeb"]) {
+    assert(!modules.includes(serviceModule), serviceModule + " must stay outside the administration runtime");
   }
+  const profile = applicationProfile(platform, "agoraapparel");
+  const media = profile.dataPackages.find(step => step.type === "MEDIA_ASSET_MANIFEST");
+  assert.equal(media.manifestModule, metadata.name);
+  assert.deepEqual(metadata.nodics.extends, ["agora", "agoraCore", "agoraWeb"]);
+  assert.equal(metadata.nodics.salesChannelApplication.sourceModule, "agoraCore");
+  assert(Number(metadata.index) > 1000, "Application properties retain customer-layer precedence");
+  assert.equal(applicationProfile(platform, "frameworkdocs").enabled, true);
+  assert(!activeModuleNames(loadRuntime("wcmsOnlineServer")).some(name => name.startsWith("agora.")));
 });
 
 /** Visits string leaves without treating labels or array positions as media identities. */
@@ -65,13 +64,14 @@ function visitStrings(value, inspect, key = "") {
   }
 }
 
-for (const domain of ["apparel", "electronics", "telco"]) {
-  const prefix = "agora" + domain[0].toUpperCase() + domain.slice(1);
-  const dataRoot = path.join(root, "modules", "agora." + domain, "data");
+test.describe("Agora Apparel Sample", () => {
+  const prefix = "agoraApparel";
+  const packRoot = path.join(root, "modules", "agora.apparel");
+  const dataRoot = path.join(packRoot, "data");
   const manifest = require(path.join(dataRoot, "manifest.json"));
   const productRoot = path.join(
     dataRoot,
-    manifest.sections[prefix + "CommerceCatalog"].sourceRoot,
+    manifest.sections.agoraApparelCommerceCatalog.sourceRoot,
     "commerce",
     "records",
   );
@@ -88,7 +88,7 @@ for (const domain of ["apparel", "electronics", "telco"]) {
         fs.existsSync(path.join(dataRoot, name, "content")),
     );
 
-  test(`${domain} has no unclaimed legacy release files`, () => {
+  test("every release file has a manifest owner", () => {
     const { frameworkRoot } = require("./helpers/configuration");
     const releasePolicy = require(path.join(frameworkRoot, "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
     const retainedRoots = releasePolicy.validateRetainedRoots(dataRoot, manifest);
@@ -119,9 +119,9 @@ for (const domain of ["apparel", "electronics", "telco"]) {
     );
   });
 
-  test(`${domain} dashboard artwork references its existing application Media data`, () => {
-    const visual = require(path.join(root, "modules", "agora." + domain, "config", "properties.js")).backofficeApplicationInitialization.profiles["agora" + domain].presentation.visual;
-    const section = manifest.sections[prefix + "ContentCatalog"];
+  test("dashboard artwork references application Media", () => {
+    const visual = require(path.join(dataRoot, "sample-v001/application-preparation/recipe.json")).presentation.visual;
+    const section = manifest.sections.agoraApparelContentCatalog;
     const records = require(path.join(dataRoot, section.sourceRoot, "content", "records", prefix + "SharedMediaData.js"));
     assert.deepEqual(Object.keys(visual).sort(), ["alt", "mediaCode"]);
     const media = Object.values(records).find(item => item.code === visual.mediaCode);
@@ -129,14 +129,20 @@ for (const domain of ["apparel", "electronics", "telco"]) {
     assert(fs.existsSync(path.join(dataRoot, section.sourceRoot, media.asset.sourceFile)));
   });
 
-  test(`${domain} BackOffice application profile is owned by its customer module`, () => {
-    const profileCode = "agora" + domain;
-    const properties = require(path.join(root, "modules", "agora." + domain, "config", "properties.js"));
-    const profile = properties.backofficeApplicationInitialization
-      .profiles[profileCode];
-    assert.equal(profile.owner, "agora." + domain);
-    assert.equal(properties.backofficeApplicationVisual, undefined, "Only the consumed profile owns application artwork; no unused global visual alias");
-    assert.equal(typeof profile.presentation.visual.mediaCode, "string");
+  test("BackOffice selects the customer module profile", () => {
+    const profileCode = "agoraapparel";
+    const properties = require(path.join(packRoot, "config", "properties.js"));
+    assert.deepEqual(properties, { backofficeApplicationInitialization: { profiles: { [profileCode]: {} } } });
+    const { applicationProfile, loadRuntime } = require("./helpers/configuration");
+    const platform = loadRuntime("platformServer", "kickoffLocal", { NODICS_AGORA_DOMAINS: "apparel" });
+    const profile = applicationProfile(platform, profileCode);
+    assert.equal(profile.owner,
+      require(path.join(packRoot, "package.json")).name);
+    const recipe = require(path.join(dataRoot, "sample-v001/application-preparation/recipe.json"));
+    assert.equal(manifest.sections.agoraapparelPreparationRecipe.kind, "SOURCE_CONTRIBUTION");
+    assert.equal(profile.baselineCode, profileCode);
+    assert.equal(profile.applicationCode, recipe.applicationCode);
+    assert.deepEqual(profile.presentation.visual, recipe.presentation.visual);
     assert.equal(
       kickoffCoreProperties.backofficeApplicationInitialization
         .profiles[profileCode],
@@ -146,7 +152,7 @@ for (const domain of ["apparel", "electronics", "telco"]) {
   });
 
   for (const sourceRoot of contentRoots) {
-    test(`${domain}/${sourceRoot} contains only application media and complete CMS references`, () => {
+    test(`${sourceRoot} contains only application media and complete CMS references`, () => {
       const contentRoot = path.join(dataRoot, sourceRoot, "content");
       const assetRoot = path.join(contentRoot, "assets", "agora-cms-media");
       const assets = require(path.join(assetRoot, "assetManifest.js"));
@@ -170,18 +176,6 @@ for (const domain of ["apparel", "electronics", "telco"]) {
         "Physical media files and declared assets must match exactly",
       );
       for (const asset of assets) {
-        if (domain === "apparel") {
-          assert.doesNotMatch(
-            asset.mediaCode,
-            /^agora-owned-(electronics|telco)-/,
-            "Apparel must not import another application's hero or product media",
-          );
-        } else {
-          assert.ok(
-            asset.mediaCode.startsWith(`agora-owned-${domain}-`),
-            `${asset.mediaCode} does not belong to ${domain}`,
-          );
-        }
         const owners =
           asset.ownerType === "PRODUCT" ? productCodes : componentCodes;
         assert.ok(
@@ -234,14 +228,7 @@ for (const domain of ["apparel", "electronics", "telco"]) {
           if (key === "mediaReferenceCode")
             assert.ok(referenceCodes.has(value), `Unknown reference ${value}`);
         });
-        if (domain !== "apparel") {
-          const properties = JSON.stringify(component.properties);
-          assert.doesNotMatch(
-            properties,
-            /Capsule offers|Texture edit|Shop the look|complete the look|\/c\/men/,
-            "Electronics/Telco components must not retain copied fashion merchandising",
-          );
-        }
+
       }
       for (const page of Object.values(records("PageData"))) {
         for (const placement of page.cmsComponents) {
@@ -264,4 +251,4 @@ for (const domain of ["apparel", "electronics", "telco"]) {
       );
     });
   }
-}
+});

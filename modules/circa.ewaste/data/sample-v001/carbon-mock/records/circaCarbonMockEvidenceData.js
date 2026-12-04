@@ -1,6 +1,22 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/data/carbonMock @description Synthetic E15 scenario; REALIZED and ELIGIBLE describe simulation only, never registry credits. @owner circa.ewaste @layer data */
+/**
+ * @module circa.ewaste/data/sample-v001/carbon-mock/records/circaCarbonMockEvidenceData
+ * @description Synthetic E15 scenario; REALIZED and ELIGIBLE describe simulation only, never registry credits.
+ * @owner circa.ewaste
+ * @layer data
+ * @override Extend the Circa simulated Carbon evidence dataset through its owner’s Sample release and keep its WASTE destination.
+ */
 module.exports = {
   circaE15CarbonMock: {
     code: "circa-e15-carbon-mock-v001",

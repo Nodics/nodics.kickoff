@@ -13,11 +13,13 @@
 /**
  * @module nodics.kickoff/test/cmsFreshSourceOwnership
  * @description Tests only explicitly known fresh CMS website sources, not live adoption.
- * @owner kickoff
+ * @owner nodics.kickoff
  * @layer test
+ * @override Exercise project-specific behavior in the contributing module’s tests and retain the nodics.kickoff owner checks.
  */
+const fs = require("node:fs");
 const path = require("node:path");
-const { frameworkRoot, loadRuntime } = require("./helpers/configuration");
+const { activeModuleNames, frameworkRoot, loadRuntime } = require("./helpers/configuration");
 const { registerSourceOwnershipTests } = require(
   path.join(
     frameworkRoot,
@@ -25,18 +27,36 @@ const { registerSourceOwnershipTests } = require(
   ),
 );
 const repoRoot = path.resolve(__dirname, "..");
+require("node:test").test("Native Online selects only Axis publication baselines through metadata", () => {
+  const assert = require("node:assert/strict");
+  const { nodics } = require("../envs/kickoffLocal/wcmsOnlineServer/package.json");
+  const selected = nodics.runtimeConfigurationContributions.filter(
+    (entry) => entry.moduleName === "axis" && entry.namespace === "cms",
+  );
+  assert.deepEqual(selected, [
+    { moduleName: "axis", namespace: "cms", path: ["publication", "baselines"] },
+  ]);
+
+  const runtime = loadRuntime("wcmsOnlineServer", "kickoffLocal");
+  const owner = require(path.join(frameworkRoot, "nodics.platform/modules/axis/config/properties")).cms.publication.baselines;
+  for (const [code, descriptor] of Object.entries(owner)) {
+    assert.deepEqual(runtime.cms.publication.baselines[code], descriptor, code);
+  }
+  assert(!activeModuleNames(runtime).includes("axis"));
+});
+
 require("node:test").test(
   "fresh demo CMS ownership keeps consolidated paths and forward release versions",
   () => {
     const assert = require("node:assert/strict");
-    for (const [owner, code] of [
-      ["circa.ewaste", "content"],
-      ["agora.apparel", "agoraApparelContentCatalog"],
+    for (const [owner, code, version] of [
+      ["circa.ewaste", "content", "0.0.2"],
+      ["agora.apparel", "agoraApparelContentCatalog", "0.0.10"],
     ]) {
       const section = require(
         path.join(repoRoot, "modules", owner, "data/manifest.json"),
       ).sections[code];
-      assert.equal(section.version, "0.0.2", owner);
+      assert.equal(section.version, version, owner);
       assert(
         Object.keys(section.files).every((file) =>
           file.startsWith("sample-v001/"),
@@ -46,24 +66,53 @@ require("node:test").test(
     }
   },
 );
-require("node:test").test("Staged website selections pin the version of each owner's data release", () => {
+for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) require("node:test").test(
+  environment + " Staged website selections use their owning immutable manifest",
+  { skip: environment === "kickoffDockerLocal" && !fs.existsSync(path.join(repoRoot, "envs", environment)) }, async () => {
   const assert = require("node:assert/strict");
   const sourceRoots = {
     axis: path.join(frameworkRoot, "nodics.platform/modules/axis"),
     "circa.ewaste": path.join(repoRoot, "modules/circa.ewaste"),
     "agora.apparel": path.join(repoRoot, "modules/agora.apparel"),
-    "agora.telco": path.join(repoRoot, "modules/agora.telco"),
-    "agora.electronics": path.join(repoRoot, "modules/agora.electronics"),
   };
-  for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-    const runtime = loadRuntime("wcmsStagedServer", environment);
-    for (const site of ["axis", "axisassistant", "circa", "agoraapparel", "agoratelco", "agoraelectronics"]) {
-      const selected = runtime.cms.publication.baselines[site];
-      const [owner, section] = selected.releaseCode.split(":");
-      const manifest = require(path.join(sourceRoots[owner], "data/manifest.json"));
-      assert.equal(selected.releaseVersion, manifest.sections[section].version, environment + "/" + site);
-    }
+  const projection = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const { properties: runtime, modules } = await projection.resolve({
+    projectRoot: repoRoot, frameworkRoot, environment, server: "wcmsStagedServer",
+    variables: { NODICS_AGORA_DOMAINS: "all" },
+  });
+  const { baselines } = runtime.cms.publication;
+  const cms = SERVICE.DefaultCmsPublicationBaselineService;
+  assert.equal(baselines.axisassistant, undefined);
+  for (const site of ["axis", "circa", "agoraapparel"]) {
+    const selected = cms.descriptor(site);
+    const [owner, section] = selected.releaseCode.split(":");
+    const manifest = require(path.join(sourceRoots[owner], "data/manifest.json"));
+    assert.equal(selected.releaseVersion, manifest.sections[section].version, environment + "/" + site);
   }
+  if (environment !== "kickoffLocal") return;
+  for (const [site, root] of [["frameworkdocs", path.join(frameworkRoot, "nodics.docs")],
+    ["axisdocs", sourceRoots.axis]]) {
+    const section = require(path.join(root, "data/manifest.json")).sections.documentation;
+    assert.equal(baselines[site].releaseVersion, section.version);
+    assert.equal(baselines[site].rootCode, section.sites[0]);
+    assert.equal(baselines[site].rootType, "site");
+  }
+  const kickoffRelease = require("../data/manifest.json").sections.documentation;
+  const kickoffSelection = baselines.kickoffdocs;
+  assert(!Object.hasOwn(kickoffSelection, "releaseVersion"));
+  assert(!Object.hasOwn(kickoffSelection, "rootType"));
+  assert(!Object.hasOwn(kickoffSelection, "rootCode"));
+  assert(!Object.hasOwn(kickoffSelection, "sourceVersion"));
+  assert.deepEqual(cms.descriptor("kickoffdocs"), {
+    code: "kickoffdocs",
+    contentPackCode: "kickoffDocumentation",
+    releaseVersion: kickoffRelease.version,
+    sourceVersion: "0",
+    rootType: "site",
+    rootCode: kickoffRelease.sites[0],
+  });
+  assert(!modules.includes("axis"));
 });
 registerSourceOwnershipTests(repoRoot, [
   {
@@ -142,8 +191,7 @@ registerSourceOwnershipTests(repoRoot, [
 ]);
 
 // The three cross-catalog Agora components remain read-only reference content.
-// This batch does not assign them to Apparel, adopt installed content, or change
-// Electronics/Telco. Current Apparel page placements do not reference them.
+// Current Apparel page placements do not reference these components.
 require("node:test").test(
   "fresh Apparel draft saves owned references while shared Agora content stays read-only",
   async () => {

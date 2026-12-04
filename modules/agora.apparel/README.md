@@ -1,8 +1,7 @@
 # agora.apparel
 
 The `nodics.referenceDemo` ownership gate runs through nTooling project validation
-and `npm run test:data-ownership`. All demo manifest sections require explicit
-selection; setup and publication retain their normal owner approvals.
+and `npm run test:data-ownership`. The preparation recipe describes the application. Each Sample data release requires explicit selection. Setup and publication use the existing owner approvals.
 
 Agora Apparel reference demo data/composition ONLY: product and content
 catalogs, branding, optional sample identities/accounts/assignments and explicit
@@ -24,7 +23,7 @@ COMMERCE. The Staged catalogue selects the same store code for publication.
 
 Use this README to understand what this module is for, which capability or composition boundary it owns, how it fits its parent hierarchy, and where developers or AI tools should continue reading.
 
-For implementation rules, read this module `AGENTS.md` after the root-to-leaf ancestor `AGENTS.md` chain. For exact contracts and examples, read this module `llm/` guidance and the relevant global contracts under `modules/nSetup/llm`.
+Follow the repository and ancestor instructions, then read the [module instructions](AGENTS.md), [contracts](llm/contracts/README.md) and [examples](llm/examples/README.md). The Framework repository’s root instructions identify the governing nSetup contracts.
 
 ## Storefront navigation
 
@@ -46,9 +45,9 @@ publication and previously imported runtime-record boundaries.
 The selected Commerce role admits reviewed reversals only for the retained
 `agoraApparelStore` checkout identity. Profile staff scope, persisted approval,
 Fulfillment/Inventory evidence and original-capture Payment checks still govern
-execution. Electronics and Telco are not admitted by a common order-code prefix.
+execution. Only the selected Apparel application can use the reviewed order scope.
 The offline sandbox path proves no external charge, carrier handover or settlement.
-Apparel also selects Fulfillment Core's `MANUAL_ATTESTATION` operations. Signed
+Fulfillment Core supplies the inherited `MANUAL_ATTESTATION` evidence mode. Signed
 staff may record a reviewed dispatch, returned package and inspection through
 the owner APIs. A return cannot release Payment until every original shipped
 quantity has an accepted inspection; cancellation is limited to undispatched
@@ -79,3 +78,12 @@ does not import, publish or validate this module's live data.
 Dashboard artwork remains customer-owned in the consumed application profile's
 `presentation.visual`. No unused top-level visual property is exported; Media
 identity and asset ownership checks read the actual profile contribution.
+
+Acceptance scenarios now use the existing project testing scope:
+`test/fixtures/acceptance.json` contains common reference inputs, and
+`test/fixtures/acceptance/kickoffLocal.json` contains Native deployment evidence
+and probes. Paths are relative to the project root. The unchanged canonical
+commands and named profiles use nTooling's existing projectRuntimeAcceptance API.
+Do not restore tooling.acceptance scenario data here. Keep actual runtime policy
+in its owning layer. Historical tuples remain historical; missing/current evidence
+must pass the existing owner APIs before any readiness claim.

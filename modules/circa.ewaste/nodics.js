@@ -11,5 +11,11 @@
 
 'use strict';
 
-/** @module circa.ewaste/nodics @description Declares the inert Circa demo data module; reusable runtime behavior belongs to framework owners. @layer module @owner circa.ewaste */
+/**
+ * @module circa.ewaste/nodics
+ * @description Declares the inert Circa demo data module; reusable runtime behavior belongs to framework owners.
+ * @layer module
+ * @owner circa.ewaste
+ * @override A project module can implement its own lifecycle hooks through nConfig.
+ */
 module.exports = {};

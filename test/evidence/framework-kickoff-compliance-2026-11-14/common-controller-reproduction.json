@@ -1,0 +1,5 @@
+{
+  "method": "isolated common-controller get with synthetic ObjectId string and facade stub; no database or API calls",
+  "facadeCalls": 1,
+  "status": "returned"
+}

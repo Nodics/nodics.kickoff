@@ -1,27 +1,48 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
-/** @module test/nexusLocalSetupTarget @description Verifies Local Nexus setup uses the configured co-hosted Engagement runtime without changing framework or Docker defaults. @owner nodics.kickoff @layer test */
-const assert = require('node:assert/strict');
-const { test } = require('node:test');
-const { loadRuntime } = require('./helpers/configuration');
+/*
+    Nodics - Enterprice Micro-Services Management Framework
 
-test('Local Nexus setup targets co-hosted Engagement through its actual Process coordinates', () => {
-    const local = loadRuntime('platformServer', 'kickoffLocal');
-    const process = loadRuntime('processServer', 'kickoffLocal');
-    const docker = loadRuntime('platformServer', 'kickoffDockerLocal');
-    const source = docker.backofficeApplicationInitialization.profiles.nexus.dataPackages;
-    const selected = local.backofficeApplicationInitialization.profiles.nexus.dataPackages;
-    assert.equal(selected.length, source.length);
-    assert.deepEqual(selected.map(step => step.code), source.map(step => step.code));
-    for (let index = 0; index < selected.length; index++) {
-        if (selected[index].code !== 'nexus.web:nexusEngagementOperational') {
-            assert.deepEqual(selected[index], source[index]);
-            continue;
-        }
-        assert.equal(selected[index].targetServer, 'processServer');
-        assert.equal(selected[index].targetRuntimeRole, process.runtimeRole.code);
-        assert.deepEqual(selected[index], { ...source[index], targetServer: 'processServer', targetRuntimeRole: 'PROCESS' });
-        assert.equal(source[index].targetServer, 'engagementServer');
-        assert.equal(source[index].targetRuntimeRole, 'ENGAGEMENT');
-    }
-    assert.equal(process.database.engagementApi.mongodb.master.databaseName, 'kickoffLocalEngagement');
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module test/nexusLocalSetupTarget @description Verifies selected Nexus release owners resolve the Native Process receiver without starting a runtime. @owner nodics.kickoff @layer test */
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const { test } = require("node:test");
+const { frameworkRoot, loadRuntime } = require("./helpers/configuration");
+const projection = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+
+test("Local Nexus setup targets co-hosted Engagement through its actual Process coordinates", async () => {
+  const process = loadRuntime("processServer", "kickoffLocal");
+  const local = { frameworkRoot, projectRoot: path.resolve(__dirname, ".."), environment: "kickoffLocal" };
+  await projection.resolve({ ...local, server: "processServer" });
+  const database = SERVICE.DefaultDatabaseConfigurationService;
+  assert.equal(database.getDatabaseConfiguration("engagementApi", CONFIG.get("defaultTenant")).master.databaseName,
+    "kickoffLocalEngagement");
+  const selected = await projection.resolve({ ...local, server: "platformServer" });
+  const source = selected.properties.backofficeApplicationInitialization.profiles.nexus.dataPackages;
+  const prepared = SERVICE.DefaultBackofficeApplicationInitializationService.profile("nexus").dataPackages;
+  assert.deepEqual(prepared.map(step => step.code), source.map(step => step.code));
+  const code = "nexus.web:nexusEngagementOperational";
+  const workflowCode = "media:mediaPublicationWorkflow";
+  assert.deepEqual(source.find(step => step.code === workflowCode), { code: workflowCode, useOwnerRelease: true });
+  const workflow = selected.properties.backofficeApplicationInitialization.preparationReleases.media[workflowCode];
+  const importer = SERVICE.DefaultDataReleaseService;
+  const release = importer.discoverPrerequisite({ moduleName: "media", sectionCode: "mediaPublicationWorkflow" }, workflow.dataType);
+  const receiver = importer.releaseInstallerReceiver(release);
+  assert.equal(receiver.server, process.runtimeIdentity.serverCode);
+  assert.deepEqual(prepared.find(step => step.code === workflowCode), { code: workflowCode, ...workflow,
+    targetServer: receiver.connectionName, targetRuntimeRole: process.runtimeRole.code });
+  const passthrough = step => step.code !== code && step.code !== workflowCode;
+  assert.deepEqual(prepared.filter(passthrough), source.filter(passthrough));
+  const { targetAuthority, ...step } = source.find(step => step.code === code);
+  assert.deepEqual(targetAuthority, { publication: "OPERATIONAL" });
+  assert.deepEqual(prepared.find(step => step.code === code), { ...step,
+    targetServer: process.runtimeIdentity.serverCode, targetRuntimeRole: process.runtimeRole.code });
 });

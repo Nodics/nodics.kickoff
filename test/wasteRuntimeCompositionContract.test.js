@@ -14,11 +14,13 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
-/** @module test/wasteRuntimeCompositionContract @description Verifies Kickoff owns a separate local Waste Management server that composes framework Waste and accelerator presets. @layer test @owner nodics.kickoff */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module test/wasteRuntimeCompositionContract @description Verifies Kickoff owns a separate local Waste Management server that composes framework Waste and accelerator presets. @layer test @owner nodics.kickoff */
 
 const projectRoot = path.resolve(__dirname, '..');
 
-const frameworkRoot = path.resolve(projectRoot, process.env.NODICS_FRAMEWORK_ROOT || '../nodics.ai');
+const { frameworkRoot } = require("./helpers/configuration");
 const prepare = require(path.join(frameworkRoot, 'nodics.foundation/modules/nTooling/test/helpers/projectRuntimePreparation.cjs'));
 
 const expectedWasteModules = [
@@ -52,14 +54,15 @@ async function main() {
     assert.equal(CONFIG.get('runtimeRole').code, 'WASTE');
     assert.equal(CONFIG.get('runtimeRole').roles, undefined, 'Functional ownership comes from the selected module graph');
     assert.equal(NODICS.isModuleActive('locationCore'), true);
-    assert.equal(CONFIG.get('database').locationMap.mongodb.master.databaseName, 'kickoffLocalLocation');
+    assert.equal(SERVICE.DefaultDatabaseConfigurationService
+        .getDatabaseConfiguration('locationMap', CONFIG.get('defaultTenant')).master.databaseName, 'kickoffLocalLocation');
     assert.equal(CONFIG.get('runtimeRole').publication, 'OPERATIONAL');
     assert.equal(CONFIG.get('database').default.mongodb.master.databaseName, 'kickoffLocalWaste');
     assert.equal(CONFIG.get('servers').default.endpoint.httpPort, 4370);
     assert.equal(CONFIG.get('apiExposure').categories.wasteInternal.enabled, true);
     assert.equal(CONFIG.get('waste').accelerator, undefined);
     assert.equal(CONFIG.get('waste').projectOverlay, undefined);
-    assert.deepEqual(CONFIG.get('data').dataReleases.initializationProfileDefaults.localWasteFoundation.steps, [
+    assert.deepEqual(SERVICE.DefaultDataReleaseService.initializationProfiles().wasteFoundation.steps, [
         { dataType: 'core', releaseCodes: ['wasteMaterial:core-v001', 'eWaste:core-reference'] },
         { dataType: 'sample', releaseCodes: ['circa.ewaste:waste-policy'] }
     ], 'Selected core references precede the optional Circa sample policy');

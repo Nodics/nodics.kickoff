@@ -6,6 +6,44 @@
   "main": "nodics.js",
   "description": "Reference customer Commerce Staged server for governed Product catalog publication.",
   "nodics": {
+    "activeModules": {
+      "groups": [
+        {
+          "$config": "composition",
+          "name": "agora",
+          "field": "frameworkGroups",
+          "spread": true
+        }
+      ],
+      "modules": [
+        "publish",
+        "vMongodb",
+        "ewaste",
+        "search",
+        "elastic",
+        "commerceSearch",
+        {
+          "$config": "composition",
+          "name": "agora",
+          "field": "sharedModules",
+          "spread": true
+        },
+        "kickoffCore",
+        "kickoffApi",
+        "kickoffInt",
+        {
+          "$config": "composition",
+          "name": "agora",
+          "field": "projectPacks",
+          "spread": true
+        },
+        "redisCache"
+      ]
+    },
+    "runtimeRole": {
+      "code": "COMMERCE_STAGED",
+      "publication": "STAGED"
+    },
     "runtimeConfigurationContributions": [
       {
         "moduleName": "eWaste",
@@ -14,8 +52,8 @@
     ],
     "kind": "server",
     "extends": [
-      "nodics.commerce",
-      "nodics.accelerators"
+      "commerce",
+      "accelerators"
     ],
     "runtimeModule": true,
     "loadableByNodicsModuleLoader": true,

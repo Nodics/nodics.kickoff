@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-11-14T21:02:33.466902+00:00",
+  "status": "PASS",
+  "closedFindings": 15,
+  "openFindings": 0,
+  "sourcePathsAccounted": 272,
+  "sourceHashDrift": [],
+  "unaccountedSourceChanges": [],
+  "verifiedLogHashes": 19,
+  "invalidLogs": [],
+  "missingTrackerLinks": [],
+  "baselineFindingDecisionsPreserved": true,
+  "baselineFindingFileSha256": "b8d847de1d693bc52ed21e184b0abc5b0a504f200655cfa0289885dfc705e1c2",
+  "headsUnchanged": {
+    "nodics.ai": "4989d09fc77b873ad6f3218786b9d42abb11cb86",
+    "nodics.kickoff": "b729ba2af993dce666711b2d9568a18d27fde02a"
+  },
+  "dockerRuntimeTesting": "PAUSED",
+  "applicationDataChanges": false,
+  "sharedRuntimeRestart": false,
+  "commitOrPushPerformed": false
+}

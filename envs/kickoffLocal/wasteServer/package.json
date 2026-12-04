@@ -6,10 +6,34 @@
   "main": "nodics.js",
   "description": "Reference customer Waste Management server runtime composition and configuration boundary for this Nodics project.",
   "nodics": {
+    "activeModules": {
+      "modules": [
+        "publish",
+        "ewaste",
+        "kickoffCore",
+        "kickoffApi",
+        "kickoffInt",
+        "rulesEngine",
+        "waste",
+        "elastic",
+        "copilotPolicy",
+        "copilotKnowledge",
+        "copilotConversation",
+        "discoveryQuery",
+        "copilotProvider",
+        "ollamaProvider",
+        "openAiProvider",
+        "redisCache"
+      ]
+    },
+    "runtimeRole": {
+      "code": "WASTE",
+      "publication": "OPERATIONAL"
+    },
     "kind": "server",
     "extends": [
-      "nodics.waste",
-      "nodics.location"
+      { "functionalModule": "waste" },
+      "location"
     ],
     "runtimeModuleRoots": [
       "nodics.waste",
@@ -37,7 +61,6 @@
     },
     "displayName": "Waste Server",
     "runtimeAliases": [
-      "waste",
       "rulesApi",
       "location"
     ],

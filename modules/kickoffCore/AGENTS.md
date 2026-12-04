@@ -1,4 +1,4 @@
-# kickoffFoundation Agent Contract
+# kickoffCore Agent Contract
 
 ## Inheritance
 
@@ -9,6 +9,62 @@
 - Keep this module inactive unless explicitly selected by server composition.
 - Add project-owned domain behavior here only after checking reusable framework capabilities first.
 - Do not use this module to patch framework startup or module-loader behavior.
+
+The `customerFulfillmentMethods` Sample section carries this reference
+deployment's exact shipping and return terms. Fulfillment owns the schema and
+public projection. Adopt the Sample explicitly on Operational Commerce through
+nImport. It is separate from Circa's sealed plan and ordinary startup. On an existing installation, compare the adopted tenant record with both
+customer method responses. Keep the two shipping and three return choices in
+the reviewed Sample.
+
+The `promotionReportChannels` Sample carries the reviewed Local reporting
+choice `web` / “Website”. Promotion owns the tenant catalogue and workspace
+projection. Adopt it explicitly through nImport on Operational Commerce and
+verify the resulting tenant workspace output through Promotion. It sits outside Circa's sealed plan and ordinary startup.
+
+Keep `loyaltyCreditSourceApprovals` and `publicationDeliveryPolicyDrafts`
+separate from Circa's sealed setup. They contain exact reference selections.
+Loyalty authorizes the first Sample credit through the stored approval and
+original operator checks. nPublish imports only rollout drafts and requires
+a separate tenant-authorized decision to serve a Store. Keep native Product,
+Pricing, Tax, Inventory and Promotion Store rollout in those governed records.
+Never restore raw approval or Store rollout lists in runtime configuration.
+
+The EXPLICIT `wasteReceiverApprovals` Sample carries the reviewed Native Local
+Waste digital ownership caller scope. Adopt it through nImport on its named
+receiver and verify the persisted tenant, caller, action and receiver scope
+through eWaste. It has no startup selection and sits outside the Circa sealed plan.
+
+The EXPLICIT `processWorkflowReceiverApprovals` Sample carries the existing
+owned-start definition and exact cross-Enterprise dispatch list for the default
+tenant on Native Local Process. Verify the persisted Workflow records and all
+affected tenant, source and receiver scopes through the Workflow owner.
+
+The separate EXPLICIT `processWorkflowOperatorDeadLetterRequeue` Sample
+selects the default tenant's original Native Local Process receiver for an
+operator requeue decision. Select it through the existing human-authorized
+nImport approval path after the installed Workflow reader recognizes the scope.
+Verify both the persisted approval and the denied operation after revocation.
+The paired `processWorkflowOperatorDeadLetterRequeueDedicatedTenants` Sample
+selects exactly the four existing dedicated Native Local Process placements.
+Each tenant's original signed adopter must select it separately. Existing
+operator permission, incident checks and historical recovery apply independently.
+The nPublish admission policy and exact Profile runtime assignments keep their
+separate authority. This Sample sits outside startup and the Circa setup seal.
+
+The EXPLICIT `storePlacementReceiverApprovals` Sample carries only Store's
+reviewed placement scope. Adopt it on Operational Commerce and require an
+exact `APPROVED` digest from signed nImport preflight before the first
+private Store placement on a fresh setup. The other Commerce operation
+scopes have a separate release identity. This adoption is outside startup and
+the Circa sealed plan.
+
+`processCommunicationApprovals` and `processCommunicationTemplates` are
+independent EXPLICIT Samples for Local Process and sit outside the Circa
+sealed plan. Verify both private receiver approval digests through their owning services.
+Compare both template parents and all three channel versions with the reviewed
+Communication records. Preserve existing rows and frozen delivery evidence.
+Template adoption leaves signed source, rollout and provider checks in force.
 
 ## Shared internal service identity
 
@@ -25,20 +81,17 @@ the installed `pricing:permissionCatalogue` release. Keep ordinary nImport
 create-preserve/receipt checks; never force replay. Discovery and activation
 selection are not installed evidence; startup alone does not install this release.
 
-Shared project acceptance selections belong here. Commerce publication fixtures
-bind all four owner-evidence fields: `code`, `rootCode`, `sourceVersion` and
-`targetVersion`. Keep every environment fallback empty. A target digest is not
-the source version; missing bindings must not manufacture readiness. Use actual
-normally approved Online receipts and test default plus deployment overrides in
-`test/projectAcceptanceFixtures.test.js`.
+Keep shared acceptance scenarios in `test/fixtures/acceptance.json` and
+environment evidence in `test/fixtures/acceptance/<environment>.json`.
+Product qualification reads an exact receipt per expected root. The Apparel
+fixture keeps that list empty while required receipts are unavailable. Other
+owners supply `code`, `rootCode`, `sourceVersion` and `targetVersion` with
+empty fallbacks. Test source and target identities independently.
 
-Order and Fulfillment own reusable operational policy. Apparel-specific Store
-refund/dispute and physical-operations opt-ins belong to the selected deployment's
-runtime-role composition, not `agora.apparel` or shared framework defaults. This
-module selects demo release contributions without activating the application.
-Do not make an unselected domain inherit an Apparel opt-in. Preserve actual nConfig
-projection, later-layer overrides and Circa's independent scope.
-
+Order owns refund decisions. Fulfillment checks the reviewed Order decision
+and the applicable Store authority before physical dispatch. Selecting Apparel
+provides reference data. Preserve each tenant and Store boundary when changing
+that selection.
 
 Local Commerce seller proceeds use the existing deployment assignment's explicit
 `loyalty.rewards.earn` permission. Keep the v001 baseline, existing service group
@@ -57,10 +110,26 @@ from runtime binding; do not create roles or borrow human administrator authorit
 Retained adoption uses governed Profile owner updates and fresh complete readback,
 not CURRENT replay. See the carbon adoption notes in the owner contract README.
 
-## Physical reset routing
+## Documentation publication
 
-Reset providers are explicit deployment selections targeting the `system` owner.
-Keep exact server and publication context in `targetAuthority`; do not restore
-runtime-role selectors. Native Local removes the three cohosted secondary entries
-through its keyed override, so each of seven physical runtimes is called once.
-These routing selections do not change reset permissions or authorize execution.
+The shared Kickoff CMS baseline selects `kickoffDocumentation`. BackOffice
+resolves the matching profile from that selection. CMS reads the release
+version and site root from the qualified single-site pack. WCMS Staged
+enforces its role before baseline operations.
+Storefront Sample recipes select their immutable release. CMS and nImport
+qualify the site root from the selected Sample.
+
+Native Local Digital redemption for the default Enterprise uses the EXPLICIT
+`defaultEnterpriseMerchantRedemption` Sample on Operational Commerce. Its sole
+business decision selects `STORE_REQUIRED`. Profile supplies placement.
+The runtime inherits Digital's neutral redemption settings.
+
+## Local reset scope
+
+Native Local uses the existing offline maintenance owner and inherits disabled
+nSystem/BackOffice live-reset defaults. Keep retired profiles and reset-only source
+selectors out of ordinary properties and runtime metadata. The exact earlier
+scope is test-only evidence at `../../test/fixtures/nativeLiveResetScopeBeforeRetirement.json`;
+never restore it through a configuration include or treat it as deletion authority.
+Framework capabilities retain inert inventories. A future live-reset deployment
+must explicitly select its own bounded scope through the existing nSystem contract.

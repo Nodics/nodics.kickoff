@@ -15,7 +15,7 @@
  * @module agora.apparel/config/postscripts
  * @description Defines generated config/postscripts startup extension declarations for agora.apparel.
  * @layer config
- * @owner generated
+ * @owner agora.apparel
  * @override Later active modules may override these declarations through configuration layering.
  */
 module.exports = {

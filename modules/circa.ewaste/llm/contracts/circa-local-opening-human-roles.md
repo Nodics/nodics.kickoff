@@ -11,7 +11,7 @@ release history. Role installation does not create goods or stock.
 For fresh setup, select `inventory:specialAccessGroups` before
 `inventory:specialAccessRoles` through their PLATFORM Init releases and pinned
 prerequisites. Then explicitly select
-`circa.ewaste:circaLocalOpeningStaffAssignments`, sample 0.0.1 under `sample-v001`,
+`circa.ewaste:circaLocalOpeningStaffAssignments`, sample 0.0.2 under `sample-v001`,
 environment-portable and REFERENCE/RETAIN. Resolve current owner versions and
 checksums from Inventory's manifest. The group has employee ancestry and only
 `commerce.inventory.operate`. Its exact additive instructions are:
@@ -46,7 +46,13 @@ through the existing COMMERCE nImport action using `INVENTORY_OPENING_RECEIPTS`.
 Activated Product/warehouse policy and Store bindings must pass, and Inventory
 must qualify installed atomic transactions and unique identities. Foreign issuer,
 missing permission or unqualified persistence blocks intake. Exact replay verifies
-the original receipt and never restores sold/consumed quantities. No quantities,
+the original receipt and never restores sold/consumed quantities.
+
+For the four outlet goods, the opening receipt pairs the SKU and warehouse with
+the Store. The published Inventory rollout authorizes the warehouse root for the
+exact tenant, Enterprise and Store. Inventory captures its own warehouse fields,
+including priority. The sealed Sample rows also contain historical Store, shipping
+and pickup labels. Those labels confer no fulfillment or delivery authority. No quantities,
 goods, stock records or provider flags are authorized by these role sources.
 
 The source handoff at

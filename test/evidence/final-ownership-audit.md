@@ -1208,7 +1208,7 @@ Validation: Independent owner tests for disabled/ingestOnStart=false, source sel
 
 ### SUP-02: Generic Editorial Process definitions remain in a Local server data release
 
-Source: [envs/kickoffLocal/processServer/data/init-v001/records/process/defaultEditorialProcessDefinitionContributionData.js](../../envs/kickoffLocal/processServer/data/init-v001/records/process/defaultEditorialProcessDefinitionContributionData.js#L21)
+Source: [envs/kickoffLocal/processServer/data/init-v001/records/process/defaultEditorialProcessDefinitionContributionData.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/envs/kickoffLocal/processServer/data/init-v001/records/process/defaultEditorialProcessDefinitionContributionData.js#L21)
 
 Owner: nodics.wcms/modules/editorial owns default definitions; nodics.process/modules/workflow owns installation/lifecycle
 
@@ -1232,7 +1232,7 @@ Validation: Static gate reachability test plus exact-revision CI evidence. Separ
 
 ### SUP-04: Remaining guidance contains stale or mixed ownership statements
 
-Source: [data/core-v001/records/documentation/kickoffDocumentationComponentData.js](../../data/core-v001/records/documentation/kickoffDocumentationComponentData.js#L97)
+Source: [data/core-v001/records/documentation/kickoffDocumentationComponentData.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/data/core-v001/records/documentation/kickoffDocumentationComponentData.js#L97)
 
 Owner: Kickoff owns customer examples; nSetup and capability owners own reusable principles/contracts
 
@@ -1244,7 +1244,7 @@ Validation: Source-linked guidance review, docs generation/check and explicit co
 
 ### SUP-05: Two residual Docker artifacts appear unreferenced after frontend separation
 
-Source: [envs/kickoffDockerLocal/docker/frontend.Dockerfile.dockerignore](../../envs/kickoffDockerLocal/docker/frontend.Dockerfile.dockerignore#L1)
+Source: [envs/kickoffDockerLocal/docker/frontend.Dockerfile.dockerignore](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/envs/kickoffDockerLocal/docker/frontend.Dockerfile.dockerignore#L1)
 
 Owner: Customer deployment composition; frontend build context belongs to respective frontend; generic infra tooling only if actually reused
 
@@ -1256,7 +1256,7 @@ Validation: Static reference audit now; Docker build/start verification deferred
 
 ### CFG-01: Backend configuration retains frontend validation and repository dependencies
 
-Source: [envs/kickoffLocal/config/properties.js](../../envs/kickoffLocal/config/properties.js#L79)
+Source: [envs/kickoffLocal/config/properties.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/envs/kickoffLocal/config/properties.js#L65)
 
 Owner: Frontend repositories own UI tests and frontend lifecycle; environment owns backend CORS; Copilot owns optional knowledge ingestion.
 
@@ -1268,7 +1268,7 @@ Validation: Source-proven ownership conflict. No browser, container, hook or rea
 
 ### CFG-02: Shared Platform Copilot profile embeds the Local environment
 
-Source: [modules/kickoffCore/config/properties.js](../../modules/kickoffCore/config/properties.js#L1012)
+Source: [modules/kickoffCore/config/properties.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/modules/kickoffCore/config/properties.js#L789)
 
 Owner: Customer owns source selection; selected environment owns environment identity and deployment-specific source paths; nConfig owns context resolution.
 
@@ -1280,7 +1280,7 @@ Validation: Static source and both Platform activation declarations checked; no 
 
 ### CFG-03: Server transport blocks repeat nine inherited framework leaves
 
-Source: [envs/kickoffDockerLocal/wcmsStagedServer/config/properties.js](../../envs/kickoffDockerLocal/wcmsStagedServer/config/properties.js#L93)
+Source: [envs/kickoffDockerLocal/wcmsStagedServer/config/properties.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/envs/kickoffDockerLocal/wcmsStagedServer/config/properties.js#L93)
 
 Owner: CMS, Editorial and Process workflow own neutral transport defaults; servers retain selected connections and transport-provider opt-ins.
 
@@ -1292,7 +1292,7 @@ Validation: PASS: in-memory comparisons using the actual nConfig binding service
 
 ### CFG-04: Twelve Docker Commerce selected database bindings are no-ops
 
-Source: [envs/kickoffDockerLocal/commerceServer/config/properties.js](../../envs/kickoffDockerLocal/commerceServer/config/properties.js#L108)
+Source: [envs/kickoffDockerLocal/commerceServer/config/properties.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/envs/kickoffDockerLocal/commerceServer/config/properties.js#L108)
 
 Owner: nConfig owns declarative binding semantics and schema-derived participation; server owns database isolation and genuine module exceptions.
 
@@ -1304,7 +1304,7 @@ Validation: PASS: actual binding resolver tested both files with all, none, appa
 
 ### CFG-05: Local Engagement server owns the application notification template
 
-Source: [envs/kickoffLocal/engagementServer/config/properties.js](../../envs/kickoffLocal/engagementServer/config/properties.js#L33)
+Source: [envs/kickoffLocal/engagementServer/config/properties.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/envs/kickoffLocal/engagementServer/config/properties.js#L33)
 
 Owner: Circa owns its chosen notification/channel policy; reusable eWaste outcome vocabulary belongs to eWaste; Communication owns template validation and sending.
 
@@ -1316,7 +1316,7 @@ Validation: Source-confirmed misplaced template. No sending, provider initializa
 
 ### CFG-06: Engagement business enablement is repeated in server layers
 
-Source: [envs/kickoffLocal/engagementServer/config/properties.js](../../envs/kickoffLocal/engagementServer/config/properties.js#L69)
+Source: [envs/kickoffLocal/engagementServer/config/properties.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/envs/kickoffLocal/engagementServer/config/properties.js#L69)
 
 Owner: Customer/project ENGAGEMENT runtime-role policy; server owns module activation and deployment facts.
 
@@ -1328,7 +1328,7 @@ Validation: Both declarations and owner defaults compared. No runtime execution.
 
 ### CFG-07: Circa duplicates three eWaste journey defaults but one consumer bypasses inheritance
 
-Source: [modules/circa.ewaste/config/properties.js](../../modules/circa.ewaste/config/properties.js#L162)
+Source: [modules/circa.ewaste/config/properties.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/modules/circa.ewaste/config/properties.js#L135)
 
 Owner: eWaste owns reusable journey defaults; Circa owns arrival-radius policy, presentation and deliberate deviations.
 
@@ -1340,7 +1340,7 @@ Validation: Both consumers traced and equality established; removal is not claim
 
 ### CFG-08: Circa carries mock impact settings outside its selected provider chain
 
-Source: [modules/circa.ewaste/config/properties.js](../../modules/circa.ewaste/config/properties.js#L611)
+Source: [modules/circa.ewaste/config/properties.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/modules/circa.ewaste/config/properties.js#L599)
 
 Owner: Waste Impact owns mock-provider mechanics; Circa owns an explicit illustrative fixture only when that provider is intentionally selected.
 
@@ -1352,7 +1352,7 @@ Validation: Selected/fallback source chain and repository references inspected o
 
 ### CFG-09: Configuration retains parallel endpoint and port catalogues
 
-Source: [envs/kickoffDockerLocal/config/properties.js](../../envs/kickoffDockerLocal/config/properties.js#L80)
+Source: [envs/kickoffDockerLocal/config/properties.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/envs/kickoffDockerLocal/config/properties.js#L80)
 
 Owner: Owning server declares endpoints; nConfig projects peer properties; nTooling and Editorial own consumer-side URL construction.
 
@@ -1364,7 +1364,7 @@ Validation: All repeated coordinates compared with server declarations; consumer
 
 ### APP-01: Partial reference-data deduplication candidate: Circa taxonomy repeats eWaste defaults
 
-Source: [modules/circa.ewaste/data/sample-v001/waste/records/circaWasteCategoryData.js](../../modules/circa.ewaste/data/sample-v001/waste/records/circaWasteCategoryData.js#L16)
+Source: [modules/circa.ewaste/data/sample-v001/waste/records/circaWasteCategoryData.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/modules/circa.ewaste/data/sample-v001/waste/records/circaWasteCategoryData.js#L16)
 
 Owner: Reusable electronic-device reference taxonomy: eWaste accelerator; schemas/operations: nodics.waste/wasteMaterial. Circa policy and legacy customer records remain circa.ewaste.
 
@@ -1376,7 +1376,7 @@ Validation: Completed static AST inspection and isolated, in-memory data-object 
 
 ### APP-02: Framework comparison exposes a Circa-named impact profile; do not promote customer policy again
 
-Source: [modules/circa.ewaste/data/sample-v001/waste/records/circaWasteImpactProfileData.js](../../modules/circa.ewaste/data/sample-v001/waste/records/circaWasteImpactProfileData.js#L14)
+Source: [modules/circa.ewaste/data/sample-v001/waste/records/circaWasteImpactProfileData.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/modules/circa.ewaste/data/sample-v001/waste/records/circaWasteImpactProfileData.js#L14)
 
 Owner: Circa owns its illustrative impact-profile record; eWaste maintainers own neutral defaults and compatibility decisions in the framework comparison files.
 
@@ -1412,7 +1412,7 @@ Validation: Read-only HEAD/worktree JSON comparison and SHA-256 validation compl
 
 ### APP-05: Runtime source already delegates reusable algorithms to canonical owners
 
-Source: [modules/circa.ewaste/src/service/defaultCircaCatalogueService.js](../../modules/circa.ewaste/src/service/defaultCircaCatalogueService.js#L13)
+Source: [modules/circa.ewaste/src/service/defaultCircaCatalogueService.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/modules/circa.ewaste/src/service/defaultCircaCatalogueService.js#L13)
 
 Owner: Circa owns endpoint adapters, form/presentation policy, compatibility codes and explicit overrides. eWaste owns catalogue/journey/conversation/valuation/channel mechanisms; Profile, Engagement, Location, Media, Waste, Loyalty and Commerce retain their operations.
 
@@ -1568,7 +1568,7 @@ Validation: Static owner overlap verified; destination compatibility test is not
 
 ### TEST-08: Product safety and projection mechanics must be owned independently of Agora data
 
-Source: [test/agoraProductSearchPublicationContract.test.js](../../test/agoraProductSearchPublicationContract.test.js#L325)
+Source: [test/agoraProductSearchPublicationContract.test.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/test/agoraProductSearchPublicationContract.test.js#L357)
 
 Owner: Product publication/projection; Pricing customer summary; Inventory availability summary
 
@@ -1592,7 +1592,7 @@ Validation: Static evidence; exact warranty success and three-type Order sequenc
 
 ### TEST-10: Remaining preparation and generated-service drivers belong to framework test infrastructure
 
-Source: [test/dockerLocalRuntimePrepare.test.js](../../test/dockerLocalRuntimePrepare.test.js#L79)
+Source: [test/dockerLocalRuntimePrepare.test.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/test/dockerLocalRuntimePrepare.test.js#L79)
 
 Owner: nTooling/nConfig runtime preparation; nDatabase/nService schema generation; domain owners retain canonical schema contracts
 
@@ -1604,7 +1604,7 @@ Validation: No preparation, schema build or generation executed. Current sequenc
 
 ### TEST-11: Schema-contract extraction is blocked by contradictory owner expectations
 
-Source: [test/loyaltyRuntimeCompositionContract.test.js](../../test/loyaltyRuntimeCompositionContract.test.js#L98)
+Source: [test/loyaltyRuntimeCompositionContract.test.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/test/loyaltyRuntimeCompositionContract.test.js#L109)
 
 Owner: Loyalty and Waste schema owners; wasteCore BackOffice metadata; eWaste reference manifest
 
@@ -1628,7 +1628,7 @@ Validation: Static correspondence only; local log-file descriptor and process-gr
 
 ### TEST-13: Platform preparation wrapper adds no unique coverage
 
-Source: [test/platform-prepare.test.js](../../test/platform-prepare.test.js#L14)
+Source: [test/platform-prepare.test.js](https://github.com/Nodics/nodics.kickoff/blob/c759c1832a86902488b7689492c67ace770f19df/test/platform-prepare.test.js#L14)
 
 Owner: Kickoff runtime scenario selection; nTooling preparation driver
 

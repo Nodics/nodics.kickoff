@@ -1,6 +1,18 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 'use strict';
-/** @module circa.ewaste/test/circaRewardCouponAcceptance
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaRewardCouponAcceptance
  * @description Checks nonimportable Circa selectors and canonical redemption admission without live requests.
  * @layer test @owner circa.ewaste
  */
@@ -54,13 +66,13 @@ test('fixture is nonimportable, does not fabricate receipts, and cannot activate
     assert.equal(s.runCode, null);
     for (const key of ['orderCode', 'cartCode', 'entryCode', 'merchantReceiptReference']) assert.equal(s.cases[0][key], null);
     assert(!JSON.stringify(require('../data/manifest.json')).includes('circaRewardCouponAcceptance'));
-    assert.equal(require('../config/properties').tooling.acceptance.circaRewardCouponRedemption, undefined);
+    assert.equal(require('../config/properties').tooling?.acceptance?.circaRewardCouponRedemption, undefined);
 });
 
 test('canonical redemption rejects unbound receipts before HTTP or checkpoint effects', async () => {
     const service = await owner();
     const options = { execute: true, selection: structuredClone(fixture.redemption.selection),
-        baseUrl: 'http://127.0.0.1:1', fetch: () => assert.fail('No HTTP allowed'),
+        baseUrl: 'https://localhost', fetch: () => assert.fail('No HTTP allowed'),
         saveCheckpoint: () => assert.fail('No checkpoint allowed') };
     await assert.rejects(service.runStaffCouponRedemptionAcceptance(options),
         { code: 'REVIEWED_LOCAL_COUPON_ACCEPTANCE_SELECTION_REQUIRED' });
@@ -78,7 +90,7 @@ test('bound isolated selection reaches the canonical owner transport without a c
         entryCode: 'isolated-entry', merchantReceiptReference: 'SIM:ISOLATED_TEST_ONLY' });
     let calls = 0;
     const result = await service.runStaffCouponRedemptionAcceptance({ execute: true, selection,
-        baseUrl: 'http://127.0.0.1:1', sessions: {
+        baseUrl: 'https://localhost', sessions: {
             customer: { authorization: 'Bearer ISOLATED_TEST_ONLY', enterpriseCode: selection.customer.enterpriseCode },
             staff: { authorization: 'Bearer ISOLATED_TEST_ONLY', enterpriseCode: selection.staff.enterpriseCode }
         }, saveCheckpoint: async () => {},

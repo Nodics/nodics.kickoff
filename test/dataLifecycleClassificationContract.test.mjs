@@ -9,7 +9,11 @@
 
  */
 
-/** @module nodics.kickoff/test/dataLifecycleClassificationContract @description Protects complete lifecycle policy for project-owned executable data. */
+/**
+ * @layer test
+ * @owner nodics.kickoff
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module nodics.kickoff/test/dataLifecycleClassificationContract @description Protects complete lifecycle policy for project-owned executable data. */
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

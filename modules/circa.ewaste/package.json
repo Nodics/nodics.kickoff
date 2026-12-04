@@ -1,6 +1,6 @@
 {
   "name": "circa.ewaste",
-  "index": "3100.90",
+  "index": "1000.90",
   "description": "Circa demo data, branding and declarative composition over framework owners.",
   "main": "nodics.js",
   "version": "0.0.0",
@@ -8,8 +8,10 @@
   "license": "SEE LICENSE IN LICENSE",
   "nodics": {
     "kind": "content-pack",
+    "salesChannelApplication": {"sourceModule": "eWaste", "applicationCodePath": "eWaste.application.code"},
     "displayName": "Circa eWaste sample data",
     "runtimeModule": true,
+    "initializationProfiles": true,
     "loadableByNodicsModuleLoader": true,
     "owns": [
       "configuration",

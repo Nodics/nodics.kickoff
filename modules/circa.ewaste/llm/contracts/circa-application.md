@@ -4,31 +4,49 @@ Circa is a metadata-marked reference content pack with no runtime source.
 Current consumers call `/nodics/eWaste/v0`; registration calls Profile and contact
 submission calls Engagement directly. There are no old-route fallbacks. Catalogue,
 journey, guidance, channel provenance and reward valuation belong to eWaste.
-Demo presentation and values use `eWaste` configuration, not `circaEWaste`.
+Application identity, composition and the shared visual use `eWaste.application`.
+BackOffice also reads presentation details and the reviewed setup plan selection
+from the Circa Sample preparation recipe.
 
 Advanced roles are supplied by `loyaltyWallet:specialAccessRoles`,
 `import:specialAccessRoles`, `inventory:specialAccessRoles` and
 `order:specialAccessRoles`, with their owner group prerequisites. Demo employees
 and exact additive assignments remain here; no sample role definitions remain.
-Assignment releases are 0.0.1 and do not replay installed employees. The canonical
+The staff assignment releases use the additive Profile operation on existing employees. Their manifest sections pin each exact version. The canonical
 Commerce selectors are `product:accessGroups`, `publish:accessGroups`,
 `promotion:accessGroups` and `order:accessGroups`.
 
 All demo data is explicitly selected sample data. The `waste-policy` and
-`customer-workspace` releases are 0.0.1 under `sample-v001`; Waste policy samples
+`customer-workspace` releases are 0.0.2 under `sample-v001`; Waste policy samples
 materialize their effective records, retaining demo IDs without importing framework
 JavaScript. Core reference datasets remain separately owned and selected.
-The selected setup observation is pinned by checksum in the native deployment configuration. Revisions
+The Sample recipe selects the plan, the application descriptor pins its exact
+checksum, and nPublish verifies both against the signed coordinator. Revisions
 2, 3 and 4 and completed demo evidence are retained unchanged, not installed proof
 for this extraction. No live import, deployment or migration is authorized here.
+
+
+## Checkout application and channel
+
+Commerce records the verified application and channel separately. The Circa
+package points discovery to its existing application code. eWaste owns the
+Web and Telegram capabilities. In Axis, manage the approved SalesChannel
+records for the tenant and Store. For Native Local, the optional EXPLICIT
+`circa.ewaste:salesChannels` Sample links Web and Telegram to the existing
+`CIRCA_EWASTE` application and `circaMainStore` in the default tenant. Adopt
+it only after the existing Store is available on Commerce. It is outside
+the sealed setup plan.
 
 ## Approved Local Acceptance Boundary
 
 The human confirmed on 2026-10-12 that native `kickoffLocal` keeps a 200-metre
-arrival radius and the existing application/framework-default configuration stays
-at 50 metres. The application supplies that 50-metre fallback; the native Waste
-server supplies the 200-metre override. Docker retains the inherited 50 metres.
-`CIRCA_EWASTE_ARRIVAL_RADIUS_METRES` remains the explicit deployment override.
+fallback and the eWaste accelerator default stays at 50 metres. Explicitly
+adopt `circa.ewaste:journeyPolicy` version `0.0.1` in the default tenant on the
+Waste receiver to establish that fallback and the existing initial review
+queue. The owner resolves it with the active Circa application code. A
+centre-specific distance takes precedence over the adopted policy's distance.
+The Sample stays outside the sealed setup plan. The active storefront's
+browser endpoint supplies in-app outcome links through eWaste owner metadata.
 Web and Telegram consume the same backend projection and inclusive, unrounded
 distance check. Older 100-metre prose is not the approved default. Accuracy remains
 optional metadata, not an additional arrival gate; fresh coordinates and an active
@@ -51,15 +69,13 @@ rejected retention duration was approved by this clarification.
 
 ## Publication Workflow Preparation
 
-Circa selects the explicit `media:mediaPublicationWorkflow` release on Process
-before its data packages. Local's Platform configuration additionally declares
-`product:productPublicationWorkflow`, `pricing:pricingPublicationWorkflow`,
-`tax:taxPublicationWorkflow`, `promotion:promotionPublicationWorkflow` and
-`inventory:inventoryPublicationWorkflow` through the framework's bounded
-`preparation.prerequisites` list because that deployment selects those governed
-publication providers. Docker Local does not select them and retains Media only.
-These declarations reuse the existing Process destination contribution catalogue;
-they do not widen discovery, enable providers or install security grants.
+The Circa Sample recipe selects the eWaste preparation blocks. Its foundation
+block contributes `media:mediaPublicationWorkflow`. The reviewed preparation's
+`eWaste:publicationPrerequisites` block contributes the Product, Pricing, Tax,
+Promotion and Inventory publication workflow releases. Each owning module
+supplies the release manifest. BackOffice expands the selected blocks and
+resolves their Process receiver through the deployment metadata. Installing a
+release requires its existing admission and signed scope.
 
 Process foundation completion is not evidence that explicit owner workflows are
 installed. Clean preparation exposes their actual nImport receipt/version and
@@ -96,11 +112,10 @@ publications. Verify the public site through Online delivery. Website publicatio
 does not certify registration, customer submission, operator review or rewards.
 Sample identities and wallets remain dependent on their real owning operations.
 An unavailable prerequisite remains blocked; do not change qualification flags
-or import owner records directly. See the framework-owned Circa CMS guide in
-`nodics.ai/nodics.accelerators/modules/waste/modules/eWaste/data/docs-v001/records/documentation/circaDocumentationComponentData.js`
-for counts, the required order, recovery and outstanding operational admission.
-Its `referenceDocumentation` pack is selected separately from this application's
-business releases. Framework journey content is not duplicated in this project.
+or import owner records directly. Read the framework-owned Circa CMS guides
+selected by eWaste's `referenceDocumentation` manifest section for counts,
+the required order, recovery and outstanding operational admission.
+Select this guide pack independently of the application's business releases.
 
 `circa.ewaste:profile` now selects version `0.0.1`, `sample-v001`, EXPLICIT,
 REFERENCE, PLATFORM. Its stable source is checksummed; reference records do not
@@ -117,9 +132,9 @@ must satisfy active enterprise placement and eligibility owner readiness.
 Platform readiness alone does not admit Customer import. Eligibility defaults
 remain disabled/unqualified and no approved policy is invented. Profile must
 report onboarding readiness first; without that evidence, do not retry Customer
-preparation. The `circa.ewaste:operations` `0.0.1` sample adds seven demo
+preparation. The `circa.ewaste:operations` `0.0.3` sample adds seven demo
 enterprise references, fourteen scoped staff and two outlet addresses, preserving
-existing personas. Employee imports use Profile `saveAll` with exact `code` and `loginId` constraints for the fresh v001 demo setup.
+existing personas. The employee header calls Profile `ensureReferenceAll` with exact `code` and `loginId` constraints. Profile checks an existing employee before acknowledging the reference.
 It still requires active referenced groups and
 principals, existing guard admission and credential-stamp owners. Selecting it
 does not disable human-scope or canonical identity protections.
@@ -127,48 +142,30 @@ does not disable human-scope or canonical identity protections.
 After rebuilt Platform source is proven, the authorized operator validates the
 exact `circa.ewaste:profile` catalogue version `0.0.1` and then prepares it
 through the existing Axis Data Initialization flow with explicit release
-selection. Source/test passes do not establish live installation acceptance.
+selection. The three Customer and 21 Employee seed rows in these two releases share
+one source credential. A new deployment outside an isolated demo needs private
+enrollment approved by Profile and a reviewed successor plan. The existing signed
+release bytes remain the evidence for historical installations.
 
-## Bounded Catalogue Discovery
+## Catalogue browsing
 
-Circa intentionally selects `eWaste.catalogue.discoveryBatchSize: 24`
-through `DefaultEWasteCatalogueService.settings`. Other catalogue limits remain
-inherited from eWaste, whose neutral discovery default stays 100. Later customer
-layers may refine the existing catalogue configuration; public query fields never
-select this trusted hop bound, Store, runtime or maximum-product limit.
+Circa uses the selected eWaste marketplace binding to resolve its Store in the
+request tenant. The eWaste catalogue maps electronics filters and sort choices
+to Product's `AVAILABLE_SHOP` view and requests one page through
+`/products/discovery`. Product owns page defaults, limits, ordering, totals and
+facets. eWaste retains that order, adds Waste item details where needed and
+rejects incomplete pricing or pagination. A caller-supplied Store cannot replace
+the binding.
 
-The existing eWaste `published` pipeline still reads every bounded Product page
-sequentially before composing offers, filtering, sorting, display pagination,
-totals and complete kind-specific facets. A full final page requires another read
-to establish completion. Duplicate rows, missing product arrays, late owner errors,
-cancellation and the maximum-product ceiling reject without partial cards or
-facets; a retry starts an independent fresh read. Circa's marketplace list uses
-the same customer catalogue hook. No new API, cache, worker pool or orchestration
-override is introduced.
-
-This reduces work in each Product remote hop, not the complete marketplace read.
-All per-Product before/after receipt, consent, activation, installed-private-owner,
-retained-policy, benefit and coupon checks remain unchanged. The isolated
-38-coupon Promotion owner regression retains 76 consent checks, 76 Product
-activation reads and 456 Promotion publication-proof reads. Profile enterprise
-references remain freshly checked before and after each selected Product batch;
-more pages can increase fixed overhead and the number of reference batches.
-Timeouts, retry policy, rate limits, authentication, grants and financial/data
-policies are not changed.
-
-`test/circaCatalogue.test.js` covers the inherited settings, 24-row hops, a complete
-96-row read with late-page coupon facets and global sorting, exact/short/empty
-page termination, caller override isolation, late failures and fresh recovery.
-These isolated checks are not native latency qualification. After a source-frozen
-non-reset rebuild, separately measure public catalogue completion and individual
-Product-hop durations under the existing timeout. Retain all products/facets and
-report concurrent/background traffic; 24 is not a latency guarantee. Native
-qualification requires separate operator execution, not an automatic test side
-effect or authorization to reset/import installed data.
+The Native owner test in `test/circaCatalogue.test.js` verifies Product's
+inherited browse policy, the selected Store and locale, and the scoped request
+to Commerce. It also checks that checkout terms come from the Bidding and Tax
+owners. These checks establish the request and ownership boundaries. Live
+catalogue latency requires a separate measurement.
 
 ## Commerce Demo Catalogue And Operational Admission
 
-The EXPLICIT catalogue selects immutable sample-v001 version 0.0.1 into
+Revision 25 selects the EXPLICIT `circa.ewaste:commerce@0.0.2` release into
 COMMERCE_STAGED. It retains 11 policy/catalogue targets and no coupon,
 couponBatch or inventoryBalance imports. GREENPERKS_ONLINE owns the marketplace
 Product, pricing, tax and warehouse source. Promotion policies belong to their
@@ -260,6 +257,13 @@ the later operational preflight. Pending approval retains its original workflow
 reference; status/ordinary startup does not create effects. A blocked campaign
 must not be omitted, reassigned or declared CURRENT to complete setup.
 
+Circa commerce Sample 0.0.2 lists five assets and 38 coupon offers under
+`circaAssets` and `circaCoupons` on the Product root. Storefront category
+filters read `productLocalization.classificationValues.categoryCodes`. The
+English and Arabic Sample localizations have no category assignments, so these
+offers have empty category lists in the published catalogue. A Digital Bundle
+listing destination has its own category selection for listings it authors.
+
 Product's localized projection reads `productLocalization.attributes`, not the
 Product's top-level classification. Every variant and English/Arabic Product
 and variant localization therefore carries DIGITAL and DIGITAL_COMMERCE.
@@ -327,7 +331,7 @@ payment, private reveal or full Circa journey acceptance.
 | Item benefits | Standard Axis staff recording inherits disabled integrated benefits; historical simulation remains unverified | Fresh staff/Store/retained-rights admission for recording; independent integration qualification for verified delivery |
 | Asset delivery | Five quantity-one ownership offers have a separate local-only three-policy source selection; not coupon units or installed bindings | Genuine Waste listing, retained Digital binding, original capture and seller proceeds; refund term retained before sale, never backfilled |
 | Store master data | Independent required `circa.ewaste:store` REFERENCE pack, v001, COMMERCE before publication | Verify fresh installation separately; existing rows and receipts need governed adoption, not rejected supply import |
-| Docker Local | Commerce publication owners and five Process definitions are not selected/qualified | Deployment-specific integration and acceptance before enabling the coordinated step |
+| Docker Local | Environment deferred | Review its deployment graph and owner approvals when Docker work resumes |
 | Installed data | Earlier immutable receipts or partial writes may exist | Inspect provenance; separately approved fresh initialization or governed recovery, never receipt rewriting |
 
 Keep seller authorization and onboarding qualification default-off until their
@@ -336,7 +340,8 @@ selection only; it cannot qualify missing framework capability or business terms
 
 Operator order:
 
-1. Validate the v001 catalogue selector with expected version `0.0.1`, then
+1. Validate `circa.ewaste:commerce` with the exact version from the approved plan
+   (`0.0.2` in revision 25), then
    explicitly prepare it through nImport for a fresh local demo environment.
 2. Use the coordinated action's required 84-root Commerce publication step after
    CMS/Media review. Complete the existing owner approvals and verify every exact
@@ -428,13 +433,13 @@ framework/accelerator owners even when Circa first requests the capability.
 
 ### Current Source Selection And Retained History
 
-The selected policy release is `circa.ewaste:waste-policy` version `0.0.1` in
+The selected policy release is `circa.ewaste:waste-policy` version `0.0.2` in
 `sample-v001`. Its demo records are materialized, not partial core-lane overrides
 or runtime JavaScript imports of mutable framework data. `eWaste:core-reference`
-version `0.0.1` remains an independently selected EXPLICIT core release owned by
+version `0.0.2` remains an independently selected EXPLICIT core release owned by
 eWaste. Neither selection adopts installed policy or permits transaction replay.
 
-The current sample is `circa.ewaste:waste` version `0.0.1` in `sample-v001`: it
+The current sample is `circa.ewaste:waste` version `0.0.2` in `sample-v001`: it
 excludes category, item-type and impact-profile writes. It is EXPLICIT and
 required in Circa application preparation. This prevents automatic sample replay
 during reference adoption; it is not an importer-enforced fresh-only flag. The
@@ -444,7 +449,7 @@ customer's references.
 
 Current source preparation uses separate nImport selections: core for the
 framework material/eWaste references, then sample for `circa.ewaste:waste-policy`
-with expected version `0.0.1`. Do not combine the Circa sample in a core request
+with the exact version returned by that owner section. Do not combine the Circa sample in a core request
 or require a same-source-root merge. Existing source regression cases retain
 stale-version refusal, materialized policy values, unchanged saved assessments and
 no unrelated core/transaction replay. Their execution remains a separate gate.

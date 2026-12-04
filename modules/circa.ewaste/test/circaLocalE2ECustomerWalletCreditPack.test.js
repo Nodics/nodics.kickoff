@@ -1,7 +1,18 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
 
 /**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaLocalE2ECustomerWalletCreditPack
  * @description Verifies the immutable kickoffLocal E2E customer-wallet funding successor and its exact deployment admission.
  * @owner circa.ewaste
@@ -12,7 +23,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const manifest = require("../data/manifest.json");
 const payload = require("../data/sample-v001/operations/loyalty-e2e-credit/records/loyaltyCredits.json");
-const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
+const { applicationProfile, frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
 const releases = require(path.join(
   frameworkRoot,
   "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService",
@@ -71,9 +82,9 @@ test("successor guards the observed customer POINTS balance without replaying hi
   assert.notEqual(instruction.approvalReference, historical.credits[0].approvalReference);
 });
 
-test("kickoffLocal admits both exact sources and selects only the fresh-demo credit", () => {
+test("kickoffLocal prepares both exact approval inputs and selects only the fresh-demo credit", () => {
   const platform = loadRuntime("platformServer", "kickoffLocal");
-  const packages = platform.backofficeApplicationInitialization.profiles.circa.preparation.prerequisites;
+  const packages = applicationProfile(platform, "circa").preparation.prerequisites;
   const credit = packages.find(row => row.code === "circa.ewaste:circaLocalDemoCredit");
   const runtime = loadRuntime(credit.targetServer, "kickoffLocal");
   assert.equal(credit.targetRuntimeRole, runtime.runtimeRole.code);
@@ -89,14 +100,19 @@ test("kickoffLocal admits both exact sources and selects only the fresh-demo cre
       true,
     );
     assert.equal(release.checksum, "639d05972d3ae328f5b0a903d7ed51b953603eb8d9fbde1ecb5ec73071bc0b90");
-    assert.deepEqual(runtime.loyalty.sampleCredits.approvedSources[1], {
+    const approvals = require("../../kickoffCore/data/sample-v001/loyalty/records/sampleCreditApprovals.json").approvals;
+    assert.equal(runtime.loyalty.sampleCredits.approvedSources, undefined);
+    assert.deepEqual(approvals[1], {
       environmentCode: "kickoffLocal",
+      tenantCode: "default",
       enterpriseCode: "GREENPERKS_ONLINE",
       releaseCode: release.releaseCode,
       version: release.version,
       checksum: release.checksum,
+      installer: "LOYALTY_SAMPLE_CREDITS",
       instructionCode: payload.credits[0].code,
       approvalReference: payload.credits[0].approvalReference,
+      status: "APPROVED",
     });
   } finally {
     global.CONFIG = previous;
@@ -105,9 +121,6 @@ test("kickoffLocal admits both exact sources and selects only the fresh-demo cre
   assert.equal(packages.filter(row => row.code === `circa.ewaste:${sectionCode}`).length, 0);
   assert.equal(packages.filter(row => row.code === "circa.ewaste:circaLocalDemoCredit").length, 1);
   assert.deepEqual(loyaltyDefaults.loyalty.sampleCredits, {
-    enabled: false,
     maximumInstructions: 100,
-    allowedEnvironments: [],
-    approvedSources: [],
   });
 });

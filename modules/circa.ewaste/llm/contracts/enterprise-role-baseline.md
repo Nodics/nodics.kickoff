@@ -43,9 +43,9 @@ settings groups. Numbered headers do not order finalized record-file dispatch;
 the old combined section dispatched the group first and failed Profile's
 missing-vocabulary guard. Preserve that guard and the failed run history.
 
-All these sections remain unreleased v001 version 0.0.1. This is fresh source, not
-a successor pack to overwrite immutable installed receipts. Circa's Sample staff
-assignment is NOT an existing-installation migration path and must not be replayed.
+The Digital and Loyalty participation-access releases are both 0.0.2 in revision
+25. Their versioned prerequisites remain pinned by each owner manifest. Preserve
+installed receipts and use Profile's governed assignment for existing employees.
 
 ## Approved Initial Enterprise Administrator Composition
 
@@ -72,9 +72,9 @@ Initial setup selects the existing Digital and Loyalty enterpriseParticipationAc
 Init roots at order 90, including their pinned vocabulary/read/transaction
 prerequisites. The operations Sample runs at order 95, before the existing
 additive staff assignment at order 100. Never add cross-data-type manifest edges.
-The operations file hash reflects the revised unreleased source; its version and
-retained installed receipts are unchanged. Do not import this employee snapshot
-over an existing installation.
+Revision 25 pins the operations source at 0.0.3. That Sample carries a shared
+first-use employee credential. Existing employees require the separate governed
+Profile update. Preserve their credentials and installed receipts.
 
 For the parent-owned live update, compare each exact existing employee with this
 approved seven-group set and add only missing groups through Profile's governed
@@ -106,7 +106,7 @@ Circa tests verify remaining role/group unions and the real nImport prerequisite
 plan orders Digital vocabulary before groups. These tests establish source
 contracts, not live role adoption or E04/E11 success.
 
-Native observation revision 20 pins the 93 required stages of the effective
+Historical Native observation revision 20 pinned the 93 required stages of its
 Circa profile across six receiving servers. Its inputs comprise 85 data releases,
 seven publication plans and an 18-asset Media manifest. The nine additional Init releases supply Profile, CMS, Store, Product, Order and
 Waste role or group definitions on Platform before publication. Revision 18 retains
@@ -128,7 +128,7 @@ The current RenewWorks publication descriptor selects the recaptured
 `CPN-GRN-30` promotion version
 `4a8042df531f38731a0faa028b83cd9c1fb42c098ed4e9e9b2584a64e6ad40b3`.
 WCMS Staged admits the Circa content and customer-workspace releases. The CMS
-baseline descriptor selects content version `0.0.1`. Waste admits the base
+baseline descriptor and revision 25 both select `circa.ewaste:content@0.0.2`. Waste admits the base
 sample followed by the explicit opening impact and opening asset installers.
 Source qualification used the native configuration, nImport destination
 admission, confined release bytes and the CMS, Media and publication owners.

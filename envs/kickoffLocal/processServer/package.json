@@ -5,11 +5,24 @@
   "private": true,
   "main": "nodics.js",
   "nodics": {
+    "activeModules": {
+      "modules": [
+        "redisCache",
+        "kickoffCore",
+        "kickoffApi",
+        "kickoffInt",
+        "web"
+      ]
+    },
+    "runtimeRole": {
+      "code": "PROCESS",
+      "publication": "OPERATIONAL"
+    },
     "kind": "server",
     "extends": [
-      "nodics.process",
-      "nodics.communication",
-      "nodics.engagement"
+      "process",
+      "communication",
+      "engagement"
     ],
     "runtimeModule": true,
     "loadableByNodicsModuleLoader": true,
@@ -31,6 +44,7 @@
       "nodics.commerce",
       "nodics.communication",
       "nodics.engagement",
+      "nodics.copilot/modules/copilotKnowledge",
       "nodics.accelerators/modules/nexus",
       "nodics.accelerators/modules/waste/modules/eWaste"
     ],
@@ -59,12 +73,22 @@
     },
     "runtimeConfigurationContributions": [
       {
-        "moduleName": "nodics.rulesEngine",
+        "moduleName": "rulesEngine",
         "namespace": "data"
       },
       {
         "moduleName": "digitalCore",
         "namespace": "communication"
+      },
+      {
+        "moduleName": "ewaste",
+        "namespace": "publish",
+        "path": [
+          "setup",
+          "observation",
+          "plans",
+          "circa-native-reviewed"
+        ]
       }
     ],
     "runtimeAliases": [

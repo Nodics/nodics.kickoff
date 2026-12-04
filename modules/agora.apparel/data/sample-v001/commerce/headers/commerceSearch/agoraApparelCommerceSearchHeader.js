@@ -21,7 +21,7 @@
 
 /** @lifecycle PUBLISHABLE @destination COMMERCE_STAGED @owner agora.apparel */
 
-/** @description Core import header for the Nodics Agora Commerce Search source release. */
+/** @description Imports Apparel merchandising rules from the explicit Agora Commerce Sample into Commerce Staged. */
 const entry = (schemaName, dataFilePrefix) => ({
   options: { enabled: true, schemaName, operation: "saveAll", dataFilePrefix },
   query: { code: "$code", tenant: "$tenant" },

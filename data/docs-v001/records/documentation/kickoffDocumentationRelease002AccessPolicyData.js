@@ -11,7 +11,12 @@
 
 'use strict';
 
-/** @description Generated Nodics Kickoff documentation access policies. */
+/**
+ * @module nodics.kickoff/data/docs-v001/records/documentation/kickoffDocumentationRelease002AccessPolicyData
+ * @layer data
+ * @owner nodics.kickoff
+ * @override Update the project’s documentation through the owning CMS release and retain the original manifest for replay.
+ * @description Generated Nodics Kickoff documentation access policies. */
 module.exports = {
   "record0": {
     "code": "kickoffDocsAccessPublic",

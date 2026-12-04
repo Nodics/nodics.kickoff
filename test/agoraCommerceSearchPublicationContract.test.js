@@ -12,6 +12,7 @@ const path = require("node:path");
 const test = require("node:test");
 
 /**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/agoraCommerceSearchPublicationContract
  * @description Verifies Agora Commerce Search sample rules publish and reorder Product discovery cards.
  * @layer test
@@ -62,6 +63,10 @@ test.beforeEach(() => {
   persisted = [];
   indexed = [];
   history = [];
+  global.UTILS = {
+    ...require(path.join(frameworkRoot, "nodics.foundation/modules/nDatabase/database/src/utils/utils")),
+    ...require(path.join(frameworkRoot, "nodics.foundation/modules/nSearch/search/src/utils/utils")),
+  };
   global.CONFIG = {
     get: (key) =>
       key === "commerceSearch" ? properties.commerceSearch : undefined,
@@ -75,17 +80,18 @@ test.beforeEach(() => {
     DefaultCommerceSearchPublicationService: publication,
     DefaultCommerceSearchProjectionBuilderService: builder,
     DefaultCommerceSearchRuleVersionService: {
-      get: async request => ({ result: history.filter(row => row.code === request.query.code) }),
+      get: async request => ({ code: "SUC_FIND_00000", result: history.filter(row => row.code === request.query.code) }),
       save: async request => {
         publication.protectHistory(request);
         history.push(request.model);
       },
     },
     DefaultCommerceSearchRuleService: {
-      get: async () => ({ result: Object.values(rules) }),
+      get: async () => ({ code: "SUC_FIND_00000", result: Object.values(rules) }),
     },
     DefaultCommerceSearchRuleProjectionService: {
       save: async (request) => persisted.push(request.model),
+      get: async request => ({ code: "SUC_FIND_00000", result: persisted.filter(row => row.code === request.query.code) }),
       doSave: async request => {
         assert.equal(request.options.refresh, 'wait_for');
         indexed.push(structuredClone(request));

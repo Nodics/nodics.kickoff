@@ -1,5 +1,16 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 /**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/circaEndToEndAcceptanceCoordinator
  * @description Verifies the project-only Circa coordinator's consent, evidence and ownership boundaries.
  * @layer test
@@ -23,6 +34,7 @@ import {
   main,
   parseArguments,
   redactText,
+  resolveExecutionRoots,
   runCircaEndToEndAcceptance,
 } from "../scripts/acceptance/defaultProjectCircaEndToEndAcceptanceService.mjs";
 import { inspectCircaDigitalBundlePublicationPrerequisite } from "../scripts/acceptance/prerequisites/circaDigitalBundlePublicationPrerequisite.mjs";
@@ -32,10 +44,28 @@ import { restartCircaCommunicationRuntime } from "../scripts/acceptance/adapters
 
 const roots = { projectRoot: "/project", frameworkRoot: "/framework" };
 const require = createRequire(import.meta.url);
+
+test("the coordinator and its adapters honor a Framework root relative to the selected project", async t => {
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), "circa-selected-framework-"));
+  t.after(() => fs.rmSync(project, { recursive: true, force: true }));
+  const selected = path.join(project, "selected");
+  fs.mkdirSync(path.join(selected, "nodics.foundation"), { recursive: true });
+  fs.writeFileSync(path.join(selected, "package.json"), JSON.stringify({ name: "nodics.ai" }));
+  fs.writeFileSync(path.join(selected, "nodics.foundation/package.json"), JSON.stringify({ name: "nodics.foundation" }));
+  const environment = { NODICS_PROJECT_ROOT: project, NODICS_FRAMEWORK_ROOT: "selected" };
+  const roots = resolveExecutionRoots(environment);
+  assert.deepEqual(roots, { projectRoot: project, frameworkRoot: selected });
+
+  // Neither owner module is installed in this selected checkout.
+  const missingSelectedOwner = error =>
+    error.code === "ERR_MODULE_NOT_FOUND" && error.message.includes(selected);
+  const { advanceRepublish } = await import("../scripts/acceptance/adapters/circaBiddingRepublishAdapter.mjs");
+  await assert.rejects(advanceRepublish({}, { environment }), missingSelectedOwner);
+  await assert.rejects(restartCircaCommunicationRuntime(roots), missingSelectedOwner);
+});
+
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
-const foundationRoot = path.dirname(
-  require.resolve("nodics.foundation/package.json"),
-);
+const foundationRoot = path.join(require("./helpers/configuration").frameworkRoot, "nodics.foundation");
 
 test("dry run covers E01-E17 without executing owner operations", async () => {
   let calls = 0;
@@ -72,6 +102,65 @@ test("help is inert and documents execute plus per-operation approval", async ()
   assert.match(helpText(), /E12/);
   assert.match(helpText(), /separately approved topology restart/);
   assert.equal(calls, 0);
+});
+
+function createIsolatedProfileProject(t) {
+  const temporaryRoot = fs.realpathSync(fs.mkdtempSync(
+    path.join(os.tmpdir(), "circa-selected-profile-"),
+  ));
+  t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(temporaryRoot, "test/fixtures"), { recursive: true });
+  // Run the real projection on isolated copies of the declared module graph.
+  // Only the release manifests and recipes are needed outside the Circa source pack.
+  fs.copyFileSync(path.join(projectRoot, "package.json"), path.join(temporaryRoot, "package.json"));
+  const projectionFiles = new Set(["package.json", "nodics.js", "properties.js", "manifest.json", "recipe.json"]);
+  for (const folder of ["config", "envs", "modules"]) {
+    fs.cpSync(path.join(projectRoot, folder), path.join(temporaryRoot, folder), {
+      recursive: true,
+      filter(source) {
+        const name = path.basename(source);
+        if (name.startsWith(".") || ["node_modules", "generated", "gen", "llm", "test"].includes(name)) return false;
+        return fs.lstatSync(source).isDirectory() || projectionFiles.has(name);
+      },
+    });
+  }
+  return temporaryRoot;
+}
+
+test("read-only Commerce scenarios use selected fixtures and retain the owner verdict", async t => {
+  const { frameworkRoot } = require("./helpers/configuration.js");
+  const isolated = createIsolatedProfileProject(t);
+  const configuration = {
+    environment: "kickoffLocal",
+    topology: { groups: { backends: [{ server: "commerceServer", role: "COMMERCE" }] } },
+  };
+  const operations = ["commerce-search-ranking", "commercial-agreement"];
+  const args = parseArguments([
+    "--execute", "--run-id=read-only-profile-check", "--scenario=E10,E14",
+    ...operations.map(code => "--approve=" + code),
+  ]);
+  const calls = [];
+  const inspect = () => runCircaEndToEndAcceptance(args, {
+    roots: { projectRoot: isolated, frameworkRoot, configuration },
+    executeOperation: async operation => {
+      calls.push(operation.command);
+      return { exitCode: 1, stderr: "Owner evidence is missing" };
+    },
+  });
+  const missing = await inspect();
+  for (const row of missing.operations) {
+    assert.equal(row.status, ACCEPTANCE_STATUSES.BLOCKED);
+    assert.equal(row.reason, "ACCEPTANCE_PROFILE_REQUIRED");
+    assert.deepEqual(Object.keys(row.prerequisiteEvidence), ["profile"]);
+  }
+  assert.deepEqual(calls, []);
+
+  fs.writeFileSync(path.join(isolated, "test/fixtures/acceptance.json"),
+    JSON.stringify({ circaCommerceSearchRanking: { contractVersion: 1 } }));
+  const selected = await inspect();
+  assert.deepEqual(calls, ["acceptance:commerce-search-ranking"]);
+  assert.deepEqual(selected.scenarios.map(row => row.status),
+    [ACCEPTANCE_STATUSES.FAIL, ACCEPTANCE_STATUSES.BLOCKED]);
 });
 
 test("execution requires a stable run id and validates scenario and approval names", () => {
@@ -112,7 +201,7 @@ test("unapproved operations stay blocked and are never invoked", async () => {
 test("owner execution delegates through the framework bridge with kickoffLocal correlation", () => {
   let invocation;
   const result = executeOwnerOperation(
-    OWNER_OPERATIONS["commerce-journey"],
+    OWNER_OPERATIONS["profile-runtime-grant-observation"],
     {
       projectRoot: "/project",
       frameworkRoot: "/framework",
@@ -129,8 +218,7 @@ test("owner execution delegates through the framework bridge with kickoffLocal c
   assert.deepEqual(invocation.args, [
     "/framework/nodics.foundation/modules/nTooling/bin/nodics-project.js",
     "project:run",
-    "acceptance:commerce-journey",
-    "--execute",
+    "acceptance:runtime-grants",
   ]);
   assert.equal(invocation.options.cwd, "/project");
   assert.equal(invocation.options.env.ENV, "kickoffLocal");
@@ -167,6 +255,9 @@ test("Circa publication delegates to Product with the named project-owned accept
 });
 
 test("Circa checkout delegates to Loyalty with the named project-owned acceptance profile", () => {
+  assert.deepEqual(CIRCA_SCENARIOS.E05.operations, ["loyalty-reward-checkout", "digital-fixed-bundle-sale"]);
+  assert.throws(() => parseArguments(["--scenario=E05", "--approve=commerce-journey"]),
+    /Unknown Circa owner operation approval/);
   let invocation;
   executeOwnerOperation(
     OWNER_OPERATIONS["loyalty-reward-checkout"],
@@ -393,14 +484,14 @@ test("E17 remains source-blocked without fabricating owner fault contracts or ad
   assert.equal(prerequisite.ready, false);
   assert.equal(
     prerequisite.reasonCode,
-    "CIRCA_WRITE_RECOVERY_OWNER_CONTRACTS_REQUIRED",
+    "WRITE_RECOVERY_SELECTION_REQUIRED",
   );
   assert.equal(prerequisite.evidence.selectionPresent, false);
   assert.equal(prerequisite.evidence.selectedOperationCount, 0);
   assert.equal(prerequisite.evidence.checkpointAdapterCount, 0);
   assert.equal(prerequisite.evidence.qualifiedOwnerCommandCount, 0);
   assert.equal(prerequisite.evidence.boundedRestartAvailable, true);
-  assert.match(CIRCA_SCENARIOS.E17.gap, /no two Circa owner commands/iu);
+  assert.match(CIRCA_SCENARIOS.E17.gap, /all write journeys, session refresh/u);
 
   const calls = [];
   const report = await runCircaEndToEndAcceptance(
@@ -434,7 +525,7 @@ test("E17 remains source-blocked without fabricating owner fault contracts or ad
   assert.equal(recovery.status, ACCEPTANCE_STATUSES.BLOCKED);
   assert.equal(
     recovery.reason,
-    "CIRCA_WRITE_RECOVERY_OWNER_CONTRACTS_REQUIRED",
+    "WRITE_RECOVERY_SELECTION_REQUIRED",
   );
   assert.equal(report.scenarios[0].status, ACCEPTANCE_STATUSES.BLOCKED);
 });
@@ -448,8 +539,10 @@ test("Optional E12 coordinator requires its authored job and profiles despite co
   assert.equal(prerequisite.ready, false);
   assert.equal(
     prerequisite.reasonCode,
-    "CIRCA_COUPON_REMINDER_ACCEPTANCE_PROFILES_REQUIRED",
+    "COUPON_REMINDER_ACCEPTANCE_PROFILES_REQUIRED",
   );
+  assert.equal(prerequisite.evidence.sourceOnly, true);
+  assert.equal(prerequisite.evidence.receiverAdoptionVerified, false);
   assert.equal(prerequisite.evidence.reminderJobCount, 1);
   assert.equal(prerequisite.evidence.digitalConfigured, true);
   assert.equal(prerequisite.evidence.profileConfigured, true);
@@ -489,12 +582,12 @@ test("Optional E12 coordinator requires its authored job and profiles despite co
   );
   assert.equal(
     report.operations[0].reason,
-    "CIRCA_COUPON_REMINDER_ACCEPTANCE_PROFILES_REQUIRED",
+    "COUPON_REMINDER_ACCEPTANCE_PROFILES_REQUIRED",
   );
   assert(
     report.operations.every(
       (operation) =>
-        operation.reason === "CIRCA_COUPON_REMINDER_ACCEPTANCE_PROFILES_REQUIRED",
+        operation.reason === "COUPON_REMINDER_ACCEPTANCE_PROFILES_REQUIRED",
     ),
   );
   assert.equal(report.scenarios[0].status, ACCEPTANCE_STATUSES.BLOCKED);
@@ -506,7 +599,12 @@ test("E12 restart adapter delegates the restart to canonical topology lifecycle"
   const result = await restartCircaCommunicationRuntime(
     {
       projectRoot,
-      frameworkRoot: path.resolve(projectRoot, "../nodics.ai"),
+      frameworkRoot: require("./helpers/configuration.js").frameworkRoot,
+      configuration: { topology: { groups: { backends: [
+        { code: "platform", role: "PLATFORM", functionalModules: ["profile"] },
+        { code: "process", role: "PROCESS", functionalModules: ["commsApi"] },
+        { code: "retired", enabled: false, functionalModules: ["commsApi"] },
+      ] } } },
       runId: "e12-restart-test",
       operationKey: "e12-restart-operation",
     },
@@ -515,7 +613,7 @@ test("E12 restart adapter delegates the restart to canonical topology lifecycle"
       assertReady: async () => {
         readinessCalls += 1;
         events.push("ready");
-        return [{ code: "platform" }, { code: "engagement" }];
+        return [{ code: "platform" }, { code: "process" }];
       },
       stop: async () => {
         events.push("stop");
@@ -534,7 +632,7 @@ test("E12 restart adapter delegates the restart to canonical topology lifecycle"
     state: "PASSED",
     environment: "kickoffLocal",
     restartScope: "kickoffLocal-topology",
-    readinessRoles: ["platform", "engagement"],
+    readinessRoles: ["platform", "process"],
     supervisorStarted: true,
   });
 });
@@ -557,7 +655,7 @@ test("E03 remains source-blocked without a reviewed publication profile", async 
   assert.equal(prerequisite.evidence.profilePresent, false);
   assert(prerequisite.evidence.certificateRecordCount > 0);
   assert.equal(prerequisite.evidence.realizedCarbonRecordCount, 0);
-  assert.match(CIRCA_SCENARIOS.E03.gap, /no governed realized-carbon lot/iu);
+  assert.match(CIRCA_SCENARIOS.E03.gap, /certificate-only, carbon-only and mixed listings/u);
   assert(CIRCA_SCENARIOS.E03.operations.includes("digital-bundle-publication"));
 
   const calls = [];
@@ -592,16 +690,22 @@ test("E03 remains source-blocked without a reviewed publication profile", async 
 
 test("publication prerequisites require only selected source components, never fabricate carbon", async (t) => {
   const { frameworkRoot } = require("./helpers/configuration.js");
-  const temporaryRoot = fs.mkdtempSync(
-    path.join(os.tmpdir(), "circa-publication-"),
-  );
-  t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
+  const temporaryRoot = createIsolatedProfileProject(t);
   const moduleRoot = path.join(temporaryRoot, "modules/circa.ewaste");
-  fs.mkdirSync(path.join(moduleRoot, "config"), { recursive: true });
-  fs.symlinkSync(
+  const receiverFile = path.join(temporaryRoot, "envs/kickoffLocal/commerceServer/config/properties.js");
+  const receiverSettings = require(receiverFile);
+  fs.writeFileSync(receiverFile, "module.exports = " + JSON.stringify({
+    ...receiverSettings,
+    digitalCore: { ...receiverSettings.digitalCore, bundles: { maximumComponents: 1 } },
+  }) + ";");
+  const configuration = {
+    environment: "kickoffLocal",
+    topology: { groups: { backends: [{ server: "commerceServer", role: "COMMERCE" }] } },
+  };
+  fs.cpSync(
     path.join(projectRoot, "modules/circa.ewaste/data"),
     path.join(moduleRoot, "data"),
-    "dir",
+    { recursive: true },
   );
   const selected = {
     contractVersion: 1,
@@ -651,20 +755,22 @@ test("publication prerequisites require only selected source components, never f
   };
   const inspect = async () => {
     fs.writeFileSync(
-      path.join(moduleRoot, "config/properties.js"),
-      "module.exports = " +
-        JSON.stringify({
-          tooling: { acceptance: { circaDigitalBundlePublication: selected } },
-        }),
+      path.join(temporaryRoot, "test/fixtures/acceptance.json"),
+      JSON.stringify({ circaDigitalBundlePublication: selected }),
     );
     return inspectCircaDigitalBundlePublicationPrerequisite({
       projectRoot: temporaryRoot,
       frameworkRoot,
+      configuration,
     });
   };
   const certificateOnly = await inspect();
   assert.equal(certificateOnly.ready, true);
   assert.equal(certificateOnly.evidence.realizedCarbonRecordCount, 0);
+  const certificate = selected.manifest.components[0];
+  selected.manifest.components.push({ ...certificate, reference: { ...certificate.reference, code: "EWA-1043" } });
+  assert.equal((await inspect()).reasonCode, "REVIEWED_BUNDLE_PUBLICATION_MANIFEST_REQUIRED");
+  selected.manifest.components.pop();
   selected.manifest.components[0].reference.code = "missing-certificate";
   assert.equal(
     (await inspect()).reasonCode,
@@ -726,7 +832,7 @@ test("E07 and E09 resolve their exact Checkout Core owner commands", () => {
   }
 });
 
-test("E01 and E08 use their exact framework owners without claiming absent Circa fixtures", async () => {
+test("E01 and E08 use their exact framework owners without claiming absent Circa fixtures", async t => {
   assert.deepEqual(CIRCA_SCENARIOS.E01.operations, ["enterprise-actor-owner"]);
   assert.deepEqual(CIRCA_SCENARIOS.E08.operations, [
     "coupon-offer-lifecycle",
@@ -742,7 +848,8 @@ test("E01 and E08 use their exact framework owners without claiming absent Circa
   );
 
   let calls = 0;
-  const report = await runCircaEndToEndAcceptance(
+  const project = createIsolatedProfileProject(t);
+  const inspect = () => runCircaEndToEndAcceptance(
     parseArguments([
       "--execute",
       "--run-id=source-prerequisite-check",
@@ -752,12 +859,13 @@ test("E01 and E08 use their exact framework owners without claiming absent Circa
       "--approve=coupon-catalogue-availability",
     ]),
     {
-      roots,
+      roots: { projectRoot: project, frameworkRoot: require("./helpers/configuration").frameworkRoot },
       executeOperation: async () => {
         calls += 1;
       },
     },
   );
+  const report = await inspect();
   assert.equal(calls, 0);
   assert(
     report.operations.every(
@@ -766,7 +874,9 @@ test("E01 and E08 use their exact framework owners without claiming absent Circa
   );
   assert(
     report.operations.every((operation) =>
-      /Circa has no reviewed/.test(operation.reason),
+      operation.code === "coupon-catalogue-availability"
+        ? operation.reason === "ACCEPTANCE_PROFILE_REQUIRED"
+        : /Circa has no reviewed/.test(operation.reason),
     ),
   );
   assert(
@@ -774,6 +884,13 @@ test("E01 and E08 use their exact framework owners without claiming absent Circa
       (item) => item.status === ACCEPTANCE_STATUSES.BLOCKED,
     ),
   );
+  fs.writeFileSync(path.join(project, "test/fixtures/acceptance.json"),
+    JSON.stringify({ circaCouponCatalogueAvailability: { contractVersion: 1 } }));
+  const selected = await inspect();
+  const catalogue = selected.operations.find(operation => operation.code === "coupon-catalogue-availability");
+  assert.equal(catalogue.status, ACCEPTANCE_STATUSES.BLOCKED);
+  assert.match(catalogue.reason, /Scenario preflight blocked before owner mutation: coupon-offer-lifecycle/);
+  assert.equal(calls, 0);
 });
 
 test("E07 and E09 preflight missing real transaction selections before Checkout mutation", async () => {
@@ -791,8 +908,8 @@ test("E07 and E09 preflight missing real transaction selections before Checkout 
   const properties = require(
     path.join(projectRoot, "modules/circa.ewaste/config/properties.js"),
   );
-  assert.equal(properties.tooling.acceptance.circaCouponAcquisition, undefined);
-  assert.equal(properties.tooling.acceptance.circaCouponRedemption, undefined);
+  assert.equal(properties.tooling?.acceptance?.circaCouponAcquisition, undefined);
+  assert.equal(properties.tooling?.acceptance?.circaCouponRedemption, undefined);
 
   let calls = 0;
   const report = await runCircaEndToEndAcceptance(

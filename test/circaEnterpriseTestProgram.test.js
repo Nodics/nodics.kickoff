@@ -1,6 +1,22 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module kickoff/test/enterpriseTestProgram @description Verifies the narrow Local demo program selection, not framework funding behavior. @owner kickoffCore @layer test */
+/**
+ * @module kickoff/test/enterpriseTestProgram
+ * @description Verifies the narrow Local demo program selection, not framework funding behavior.
+ * @owner circa.ewaste
+ * @layer test
+ * @override Exercise project-specific behavior in the contributing module’s tests and retain the circa.ewaste owner checks.
+ */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

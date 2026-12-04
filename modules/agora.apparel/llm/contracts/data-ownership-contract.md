@@ -8,27 +8,32 @@ customizations in their own modules. `nodics.referenceDemo: true` is checked by
 the existing nTooling design-principle audit and project validation command.
 
 - `src/`: absent. Reusable schemas, validation and projection services already
-  belong to `nodics.accelerators/modules/apparel` and their Commerce owners.
-- `config/properties.js`: explicit site/catalog/media selection, publication
-  baseline and BackOffice demo profile. These select USER-triggered setup and
-  retain normal publication approval; they do not own setup execution.
+  belong to `nodics.accelerators/modules/agora/modules/agoraCatalog` and their Commerce owners.
+  The group’s `agoraCore` module supplies SalesChannel application metadata.
+  Its `agoraWeb` module supplies storefront endpoint and CORS metadata.
+  The demo explicitly extends both metadata owners so Store and nRouter can discover
+  those declarations across selected receivers.
+- `config/properties.js`: selects the exact named BackOffice Sample profile.
+  The sealed `data/sample-v001/application-preparation/recipe.json` owns its
+  application identity, presentation, baseline and ordered release steps.
+  Existing user selection and publication approval govern execution.
 - `nodics.js`, `config/prescripts.js`, `config/postscripts.js`: inert hooks only.
 - `data/sample-v001`: fictional catalog/content/media records and local record
   assembly helpers. Helpers assemble this pack's records, not runtime services.
-  Manifest sections require EXPLICIT selection; no init/core activation data.
+  The Sample data releases require EXPLICIT selection. The preparation recipe is a source contribution.
 - Access: no permission, role, user-group or runtime-assignment definitions.
   Catalog `accessGroups` and page `accessMode` only reference existing authority.
 - No aliases, framework dependence on this pack, live import or receipt rewrite
   is introduced. Source selection changes do not migrate an installed release.
 
 Apparel retains its reward-checkout fixture and opening/publication instructions.
-The selected deployment owns bounded Store refund/dispute and physical-operations
-opt-ins through runtime-role composition; this demo pack contributes neither
-`order` nor `fulfillmentCore` policy. Fulfillment owns the inherited
+Order owns refund and dispute eligibility. Fulfillment checks the reviewed Order
+decision and exact Store authority for physical dispatch. The Apparel selection
+contributes reference data and leaves those checks with their owners. Fulfillment owns the inherited
 `MANUAL_ATTESTATION` evidence default. Inventory, Promotion, Payment, Order and
 BackOffice own execution. Fixture reward precision/provider/program values are
 deliberate demo inputs, not generic defaults. Identity, contact and spending inputs
-remain external. Unselected domains must not inherit these deployment opt-ins.
+remain external. Every Store keeps its own admission scope.
 
 
 The explicit `agoraApparelStoreReference` sample installs `agoraApparelStore`,
@@ -42,7 +47,7 @@ in the same coordinated application profile, deferred until publication and
 executed through the existing nImport custom-owner contract. They are not generic
 record imports. Catalog publication alone does not establish sellable stock.
 See [operational pack](operational-pack.md) for receipt coverage, ordering,
-retry behavior and the unresolved secure coupon-retention blocker. WCMS release and
+retry behavior and the deployment prerequisites for encrypted coupon retention. WCMS release and
 Media manifests are unchanged. `test:data-ownership` enforces this separation.
 Promotion authoring excludes operational analytics and budget spending. Category
 and localized category records have explicit import headers. The admission test
@@ -71,8 +76,7 @@ WCMS schemas and publication operations remain framework-owned.
   releases through nTooling and keep old payload bytes, hashes and release codes.
 - Select the operational Store reference before the Staged catalogue.
 - Change content release versions and hashes together through the governed release
-  lifecycle. Keep local and Docker initialization publication versions aligned;
-  read current versions from `data/manifest.json` rather than this guide.
+  lifecycle. The Native Local preparation recipe pins the selected version from `data/manifest.json`.
 - Source removal does not delete previously imported runtime records. Shared media
   identities can still serve another application. Resolve usage and retire records
   through the owning Media/WCMS lifecycle before any live deletion.

@@ -10,41 +10,68 @@
  */
 
 'use strict';
-/** @module agora.apparel/test/apparelOperationalPack @description Verifies complete source coverage and explicit Online ownership of Apparel opening instructions, not live stock or campaign acceptance. @layer test @owner agora.apparel */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module agora.apparel/test/apparelOperationalPack @description Verifies complete source coverage and explicit Online ownership of Apparel opening instructions, not live stock or campaign acceptance. @layer test @owner agora.apparel */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const test = require('node:test');
+const { activeModuleNames, applicationProfile, frameworkRoot, loadRuntime } = require('../../../test/helpers/configuration');
 const manifest = require('../data/manifest.json');
-const profile = require('../config/properties').backofficeApplicationInitialization.profiles.agoraapparel;
-const steps = profile.dataPackages.value;
+const steps = applicationProfile(loadRuntime('platformServer', 'kickoffLocal', {
+    NODICS_AGORA_DOMAINS: 'apparel',
+}), 'agoraapparel').dataPackages;
 const dataRoot = path.resolve(__dirname, '../data');
 
-test('Apparel reviewed reversals select only the retained application Store and preserve other applications', () => {
-    const { loadRuntime } = require('../../../test/helpers/configuration');
-    const runtime = loadRuntime('commerceServer', 'kickoffLocal', { NODICS_AGORA_DOMAINS: 'apparel' });
-    const active = runtime.order;
-    assert.equal(runtime.fulfillmentCore.physicalOperations.enabled, true);
-    assert.equal(runtime.fulfillmentCore.physicalOperations.evidenceMode, 'MANUAL_ATTESTATION');
-    assert.equal(runtime.fulfillmentCore.carrierProvider.liveQualified, false);
-    for (const kind of ['disputes', 'refunds']) {
-        assert.equal(active[kind].enabled, true);
-        assert.equal(active[kind].storeCodes.agoraApparelStore, true);
-        assert.equal(active[kind].storeCodes.agoraElectronicsStore, undefined);
-        assert.equal(active[kind].storeCodes.agoraTelcoStore, undefined);
-        assert(active[kind].orderCodePrefixes.includes('CIRCA_ORDER_'));
+test('Order derives physical Store admission from the reviewed Sample and active Apparel module', t => {
+    const previous = global.SERVICE;
+    t.after(() => { global.SERVICE = previous; });
+    const owner = require(path.join(frameworkRoot,
+        'nodics.commerce/modules/checkout/modules/order/src/service/defaultOrderReviewPolicyService'));
+    const { decisions } = require('../../kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json');
+    for (const selection of ['apparel', 'none']) {
+        const runtime = loadRuntime('commerceServer', 'kickoffLocal', { NODICS_AGORA_DOMAINS: selection });
+        const active = activeModuleNames(runtime);
+        global.SERVICE = { DefaultModuleService: { isLocalModuleActive: name => active.includes(name) } };
+        assert.equal(runtime.fulfillmentCore.physicalOperations.enabled, undefined);
+        assert.equal(runtime.fulfillmentCore.physicalOperations.evidenceMode, 'MANUAL_ATTESTATION');
+        assert.equal(runtime.fulfillmentCore.carrierProvider.liveQualified, false);
+        assert.equal(runtime.order.refunds.defaultOwnerPort, undefined);
+        for (const operation of ['DISPUTE', 'REFUND']) {
+            const selected = owner.project(decisions[operation]);
+            assert.deepEqual(selected.storeCodes, selection === 'apparel' ? { agoraApparelStore: true } : {});
+            assert.deepEqual(selected.orderCodePrefixes, ['CIRCA_ORDER_']);
+            assert.deepEqual(selected.ownerByStore,
+                selection === 'apparel' && operation === 'REFUND' ? { agoraApparelStore: 'fulfillmentCore' } : {});
+        }
     }
-    assert.equal(active.refunds.ownerByStore.agoraApparelStore, 'fulfillmentCore');
-    // Refund ownership is selected per Store; the physical demo must not
-    // introduce a fallback into another accelerator's domain.
-    assert.equal(active.refunds.defaultOwnerPort, undefined);
-    for (const selection of ['none', 'electronics', 'telco']) {
-        const unselected = loadRuntime('commerceServer', 'kickoffLocal', { NODICS_AGORA_DOMAINS: selection });
-        const policy = unselected.order;
-        assert.equal(unselected.fulfillmentCore.physicalOperations.enabled, false);
-        assert.notEqual(policy.refunds.storeCodes?.agoraApparelStore, true);
-        assert.notEqual(policy.disputes.storeCodes?.agoraApparelStore, true);
+});
+
+test('Order review Sample successors preserve each tenant, store and decision from the previous releases', () => {
+    const current = require('../../kickoffCore/data/manifest.json').sections;
+    const snapshot = path.resolve(__dirname, '../../../test/fixtures/orderReviewBeforeAgoraGroup');
+    const previous = require(path.join(snapshot, 'sections.json'));
+    for (const [code, prior] of Object.entries(previous)) {
+        const section = current[code];
+        assert.equal(prior.version, '0.0.1');
+        assert.equal(section.version, '0.0.2');
+        assert.deepEqual({ ...section, version: prior.version, files: prior.files }, prior);
+        const [file] = Object.keys(prior.files);
+        assert.deepEqual(Object.keys(section.files), [file]);
+        const oldBytes = fs.readFileSync(path.join(snapshot, file));
+        const newBytes = fs.readFileSync(path.join(__dirname, '../../kickoffCore/data', file));
+        assert.equal(crypto.createHash('sha256').update(oldBytes).digest('hex'), prior.files[file]);
+        assert.equal(crypto.createHash('sha256').update(newBytes).digest('hex'), section.files[file]);
+        const expected = JSON.parse(oldBytes);
+        for (const decision of Object.values(expected.decisions)) {
+            for (const store of decision.stores) {
+                assert.equal(store.moduleName, 'apparel');
+                store.moduleName = 'agora';
+            }
+        }
+        assert.deepEqual(JSON.parse(newBytes), expected);
     }
 });
 
@@ -100,7 +127,7 @@ test('operational contributions use v001, explicit Online owners and the post-pu
         const section = manifest.sections[sectionCode];
         assert(section, sectionCode);
         assert.equal(section.kind, 'DATA_RELEASE'); assert.equal(section.dataType, 'sample');
-        assert.equal(section.version, '0.0.2'); assert.equal(section.sourceRoot, 'sample-v001');
+        assert.equal(section.version, sectionCode === 'agoraApparelPromotionSetup' ? '0.0.1' : '0.0.0'); assert.equal(section.sourceRoot, 'sample-v001');
         assert.equal(section.lifecycle, 'OPERATIONAL_VERSIONED'); assert.equal(section.destinationRole, 'COMMERCE');
         assert.equal(section.selectionPolicy, 'EXPLICIT'); assert.equal(section.publicationPolicy, 'NONE');
         const step = steps.find(item => item.code === 'agora.apparel:' + sectionCode);
@@ -117,8 +144,13 @@ test('operational contributions use v001, explicit Online owners and the post-pu
     assert.equal(manifest.sections.agoraApparelPromotionSetup.installer, 'PROMOTION_CAMPAIGN_ISSUANCE');
 });
 
-test('campaign instructions pin exact initial policy and bounded coupon intents without secrets or ownership', () => {
-    const { frameworkRoot } = require('../../../test/helpers/configuration');
+test('campaign instructions pin exact initial policy and bounded coupon intents without secrets or ownership', t => {
+    const originalService = global.SERVICE, originalConfig = global.CONFIG;
+    t.after(() => { global.SERVICE = originalService; global.CONFIG = originalConfig; });
+    const promotionRoot = path.join(frameworkRoot, 'nodics.commerce/modules/baseCommerce/modules/promotion');
+    const owner = require(path.join(promotionRoot, 'src/service/defaultCouponOfferService'));
+    global.SERVICE = { ...originalService, DefaultCouponOfferService: owner };
+    global.CONFIG = { get: key => require(path.join(promotionRoot, 'config/properties'))[key] };
     const publication = require(path.join(frameworkRoot, 'nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultPromotionPublicationService'));
     const rows = Object.values(require('../data/sample-v001/commerce/records/agoraApparelPromotionData'));
     const payload = JSON.parse(fs.readFileSync(path.join(dataRoot, 'sample-v001/operations/records/promotionSetup.json')));
@@ -129,6 +161,16 @@ test('campaign instructions pin exact initial policy and bounded coupon intents 
             assert.deepEqual(row[key], { moduleName: 'profile', schemaName: 'enterprise', code: row.enterpriseCode });
         const campaign = payload.campaigns.find(item => item.promotionCode === row.code);
         assert(campaign); assert.equal(campaign.rootCode, row.code); assert.equal(campaign.storeCode, 'agoraApparelStore');
+        const price = Object.values(require('../data/sample-v001/commerce/records/agoraApparelPriceRowData'))
+            .find(item => item.code === row.couponOffer.requirements.priceRef);
+        assert.equal(price?.productCode, row.conditions.sourceProductCode);
+        assert.equal(price?.priceBookCode, 'agoraApparelRetailUsd');
+        assert.equal(price?.currency, 'USD');
+        assert.equal(row.couponOffer.requirements.type, 'PAYMENT');
+        assert.deepEqual(row.couponOffer.supply, { mode: 'LIMITED', quantity: payload.couponBatches.find(item => item.promotionCode === row.code).quantity });
+        assert.deepEqual(row.couponOffer.expiry, { mode: 'FIXED', at: row.validTo });
+        assert.equal(Object.hasOwn(row.couponOffer, 'ownerLimit'), false);
+        assert.deepEqual(owner.validate(row.couponOffer, row.tenant), row.couponOffer);
         const policy = publication.capturePolicy('promotion', { ...row, versionId: 0 }, { tenant: row.tenant, enterpriseCode: row.enterpriseCode });
         assert.equal(campaign.policyFingerprint, publication.fingerprint(policy));
         const intent = require('../data/sample-v001/publication/records/publicationPlan.json').items
@@ -142,15 +184,41 @@ test('campaign instructions pin exact initial policy and bounded coupon intents 
     assert.equal(new Set(payload.couponBatches.map(item => item.batchCode)).size, rows.length);
 });
 
-test('selected Commerce composition discovers only exact operational contributions without activating the application pack', () => {
-    const harness = require('../../../test/helpers/configuration');
-    for (const environment of ['kickoffLocal', 'kickoffDockerLocal']) {
-        const apparel = harness.loadRuntime('commerceServer', environment, { NODICS_AGORA_DOMAINS: 'apparel' });
-        assert(!harness.activeModuleNames(apparel).includes('agora.apparel'));
-        assert.deepEqual(apparel.data.dataReleases.contributions.filter(item => item.moduleName === 'agora.apparel'), [{
-            moduleName: 'agora.apparel', sections: ['agoraApparelStoreReference', 'agoraApparelOpeningStock', 'agoraApparelPromotionSetup']
-        }]);
-        const unselected = harness.loadRuntime('commerceServer', environment, { NODICS_AGORA_DOMAINS: 'electronics' });
-        assert(!unselected.data.dataReleases.contributions.some(item => item.moduleName === 'agora.apparel'));
+test('selected detached Apparel instructions require current nImport qualification', async () => {
+    const projection = require(path.join(frameworkRoot,
+        'nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
+    const projectRoot = path.resolve(__dirname, '../../..');
+    const project = selection => projection.resolve({ projectRoot, frameworkRoot, environment: 'kickoffLocal',
+        server: 'commerceServer', variables: { NODICS_AGORA_DOMAINS: selection } });
+    const previousSelection = process.env.NODICS_AGORA_DOMAINS;
+    try {
+        await project('apparel');
+        const importer = SERVICE.DefaultDataReleaseService;
+        const moduleName = 'agora.apparel';
+        assert(!NODICS.getActiveModules().includes(moduleName));
+        const sections = [
+            ['agoraApparelOpeningStock', 'INVENTORY_OPENING_RECEIPTS', 'inventoryOpening.json'],
+            ['agoraApparelPromotionSetup', 'PROMOTION_CAMPAIGN_ISSUANCE', 'promotionSetup.json'],
+        ];
+        const sources = [];
+        for (const [sectionCode, installer, file] of sections) {
+            const source = importer.discoverManifestRelease({ moduleName, sectionCode }, 'sample');
+            assert.equal(source.installer, installer);
+            assert.equal(source.version, manifest.sections[sectionCode].version);
+            const payload = await importer.readContributionPayload(source, installer, file);
+            assert.deepEqual(payload, require(path.join(dataRoot, 'sample-v001/operations/records', file)));
+            sources.push([source, installer, file]);
+        }
+        await project('none');
+        const unselected = SERVICE.DefaultDataReleaseService;
+        for (const [source, installer, file] of sources) {
+            assert.throws(() => unselected.discoverManifestRelease({ moduleName, sectionCode: source.sectionCode }, 'sample'),
+                /not selected/);
+            await assert.rejects(unselected.readContributionPayload(source, installer, file),
+                /invalid, unavailable or changed/);
+        }
+    } finally {
+        if (previousSelection === undefined) delete process.env.NODICS_AGORA_DOMAINS;
+        else process.env.NODICS_AGORA_DOMAINS = previousSelection;
     }
 });

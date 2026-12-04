@@ -1,5 +1,7 @@
 # Local Fixed-Expiry Operational Selection
 
+This is the historical 35-offer Retail selection. The reviewed coupon validity ended on 8 November 2026 in Dubai. Use the steps below to identify original releases and inspect their receipts. A new campaign needs its own approved offers and current seller consent.
+
 This separately selected rollout covers the 35 already-authored
 `CIRCA_COUPON_GP-*_PROMO_FIXED20261108` offers. It is not a replacement baseline
 or automatic initialization stage. Promotion owns the existing

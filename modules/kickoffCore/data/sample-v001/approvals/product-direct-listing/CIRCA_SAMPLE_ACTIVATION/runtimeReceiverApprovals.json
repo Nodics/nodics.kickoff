@@ -1,0 +1,23 @@
+{
+  "contractVersion": 1,
+  "tenant": "CIRCA_SAMPLE_ACTIVATION",
+  "receiver": {
+    "project": "nodics.kickoff",
+    "environment": "kickoffLocal",
+    "server": "commerceStagedServer"
+  },
+  "policies": [
+    {
+      "moduleName": "product",
+      "scopeCode": "directListingCatalogue",
+      "action": "ADOPT",
+      "digest": "3af0b6959435b416a3dc5650ac48e04dc5ede5a4f4e3ca9d8746a0e8e20c1340",
+      "entries": [
+        {
+          "enterpriseCode": "CIRCA_SAMPLE_ACTIVATION",
+          "catalogVersion": "circaStaged"
+        }
+      ]
+    }
+  ]
+}

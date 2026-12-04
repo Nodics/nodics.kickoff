@@ -806,7 +806,7 @@ module.exports = {
       gates: [
         {
           code: "MEDIA_RIGHTS",
-          owner: "nMedia + agora.apparel",
+          owner: "Media and the asset owner",
           status: "RELEASE_GATE",
         },
         {
@@ -1251,7 +1251,7 @@ module.exports = {
   },
   record35: {
     code: "agoraApparelSpecialOfferSplit",
-    typeCode: "agoraApparelSpecialOfferSplitType",
+    typeCode: "agoraSpecialOfferSplitType",
     renderer: "agora.specialOfferSplit",
     accessMode: "PUBLIC",
     active: true,

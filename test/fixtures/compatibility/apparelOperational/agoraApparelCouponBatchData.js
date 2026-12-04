@@ -11,7 +11,9 @@
 
 "use strict";
 
-/** @module agora.apparel/data/agoraApparelCouponBatchData.js
+/**
+ * @override Create a separate owner fixture for changed data and preserve the original checksum for historical replay.
+ * @module agora.apparel/data/agoraApparelCouponBatchData.js
  * @description Enterprise-scoped local reference records for governed Commerce publication.
  * @layer data
  * @owner agora.apparel

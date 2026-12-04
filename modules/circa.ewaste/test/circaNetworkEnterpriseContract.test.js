@@ -11,7 +11,9 @@
 
 'use strict';
 
-/** @module circa.ewaste/test/circaNetworkEnterpriseContract @description Verifies Waste contributes its program operator enterprise from Circa Sample data into Profile. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaNetworkEnterpriseContract @description Verifies Waste contributes its program operator enterprise from Circa Sample data into Profile. @layer test @owner circa.ewaste */
 const assert = require('node:assert/strict');
 const manifest = require('../data/manifest.json');
 const header = require('../data/sample-v001/network-enterprises/headers/profile/circaNetworkEnterpriseHeader');

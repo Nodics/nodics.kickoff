@@ -1,12 +1,25 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaPublicationPlan @description Verifies Circa source publication coverage and consumes canonical Product/digital owners with isolated ports; not installed activation or supply qualification. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaPublicationPlan @description Verifies Circa source publication coverage and consumes canonical Product/digital owners with isolated ports; not installed activation or supply qualification. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { test } = require("node:test");
 const {
+  applicationProfile,
   frameworkRoot,
   loadRuntime,
 } = require("../../../test/helpers/configuration");
@@ -96,7 +109,7 @@ test("Circa pins every active Product and financial root exactly once in its v00
   assert.equal(section.kind, "DATA_RELEASE");
   assert.equal(section.dataType, "sample");
   assert.equal(section.sourceRoot, "sample-v001");
-  assert.equal(section.version, "0.0.2");
+  assert.equal(section.version, "0.0.0");
   assert.equal(section.destinationRole, "COMMERCE_STAGED");
   assert.equal(section.selectionPolicy, "EXPLICIT");
   assert.equal(section.versioningPolicy, "IMMUTABLE");
@@ -116,13 +129,19 @@ test("Circa pins every active Product and financial root exactly once in its v00
 });
 
 test("financial pins match real owner exact-version capture and retention with isolated source ports", async (t) => {
-  const prior = {
-    CONFIG: global.CONFIG,
-    SERVICE: global.SERVICE,
-    NODICS: global.NODICS,
-    UTILS: global.UTILS,
+  const globals = ["CONFIG", "SERVICE", "NODICS", "UTILS"];
+  const prior = new Map(globals.map(name => [name, Object.getOwnPropertyDescriptor(global, name)]));
+  t.after(() => {
+    for (const name of globals) {
+      if (prior.get(name)) Object.defineProperty(global, name, prior.get(name));
+      else delete global[name];
+    }
+  });
+  const read = (records, request) => {
+    assert.equal(request.tenant, scope.tenant);
+    const result = records.filter(row => Object.entries(request.query).every(([key, value]) => row[key] === value));
+    return { code: "SUC_FIND_00000", result: structuredClone(result), count: result.length };
   };
-  t.after(() => Object.assign(global, prior));
   global.CONFIG = {
     get: () => ({
       couponOffers: require(path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/promotion/config/properties")).promotion.couponOffers,
@@ -149,13 +168,14 @@ test("financial pins match real owner exact-version capture and retention with i
     global.NODICS = { getModels: () => models };
     const retained = new Map();
     const persistence = {
-      get: async (request) => ({
-        result: retained.has(request.query.code)
-          ? [retained.get(request.query.code)]
-          : [],
-      }),
-      save: async (request) => {
-        retained.set(request.model.code, structuredClone(request.model));
+      get: async request => read([...retained.values()], request),
+      save: async request => {
+        assert.equal(request.tenant, scope.tenant);
+        assert.equal(request.model.tenant, request.tenant);
+        assert.equal(retained.has(request.model.code), false);
+        const record = structuredClone(request.model);
+        retained.set(record.code, record);
+        return { code: "SUC_SAVE_00000", result: structuredClone(record) };
       },
       update: async () => {
         throw new Error("Retention must remain insert-only");
@@ -171,15 +191,7 @@ test("financial pins match real owner exact-version capture and retention with i
     for (const [schema, data] of Object.entries(sources)) {
       const serviceName = `Default${schema[0].toUpperCase() + schema.slice(1)}Service`;
       global.SERVICE[serviceName] = {
-        get: async (request) => ({
-          result: data
-            .map((row) => ({ ...row, versionId: 0 }))
-            .filter((row) =>
-              Object.entries(request.query).every(
-                ([key, value]) => row[key] === value,
-              ),
-            ),
-        }),
+        get: async request => read(data.map(row => ({ ...row, versionId: 0 })), request),
       };
     }
     for (const item of plan.items.filter((item) => item.domain === domain)) {
@@ -270,7 +282,10 @@ test("real Product projections expose malformed digital metadata as unavailable 
         ? { maximumCouponUnitsPerCheckout: 100 }
         : key === "product"
           ? {
-              localization: { supportedLocales: ["en", "ar"] },
+              localization: {
+                ...require(path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/product/config/properties")).product.localization,
+                supportedLocales: ["en", "ar"],
+              },
               publication: {
                 searchEnrichment: { inventory: { enabled: true } },
               },
@@ -420,176 +435,180 @@ test("real Product projections expose malformed digital metadata as unavailable 
   }
 });
 
-for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-  test(`${environment} selects only supported Circa publication and defers required operations without documentation`, () => {
-    const runtime = loadRuntime("platformServer", environment, {});
-    const profile = runtime.backofficeApplicationInitialization.profiles.circa;
-    const moduleSteps = require("../../../config/circa-setup-data-packages.json");
-    const bindings = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
-    const initializer = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
-    const deployment = initializer.deploymentPropertyContext({
-      projectRoot: path.resolve(__dirname, "../../.."),
-      frameworkRoot,
-      environmentCode: environment,
-      serverCode: "platformServer",
-    });
-    for (const shared of moduleSteps) {
-      let selected = { ...shared };
-      if (environment === "kickoffDockerLocal" && /^circa\.ewaste:network-/.test(selected.code))
-        selected.code += "-docker";
-      if (environment === "kickoffLocal") {
-        const match = /^circa\.ewaste:circa(GreenPerks|RenewWorks|LoopCycle)(Budget|Issuance)$/.exec(selected.code);
-        if (match) {
-          selected.code = `circa.ewaste:circa${match[1]}L08${match[2]}`;
-        }
+test("Native Local selects the reviewed Circa publications and separates issuer operations from documentation", () => {
+  const runtime = loadRuntime("platformServer", "kickoffLocal", {});
+  const profile = applicationProfile(runtime, "circa");
+  const moduleSteps = require("../data/sample-v001/application-preparation/recipe.json").dataPackages;
+  const initializer = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+  const deployment = initializer.deploymentPropertyContext({
+    projectRoot: path.resolve(__dirname, "../../.."),
+    frameworkRoot,
+    environmentCode: "kickoffLocal",
+    serverCode: "platformServer",
+  });
+  for (const shared of moduleSteps) {
+    if (shared.useOwnerRelease) {
+      const ownerSteps = runtime.backofficeApplicationInitialization.preparationReleases.eWaste[shared.code];
+      assert(ownerSteps.length);
+      for (const step of ownerSteps) {
+        assert.equal(profile.dataPackages.filter(item => item.code === step.code).length, 1, step.code);
       }
-      assert.deepEqual(
-        profile.dataPackages.find((step) => step.code === selected.code),
-        bindings.resolve(selected, runtime, deployment),
-        `Deployment selection must preserve shared package ${shared.code} and target`,
-      );
+      continue;
     }
-    const initialization = require(
-      path.join(
-        frameworkRoot,
-        "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService",
+    const selected = { ...shared };
+    const match = /^circa\.ewaste:circa(GreenPerks|RenewWorks|LoopCycle)(Budget|Issuance)$/.exec(selected.code);
+    if (match) {
+      selected.code = `circa.ewaste:circa${match[1]}L08${match[2]}`;
+    }
+    const { runtimeTarget, ...expected } = selected;
+    if (runtimeTarget !== undefined) {
+      const receiver = runtimeTarget === true ? expected.targetServer : runtimeTarget;
+      expected.targetServer ??= deployment.readRuntimeProperty(receiver, ["runtimeIdentity", "serverCode"]);
+      expected.targetRuntimeRole = deployment.readRuntimeProperty(receiver, ["runtimeRole", "code"]);
+      const section = manifest.sections[shared.code.split(":")[1]];
+      if (section?.dataType) expected.dataType = section.dataType;
+    }
+    const resolved = profile.dataPackages.find(step => step.code === selected.code);
+    assert(resolved, shared.code);
+    assert.deepEqual(
+      resolved,
+      expected,
+      `Deployment selection must preserve shared package ${shared.code} and target`,
+    );
+  }
+  const initialization = require(
+    path.join(
+      frameworkRoot,
+      "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService",
+    ),
+  );
+  const prior = global.CLASSES;
+  try {
+    global.CLASSES = { NodicsError: class extends Error {} };
+    const steps = initialization.preparationSteps(profile);
+    assert(
+      !steps.some((step) =>
+        [
+          "circa.ewaste:circaPublicationPlan",
+          "circa.ewaste:commerce-operational",
+        ].includes(step.code),
       ),
     );
-    const prior = global.CLASSES;
-    try {
-      global.CLASSES = { NodicsError: class extends Error {} };
-      const steps = initialization.preparationSteps(profile);
-      assert(
-        !steps.some((step) =>
-          [
-            "circa.ewaste:circaPublicationPlan",
-            "circa.ewaste:commerce-operational",
-          ].includes(step.code),
-        ),
-      );
-      // The original 84-root inventory remains independent of the new outlet packs.
-      const allPublications = steps.filter(
-        (step) =>
-          step.type === "GOVERNED_PUBLICATIONS" &&
-          !step.code.includes("Outlet"),
-      );
-      const publications = allPublications.filter((step) => step.required);
-      const operations = steps.filter((step) =>
-        /^circa\.ewaste:circa(GreenPerks|RenewWorks|LoopCycle)(L08)?(Budget|Issuance)$/.test(
-          step.code,
-        ),
-      );
-      assert.equal(operations.length, 6);
-      const issuers = {
-        GreenPerks: "GREENPERKS_RETAIL",
-        RenewWorks: "RENEWWORKS_REPAIR_REUSE",
-        LoopCycle: "LOOPCYCLE_RECYCLING",
-      };
-      for (const [name, enterprise] of Object.entries(issuers)) {
-        for (const stage of ["Budget", "Issuance"]) {
-          const step = operations.find(
-            (item) => item.code === `circa.ewaste:circa${name}${environment === "kickoffLocal" ? "L08" : ""}${stage}`,
-          );
-          assert.equal(step.targetRuntimeRole, "COMMERCE");
-          assert.equal(step.operatorEnterpriseCode, enterprise);
-        }
+    // The original 84-root inventory remains independent of the new outlet packs.
+    const allPublications = steps.filter(
+      (step) =>
+        step.type === "GOVERNED_PUBLICATIONS" &&
+        !step.code.includes("Outlet"),
+    );
+    const publications = allPublications.filter((step) => step.required);
+    const operations = steps.filter((step) =>
+      /^circa\.ewaste:circa(GreenPerks|RenewWorks|LoopCycle)(L08)?(Budget|Issuance)$/.test(
+        step.code,
+      ),
+    );
+    assert.equal(operations.length, 6);
+    const issuers = {
+      GreenPerks: "GREENPERKS_RETAIL",
+      RenewWorks: "RENEWWORKS_REPAIR_REUSE",
+      LoopCycle: "LOOPCYCLE_RECYCLING",
+    };
+    for (const [name, enterprise] of Object.entries(issuers)) {
+      for (const stage of ["Budget", "Issuance"]) {
+        const step = operations.find(
+          (item) => item.code === `circa.ewaste:circa${name}L08${stage}`,
+        );
+        assert.equal(step.targetRuntimeRole, "COMMERCE");
+        assert.equal(step.operatorEnterpriseCode, enterprise);
       }
-      if (environment === "kickoffLocal") {
-        assert.equal(allPublications.length, 4);
-        assert.equal(publications.length, 4);
-        const optional = allPublications.filter((step) => !step.required);
-        assert.equal(optional.length, 0);
-        const selectedItems = publications.flatMap(
-          (step) => step.publicationPlan.items,
-        );
-        assert.equal(selectedItems.length, 84);
-        assert.equal(new Set(selectedItems.map((item) => item.code)).size, 84);
-        // Native's retained deployment selects reviewed catalogue successors;
-        // the immutable fresh source pack and the three issuer plans remain separate.
-        // circaNativeObservationSelection verifies all 35 exact changes and 11 retained roots.
-        const reviewedCatalogue = require("../../../envs/kickoffLocal/config/circaReviewedCatalogue.json");
-        const selectedSourceItems = ["circaCataloguePublicationPlan", "circaGreenPerksL08PublicationPlan", "circaRenewWorksL08PublicationPlan", "circaLoopCycleL08PublicationPlan"]
-          .flatMap(section => section === "circaCataloguePublicationPlan"
-            ? reviewedCatalogue.items
-            : JSON.parse(fs.readFileSync(path.join(dataRoot, Object.keys(manifest.sections[section].files)[0]), "utf8")).items);
-        assert.deepEqual(
-          selectedItems.slice().sort((a, b) => a.code.localeCompare(b.code)),
-          selectedSourceItems.slice().sort((a, b) => a.code.localeCompare(b.code)),
-        );
-        for (const publication of publications) {
-          assert.equal(publication.targetRuntimeRole, "COMMERCE_STAGED");
-          assert.equal(publication.targetServer, "commerceStaged");
-          const publicationEnterprises = {
-            "circa.ewaste:circaCataloguePublicationPlan": "GREENPERKS_ONLINE",
-            "circa.ewaste:circaGreenPerksL08PublicationPlan": issuers.GreenPerks,
-            "circa.ewaste:circaRenewWorksL08PublicationPlan": issuers.RenewWorks,
-            "circa.ewaste:circaLoopCycleL08PublicationPlan": issuers.LoopCycle,
-          };
-          assert(Object.hasOwn(publicationEnterprises, publication.code));
-          assert.equal(
-            publication.operatorEnterpriseCode,
-            publicationEnterprises[publication.code],
-          );
-          assert(steps.indexOf(publication) < steps.indexOf(operations[0]));
-        }
-        const ownership = steps.find(
-          (step) => step.code === "circa.ewaste:circaDigitalOwnershipPolicies",
-        );
-        assert.equal(ownership.targetRuntimeRole, "WASTE");
-        assert.equal(ownership.phase, "BEFORE_PUBLICATION");
-        assert.equal(ownership.required, true);
-      } else {
-        assert.equal(
-          allPublications.length,
-          0,
-          "Docker must not select a step without its owner integrations",
-        );
-        assert(
-          !steps.some(
-            (step) =>
-              step.code === "circa.ewaste:circaDigitalOwnershipPolicies",
-          ),
-        );
-      }
-      for (const step of [...publications, ...operations]) {
-        assert.equal(step.required, true);
-        assert.equal(step.trigger, "USER");
-        assert.equal(step.phase, "AFTER_PUBLICATION");
-      }
-      const groups = initialization.preparationGroups(profile, {}, operations);
-      assert.equal(
-        groups.length,
-        6,
-        "Independent issuer stages must never share an installer dispatch",
-      );
-      assert(groups.every((group) => group.steps.length === 1));
-      assert(!steps.some((step) => step.dataType === "docs"));
-      assert.equal(runtime.profileCustomerEligibility.enabled, false);
-      assert.equal(
-        runtime.profileCustomerEligibility.enforcementQualified,
-        false,
-      );
-      assert.equal(
-        require("../config/properties").profileCustomerEligibility,
-        undefined,
-      );
-      assert.equal(
-        require("../config/properties").promotion?.sellerAuthorization,
-        undefined,
-      );
-    } finally {
-      global.CLASSES = prior;
     }
-  });
-}
+    assert.equal(allPublications.length, 4);
+    assert.equal(publications.length, 4);
+    const optional = allPublications.filter((step) => !step.required);
+    assert.equal(optional.length, 0);
+    const selectedItems = publications.flatMap(
+      (step) => step.publicationPlan.items,
+    );
+    assert.equal(selectedItems.length, 84);
+    assert.equal(new Set(selectedItems.map((item) => item.code)).size, 84);
+    // Native's retained deployment selects reviewed catalogue successors;
+    // the immutable fresh source pack and the three issuer plans remain separate.
+    // circaNativeObservationSelection verifies all 35 exact changes and 11 retained roots.
+    const reviewedCatalogue = require("./evidence/setup-observation/circa-native-reviewed-catalogue.json");
+    const selectedSourceItems = ["circaCataloguePublicationPlan", "circaGreenPerksL08PublicationPlan", "circaRenewWorksL08PublicationPlan", "circaLoopCycleL08PublicationPlan"]
+      .flatMap(section => section === "circaCataloguePublicationPlan"
+        ? reviewedCatalogue.items
+        : JSON.parse(fs.readFileSync(path.join(dataRoot, Object.keys(manifest.sections[section].files)[0]), "utf8")).items);
+    assert.deepEqual(
+      selectedItems.slice().sort((a, b) => a.code.localeCompare(b.code)),
+      selectedSourceItems.slice().sort((a, b) => a.code.localeCompare(b.code)),
+    );
+    for (const publication of publications) {
+      assert.equal(publication.targetRuntimeRole, "COMMERCE_STAGED");
+      assert.equal(publication.targetServer, "commerceStaged");
+      const publicationEnterprises = {
+        "circa.ewaste:circaCataloguePublicationPlan": "GREENPERKS_ONLINE",
+        "circa.ewaste:circaGreenPerksL08PublicationPlan": issuers.GreenPerks,
+        "circa.ewaste:circaRenewWorksL08PublicationPlan": issuers.RenewWorks,
+        "circa.ewaste:circaLoopCycleL08PublicationPlan": issuers.LoopCycle,
+      };
+      assert(Object.hasOwn(publicationEnterprises, publication.code));
+      assert.equal(
+        publication.operatorEnterpriseCode,
+        publicationEnterprises[publication.code],
+      );
+      assert(steps.indexOf(publication) < steps.indexOf(operations[0]));
+    }
+    const ownership = steps.find(
+      (step) => step.code === "circa.ewaste:circaDigitalOwnershipPolicies",
+    );
+    assert.equal(ownership.targetRuntimeRole, "WASTE");
+    assert.equal(ownership.phase, "BEFORE_PUBLICATION");
+    assert.equal(ownership.required, true);
+    for (const step of [...publications, ...operations]) {
+      assert.equal(step.required, true);
+      assert.equal(step.trigger, "USER");
+      assert.equal(step.phase, "AFTER_PUBLICATION");
+    }
+    const groups = initialization.preparationGroups(profile, {}, operations);
+    assert.equal(
+      groups.length,
+      6,
+      "Independent issuer stages must never share an installer dispatch",
+    );
+    assert(groups.every((group) => group.steps.length === 1));
+    assert(!steps.some((step) => step.dataType === "docs"));
+    assert.equal(runtime.profileCustomerEligibility.enabled, false);
+    assert.equal(
+      runtime.profileCustomerEligibility.enforcementQualified,
+      false,
+    );
+    assert.equal(
+      require("../config/properties").profileCustomerEligibility,
+      undefined,
+    );
+    assert.equal(
+      require("../config/properties").promotion?.sellerAuthorization,
+      undefined,
+    );
+  } finally {
+    global.CLASSES = prior;
+  }
+});
 
-test("native Local publication selection inherits all five selected owners and their Process prerequisites", () => {
+test("Native Local publication selection inherits all five selected owners and their Process prerequisites", async () => {
   const platform = loadRuntime("platformServer", "kickoffLocal", {});
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal", {});
-  const process = loadRuntime("processServer", "kickoffLocal", {});
-  const prerequisites =
-    platform.backofficeApplicationInitialization.profiles.circa.preparation
-      .prerequisites;
+  const projection = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  await projection.resolve({
+    projectRoot: path.resolve(__dirname, "../../.."),
+    frameworkRoot,
+    environment: "kickoffLocal",
+    server: "processServer",
+  });
+  const imports = SERVICE.DefaultDataReleaseService;
+  const releases = imports.discoverReleases("init");
+  const { prerequisites } = applicationProfile(platform, "circa").preparation;
   for (const domain of [
     "product",
     "pricing",
@@ -610,19 +629,20 @@ test("native Local publication selection inherits all five selected owners and t
           step.required === true,
       ),
     );
-    assert(
-      process.data.dataReleases.contributions.some(
-        (item) =>
-          item.moduleName === domain &&
-          item.sections.includes(`${domain}PublicationWorkflow`),
-      ),
-    );
+    const selected = releases.find(item => item.releaseCode === `${domain}:${domain}PublicationWorkflow`);
+    assert.ok(selected);
+    assert.equal(selected.selectionPolicy, "EXPLICIT");
+    assert.equal(imports.validateDestination(selected), true);
     if (domain !== "product") {
       assert.equal(staged[domain].publication.runtimeRole, "STAGED");
-      assert.equal(staged[domain].publication.sourceVersioningQualified, true);
+      assert.equal(staged[domain].publication.sourceVersioningQualified, null);
+      assert.deepEqual(staged.apiExposure.categories[`${domain}PublicationAuthoring`], {
+        receiverSelectable: true,
+        receiverSelected: true,
+      });
     }
   }
-  const raw = require("../../../config/circa-setup-data-packages.json");
+  const raw = require("../data/sample-v001/application-preparation/recipe.json").dataPackages;
   assert(
     !raw.some((step) => step.type === "GOVERNED_PUBLICATIONS"),
     "Unselected deployments inherit no publication selection",

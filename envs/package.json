@@ -10,7 +10,6 @@
     "loadableByNodicsModuleLoader": false,
     "owns": [
       "composition",
-      "configuration",
       "llm"
     ],
     "runtime": {

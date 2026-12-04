@@ -11,7 +11,12 @@
 
 'use strict';
 
-/** @description Nodics Kickoff documentation page and component types. */
+/**
+ * @module nodics.kickoff/data/docs-v001/records/documentation/kickoffDocumentationRelease002TypeCodeData
+ * @layer data
+ * @owner nodics.kickoff
+ * @override Update the project’s documentation through the owning CMS release and retain the original manifest for replay.
+ * @description Nodics Kickoff documentation page and component types. */
 module.exports = {
   "record0": {
     "code": "kickoffDocumentationArticlePageType",

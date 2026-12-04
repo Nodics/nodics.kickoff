@@ -5,13 +5,13 @@
   "approval": {
     "date": "2026-10-09",
     "basis": "Direct human instruction approved the exact retained proposal for source data-pack adoption only.",
-    "proposalFile": "test/fixtures/circaMonetaryOutletProposal.json",
+    "proposalFile": "test/fixtures/circaMonetaryOutletProposalApproved20261009.json",
     "proposalSha256": "b33ee29f08d280d49110b50fe362cfdfdac1f2037a4da7aea4dfe27d63b549ab",
     "operationalAuthority": false,
     "independentOwnerGatesWaived": false
   },
   "declarationsAreOutletOnly": true,
-  "declarationAdoption": "Append these exact outlet scopes and root mappings to separately reviewed existing deployment selections. Preserve every existing marketplace and selected Agora scope; do not replace a full deployment with this outlet-only declaration.",
+  "declarationAdoption": "These historical outlet mappings are test inputs. Review the publicationDeliveryPolicies Sample source and adopt its exact tenant, Enterprise, Store and root selections through nPublish owner approval. Preserve the other Stores and their current decisions.",
   "issuers": [
     {
       "slug": "greenperks",

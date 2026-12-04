@@ -1,6 +1,18 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaCommerceStaffAssignments @description Pins predefined additive demo responsibilities, owner import operation and immutable release bytes without assigning live staff. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaCommerceStaffAssignments @description Pins predefined additive demo responsibilities, owner import operation and immutable release bytes without assigning live staff. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
@@ -124,21 +136,24 @@ test("persisted owner role definitions admit every predefined instruction throug
   const adopted = instructions.map(row => ({ _id: row.code, code: row.code, loginId: row.loginId,
     active: true, principalType: "human", password: "unchanged-native-password-reference", authVersion: 8,
     metadata: { enterpriseCode: row.enterpriseCode }, userGroups: ["employeeUserGroup", ...row.groupCodes] }));
-  const ok = result => ({ code: "SUC_FIXTURE_READ", count: result.length, result });
+  const ok = result => ({ code: "SUC_FIND_00000", count: result.length, result });
   const authData = { userGroups: ["original-import-owner"] };
   global.SERVICE = {
     DefaultIdentityCatalogueService: identityFixture.catalogue(roles),
     DefaultUserGroupService: { get: async read => {
+      assert.equal(read.tenant, "default");
       assert.equal(read.authData, authData);
       return ok(read.query.code.$in.map(code => ({ code, active: true })));
     } },
     DefaultEnterpriseService: { get: async read => {
+      assert.equal(read.tenant, "default");
       assert.equal(read.authData, authData);
       return ok([{ _id: read.query.code, code: read.query.code, active: true }]);
     } },
   };
   const owner = { ...realOwner, get: async read => {
-    assert.equal(read.authData, authData);
+    assert.equal(read.tenant, "default");
+      assert.equal(read.authData, authData);
     return ok(adopted.filter(row => read.query.$or.some(part =>
       Object.entries(part).every(([field, value]) => row[field] === value))));
   }, update: () => assert.fail("Already adopted roles must be a no-op") };

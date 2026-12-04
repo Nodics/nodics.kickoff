@@ -9,7 +9,9 @@
 
  */
 
-/** @module circa.ewaste/test/circaDocumentationDataContract @description Verifies preserved Circa guides are CMS data in the initial release, without inventing publication or guide-depth qualification. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaDocumentationDataContract @description Verifies preserved Circa guides are CMS data in the initial release, without inventing publication or guide-depth qualification. @layer test @owner circa.ewaste */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -91,11 +93,35 @@ test("canonical Circa inventory separates outlet scopes, role adoption and live 
     table.rows.map((row) => row[0]).sort(),
     acceleratorInventory.sort(),
   );
+  const sections = Object.values(manifest.sections);
+  const releases = sections.filter((section) => section.kind === "DATA_RELEASE");
+  const contributions = sections.filter(
+    (section) => section.kind === "SOURCE_CONTRIBUTION",
+  );
+  assert(releases.every((section) => section.selectionPolicy === "EXPLICIT"));
   assert(
     inventory.searchText.includes(
-      `All ${table.rows.length} current business manifest sections`,
+      `The manifest contains ${releases.length} explicitly selected data releases and ${contributions.length} source contributions.`,
     ),
   );
+  for (const [code, root, version, destination, publication] of table.rows) {
+    const section = manifest.sections[code];
+    assert.equal(root, section.sourceRoot, code);
+    assert.equal(version, section.version, code);
+    if (section.kind === "SOURCE_CONTRIBUTION") {
+      assert.equal(destination, "Source reader", code);
+      assert.equal(publication, "No publication", code);
+    } else {
+      assert.equal(section.kind, "DATA_RELEASE", code);
+      assert.equal(destination, section.destinationRole, code);
+      if (code === "circaLocalUnusedRefundExceptionStaffAssignment") {
+        assert.equal(section.publicationPolicy, "NONE", code);
+        assert.equal(publication.split(";")[0], "HISTORICAL ONLY", code);
+      } else {
+        assert.equal(publication.split(";")[0], section.publicationPolicy, code);
+      }
+    }
+  }
   for (const name of ["circaLocalUnusedRefundExceptionStaffAssignment"]) {
     const section = manifest.sections[name];
     assert.deepEqual(table.rows.find((row) => row[0] === name).slice(1, 4), [

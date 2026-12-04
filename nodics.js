@@ -14,7 +14,7 @@
 /**
  * @module nodics
  * @description Defines Kickoff project-owned lifecycle hooks for this boundary.
- * @layer project-root
+ * @layer module
  * @owner nodics.kickoff
  * @override Customer projects may extend or replace this lifecycle artifact in their own project layer.
  */

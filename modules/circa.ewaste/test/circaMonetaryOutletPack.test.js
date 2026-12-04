@@ -1,12 +1,24 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaMonetaryOutletPack @description Verifies approved fictional outlet source packs against canonical owner contracts using isolated ports; no native import or qualification. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaMonetaryOutletPack @description Verifies approved fictional outlet source packs against canonical owner contracts using isolated ports; no native import or qualification. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
+const { applicationProfile, frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
 const proposal = require("./fixtures/circaMonetaryOutletProposal.json");
 const selection = require("./fixtures/circaMonetaryOutletSetupSelection.json");
 const manifest = require("../data/manifest.json");
@@ -52,7 +64,11 @@ test("nine explicit portable additions retain current payload hashes and separat
     assert.deepEqual(section.environmentScope, ["ALL"]);
   }
   assert.equal(claimed.size, 33);
-  const approvedBytes = fs.readFileSync(path.join(__dirname, "fixtures/circaMonetaryOutletProposalApproved20261009.json"));
+  const proposalFile = selection.approval.proposalFile;
+  assert.match(proposalFile, /^test\/fixtures\/[A-Za-z0-9_-]+\.json$/);
+  const original = fs.realpathSync(path.resolve(__dirname, "..", proposalFile));
+  assert.equal(path.dirname(original), fs.realpathSync(path.join(__dirname, "fixtures")));
+  const approvedBytes = fs.readFileSync(original);
   assert.equal(sha(approvedBytes), selection.approval.proposalSha256, "Retained human approval binds the original bytes");
   const approved = JSON.parse(approvedBytes);
   assert.deepEqual({ ...proposal, sourceTerms: { ...proposal.sourceTerms, sha256: approved.sourceTerms.sha256 } }, approved,
@@ -148,10 +164,16 @@ test("owner-bound headers import only four ordinary goods with exact prices, bil
         assert.deepEqual(localizedVariant.attributes, {});
       }
       const warehouse = rows(pack, "Warehouse").find(row => row.code === good.warehouseCode);
-      assert.equal(warehouse.storeCode, good.storeCode);
-      assert.deepEqual(warehouse.fulfillmentTypes, ["SHIP_TO_HOME"]);
-      assert.equal(warehouse.pickupEnabled, false);
-      assert.equal(warehouse.priority, 1);
+      const publication = owner("inventory", "defaultInventoryPublicationService");
+      const captured = publication.capturePolicy("warehouse", { ...warehouse, versionId: 0 },
+        { tenant: warehouse.tenant, enterpriseCode: pack.issuerEnterpriseCode });
+      assert.equal(captured.code, good.warehouseCode);
+      assert.equal(captured.priority, 1);
+      for (const field of ["storeCode", "fulfillmentTypes", "pickupEnabled"])
+        assert.equal(Object.hasOwn(captured, field), false);
+      const opening = payload(pack, "operations", "inventoryOpening").receipts.find(row => row.sku === good.sku);
+      assert.equal(opening.warehouseCode, captured.code);
+      assert.equal(opening.storeCode, good.storeCode);
     }
   }
 });
@@ -186,17 +208,30 @@ test("14 new governed roots have exact issuer-bound Product inputs and owner-cap
       global.NODICS = { getModels: () => Object.fromEntries(Object.keys(sources).map(schema =>
         [schema, { versioned: true, rawSchema: { versionedReadMode: "CURRENT" } }])) };
       global.SERVICE = {};
-      const retained = new Map();
-      for (const suffix of ["Release", "Pointer", "Receipt"])
+      const find = (records, request) => {
+        const result = records.filter(row => row.tenant === request.tenant &&
+          Object.entries(request.query).every(([key, value]) => row[key] === value));
+        return { code: "SUC_FIND_00000", count: result.length, result: structuredClone(result) };
+      };
+      for (const suffix of ["Release", "Pointer", "Receipt"]) {
+        const retained = new Map();
         global.SERVICE[`Default${title}Policy${suffix}Service`] = {
-          get: async request => ({ result: retained.has(request.query.code) ? [retained.get(request.query.code)] : [] }),
-          save: async request => { retained.set(request.model.code, structuredClone(request.model)); },
+          get: async request => find([...retained.values()], request),
+          save: async ({ tenant, model }) => {
+            assert.equal(suffix, "Release");
+            assert.equal(model.tenant, tenant);
+            assert.equal(model.enterpriseCode, pack.issuerEnterpriseCode);
+            assert.equal(model.revision, 0);
+            assert.equal(retained.has(model.code), false);
+            retained.set(model.code, structuredClone(model));
+            return { code: "SUC_SAVE_00000", result: structuredClone(model) };
+          },
           update: async () => { assert.fail("Source capture must remain insert-only"); },
         };
+      }
       for (const [schema, data] of Object.entries(sources))
         global.SERVICE[`Default${schema[0].toUpperCase() + schema.slice(1)}Service`] = {
-          get: async request => ({ result: data.map(row => ({ ...row, versionId: 0 }))
-            .filter(row => Object.entries(request.query).every(([key, value]) => row[key] === value)) }),
+          get: async request => find(data.map(row => ({ ...row, versionId: 0 })), request),
         };
       const request = { tenant: "default", enterpriseCode: pack.issuerEnterpriseCode };
       const capture = await publication.capture(request, item.input);
@@ -273,7 +308,7 @@ test("all nine monetary cases price the actual new source goods through the exac
   }
 });
 
-test("native fresh setup exposes all goods and bounded role stages and rejects the superseded observation revision", t => {
+test("native fresh setup exposes all goods and bounded role stages and rejects the superseded observation revision", async t => {
   const savedGlobals = { CONFIG: global.CONFIG, SERVICE: global.SERVICE, CLASSES: global.CLASSES };
   t.after(() => Object.assign(global, savedGlobals));
   const runtime = loadRuntime("platformServer", "kickoffLocal");
@@ -284,7 +319,7 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
   const imports = require(path.join(frameworkRoot,
     "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
   const config = runtime.backofficeApplicationInitialization;
-  const profile = { ...config.profiles.circa, target: { ...config.target, ...config.profiles.circa.target } };
+  const profile = applicationProfile(runtime, "circa");
   const steps = initialization.preparationSteps(profile);
   const publications = steps.filter(step => step.type === "GOVERNED_PUBLICATIONS");
   const expectedPublications = [
@@ -307,16 +342,16 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
   }
   const groups = initialization.preparationGroups(profile, {}, steps.filter(step => step.phase === "BEFORE_PUBLICATION"));
   const order = groups.flatMap(group => group.steps.map(step => step.code));
-  const predecessor = require("../config/setup-observation/history/circa-native-reviewed-revision-3.json");
-  const previousObservation = require("../config/setup-observation/history/circa-native-reviewed-revision-7.json");
+  const predecessor = require("./evidence/setup-observation/history/circa-native-reviewed-revision-3.json");
+  const previousObservation = require("./evidence/setup-observation/history/circa-native-reviewed-revision-7.json");
   const selectedPlan = runtime.publish.setup.observation.plans["circa-native-reviewed"];
   const plan = JSON.parse(fs.readFileSync(path.resolve(__dirname, "..", selectedPlan.path), "utf8"));
   assert.equal(predecessor.revision, 3);
   assert.equal(previousObservation.revision, 7);
-  assert.equal(plan.revision, runtime.publish.setup.observation.plans[plan.code].revision);
+  assert.equal(plan.revision, 25);
   assert(plan.revision > previousObservation.revision);
-  const retained = require("../config/setup-observation/history/circa-native-reviewed-revision-4.json");
-  const historical = require("../config/setup-observation/history/circa-native-reviewed-revision-18.json");
+  const retained = require("./evidence/setup-observation/history/circa-native-reviewed-revision-4.json");
+  const historical = require("./evidence/setup-observation/history/circa-native-reviewed-revision-18.json");
   assert.notEqual(historical.profileDigest, observer.digest(profile));
   assert.equal(plan.profileDigest, observer.digest(profile));
   const corrected = new Set(proposal.issuerPacks.map(pack => "circa.ewaste:" + pack.commerceSection));
@@ -329,10 +364,17 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
       assert.notEqual(current.release.checksum, original.release.checksum);
     }
   }
-  global.CONFIG = { get: key => runtime[key] };
-  global.CLASSES = { NodicsError: class extends Error { constructor(code) { super(code); this.code = code; } } };
-  global.SERVICE = { DefaultPublicationSetupObservationService: { ...observer,
-    resolvePlan: () => ({ plan: historical, reference: { moduleName: profile.owner } }) } };
+  const projector = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  await projector.resolve({ projectRoot: path.resolve(__dirname, "../../.."), frameworkRoot,
+    environment: "kickoffLocal", server: "platformServer" });
+  const loadedObserver = SERVICE.DefaultPublicationSetupObservationService;
+  assert.equal(loadedObserver.coordinatorPlanCode(profile.code, profile.owner), plan.code);
+  global.CLASSES.NodicsError = class extends Error { constructor(code) { super(code); this.code = code; } };
+  t.mock.method(loadedObserver, "resolvePlan", code => {
+    assert.equal(code, plan.code);
+    return { plan: historical, reference: { moduleName: profile.owner } };
+  });
   assert.throws(() => initialization.setupObservationPlan(profile, { tenant: runtime.defaultTenant }),
     { code: "ERR_BOF_00081" }, "Real BackOffice refuses the historical profile before any owner dispatch");
   for (const code of [...sectionCodes, ...coordinatedRoleSections, "circaLocalDemoCredit"]) {
@@ -377,15 +419,17 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
     assert.equal(opening.operatorEnterpriseCode, pack.issuerEnterpriseCode);
     assert(publication.order < opening.order);
   }
-  const nativeDelivery = loadRuntime("commerceServer", "kickoffLocal");
+  const { policies } = require("../../kickoffCore/data/sample-v001/publication/records/publicationDeliveryPolicies.json");
+  const outletEntry = (domain, storeCode) => policies.find(policy => policy.ownerModule === domain && policy.tenant === "default")
+    .stores.find(store => store.storeCode === storeCode);
   for (const good of proposal.outletGoods) {
     const pack = proposal.issuerPacks.find(p => p.issuerEnterpriseCode === good.issuerEnterpriseCode);
-    assert(nativeDelivery.product.discovery.activationScopes.some(scope => scope.tenant === "default" && scope.storeCode === good.storeCode));
-    for (const [domain, root] of [["pricing", pack.priceBookCode], ["tax", pack.taxPolicyCode], ["inventory", good.warehouseCode]])
-      assert.deepEqual(nativeDelivery[domain].publication.delivery.rootCodesByStore[good.storeCode], [root]);
+    for (const [domain, rootCodes] of [["product", []], ["pricing", [pack.priceBookCode]],
+      ["tax", [pack.taxPolicyCode]], ["inventory", [good.warehouseCode]]]) {
+      assert.deepEqual(outletEntry(domain, good.storeCode), { storeCode: good.storeCode,
+        enterpriseCode: pack.issuerEnterpriseCode, status: "ACTIVE", rootCodes });
+    }
   }
-  const dockerSteps = initialization.preparationSteps(loadRuntime("platformServer", "kickoffDockerLocal").backofficeApplicationInitialization.profiles.circa);
-  assert(!dockerSteps.some(step => [...sectionCodes, ...coordinatedRoleSections].includes(step.code.split(":")[1])));
 });
 
 test("inert setup steps and outlet-only delivery declarations consume current owner selection contracts", async t => {
@@ -417,15 +461,28 @@ test("inert setup steps and outlet-only delivery declarations consume current ow
     const resolved = { enabled: configured.enabled, storeCodes: configured.storeCodes.value,
       rootCodesByStore: configured.rootCodesByStore.value };
     assert.deepEqual(resolved.storeCodes, proposal.outletGoods.map(g => g.storeCode));
-    global.CONFIG = { get: () => ({ publication: { delivery: resolved } }) };
+    global.CONFIG = { get: key => key === "runtimeRole" ? { publication: "OPERATIONAL" } :
+      key === domain ? { publication: {} } : undefined };
+    global.SERVICE.DefaultModuleService = { isLocalModuleActive: name => [domain, "publish"].includes(name) };
+    global.SERVICE.DefaultPublicationDeliverySelectionService = {
+      resolve: async ({ tenant, storeCode }, moduleName) => {
+        assert.equal(tenant, "default");
+        assert.equal(moduleName, domain);
+        return {
+          adopted: true,
+          selected: resolved.storeCodes.includes(storeCode),
+          rootCodes: resolved.rootCodesByStore[storeCode] || [],
+        };
+      },
+    };
     const publication = owner(domain, `default${domain[0].toUpperCase() + domain.slice(1)}PublicationService`);
     for (const good of proposal.outletGoods) {
       const pack = proposal.issuerPacks.find(p => p.issuerEnterpriseCode === good.issuerEnterpriseCode);
-      assert.deepEqual(publication.deliveryRoots({ storeCode: good.storeCode }),
+      assert.deepEqual(await publication.deliveryRoots({ tenant: "default", storeCode: good.storeCode }),
         [domain === "pricing" ? pack.priceBookCode : domain === "tax" ? pack.taxPolicyCode : good.warehouseCode]);
     }
-    assert.equal(publication.deliveryEnabled({ storeCode: "circaMainStore" }), false);
-    assert.equal(publication.deliveryEnabled({ storeCode: "agoraApparelStore" }), false);
+    assert.equal(await publication.deliveryEnabled({ tenant: "default", storeCode: "circaMainStore" }), false);
+    assert.equal(await publication.deliveryEnabled({ tenant: "default", storeCode: "agoraApparelStore" }), false);
   }
   for (const issuer of selection.issuers) {
     const pack = proposal.issuerPacks.find(p => p.issuerEnterpriseCode === issuer.operatorEnterpriseCode);

@@ -15,7 +15,7 @@
  * @module envs/kickoffLocal/nodics
  * @description Defines Kickoff project-owned module lifecycle hooks for this boundary.
  * @layer module
- * @owner nodics.js
+ * @owner kickoffLocal
  * @override Customer projects may extend or replace this artifact in their own project layer.
  */
 module.exports = {

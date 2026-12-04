@@ -1,0 +1,419 @@
+{
+  "commerceJourney": {
+    "$config": "selected",
+    "name": "agora",
+    "field": "domains",
+    "includes": "apparel",
+    "value": {
+      "productCode": "agoraLinenWrapDress",
+      "variantCode": "agoraLinenWrapDressIvoryS",
+      "secondaryProductCode": "agoraOxfordShirt",
+      "secondaryVariantCode": "agoraOxfordShirtIvoryM",
+      "categoryCode": "agoraWomen",
+      "storeCode": "agoraApparelStore",
+      "locale": "en",
+      "channelCode": "agoraApparelWeb",
+      "jurisdiction": "AE",
+      "currency": "USD",
+      "providerToken": {
+        "$config": "env",
+        "name": "NODICS_STOREFRONT_PROVIDER_TOKEN",
+        "fallback": "tok_test_storefront_4242"
+      },
+      "shippingAddress": {
+        "line1": "549 Oak St",
+        "city": "Crystal Lake",
+        "region": "IL",
+        "postalCode": "60014",
+        "country": "US"
+      },
+      "shippingMethod": "STANDARD",
+      "paymentMethod": "CARD"
+    },
+    "otherwise": {}
+  },
+  "commercePublication": {
+    "catalogs": {
+      "$config": "replace",
+      "value": [
+        {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "apparel",
+          "value": {
+            "catalogVersion": "agoraApparelStaged",
+            "storeCode": "agoraApparelStore",
+            "locale": "en",
+            "mediaModules": [
+              "agora.apparel"
+            ],
+            "publications": {
+              "product": {
+                "$config": "replace",
+                "value": []
+              },
+              "pricing": {
+                "code": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_PRICING_PUBLICATION_CODE",
+                  "fallback": ""
+                },
+                "rootCode": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_PRICING_PUBLICATION_ROOT_CODE",
+                  "fallback": ""
+                },
+                "sourceVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_PRICING_PUBLICATION_SOURCE_VERSION",
+                  "fallback": ""
+                },
+                "targetVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_PRICING_PUBLICATION_TARGET_VERSION",
+                  "fallback": ""
+                }
+              },
+              "promotion": {
+                "code": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_PROMOTION_PUBLICATION_CODE",
+                  "fallback": ""
+                },
+                "rootCode": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_PROMOTION_PUBLICATION_ROOT_CODE",
+                  "fallback": ""
+                },
+                "sourceVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_PROMOTION_PUBLICATION_SOURCE_VERSION",
+                  "fallback": ""
+                },
+                "targetVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_PROMOTION_PUBLICATION_TARGET_VERSION",
+                  "fallback": ""
+                }
+              },
+              "inventory": {
+                "code": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_INVENTORY_PUBLICATION_CODE",
+                  "fallback": ""
+                },
+                "rootCode": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_INVENTORY_PUBLICATION_ROOT_CODE",
+                  "fallback": ""
+                },
+                "sourceVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_INVENTORY_PUBLICATION_SOURCE_VERSION",
+                  "fallback": ""
+                },
+                "targetVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_INVENTORY_PUBLICATION_TARGET_VERSION",
+                  "fallback": ""
+                }
+              },
+              "tax": {
+                "code": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_TAX_PUBLICATION_CODE",
+                  "fallback": ""
+                },
+                "rootCode": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_TAX_PUBLICATION_ROOT_CODE",
+                  "fallback": ""
+                },
+                "sourceVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_TAX_PUBLICATION_SOURCE_VERSION",
+                  "fallback": ""
+                },
+                "targetVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_TAX_PUBLICATION_TARGET_VERSION",
+                  "fallback": ""
+                }
+              },
+              "media": {
+                "code": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_MEDIA_PUBLICATION_CODE",
+                  "fallback": ""
+                },
+                "rootCode": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_MEDIA_PUBLICATION_ROOT_CODE",
+                  "fallback": ""
+                },
+                "sourceVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_MEDIA_PUBLICATION_SOURCE_VERSION",
+                  "fallback": ""
+                },
+                "targetVersion": {
+                  "$config": "env",
+                  "name": "NODICS_AGORA_APPAREL_MEDIA_PUBLICATION_TARGET_VERSION",
+                  "fallback": ""
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "commerceLive": {
+    "releaseModules": {
+      "$config": "replace",
+      "value": {
+        "$config": "composition",
+        "name": "agora",
+        "field": "projectPacks"
+      }
+    }
+  },
+  "editorialLive": {
+    "siteCode": "nexusCorporateSite",
+    "contributionCode": "editorial:editorialWorkflows"
+  },
+  "applicationBootstrap": {
+    "publicOriginKey": "nexus",
+    "platformInitializationProfile": "platformFoundation",
+    "locationInitializationProfile": "locationFoundation",
+    "verifyDefaultLocationMap": true,
+    "requiredCapabilities": {
+      "$config": "replace",
+      "value": [
+        "nodics.process",
+        "nodics.communication",
+        "nodics.location",
+        "nodics.waste",
+        "nodics.loyalty",
+        "nodics.commerce",
+        "nodics.discovery"
+      ]
+    },
+    "applicationBundles": {
+      "$config": "replace",
+      "value": [
+        {
+          "profileCode": "nexus",
+          "deliveryProbe": {
+            "site": "nexusCorporateSite",
+            "path": "/"
+          }
+        },
+        {
+          "profileCode": "circa",
+          "deliveryProbe": {
+            "site": "circaSite",
+            "path": "/"
+          }
+        }
+      ]
+    },
+    "rollbackDocumentationProfiles": {
+      "$config": "replace",
+      "value": [
+        "frameworkdocs",
+        "axisdocs"
+      ]
+    },
+    "journeyCommands": {
+      "$config": "replace",
+      "value": [
+        {
+          "command": "acceptance:agora-commerce-data",
+          "args": [
+            "--execute-install"
+          ]
+        },
+        {
+          "command": "acceptance:agora-commerce-publication",
+          "args": [
+            "--execute",
+            "--approve-publications"
+          ]
+        }
+      ]
+    },
+    "documentationPackCodes": {
+      "$config": "replace",
+      "value": [
+        "nodicsDocumentation",
+        "axisDocumentation",
+        "kickoffDocumentation"
+      ]
+    },
+    "documentationPacks": {
+      "kickoffDocumentation": {
+        "profileCode": "kickoffdocs",
+        "site": "kickoffDocumentationSite",
+        "path": "/docs/nodics-kickoff"
+      }
+    }
+  },
+  "guidedInitialization": {
+    "publicationProfiles": {
+      "$config": "replace",
+      "value": [
+        "nexus",
+        "circa",
+        {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "apparel",
+          "value": "agoraapparel"
+        }
+      ]
+    }
+  },
+  "circaLoyaltyRewardCheckout": {
+    "customerCode": "circa-customer",
+    "walletCode": "WALLET_ED16C8FCF19E1FE586E3DA5D",
+    "productCode": "CIRCA_COUPON_CPN-GRN-30",
+    "variantCode": "CIRCA_COUPON_CPN-GRN-30_VARIANT",
+    "programCode": "circa",
+    "rewardTypeCode": "points",
+    "rewardCurrency": "POINTS",
+    "providerCode": "loyalty-reward-points",
+    "rewardScale": 2,
+    "maximumRewardAmount": "14.00",
+    "cart": {
+      "storeCode": "circaMainStore",
+      "channelCode": "web",
+      "locale": "en",
+      "jurisdiction": "CIRCA_SAMPLE",
+      "currency": "POINTS"
+    }
+  },
+  "circaCommercePublication": {
+    "catalogs": [
+      {
+        "catalogVersion": "circaStaged",
+        "storeCode": "circaMainStore",
+        "locale": "en",
+        "mediaModules": [
+          "circa.ewaste"
+        ]
+      }
+    ]
+  },
+  "wasteManagement": {
+    "fixture": {
+      "dataModule": "circa.ewaste",
+      "ruleRecordsPath": "data/sample-v001/waste-policy/records/eWasteAcceptanceRuleData.js",
+      "impactProfileRecordsPath": "data/sample-v001/waste-policy/records/eWasteImpactProfileData.js",
+      "impactProfileCode": "CIRCA_VERIFIED_DEVICE_RECOVERY",
+      "runId": "circa-waste-acceptance-001",
+      "submissionCode": "CIRCA_ACCEPTANCE_SUB_001",
+      "resultCode": "CIRCA_ACCEPTANCE_IMPACT_001",
+      "requiresReceipt": true,
+      "collectionPoint": {
+        "code": "CIRCA_ACCEPTANCE_CP_001",
+        "collectionPointType": "E_WASTE_DROP_OFF"
+      },
+      "facts": {
+        "familyCode": "ELECTRONICS",
+        "categoryCode": "SMART_HOME_DEVICE",
+        "itemTypeCode": "UNKNOWN_ELECTRONIC_ITEM",
+        "materialTypeCodes": [
+          "CIRCUIT_BOARD",
+          "COPPER",
+          "PLASTIC_CASING"
+        ],
+        "conditionGrade": "RECYCLABLE",
+        "quantity": 2,
+        "weight": "3.5"
+      },
+      "expectedMetrics": [
+        {
+          "metricCode": "EWASTE_WEIGHT_KG",
+          "value": "3.5"
+        },
+        {
+          "metricCode": "RECOVERABLE_MATERIAL_ESTIMATE_KG",
+          "value": "2.52"
+        }
+      ]
+    }
+  },
+  "loyaltyRewardCheckout": {
+    "$config": "selected",
+    "name": "agora",
+    "field": "domains",
+    "includes": "apparel",
+    "value": {
+      "productCode": "agoraStylePass5Coupon",
+      "variantCode": "agoraStylePass5CouponDigital",
+      "programCode": "default",
+      "rewardTypeCode": "points",
+      "rewardCurrency": "POINTS",
+      "providerCode": "loyalty-reward-points",
+      "rewardScale": 2,
+      "customerCode": {
+        "$config": "env",
+        "name": "NODICS_LOYALTY_CHECKOUT_CUSTOMER_CODE"
+      },
+      "walletCode": {
+        "$config": "env",
+        "name": "NODICS_LOYALTY_CHECKOUT_WALLET_CODE"
+      },
+      "maximumRewardAmount": {
+        "$config": "env",
+        "name": "NODICS_LOYALTY_CHECKOUT_MAXIMUM_REWARD_AMOUNT"
+      },
+      "cart": {
+        "storeCode": "agoraApparelStore",
+        "channelCode": "agoraApparelWeb",
+        "locale": "en",
+        "jurisdiction": "AE",
+        "currency": "USD"
+      },
+      "customer": {
+        "email": {
+          "$config": "env",
+          "name": "NODICS_LOYALTY_CHECKOUT_CUSTOMER_EMAIL"
+        },
+        "firstName": {
+          "$config": "env",
+          "name": "NODICS_LOYALTY_CHECKOUT_CUSTOMER_FIRST_NAME"
+        },
+        "lastName": {
+          "$config": "env",
+          "name": "NODICS_LOYALTY_CHECKOUT_CUSTOMER_LAST_NAME"
+        }
+      },
+      "shippingAddress": {
+        "line1": {
+          "$config": "env",
+          "name": "NODICS_LOYALTY_CHECKOUT_ADDRESS_LINE1"
+        },
+        "city": {
+          "$config": "env",
+          "name": "NODICS_LOYALTY_CHECKOUT_ADDRESS_CITY"
+        },
+        "region": {
+          "$config": "env",
+          "name": "NODICS_LOYALTY_CHECKOUT_ADDRESS_REGION"
+        },
+        "postalCode": {
+          "$config": "env",
+          "name": "NODICS_LOYALTY_CHECKOUT_ADDRESS_POSTAL_CODE"
+        },
+        "country": {
+          "$config": "env",
+          "name": "NODICS_LOYALTY_CHECKOUT_ADDRESS_COUNTRY"
+        }
+      }
+    }
+  }
+}

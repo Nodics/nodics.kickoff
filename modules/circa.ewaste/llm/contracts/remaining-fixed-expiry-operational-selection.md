@@ -1,5 +1,7 @@
 # Remaining Three Fixed-Expiry Offers
 
+These three RenewWorks and LoopCycle offers expired at the end of 8 November 2026 in Dubai. The ordered steps document their original adoption and support receipt inspection. Any new issuance or purchase scenario needs separately approved, currently valid terms and current seller consent.
+
 This explicit Local selection completes the approved 38-offer intent with two
 RenewWorks offers and one LoopCycle offer. It never repeats the 35-offer Retail
 rollout, converts installed legacy rights or removes intended offer coverage to

@@ -9,10 +9,21 @@
 
  */
 
+/**
+ * @module circa.ewaste/test/circaGuidance.test
+ * @description Checks that location policy help keeps estimate and confirmation state and invokes no LLM.
+ * @layer test
+ * @owner circa.ewaste
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
+
+
 "use strict";
+const path = require("node:path");
+const { frameworkRoot } = require("../../../test/helpers/configuration");
 const test = require("node:test"),
   assert = require("node:assert/strict");
-const guidance = require("../../../../nodics.ai/nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteGuidanceService");
+const guidance = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteGuidanceService"));
 let draft, providerCalls;
 test.beforeEach(() => {
   draft = {
@@ -25,7 +36,7 @@ test.beforeEach(() => {
   providerCalls = 0;
   global.CONFIG={get:()=>({conversation:{project:"circa.ewaste"}})};
   global.SERVICE = {
-    DefaultEWasteJourneyService: { settings: () => ({ arrivalRadiusMetres: 50 }) },
+    DefaultEWasteJourneyService: { settingsFor: async () => ({ arrivalRadiusMetres: 50 }) },
     DefaultCopilotCustomerGuidanceService:{reply:async(request,settings)=>{if(!settings.fixedMessage)providerCalls++;return {message:settings.fixedMessage || "Your progress is saved",conversationCode:"copilot-conversation",history:[{role:"user",text:request.message},{role:"assistant",text:"Your progress is saved"}],changed:false,actions:[]}}},
     DefaultEWasteExperienceService: { readDraft: async () => draft },
     DefaultWastePersistenceService: {
@@ -44,18 +55,27 @@ test.beforeEach(() => {
       },
     },
     DefaultEWasteConversationService: {
-      ...require("../../../../nodics.ai/nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteConversationService"),
+      ...require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteConversationService")),
     },
   };
 });
 test.afterEach(() => { delete global.SERVICE; delete global.CONFIG; });
 test("location policy help keeps estimate and confirmation state and invokes no LLM", async () => {
+  let policyReads = 0;
+  SERVICE.DefaultEWasteJourneyService.settingsFor = async request => {
+    assert.equal(request.code, draft.code);
+    policyReads++;
+    return { arrivalRadiusMetres: 73 };
+  };
   const result = await guidance.message({
     code: "draft",
     expectedRevision: 4,
     payload: { message: "Why location?" },
   });
-  assert.match(result.message, /submission requires an arrival check/);
+  assert.match(result.message, /selected collection centre/);
+  assert.match(result.message, /73 metres/);
+  assert.match(result.message, /browse the map without sharing location/);
+  assert.equal(policyReads, 1);
   assert.equal(result.changed, false);
   assert.equal(result.draft.metadata.estimate.carbonKg, 1);
   assert.equal(

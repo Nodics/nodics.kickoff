@@ -1,0 +1,207 @@
+{
+  "test/fixtures/compatibility/apparelOperational/agoraApparelCouponBatchData.js": {
+    "originalSha256": "5fb4e635575fee438a2329263f8db5e0af5cf99e1f3fef0ae014669a75204729",
+    "documentedSha256": "cc6d53c4bb87c20df891e5d3b562c50330e8d79daf32d7cd76c50e7e11027cd9",
+    "offset": 369,
+    "length": 123
+  },
+  "test/fixtures/compatibility/apparelOperational/agoraApparelCouponData.js": {
+    "originalSha256": "d2a0660de68b56fd3bd511095c4452d144d76269b3fbb9186d7fa10d480218ff",
+    "documentedSha256": "91cfa8447e7ff765d1cdf064aa80edf32c36af5a1a8b5f7ea61a250a8f264435",
+    "offset": 369,
+    "length": 123
+  },
+  "test/fixtures/compatibility/apparelOperational/agoraApparelInventoryBalanceData.js": {
+    "originalSha256": "0a8457cd9b447fb3807f7aedef25ce3743a6af8cbe61ad0f9f376823e4e2faf1",
+    "documentedSha256": "58d350369dd50b2743f4073fb533248f1ad28c989d515e13ea8ee9da0b64901d",
+    "offset": 369,
+    "length": 123
+  },
+  "modules/agora.apparel/test/fixtures/catalogueSourceBeforeOwnerValidation/sample-v001/commerce/headers/agoraApparelCatalogHeader.js": {
+    "originalSha256": "31ec1f6f10cf6a8b54323594a9be21b7f585ca6837d12e5835e67f7efc992f9e",
+    "documentedSha256": "e9c9d18c9f67eed707f12f3c21db76f291754e8e5c941ecd3014ee9671b77996",
+    "offset": 560,
+    "length": 23
+  },
+  "modules/agora.apparel/test/fixtures/catalogueSourceBeforeOwnerValidation/sample-v001/commerce/headers/commerceSearch/agoraApparelCommerceSearchHeader.js": {
+    "originalSha256": "c76e4cfb3100654ad124076f52d1094dc13efb0924fb7be2dbe5ae089038a39e",
+    "documentedSha256": "7759b94744dedae534a188a019f04b3b5a311fa767a59fca7fa30f04f674621a",
+    "offset": 803,
+    "length": 306
+  },
+  "modules/agora.apparel/test/fixtures/catalogueSourceBeforeOwnerValidation/sample-v001/commerce/records/agoraApparelWarehouseData.js": {
+    "originalSha256": "734873af4e94aaf3a3b6387e36c6420c2cf5e8c1e8922ed53aba223febd27d64",
+    "documentedSha256": "2143b9f449d2d8bf4450eb9470b6bb1709b8d921ffd0de7329247bea3a7d50fa",
+    "offset": 369,
+    "length": 123
+  },
+  "modules/circa.ewaste/test/fixtures/compatibility/waste/circaWasteCategoryData.js": {
+    "originalSha256": "8bac1b71126192b180c9dba9b525b28c2c9eab8f2654259aa16339e1822542b7",
+    "documentedSha256": "fcdab93fb112926fa34fb3601fa67c6911f378eca191a42370d4ab1a4709c433",
+    "offset": 369,
+    "length": 123
+  },
+  "modules/circa.ewaste/test/fixtures/compatibility/waste/circaWasteImpactProfileData.js": {
+    "originalSha256": "72d99ab6b4f425d35eb78143da27ab793cec85df1473c66c98d9d8400b7ef7bf",
+    "documentedSha256": "88400c0f7a40441d4bf638faa9a51582ea680e07ce273615468735ce8ac3cdc4",
+    "offset": 369,
+    "length": 123
+  },
+  "modules/circa.ewaste/test/fixtures/compatibility/waste/circaWasteItemTypeData.js": {
+    "originalSha256": "5b138a9c542e1f8e3dbba957a22daba782e8c38ea0d54ad36a5a9f26652ceb83",
+    "documentedSha256": "103ce7641559dada3e2b2a8fa4a3f90a512f245edfb1bf849088ff263a4837c7",
+    "offset": 369,
+    "length": 123
+  },
+  "modules/circa.ewaste/test/fixtures/compatibility/waste-policy/circaWastePolicyAcceptanceRuleData.js": {
+    "originalSha256": "818e806ff37c9f87f19ea7ae36aa49510ab50f76fa104d06676ec497d3dcf826",
+    "documentedSha256": "b1e7cca003f64ef35b04bc2554886d1cfca8f6ae03f41e690d57e3542aae2693",
+    "offset": 369,
+    "length": 123
+  },
+  "modules/circa.ewaste/test/fixtures/compatibility/waste-policy/circaWastePolicyCategoryData.js": {
+    "originalSha256": "3b12605cd1734957efc2566505ef9fd93cff1c4867d0f9c723aa70905b65f8dc",
+    "documentedSha256": "0ef140b49311520bf6b83b30f51c496f0692020dbea9e4bcdc410e02b8bfac01",
+    "offset": 369,
+    "length": 123
+  },
+  "modules/circa.ewaste/test/fixtures/compatibility/waste-policy/circaWastePolicyCollectionPresetData.js": {
+    "originalSha256": "c5aa852b34e4f1b9afb97c3389702019b66af1cdfedd4d9b0c1ca4239e1b6ee2",
+    "documentedSha256": "53d70c531c2b58f0267aa7083ae77bae18f8df7aff2ef3d33c82202927e706b3",
+    "offset": 369,
+    "length": 123
+  },
+  "modules/circa.ewaste/test/fixtures/compatibility/waste-policy/circaWastePolicyImpactProfileData.js": {
+    "originalSha256": "0e649cb670b8bec75288569c7940f2e73c54c9ea6fef6b0a9b0318f5b220e857",
+    "documentedSha256": "02e3f956dc27d00655281886d762b6674fe60cd5ac2f5d6bfbd61003dc92dc93",
+    "offset": 369,
+    "length": 123
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v001/series-f-acceptance/headers/seriesFContentHeader.js": {
+    "originalSha256": "128fa61d9fa885c328c5ee1db9211a1912b3e8580bbe3bd547cc43ae3b4eb2c1",
+    "documentedSha256": "abc2ac90fc56d7532ee9de4576f6b443fb9dfb932f5127ddc3fc121bb1644ead",
+    "offset": 0,
+    "length": 739
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v001/series-f-acceptance/records/seriesFcatalogData.js": {
+    "originalSha256": "270d6933c45f900e86abda7d0284282db041dff7f260f6548e05f26ac1c3d8ec",
+    "documentedSha256": "47834cf0758b3ccb6631a6cda67fe5b8e31c97c2641e015de47c45b5808a9e43",
+    "offset": 0,
+    "length": 735
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v001/series-f-acceptance/records/seriesFcmsComponentTypeGroupData.js": {
+    "originalSha256": "38eab21b5ce51dd7df0eefb54a61036267672f23304af67c7791175c97b83759",
+    "documentedSha256": "374bf7904746f8052c90d910d4b51fee30962b975c7aa0b6906f7292d5a42a9c",
+    "offset": 0,
+    "length": 763
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v001/series-f-acceptance/records/seriesFcmsPageTemplateData.js": {
+    "originalSha256": "be32520e90e1e74fa30d70264d4855933331ff70f4cc485855466392f6c6e714",
+    "documentedSha256": "f318f9c4b01f66630d8d94f9c93c9673a5aeb030a7e45d670ed0f20c4c6ec37e",
+    "offset": 0,
+    "length": 751
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v001/series-f-acceptance/records/seriesFcmsSiteData.js": {
+    "originalSha256": "9acdd3c14451c5c6659b6e1fae02cf1fd4c0e8a6a98db54f6df88d3943145ffa",
+    "documentedSha256": "6823b5f8a2b4ec2b56f80c6b5d6278a06edd5db0e084746297a502e30f435796",
+    "offset": 0,
+    "length": 735
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v001/series-f-acceptance/records/seriesFcmsSlotDefinitionData.js": {
+    "originalSha256": "862348b9770bdbe8b4a795fea0f0f64d470ee1581b3a2763953f2d38b8595be5",
+    "documentedSha256": "55f1ee9c3dad18822980fd1846ed2bf3b7aa3bfd6faac79677124d0645400345",
+    "offset": 0,
+    "length": 755
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v001/series-f-acceptance/records/seriesFcmsTypeCode2RendererData.js": {
+    "originalSha256": "4c7b65b19a61c5d243b74cc363b028afccf00d08816539f949810bf99676d528",
+    "documentedSha256": "37e2e5375d3d87bdb232d64328ec5f90845b79f0ad41989ac133ddec86d61958",
+    "offset": 0,
+    "length": 761
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v001/series-f-acceptance/records/seriesFcmsTypeCodeData.js": {
+    "originalSha256": "e647fdb843dc49475a4d9be93077477b1dc3c563ef7153cd25c79d5f9a1199dd",
+    "documentedSha256": "b6fbfa3daa50c2cc68343e4f1d5952f7adc6c2d50c6f53bd694433cfd69bed4f",
+    "offset": 0,
+    "length": 743
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-acceptance/headers/seriesFContentHeader.js": {
+    "originalSha256": "18adb868fddd4edbae6a75995843db740c52478dbfc45987ae7f4a95de8a3c8b",
+    "documentedSha256": "42384401b52c41a4dc3f12cd3efbe8e66293bd528bc962fdae8e50a4da300afe",
+    "offset": 0,
+    "length": 739
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-acceptance/records/seriesF00catalogData.js": {
+    "originalSha256": "270d6933c45f900e86abda7d0284282db041dff7f260f6548e05f26ac1c3d8ec",
+    "documentedSha256": "1b19a7500bbe85402f660295eabdd3b7769b54c7c45f223521e3017de1a69e50",
+    "offset": 0,
+    "length": 739
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-acceptance/records/seriesF01cmsSiteData.js": {
+    "originalSha256": "9acdd3c14451c5c6659b6e1fae02cf1fd4c0e8a6a98db54f6df88d3943145ffa",
+    "documentedSha256": "71faff80daad3e35f0e3195bf7c41033e30d19c67edff7922724edbbeaaa0df5",
+    "offset": 0,
+    "length": 739
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-acceptance/records/seriesF02cmsTypeCodeData.js": {
+    "originalSha256": "e647fdb843dc49475a4d9be93077477b1dc3c563ef7153cd25c79d5f9a1199dd",
+    "documentedSha256": "7053812f8ab14c3d079c2823a925c2822593bd28b90c6f59846c10d9e441737a",
+    "offset": 0,
+    "length": 747
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-acceptance/records/seriesF03cmsTypeCode2RendererData.js": {
+    "originalSha256": "4c7b65b19a61c5d243b74cc363b028afccf00d08816539f949810bf99676d528",
+    "documentedSha256": "dfc472857cf28bf735c0d957df94c2a5fa4940a8265308984ee7f6755a0ee6ed",
+    "offset": 0,
+    "length": 765
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-acceptance/records/seriesF04cmsComponentTypeGroupData.js": {
+    "originalSha256": "38eab21b5ce51dd7df0eefb54a61036267672f23304af67c7791175c97b83759",
+    "documentedSha256": "67850000dadc36f550b7e22850ebbb4935cc42bb2f7568a0278a11b553e97ec1",
+    "offset": 0,
+    "length": 767
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-acceptance/records/seriesF05cmsSlotDefinitionData.js": {
+    "originalSha256": "862348b9770bdbe8b4a795fea0f0f64d470ee1581b3a2763953f2d38b8595be5",
+    "documentedSha256": "6d5e757cb31b203202bc9259cdbad9ff4936e04bded1b71153a20b6fd0c13aa7",
+    "offset": 0,
+    "length": 759
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-acceptance/records/seriesF06cmsPageTemplateData.js": {
+    "originalSha256": "be32520e90e1e74fa30d70264d4855933331ff70f4cc485855466392f6c6e714",
+    "documentedSha256": "0657476c534cca02bff1305e038e05028a6d4a0fd639f9debd18d3ef03eb254c",
+    "offset": 0,
+    "length": 755
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-experience/headers/seriesFExperiencePlacementHeader.js": {
+    "originalSha256": "77b99f581844f22bf2cd6592730300038270e0c48e8b5ae2497a9a3618c8ad5c",
+    "documentedSha256": "9f5c4bbc82b3c552c3a892db53e1ed6394627b515aa140fa310902d2240ef6d2",
+    "offset": 0,
+    "length": 763
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-experience/records/seriesFExperiencePlacementData.js": {
+    "originalSha256": "7d49a34824b26df04a5872c6c42bdd6f7d56f01c228c5a50d976e1c75369a284",
+    "documentedSha256": "3fa205fee898544e0036ef0bdd223af869d04f128960e34e8c5a38b0d1fb5bda",
+    "offset": 0,
+    "length": 759
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-media/headers/seriesFMediaHeader.js": {
+    "originalSha256": "7182af11350565ff2a65500b38e2083932ad8b7bd6efb0458d972db8c0c17b25",
+    "documentedSha256": "a36ecdbd5322567b6fb8ec90adba001481887dba3ce39976986bf1dc25fb6be7",
+    "offset": 0,
+    "length": 730
+  },
+  "modules/kickoffInt/test/fixtures/series-f-local/data/sample-v002/series-f-media/records/seriesFMediaData.js": {
+    "originalSha256": "ea76a97e39147e63990c06f34c3c2ba95daa9c0fbc62cd7f90182b00fc6f80d1",
+    "documentedSha256": "83610952d21a0c6871badef93140e9afbcc38924da1f10be3a2882b9c093529e",
+    "offset": 0,
+    "length": 726
+  },
+  "modules/circa.ewaste/test/fixtures/history/circaPromotionReviewedData.js": {
+    "originalSha256": "c3c42eba46fbc928bed3f11a77fa611a13cba47dec1f0a8c8c8b061bf5f347c9",
+    "documentedSha256": "1d6b5c1903586fbfb68ca502eb7d63204ff3c24785548072398ee05d4de69be7",
+    "offset": 0,
+    "length": 351,
+    "originalText": "/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */\n"
+  }
+}

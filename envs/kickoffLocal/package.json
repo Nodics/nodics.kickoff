@@ -11,7 +11,8 @@
     "owns": [
       "composition",
       "configuration",
-      "llm"
+      "llm",
+      "search"
     ],
     "runtime": {
       "router": false,
@@ -19,6 +20,7 @@
       "web": false
     },
     "deploymentClass": "LOCAL",
+    "searchIndexNaming": "ENVIRONMENT_PREFIX",
     "displayName": "Kickoff Local"
   },
   "description": "Kickoff Local runtime composition and configuration boundary for this Nodics project."

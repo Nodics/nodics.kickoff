@@ -48,7 +48,7 @@ module.exports = {
   inventory: {
     warehouses: entry("warehouse", "agoraApparelWarehouseData"),
   },
-  apparelProduct: {
+  agoraCatalog: {
     styles: entry("apparelStyle", "agoraApparelStyleData"),
     variantProfiles: entry(
       "apparelVariantProfile",

@@ -1,0 +1,52 @@
+{
+  "scope": [
+    {
+      "repo": "nodics.ai",
+      "head": "4989d09fc77b873ad6f3218786b9d42abb11cb86",
+      "files": 9572,
+      "packageBoundaries": 207
+    },
+    {
+      "repo": "nodics.kickoff",
+      "head": "b729ba2af993dce666711b2d9568a18d27fde02a",
+      "files": 979,
+      "packageBoundaries": 29
+    }
+  ],
+  "files": 10551,
+  "textFiles": 10269,
+  "binaryFiles": 282,
+  "symlinks": 0,
+  "artifacts": {
+    "agent-contract": 237,
+    "data-asset": 269,
+    "data-header": 325,
+    "data-manifest": 105,
+    "data-other": 14,
+    "data-record": 1135,
+    "dependency-lock": 2,
+    "human-entrypoint": 240,
+    "lifecycle-entrypoint": 236,
+    "lifecycle-script-map": 468,
+    "maintained-guidance": 783,
+    "package-metadata": 236,
+    "properties": 234,
+    "repository-or-other-artifact": 62,
+    "source-controller": 356,
+    "source-event": 42,
+    "source-facade": 298,
+    "source-interceptors": 51,
+    "source-lib": 17,
+    "source-pipelines": 75,
+    "source-router": 208,
+    "source-schemas": 128,
+    "source-search": 33,
+    "source-service": 1428,
+    "source-templates": 109,
+    "source-utils": 350,
+    "supplemental-configuration": 26,
+    "test-evidence": 106,
+    "test-source-or-fixture": 2978
+  },
+  "generatedRuntimeOutputs": 609
+}

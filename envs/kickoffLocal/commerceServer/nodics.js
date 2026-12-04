@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module kickoffLocal/commerceServer @description Declares the full reference Commerce lifecycle. @layer environment-server @owner nodics.kickoff */
+/**
+ * @module kickoffLocal/commerceServer
+ * @description Declares the full reference Commerce lifecycle.
+ * @layer module
+ * @owner commerceServer
+ * @override A project module can implement its own lifecycle hooks through nConfig.
+ */
 module.exports = {
     /**
      * Initializes this Kickoff lifecycle boundary.

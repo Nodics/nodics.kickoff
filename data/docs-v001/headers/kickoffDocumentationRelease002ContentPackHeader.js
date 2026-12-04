@@ -11,7 +11,12 @@
 
 'use strict';
 
-/** @description Imports module-owned documentation Media followed by CMS records. */
+/**
+ * @module nodics.kickoff/data/docs-v001/headers/kickoffDocumentationRelease002ContentPackHeader
+ * @layer data
+ * @owner nodics.kickoff
+ * @override Update the project’s documentation through the owning CMS release and retain the original manifest for replay.
+ * @description Imports module-owned documentation Media followed by CMS records. */
 module.exports = {
   "media": {
     "kickoffDocumentationRelease002MediaData": {
@@ -80,25 +85,6 @@ module.exports = {
       },
       "query": {
         "code": "$code"
-      }
-    },
-    "kickoffDocumentationRelease002LegacyNavigationCleanupData": {
-      "options": {
-        "enabled": true,
-        "schemaName": "cmsDocumentationNode",
-        "operation": "remove",
-        "dataFilePrefix": "kickoffDocumentationRelease002LegacyNavigationCleanupData"
-      },
-      "query": {
-        "product": "kickoffDocumentationRelease002Product",
-        "navigation": "kickoffDocumentationRelease002NavigationTree",
-        "nodeLevel": {
-          "$in": [
-            "GROUP",
-            "SUBGROUP",
-            "TOPIC"
-          ]
-        }
       }
     },
     "kickoffDocumentationRelease002NodeData": {

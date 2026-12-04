@@ -5,11 +5,36 @@
   "private": true,
   "main": "nodics.js",
   "nodics": {
+    "activeModules": {
+      "groups": [
+        "nexus"
+      ],
+      "modules": [
+        "redisCache",
+        "ewaste",
+        "catalog",
+        "wcmsExperience",
+        "cmsStaged",
+        "kickoffCore",
+        "kickoffApi",
+        "kickoffInt",
+        {
+          "$config": "composition",
+          "name": "agora",
+          "field": "projectPacks",
+          "spread": true
+        }
+      ]
+    },
+    "runtimeRole": {
+      "code": "WCMS_STAGED",
+      "publication": "STAGED"
+    },
     "kind": "server",
     "extends": [
-      "nodics.wcms",
-      "nodics.discovery",
-      "nodics.docs"
+      { "functionalModule": "wcms" },
+      "discovery",
+      "docs"
     ],
     "runtimeModule": true,
     "loadableByNodicsModuleLoader": true,
@@ -24,7 +49,6 @@
     },
     "displayName": "WCMS Staged Server",
     "runtimeAliases": [
-      "wcmsStaged",
       "cmsStaged",
       "wcms"
     ],
@@ -48,7 +72,42 @@
       "code": "wcmsStaged",
       "script": "start:wcms:staged",
       "order": 3
-    }
+    },
+    "runtimeConfigurationContributions": [
+      {
+        "moduleName": "export",
+        "namespace": "apiExposure",
+        "path": [
+          "categories",
+          "dataExport"
+        ]
+      },
+      {
+        "moduleName": "axis",
+        "namespace": "cms",
+        "path": [
+          "publication",
+          "baselines"
+        ]
+      },
+      {
+        "moduleName": "axis",
+        "namespace": "data",
+        "path": [
+          "dataReleases",
+          "contributions"
+        ]
+      },
+      {
+        "moduleName": "axis",
+        "namespace": "data",
+        "path": [
+          "contentPacks",
+          "packs",
+          "axisDocumentation"
+        ]
+      }
+    ]
   },
   "description": "WCMS Staged Server runtime composition and configuration boundary for this Nodics project."
 }

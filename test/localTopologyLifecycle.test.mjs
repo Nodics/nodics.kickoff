@@ -9,6 +9,15 @@
 
  */
 
+/**
+ * @module nodics.kickoff/test/localTopologyLifecycle.test
+ * @description Checks the seven Native lifecycle endpoints and their topology, port and shutdown contracts.
+ * @layer test
+ * @owner nodics.kickoff
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
+
+
 import assert from 'node:assert/strict';
 import configuration from './helpers/configuration.js';
 

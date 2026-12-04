@@ -5,6 +5,9 @@ qualification selection, funding approval or native pass. It consumes Checkout's
 capability-owned `runCouponJourneyHttpAcceptance`; it does not implement another
 runner. No source import/build or runtime configuration change is needed.
 
+The 29 ITEM offers in this fixture expired at the end of 8 November 2026 in Dubai.
+Use the fixture for source validation and reconciliation of its original receipts. A fresh purchase needs currently valid terms from Promotion and its seller approval.
+
 ## Factory And JSON
 
 `test/fixtures/circaItemCouponJourneySelection.json` pins the actual Promotion,
@@ -49,8 +52,8 @@ application's Order dispute and refund policies and contain only
 `[A-Za-z0-9._:-]`, matching the owners' command-key character set. Spaces,
 trailing newlines and `@` reject without normalization. Run and longest case-code
 lengths must total at most 50; the pinned longest case is 20 characters, so the
-current maximum run length is 30. `CIRCA_ORDER_ITEM_20261009_01` is a valid
-fresh-run example, not an identity to substitute into an existing run.
+maximum run length for these cases is 30. `CIRCA_ORDER_ITEM_20261009_01`
+illustrates the identifier format. A resumed run keeps its original identifier.
 
 Valid original selections retain their exact run code and checkpoint hash. Never
 prefix, trim, truncate or rename a resumed run. If an earlier run has an invalid
@@ -103,15 +106,14 @@ Its human permission and native atomic persistence remain independent gates.
 This fixture neither requests nor credits funds, and a factory return is not
 permission to invoke an unfunded native run.
 
-## Native Caller Checkpoint
+## Original Native caller checkpoint
 
-After funding and original owner prerequisites are independently satisfied,
-Main supplies existing fresh sessions separately as `customer`,
+For an audit of the original run, match its retained approval, funding, sessions
+and durable checkpoint to the same owner records. The original runner took distinct sessions for `customer`,
 `greenperksCafeOperator`, `greenperksBistroOperator` and the reviewed refund handle.
 The two outlet sessions must be original `GREENPERKS_RETAIL` actors with actual
-direct Store scopes; source record references are not authority. Supply an actual
-fresh existing-owner funding observation and durable checkpoint sink, then invoke
-the Checkout contract. Do not retain bearer tokens, coupon plaintext or validation
+direct Store scopes. The Checkout contract also required an owner funding
+observation and a durable checkpoint sink. Do not retain bearer tokens, coupon plaintext or validation
 capabilities in JSON, checkpoints, logs or test evidence. Keep native execution
 and source tests separate; source tests use an injected isolated port only.
 

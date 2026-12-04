@@ -9,6 +9,15 @@
 
  */
 
+/**
+ * @module nodics.kickoff/test/runtime-prepare.test
+ * @description Checks the project runtime preparation entry point, prepared artifacts and isolation boundaries.
+ * @layer test
+ * @owner nodics.kickoff
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
+
+
 'use strict';
 
 const assert = require('node:assert/strict');
@@ -16,7 +25,7 @@ const path = require('node:path');
 
 const projectRoot = path.resolve(__dirname, '..');
 
-const { frameworkRoot } = require('./helpers/configuration');
+const { frameworkRoot, reviewedReceiverApproval } = require('./helpers/configuration');
 // Configuration-only projection: no runtime start, lifecycle hooks or providers.
 const prepareRuntime = require(path.join(frameworkRoot, 'nodics.foundation/modules/nTooling/test/helpers/projectRuntimePreparation.cjs'));
 
@@ -32,8 +41,7 @@ const scenarios = Object.freeze([
             'paymentProviderCore', 'stripeProvider', 'paypalProvider',
             'cyberSourceProvider', 'visaProvider', 'paymentProviders', 'payment',
             'fulfillmentCore', 'fulfillment', 'nodics.commerce',
-            'apparelProduct', 'apparel', 'electronicsProduct', 'electronics',
-            'telcoCatalog', 'telcoSubscription', 'telcoProvisioning', 'telco', 'domainCommerceCore', 'nodics.kickoff',
+            'agoraCore', 'agoraCatalog', 'agoraWeb', 'agora', 'nodics.kickoff',
             'kickoffCore', 'kickoffApi', 'kickoffInt', 'kickoffLocal',
             'commerceServer'
         ]),
@@ -41,7 +49,9 @@ const scenarios = Object.freeze([
         verify: function (coreRoot) {
             assert.equal(CONFIG.get('database').default.mongodb.master.databaseName, 'kickoffLocalCommerce');
             assert.equal(CONFIG.get('runtimeRole').code, 'COMMERCE');
-            assert.equal(CONFIG.get('stripeProvider').enabled, true);
+            assert.equal(CONFIG.get('stripeProvider'), undefined);
+            assert.equal(CONFIG.get('commerce').payment.providerSelection.CARD, 'stripe-sandbox');
+            assert.equal(CONFIG.get('commerce').payment.providerSelection.WALLET, undefined);
             assert.equal(CONFIG.get('search').product.options.enabled, true);
             assert.equal(require('./helpers/configuration').searchConfiguration(CONFIG.getProperties(), 'product').options.engine, 'elastic');
             assert.equal(NODICS.isModuleActive('discoveryProjection'), false);
@@ -63,11 +73,10 @@ const scenarios = Object.freeze([
             'paymentProviderCore', 'stripeProvider', 'paypalProvider',
             'cyberSourceProvider', 'visaProvider', 'paymentProviders', 'payment',
             'fulfillmentCore', 'fulfillment', 'nodics.commerce',
-            'apparelProduct', 'apparel', 'electronicsProduct', 'electronics',
-            'telcoCatalog', 'telcoSubscription', 'telcoProvisioning', 'telco', 'domainCommerceCore', 'nodics.kickoff',
+            'agoraCore', 'agoraCatalog', 'agoraWeb', 'agora', 'nodics.kickoff',
             'kickoffCore', 'kickoffApi', 'kickoffInt',
-            'agora.apparel', 'agora.apparel',
-            'agora.electronics', 'agora.electronics', 'agora.telco', 'agora.telco', 'kickoffLocal',
+            'agora.apparel',
+            'kickoffLocal',
             'commerceStagedServer'
         ]),
         expectedApiExposure: Object.freeze(['serviceRegistry', 'dataImport', 'schemaApi', 'commerceManagement']),
@@ -75,19 +84,17 @@ const scenarios = Object.freeze([
             assert.equal(CONFIG.get('database').default.mongodb.master.databaseName, 'kickoffLocalCommerceStaged');
             assert.equal(CONFIG.get('runtimeRole').code, 'COMMERCE_STAGED');
             assert.equal(CONFIG.get('runtimeRole').publication, 'STAGED');
-            assert.equal(CONFIG.get('stripeProvider').enabled, false);
-            assert.equal(CONFIG.get('stripeProvider').maturity, 'NOT_APPLICABLE_FOR_STAGED_CATALOG');
+            assert.equal(CONFIG.get('stripeProvider'), undefined);
+            assert.equal(CONFIG.get('commerce').payment.providerSelection.CARD, undefined);
             assert.equal(CONFIG.get('search').product.options.enabled, true);
             assert.equal(require('./helpers/configuration').searchConfiguration(CONFIG.getProperties(), 'product').options.engine, 'elastic');
             assert.equal(NODICS.isModuleActive('discoveryProjection'), false);
             assert.equal(NODICS.isModuleActive('nodics.discovery'), false);
             assert.equal(NODICS.isModuleActive('search'), true);
             assert.equal(NODICS.isModuleActive('elastic'), true);
-            assert.equal(NODICS.isModuleActive('agora.apparel'), true);
             const selected = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(CONFIG.get('activeModules').compositions.agora).domains;
-            assert.equal(NODICS.isModuleActive('apparelProduct'), selected.includes('apparel'));
-            assert.equal(NODICS.isModuleActive('electronicsProduct'), selected.includes('electronics') || selected.includes('telco'));
-            assert.equal(NODICS.isModuleActive('telcoCatalog'), selected.includes('telco'));
+            assert.equal(NODICS.isModuleActive('agora.apparel'), selected.includes('apparel'));
+            assert.equal(NODICS.isModuleActive('agoraCatalog'), selected.includes('apparel'));
             assert.equal(NODICS.isModuleActive('commerceServer'), false);
             assert.equal(NODICS.isModuleActive('workflow'), false);
         }
@@ -135,7 +142,7 @@ const scenarios = Object.freeze([
             assert.equal(CONFIG.get('runtimeRole').code, 'WASTE');
             assert.equal(CONFIG.get('waste').accelerator, undefined);
             assert.equal(CONFIG.get('waste').projectOverlay, undefined);
-            assert.deepEqual(CONFIG.get('data').dataReleases.initializationProfileDefaults.localWasteFoundation.steps, [
+            assert.deepEqual(SERVICE.DefaultDataReleaseService.initializationProfiles().wasteFoundation.steps, [
                 { dataType: 'core', releaseCodes: ['wasteMaterial:core-v001', 'eWaste:core-reference'] },
                 { dataType: 'sample', releaseCodes: ['circa.ewaste:waste-policy'] }
             ], 'Prepared Waste composition selects owner references and a separate explicit demo sample');
@@ -166,7 +173,8 @@ const scenarios = Object.freeze([
         ]),
         expectedApiExposure: Object.freeze(['serviceRegistry', 'schemaApi', 'dataImport', 'locationInternal']),
         verify: function (coreRoot) {
-            assert.equal(CONFIG.get('database').locationCore.mongodb.master.databaseName, 'kickoffLocalLocation');
+            assert.equal(SERVICE.DefaultDatabaseConfigurationService
+                .getDatabaseConfiguration('locationCore', CONFIG.get('defaultTenant')).master.databaseName, 'kickoffLocalLocation');
             assert.equal(CONFIG.get('runtimeRole').code, 'WASTE');
             assert.equal(NODICS.isModuleActive('locationCore'), true);
             assert.equal(CONFIG.get('servers').profile.remoteOnly, true);
@@ -179,7 +187,15 @@ const scenarios = Object.freeze([
     Object.freeze({
         server: 'processServer',
         expectedModules: Object.freeze(['nodics.foundation', 'publish', 'commsSchema', 'commsCore', 'commsVerification', 'localCommsProvider', 'commsApi', 'nodics.communication', 'engagementCore', 'customerReview', 'customerFeedback', 'testimonial', 'contactSubmission', 'engagementComms', 'engagementApi', 'nodics.engagement', 'nodics.kickoff', 'kickoffCore', 'kickoffApi', 'kickoffInt', 'nexus.web', 'kickoffLocal', 'processServer']),
-        verify: function (coreRoot) { assert.equal(CONFIG.get('engagement').capabilities.contactSubmission, true); assert.equal(CONFIG.get('engagement').capabilities.testimonial, true); assert.equal(CONFIG.get('engagement').capabilities.customerReview, true); assert.equal(CONFIG.get('database').engagementCore.mongodb.master.databaseName, 'kickoffLocalEngagement'); }
+        verify: function (coreRoot) {
+            const capabilities = CONFIG.get('engagement').capabilities;
+            assert.equal(capabilities.contactSubmission, true);
+            assert.equal(capabilities.customerReview, undefined);
+            assert.equal(capabilities.customerFeedback, undefined);
+            assert.equal(NODICS.isModuleActive('testimonial'), true);
+            assert.equal(SERVICE.DefaultDatabaseConfigurationService
+                .getDatabaseConfiguration('engagementCore', CONFIG.get('defaultTenant')).master.databaseName, 'kickoffLocalEngagement');
+        }
     }),
     Object.freeze({
         server: 'platformServer',
@@ -229,7 +245,7 @@ const scenarios = Object.freeze([
         expectedApiExposure: Object.freeze(['serviceRegistry', 'dataImport', 'copilotApi']),
         verify: function (coreRoot) {
             assert.equal(CONFIG.get('runtimeRole').code, 'PLATFORM');
-            assert.equal(CONFIG.get('copilot').providers.default.adapter, 'ollama');
+            assert.equal(SERVICE.DefaultCopilotProviderService.selectDefaultAdapter(CONFIG.get('copilot').providers), 'ollama');
             assert.equal(CONFIG.get('copilot').conversation.storage, 'GENERATED_SERVICE');
             assert.equal(CONFIG.get('copilot').conversation.allowVolatileLocalStorage, false);
             assert.equal(CONFIG.get('search').discoveryProjection.options.enabled, true);
@@ -254,7 +270,6 @@ const scenarios = Object.freeze([
         server: 'wcmsStagedServer',
         expectedModules: Object.freeze([
             'nodics.foundation', 'publish', 'nodics.wcms', 'media', 'cms', 'cmsStaged', 'wcms',
-            'axis', 'nodics.platform',
             'discoveryConfig', 'discoveryMapping', 'discoveryProjection', 'discoveryPublication',
             'discoveryQuery', 'discoveryRanking', 'discoveryRuntime', 'nodics.discovery', 'discoverySource',
             'nodics.kickoff', 'kickoffCore', 'kickoffApi', 'kickoffInt', 'nexus.web',
@@ -268,9 +283,7 @@ const scenarios = Object.freeze([
             assert.equal(CONFIG.get('database').default.mongodb.master.databaseName, 'kickoffLocalWcmsStaged');
             assert.equal(require('./helpers/configuration').moduleConfiguration(CONFIG.getProperties(), 'cmsOnline').abstractEndpoint.httpPort, 4314);
             assert.ok(NODICS.getRawModule('axis'), 'Axis baseline contribution owner should be discoverable');
-            assert.equal(NODICS.isModuleActive('axis'), true,
-                'Staged must activate the Platform-owned Axis baseline and publication services');
-            for (const moduleName of ['profile', 'backoffice', 'installer', 'workflow', 'cronjob']) {
+            for (const moduleName of ['nodics.platform', 'axis', 'profile', 'backoffice', 'installer', 'workflow', 'cronjob']) {
                 assert.equal(NODICS.isModuleActive(moduleName), false,
                     'Staged must not activate the Platform authority: ' + moduleName);
             }
@@ -328,6 +341,20 @@ const scenarios = Object.freeze([
     })
 ]);
 
+function assertStaticHttps(moduleName, targetAuthority, expectedServer, expectedPort, connectionName) {
+    const peer = SERVICE.DefaultDeploymentModuleOwnershipService.staticModuleReceiver(
+        moduleName, targetAuthority, { connectionName });
+    assert.equal(peer?.server, expectedServer, moduleName);
+    const request = SERVICE.DefaultModuleService.buildRequest({
+        moduleName, targetAuthority, connectionName: peer.connectionName, apiName: '/route-proof',
+        followRedirects: false, secureTransport: { required: true },
+    }, peer);
+    const url = new URL(request.uri);
+    assert.equal(url.protocol, 'https:', moduleName);
+    assert.equal(url.port, expectedPort, moduleName);
+    SERVICE.DefaultModuleService.assertSecureTransport(request);
+}
+
 async function prepareScenario(scenario) {
     const { coreRoot } = await prepareRuntime({
         projectRoot, frameworkRoot, environment: 'kickoffLocal', server: scenario.server,
@@ -337,54 +364,85 @@ async function prepareScenario(scenario) {
     assert.equal(NODICS.isModuleActive('kickoffAdministration'), false, 'Synthetic administration module must not be selected');
     assert.equal(NODICS.isModuleActive('kickoffCore'), true, 'Project-owned administration defaults live in Kickoff Core');
     assert.equal(Boolean(CONFIG.get('backofficeApplicationInitialization')?.runtimeRoleProfiles), false, 'Effective configuration must not contain retired role-profile declarations');
-    const apparel = CONFIG.get('backofficeApplicationInitialization')?.profiles?.agoraapparel;
+    const apparel = SERVICE.DefaultDataReleaseService?.storefrontPreparationProfiles(
+        CONFIG.get('backofficeApplicationInitialization')?.profiles).agoraapparel;
     if (scenario.server === 'platformServer') assert.ok(apparel);
     if (apparel) assert.equal(apparel.owner, 'agora.apparel');
     assert.equal(NODICS.isModuleActive('backoffice'), scenario.server === 'platformServer',
         'Only Platform may serve the shared BackOffice administration profiles');
-    // Framework contribution metadata can be inherited on any runtime loading
-    // Commerce. The project route for its Profile imports is the exact Platform server.
+    // The registration owner resolves the receiver from the selected topology.
     const commercePackages = CONFIG.get('backofficeFunctionalModuleActivationData')?.modules?.['nodics.commerce']?.dataPackages ?? [];
-    if (scenario.server === 'platformServer') assert.ok(commercePackages.length > 0);
+    if (NODICS.isModuleActive('pricing')) {
+        assert.ok(commercePackages.some(pack => pack.code === 'pricing:administrativeAuthoringPermission'));
+    }
+    const registrations = require(path.join(coreRoot, 'modules/nService/src/service/module/defaultModuleRegistrationAgentService'));
     for (const pack of commercePackages.filter(({ targetModule }) => targetModule === 'profile')) {
-        assert.equal(pack.targetServer, 'platformServer', `${pack.code} must target the Platform Profile owner`);
+        assert.equal(registrations.activationDataTargetServer(pack), 'platformServer',
+            `${pack.code} must target the Platform Profile owner`);
     }
 
     const selectedDomains = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(CONFIG.get('activeModules').compositions.agora).domains;
-    const capabilityDomains = new Set(selectedDomains);
-    if (capabilityDomains.has('telco')) capabilityDomains.add('electronics');
-    const optionalFamilies = {
-        apparel: ['apparelProduct', 'apparel'],
-        electronics: ['electronicsProduct', 'electronics'],
-        telco: ['telcoCatalog', 'telcoSubscription', 'telcoProvisioning', 'telco']
-    };
-    const disabledModules = Object.entries(optionalFamilies).filter(([domain]) => !capabilityDomains.has(domain)).flatMap(([, modules]) => modules);
-    ['apparel', 'electronics', 'telco'].filter(domain => !selectedDomains.includes(domain)).forEach(domain => {
-        disabledModules.push({ apparel: 'agora.apparel', electronics: 'agora.electronics', telco: 'agora.telco' }[domain]);
-    });
-    if (selectedDomains.length < 2) disabledModules.push('domainCommerceCore');
+    const apparelSelected = selectedDomains.includes('apparel');
+    const disabledModules = apparelSelected ? [] : ['agoraCore', 'agoraCatalog', 'agoraWeb', 'agora'];
+    if (!apparelSelected && scenario.server !== 'platformServer') disabledModules.push('agora.apparel');
     scenario.expectedModules.filter(moduleName => !disabledModules.includes(moduleName)).forEach(moduleName => {
         assert.equal(NODICS.isModuleActive(moduleName), true, `${moduleName} should be active`);
     });
     disabledModules.forEach(moduleName => assert.equal(NODICS.isModuleActive(moduleName), false, `${moduleName} should be disabled`));
+    if (scenario.server === 'processServer') {
+        const registry = SERVICE.DefaultProcessActionAdapterRegistryService;
+        for (const [names, publication, server, port] of [
+            [['digitalCore'], 'OPERATIONAL', 'commerceServer', '4351'],
+            [['profile'], 'OPERATIONAL', 'platformServer', '4301'],
+            [['product', 'pricing', 'promotion', 'inventory', 'tax'], 'STAGED', 'commerceStagedServer', '4353'],
+            [['media', 'editorial'], 'STAGED', 'wcmsStagedServer', '4313'],
+            [['rulesApi'], 'OPERATIONAL', 'wasteServer', '4371'],
+        ]) {
+            for (const moduleName of names) {
+                const configuration = CONFIG.get('process').remoteActions.targets[moduleName];
+                assert.equal(configuration, undefined);
+                const target = registry.resolveRemoteTarget({ moduleName, targetAuthority: { publication } }, configuration);
+                assert.equal(target.targetAuthority.server, server);
+                assertStaticHttps(moduleName, target.targetAuthority, server, port, target.connectionName);
+            }
+        }
+        const decisionTarget = SERVICE.DefaultProcessPublicationDecisionCallbackService.target();
+        assertStaticHttps('cms', decisionTarget.targetAuthority, 'wcmsStagedServer', '4313', decisionTarget.connectionName);
+    }
+    if (['commerceStagedServer', 'wcmsStagedServer'].includes(scenario.server)) {
+        const target = SERVICE.DefaultPublicationApprovalWorkflowService.target();
+        assertStaticHttps('workflow', target.targetAuthority, 'processServer', '4331', target.connectionName);
+    }
     if (scenario.server === 'commerceServer' || scenario.server === 'commerceStagedServer') {
         for (const moduleName of ['vDatabase', 'vService', 'vMongodb']) assert.equal(NODICS.isModuleActive(moduleName), true);
         assert.deepEqual(CONFIG.get('schemaPolicies').product.catalogueVersioned,
             { isVersionedEnabled: true, versionedReadMode: 'CURRENT' }, 'Migrated Local Product storage must retain its versioning selection');
         const staged = scenario.server === 'commerceStagedServer';
-        const outletProposal = require('../modules/circa.ewaste/test/fixtures/circaMonetaryOutletProposal.json');
-        const outletStores = outletProposal.outletGoods.map(good => good.storeCode);
-        const agoraStores = { apparel: 'agoraApparelStore', electronics: 'agoraElectronicsStore', telco: 'agoraTelcoStore' };
-        assert.equal(CONFIG.get('apiExposure').categories.productPublicationSource.enabled, staged);
-        assert.equal(CONFIG.get('apiExposure').categories.productPublicationTarget.enabled, !staged);
-        assert.equal(CONFIG.get('product').publication.target.connectionName, 'commerce');
-        assert.equal(CONFIG.get('product').publication.source.connectionName, 'commerceStaged');
+        const database = SERVICE.DefaultDatabaseConfigurationService;
+        assert.equal(database.getDatabaseActiveModules().includes('agoraCatalog'), apparelSelected);
+        if (!staged) {
+            const sources = SERVICE.DefaultStoreSalesChannelService.discoverSources()
+                .filter(source => source.moduleName === 'agoraCore');
+            assert.deepEqual(sources.map(source => [source.applicationCode, source.code, source.channelType]),
+                apparelSelected ? [['agoraapparel', 'browser', 'WEB']] : []);
+        }
+        assert.equal(SERVICE.DefaultRequestHandlerPipelineService.isApiExposureEnabled(
+            'productPublicationSource', { requireAdmission: true }), staged);
+        for (const category of ['productPublicationTarget', 'storePlacementRead', 'commerceSellerAuthorizationManagement',
+            'commerceMerchantPricing', 'commerceOwnershipEvidence', 'commerceCouponAcquisitionEvidence']) {
+            const selection = CONFIG.get('apiExposure').categories[category];
+            assert.equal(selection.receiverSelectable, true, category);
+            assert.equal(selection.enabled, undefined, category);
+            assert.equal(SERVICE.DefaultRequestHandlerPipelineService.isApiExposureEnabled(category, { requireAdmission: true }), !staged, category);
+        }
+        const publication = CONFIG.get('product').publication;
+        assert.equal(publication.target.connectionName, null);
+        assert.equal(publication.source.connectionName, null);
+        assertStaticHttps('product', { publication: publication.target.publication }, 'commerceServer', '4351');
+        assertStaticHttps('product', { publication: publication.source.publication }, 'commerceStagedServer', '4353');
         assert.equal(CONFIG.get('product').discovery.activationService,
             staged ? null : 'DefaultProductPublicationTargetService');
-        if (!staged) assert.deepEqual(CONFIG.get('product').discovery.activationScopes,
-            ['circaMainStore', ...outletStores, ...selectedDomains.map(domain => agoraStores[domain])]
-                .map(storeCode => ({ tenant: 'default', storeCode })),
-            'Local Product delivery must select only reviewed outlets and active Agora domains');
+        assert.equal(CONFIG.get('product').discovery.activationScopes, null);
         if (staged) {
             assert(CONFIG.get('runtimeIdentity').remoteModules.includes('workflow'));
             assert.equal(NODICS.isModuleActive('publish'), true, 'Staged publication selections require the lifecycle owner');
@@ -394,47 +452,14 @@ async function prepareScenario(scenario) {
             assert.equal(NODICS.isModuleActive('workflow'), false, 'Discovering Process must not activate it on Commerce');
         }
         for (const domain of ['pricing', 'tax', 'inventory', 'promotion']) {
-            const delivery = CONFIG.get(domain).publication.delivery;
+            const delivery = CONFIG.get(domain).publication.delivery || {};
             assert.deepEqual(CONFIG.get(domain).publication.legacyCasRecovery,
                 { enabled: false, operations: [] }, 'Completed recovery must leave no enabled repair selection');
-            assert.equal(delivery.enabled, !staged);
-            if (!staged) {
-                const outletRoots = domain === 'promotion' ? {} : Object.fromEntries(outletProposal.outletGoods.map(good => {
-                    const issuer = outletProposal.issuerPacks.find(row => row.issuerEnterpriseCode === good.issuerEnterpriseCode);
-                    return [good.storeCode, [domain === 'pricing' ? issuer.priceBookCode
-                        : domain === 'tax' ? issuer.taxPolicyCode : good.warehouseCode]];
-                }));
-                const circaRoots = domain === 'promotion'
-                    ? ['greenperks', 'renewworks', 'loopcycle'].flatMap(issuer => require(
-                        '../modules/circa.ewaste/data/sample-v001/publication/l08-20261110/' + issuer + '/records/publicationPlan.json'
-                    ).items.map(row => row.rootCode)).concat(['greenperks'].flatMap(issuer => require(
-                        '../modules/circa.ewaste/data/sample-v001/publication/' + issuer + '/records/publicationPlan.json'
-                    ).items.map(row => row.rootCode)).concat([
-                        'circaGreenPerksFixedExpiryBudget', 'circaRenewWorksRemainingFixedExpiryBudget',
-                        'circaLoopCycleRemainingFixedExpiryBudget', 'circaE07Budget',
-                    ].flatMap(code => {
-                        const manifest = require('../modules/circa.ewaste/data/manifest.json');
-                        const files = Object.keys(manifest.sections[code].files).filter(file => file.endsWith('/records/promotionSetup.json'));
-                        assert.equal(files.length, 1, code + ': exact selected owner instruction');
-                        return require(path.join(projectRoot, 'modules/circa.ewaste/data', files[0])).campaigns.map(row => {
-                            assert.equal(row.storeCode, 'circaMainStore');
-                            return row.rootCode;
-                        });
-                    })))
-                    : [{ pricing: 'circaPointsPriceBook', tax: 'circaSamplePointsPolicy', inventory: 'circaDigitalRegistry' }[domain]];
-                const apparelRoots = {
-                    pricing: ['agoraApparelRetailUsd'], tax: ['agoraAeVatPolicy'], inventory: ['agoraApparelWarehouse'],
-                    promotion: ['agoraStylePass5PercentRule', 'agoraCapsuleEdit10PercentRule', 'agoraPrivateSale20PercentRule']
-                }[domain];
-                const apparelSelected = selectedDomains.includes('apparel');
-                assert.deepEqual(delivery.storeCodes,
-                    ['circaMainStore', ...Object.keys(outletRoots), ...(apparelSelected ? ['agoraApparelStore'] : [])],
-                    `${domain} delivery must not change unselected stores`);
-                assert.deepEqual(delivery.rootCodes, [], `${domain} must not select roots across Store scopes`);
-                assert.deepEqual(delivery.rootCodesByStore,
-                    { circaMainStore: circaRoots, ...outletRoots, ...(apparelSelected ? { agoraApparelStore: apparelRoots } : {}) },
-                    `${domain} must select its exact reviewed policy roots for each Store`);
-            }
+            assert.equal(delivery.enabled, undefined, 'The exact Store rollout comes from adopted owner data');
+            assert.equal(delivery.storeCodes, undefined);
+            assert.equal(delivery.rootCodesByStore, undefined);
+            assert.equal(delivery.rootCodes, undefined);
+            if (domain === 'pricing') assert.equal(delivery.rowReleases, undefined);
             assert.deepEqual(CONFIG.get('schemaPolicies')[domain].publicationVersioned,
                 scenario.server === 'commerceStagedServer'
                     ? { isVersionedEnabled: true, versionedReadMode: 'CURRENT' }
@@ -447,7 +472,7 @@ async function prepareScenario(scenario) {
         const contributors = CONFIG.get('product').publication.searchEnrichment.domains.contributors;
         assert.deepEqual(
             Object.keys(contributors).sort(),
-            [...capabilityDomains].sort(),
+            [...selectedDomains].sort(),
             `${scenario.server} should expose exactly the selected domain search contributors`
         );
     }
@@ -464,12 +489,18 @@ async function prepareScenario(scenario) {
         }
     }
     if (scenario.server === 'processServer') {
+        const [approval] = reviewedReceiverApproval('processWorkflowActionApprovals').policies;
+        const registry = require(path.join(frameworkRoot, 'nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService'));
+        const releases = require(path.join(frameworkRoot, 'nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService'));
+        const approvedActions = registry.deployedActions(approval).map(action => registry.actionKey(action));
+        const ownerContributions = releases.processDefinitionContributions(releases.configuration(), new Set(NODICS.getActiveModules()));
+        assert.deepEqual(approvedActions, approval.entries);
         for (const domain of ['product', 'pricing', 'promotion', 'inventory', 'tax', 'media']) {
             assert.equal(NODICS.isModuleActive(domain), false, 'Process must not activate domain business runtimes');
             assert(NODICS.getRawModule(domain), 'Process must discover the selected workflow owner');
             assert(CONFIG.get('runtimeIdentity').remoteModules.includes(domain));
-            assert(CONFIG.get('process').actionAdapters.allowedActions.includes(domain + '.applyPublicationDecision'));
-            assert(CONFIG.get('data').dataReleases.contributions.some(item => item.moduleName === domain));
+            assert(approvedActions.includes(domain + '.applyPublicationDecision'));
+            assert(ownerContributions.some(item => item.moduleName === domain && item.requiresActionApproval));
         }
     }
     ['kickoffModules', 'kickoff.environments'].forEach(moduleName => {

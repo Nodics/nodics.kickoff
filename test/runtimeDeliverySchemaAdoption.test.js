@@ -1,23 +1,58 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
-/** @module test/runtimeDeliverySchemaAdoption @description Verifies reference-runtime adoption of the Communication-owned schema, without provisioning or activating providers. @layer test @owner nodics.kickoff */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module test/runtimeDeliverySchemaAdoption @description Verifies reference-runtime adoption of the Communication-owned schema, without provisioning or activating providers. @layer test @owner nodics.kickoff */
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { loadRuntime, frameworkRoot } = require("./helpers/configuration");
+const { activeModuleNames, loadRuntime, frameworkRoot, reviewedReceiverApproval } = require("./helpers/configuration");
 const schemaOwner = require(require('node:path').join(frameworkRoot,
   'nodics.foundation/modules/nSystem/src/service/config/defaultRuntimeConfigurationSchemaService'));
 
-test("Local Engagement adopts the delivery owner's schema without loading the Circa application", () => {
-  const engagement = loadRuntime("processServer", "kickoffLocal", {});
+const deliveryOwner = require(require("node:path").join(frameworkRoot,
+  "nodics.communication/modules/commsCore/src/service/defaultCommunicationRuntimeService"));
+
+test("Local Process adopts the delivery owner's schema without loading the Circa application", async (t) => {
+  const processRuntime = loadRuntime("processServer", "kickoffLocal", {});
   const platform = loadRuntime("platformServer", "kickoffLocal", {});
-  const schema = engagement.runtimeConfigurationSchemas.telegramDelivery;
+  const prior = { CONFIG: global.CONFIG, SERVICE: global.SERVICE, NODICS: global.NODICS, _: global._ };
+  t.after(() => Object.assign(global, prior));
+  global.CONFIG = { get: (key) => processRuntime[key] };
+  const { entries } = reviewedReceiverApproval("processCommunicationDeliverySelections")
+    .policies.find(policy => policy.scopeCode === "telegramOutboundDelivery");
+  global.NODICS = { getModule: name => name === "commsSchema" ? {} : undefined };
+  global.SERVICE = {
+    DefaultCommunicationRuntimeService: deliveryOwner,
+    DefaultRuntimeReceiverApprovalService: {
+      scope: (tenant, owner, operation) => {
+        assert.deepEqual([tenant, owner, operation], ["default", "commsSchema", "telegramOutboundDelivery"]);
+        return { code: operation };
+      },
+      read: async () => ({ status: "APPROVED", entries }),
+    },
+  };
+  const frameworkRequire = require("node:module").createRequire(
+    require("node:path").join(frameworkRoot, "nodics.foundation/package.json"),
+  );
+  global._ = frameworkRequire("lodash");
+  const schema = await schemaOwner.resolveSchema("telegramDelivery", "default");
   assert.equal(schema.ownerModule, "commsCore");
   assert.equal(schema.fields[0].code, "botToken");
   assert.equal(schema.fields[0].required, true);
   assert.equal(schema.fields[0].sensitive, true);
   assert.equal(schema.fields[0].type, "string");
   assert.equal(schema.fields[0].pattern, "^\\d+:[^\\s]+$");
-  const reference =
-    engagement.communication.providers.TELEGRAM.credentialReferences[0];
+  const reference = entries[0].credentialReference;
+  assert.deepEqual(processRuntime.communication.providers, {});
   assert.equal(schema.fields[0].credentialReference, reference);
   assert.equal(schema.fields[0].path, undefined);
   assert.deepEqual(schemaOwner.resolveFieldPath(schema.fields[0]), ["credentials", reference, "value"]);
@@ -36,14 +71,12 @@ test("Local Engagement adopts the delivery owner's schema without loading the Ci
     undefined,
   );
   assert.equal(
-    require("../envs/kickoffLocal/processServer/config/properties").activeModules.modules.includes(
-      "circa.ewaste",
-    ),
+    activeModuleNames(processRuntime).includes("circa.ewaste"),
     false,
   );
   assert.equal(
     require("../envs/kickoffLocal/processServer/config/properties")
-      .runtimeConfigurationSchemas.telegramDelivery.ownerModule,
+      .runtimeConfigurationSchemas?.telegramDelivery,
     undefined,
   );
 });

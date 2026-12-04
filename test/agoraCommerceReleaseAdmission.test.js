@@ -1,7 +1,19 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
 
-/** @module test/agoraCommerceReleaseAdmission @description Prevents live stock and coupon snapshots from re-entering any Agora Staged catalog release. @layer test @owner nodics.kickoff */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module test/agoraCommerceReleaseAdmission @description Prevents live stock and coupon snapshots from re-entering any Agora Staged catalog release. @layer test @owner nodics.kickoff */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -10,15 +22,11 @@ const releases = require(path.join(frameworkRoot, "nodics.foundation/modules/nDa
 const inventory = require(path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/inventory/src/service/defaultInventoryOperationService"));
 const promotion = require(path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultPromotionOperationService"));
 
-for (const [application, section, version] of [
-  ["apparel", "agoraApparelCommerceCatalog", "0.0.2"],
-  ["electronics", "agoraElectronicsCommerceCatalog", "0.0.2"],
-  ["telco", "agoraTelcoCommerceCatalog", "0.0.2"],
-]) test(application + " publishes catalog policy without operational records", (t) => {
-  const root = path.resolve(__dirname, "../modules/agora." + application + "/data");
+test("Apparel publishes catalog policy without operational records", (t) => {
+  const root = path.resolve(__dirname, "../modules/agora.apparel/data");
   const manifest = require(path.join(root, "manifest.json"));
-  const active = manifest.sections[section];
-  assert.equal(active.version, version);
+  const active = manifest.sections.agoraApparelCommerceCatalog;
+  assert.equal(active.version, "0.0.13");
   assert.equal(active.destinationRole, "COMMERCE_STAGED");
   assert.equal(active.lifecycle, "PUBLISHABLE");
   releases.validateRetainedRoots(root, manifest);

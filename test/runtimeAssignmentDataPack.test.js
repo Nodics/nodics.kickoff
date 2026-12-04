@@ -1,5 +1,21 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
-/** @module kickoff/test/runtimeAssignmentDataPack @description Checks the canonical Kickoff placement graph against each runtime's actual token request without installing data or starting servers. @owner kickoffCore @layer test */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @module kickoff/test/runtimeAssignmentDataPack
+ * @description Checks the canonical Kickoff placement graph against each runtime's actual token request without installing data or starting servers.
+ * @owner nodics.kickoff
+ * @layer test
+ * @override Exercise project-specific behavior in the contributing module’s tests and retain the nodics.kickoff owner checks.
+ */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');

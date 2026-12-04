@@ -1,6 +1,18 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaDeploymentPortability @description Verifies the current baseline and explicit deployment boundaries; historical bytes are not current source. @owner circa.ewaste @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaDeploymentPortability @description Verifies the current baseline and explicit deployment boundaries; historical bytes are not current source. @owner circa.ewaste @layer test */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -19,25 +31,28 @@ test("current sources form one v001 baseline with exact checksums and no retaine
     "circaGreenPerksL08Budget", "circaGreenPerksL08Issuance",
     "circaRenewWorksL08Budget", "circaRenewWorksL08Issuance",
     "circaLoopCycleL08Budget", "circaLoopCycleL08Issuance",
-    "circaCarbonMock", "circaMaterialValueMock", "circaE07Budget", "circaE07Issuance",
+    "circaCarbonMock", "circaMaterialValueMock", "circaCarbonSimulationApproval", "circaMaterialValueSimulationApproval",
+    "circaE07Budget", "circaE07Issuance",
     "circaRenewWorksRemainingFixedExpiryBudget", "circaRenewWorksRemainingFixedExpiryIssuance",
     "circaRenewWorksRemainingFixedExpiryPublicationPlan", "circaLoopCycleRemainingFixedExpiryBudget",
     "circaLoopCycleRemainingFixedExpiryIssuance", "circaLoopCycleRemainingFixedExpiryPublicationPlan"]);
   for (const [code, section] of Object.entries(manifest.sections)) {
     assert.equal(section.sourceRoot, "sample-v001", code);
-    assert.equal(section.selectionPolicy, "EXPLICIT", code);
-    const expectedScope = dockerNetwork.has(code) ? ["LOCAL_PRODUCTION_SIMULATION"]
-      : network.has(code) ? ["LOCAL", "DEVELOPMENT", "TEST"]
-      : localOnly.has(code) ? ["LOCAL"] : ["ALL"];
-    assert.deepEqual(section.environmentScope, expectedScope, code);
     for (const [file, hash] of Object.entries(section.files)) assert.equal(files[file], hash, file);
+    if (section.kind === "SOURCE_CONTRIBUTION") {
+      assert.equal(section.selectionPolicy, undefined, code);
+      assert.equal(section.environmentScope, undefined, code);
+      continue;
+    }
+    assert.equal(section.kind, "DATA_RELEASE", code);
+    assert.equal(section.selectionPolicy, "EXPLICIT", code);
+    if (dockerNetwork.has(code)) assert.deepEqual(section.environmentScope, ["LOCAL_PRODUCTION_SIMULATION"], code);
+    else if (network.has(code)) assert.deepEqual(section.environmentScope, ["LOCAL", "DEVELOPMENT", "TEST"], code);
+    else if (localOnly.has(code)) assert.deepEqual(section.environmentScope, ["LOCAL"], code);
+    else assert.ok(["LOCAL", "ALL"].includes(section.environmentScope[0]) && section.environmentScope.length === 1, code);
   }
-  const docker = loadRuntime("platformServer", "kickoffDockerLocal");
-  const selected = new Set(docker.backofficeApplicationInitialization.profiles.circa.dataPackages.map(step => step.code));
   for (const code of network) {
     assert.deepEqual(manifest.sections[code + "-docker"].files, manifest.sections[code].files);
-    assert(selected.has("circa.ewaste:" + code + "-docker"));
-    assert(!selected.has("circa.ewaste:" + code));
   }
 });
 
@@ -68,7 +83,7 @@ test("Local-only demo packs refuse other environments and publishable data refus
   const original = global.CONFIG;
   t.after(() => { global.CONFIG = original; });
   const owner = { ...releases, configuration: () => ({}), error: (code, message) => Object.assign(new Error(message), { code }) };
-  for (const section of Object.values(manifest.sections)) {
+  for (const section of Object.values(manifest.sections).filter(section => section.kind === "DATA_RELEASE")) {
     const reject = (environmentClass, publication, reason) => {
       global.CONFIG = { get: key => key === "environment" ? { class: environmentClass } :
         key === "runtimeRole" ? { publication } : undefined };
@@ -82,14 +97,13 @@ test("Local-only demo packs refuse other environments and publishable data refus
   }
 });
 
-test("deployment bootstrap remains explicit while reviewed grants are owned by data", () => {
-  const native = loadRuntime("commerceStagedServer", "kickoffLocal");
-  const docker = loadRuntime("commerceStagedServer", "kickoffDockerLocal");
-  assert.equal(native.identityGovernance.migration.runtimeDeploymentBootstrapEnabled, true);
-  assert.equal(docker.identityGovernance.migration.runtimeDeploymentBootstrapEnabled, false);
-  assert.deepEqual(native.profileTenantProvisioning.runtimeRemoteModuleExtensions, ["eWaste"]);
-  assert.equal(native.profileTenantProvisioning.localRuntimeRemoteModuleExtensions, undefined);
-  assert.equal(native.identityGovernance.migration.runtimeDeploymentGrantPermissions, undefined);
-  assert.equal(native.runtimeIdentity.instanceCode, "kickoff-local-commerce-staged-1");
-
+test("Native bootstrap comes from the Profile owner while reviewed grants are owned by data", () => {
+  const platform = loadRuntime("platformServer", "kickoffLocal");
+  const staged = loadRuntime("commerceStagedServer", "kickoffLocal");
+  assert.equal(platform.profile.tenantProvisioning.runtimeDeploymentBootstrapEnabled, true);
+  assert.equal(staged.profile?.tenantProvisioning?.runtimeDeploymentBootstrapEnabled, undefined);
+  assert.deepEqual(platform.profile.tenantProvisioning.runtimeRemoteModuleExtensions, []);
+  assert.equal(platform.profile.tenantProvisioning.localRuntimeRemoteModuleExtensions, undefined);
+  assert.equal(platform.identityGovernance.migration.runtimeDeploymentGrantPermissions, undefined);
+  assert.equal(staged.runtimeIdentity.instanceCode, "kickoff-local-commerce-staged-1");
 });

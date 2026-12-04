@@ -1,0 +1,325 @@
+{
+  "date": "2026-11-15",
+  "scope": "Framework and Kickoff source remediation; Docker runtime execution paused",
+  "baseline": {
+    "framework": "4989d09fc77b873ad6f3218786b9d42abb11cb86",
+    "kickoff": "b729ba2af993dce666711b2d9568a18d27fde02a"
+  },
+  "findings": [
+    {
+      "code": "AUD-01",
+      "title": "Discovery retirement controller recurses instead of dispatching",
+      "status": "CLOSED",
+      "changes": [
+        "Separate controller dispatch from the six owner operations; preserve Promise/callback and tenant/error propagation."
+      ],
+      "verification": {
+        "runs": [
+          "retirement-http",
+          "discovery-import"
+        ],
+        "evidence": [
+          "remediation-logs/retirement-http.log"
+        ],
+        "result": "Six fixed APIs, one dispatch each, callback/Promise success and error propagation, actual nRouter permission and tenant denials; Native HTTP uses isolated authentication and physical-owner fixtures.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-02",
+      "title": "nImport declares two authority methods twice",
+      "status": "CLOSED",
+      "changes": [
+        "Remove duplicate nImport authority methods and three overwritten test stubs; enforce duplicate member rejection."
+      ],
+      "verification": {
+        "runs": [
+          "discovery-import",
+          "source-boundaries"
+        ],
+        "evidence": [
+          "remediation-source-gate.json"
+        ],
+        "result": "Staged-source authority and negative owner cases pass. Duplicate exported members are rejected; three overwritten test stubs removed.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-03",
+      "title": "Two topology property files execute application composition loops",
+      "status": "CLOSED",
+      "changes": [
+        "Replace imperative topology composition with existing declarative nConfig merge/replace shapes; preserve ordering and profile semantics."
+      ],
+      "verification": {
+        "runs": [
+          "configuration",
+          "kickoff-adoption"
+        ],
+        "evidence": [
+          "remediation-profile-kickoffLocal.json",
+          "remediation-profile-kickoffDockerLocal.json"
+        ],
+        "result": "nConfig preserves selected package ordering and all ten owner profile digests; no new binding operator or live Docker execution.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-04",
+      "title": "Thirteen authored source surfaces are missing from nodics.owns",
+      "status": "CLOSED",
+      "changes": [
+        "Declare thirteen authored ownership surfaces in eight existing module descriptors."
+      ],
+      "verification": {
+        "runs": [
+          "module-metadata"
+        ],
+        "evidence": [
+          "remediation-metadata-equivalence.json",
+          "remediation-structure-nodics.ai.json",
+          "remediation-structure-nodics.kickoff.json"
+        ],
+        "result": "Eight descriptors gain thirteen authored surfaces. All non-owns metadata, loader eligibility, indexes and runtime flags are unchanged.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-05",
+      "title": "The structural envs container lacks the three standard config files",
+      "status": "CLOSED",
+      "changes": [
+        "Add the three standard inert envs configuration files without activating the structural group."
+      ],
+      "verification": {
+        "runs": [
+          "configuration"
+        ],
+        "evidence": [
+          "remediation-structure-nodics.kickoff.json"
+        ],
+        "result": "All three standard envs config files are inert. Structural envs remains outside runtime activation; structure has zero findings.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-06",
+      "title": "nodics.docs generated context is stale",
+      "status": "CLOSED",
+      "changes": [
+        "Regenerate only through existing llm:generate once source settles."
+      ],
+      "verification": {
+        "runs": [
+          "framework-context",
+          "kickoff-context"
+        ],
+        "evidence": [
+          "remediation-generated-context-checks.json"
+        ],
+        "result": "204 Framework and 28 Kickoff contexts generated and validated by canonical tools. The inert partnerOverlay test fixture and three non-required boundaries are explicit exclusions.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-07",
+      "title": "Nine maintained local documentation links do not resolve",
+      "status": "CLOSED",
+      "changes": [
+        "Resolve retired source links to current manifest-selected records or exact owner contracts."
+      ],
+      "verification": {
+        "runs": [
+          "docs-review"
+        ],
+        "evidence": [
+          "remediation-links.json"
+        ],
+        "result": "All 1,862 maintained local link paths resolve. Retired targets point to exact current owner content/contracts; no canonical CMS URL or ID changed.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-08",
+      "title": "Setup-observation guidance confuses reviewed plans with inert evidence",
+      "status": "CLOSED",
+      "changes": [
+        "Retain the exact active revision-25 plan and move 22 historical observations to owner test/evidence; clarify bounded reviewed read authority."
+      ],
+      "verification": {
+        "runs": [
+          "builder",
+          "kickoff-adoption"
+        ],
+        "evidence": [
+          "remediation-preservation-verification.json"
+        ],
+        "result": "22 historical observations moved unchanged into test/evidence. The exact selected revision-25 plan remains configuration and retains its checksum/digest. History cannot supply runtime authority.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-09",
+      "title": "Folder and documentation-authoring guidance is internally inconsistent",
+      "status": "CLOSED",
+      "changes": [
+        "Reconcile the canonical folder and CMS authoring rules; move five developer guides into llm/contracts with full prose preserved."
+      ],
+      "verification": {
+        "runs": [
+          "docs-review"
+        ],
+        "evidence": [
+          "remediation-documentation-relocation.json",
+          "remediation-preservation-verification.json"
+        ],
+        "result": "Canonical CMS and versioned-folder rules reconciled. Five implementation guides moved to llm/contracts with prose/headings preserved. Nexus LIFECYCLE.md remains an unchanged source constraint. Full docs package checks pass.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-10",
+      "title": "The current source gates miss relevant errors and over-report harmless shapes",
+      "status": "CLOSED",
+      "changes": [
+        "Strengthen existing source/structure gates for duplicate members, imported data and topology expressions; accept inert groups and generated-only directories."
+      ],
+      "verification": {
+        "runs": [
+          "source-boundaries"
+        ],
+        "evidence": [
+          "remediation-source-gate.json",
+          "remediation-structure-nodics.ai.json",
+          "remediation-structure-nodics.kickoff.json"
+        ],
+        "result": "Existing gates now reject loops, duplicate keys, hidden mutations and unsafe imported data, while resolving legitimate split exports and preserving inert/generated cases. Seven affected owner tests are wired into basic/full with a reachability guard.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-11",
+      "title": "Generic Builder tooling still exposes sample-application names",
+      "status": "CLOSED",
+      "changes": [
+        "Remove sample-specific generic Builder aliases; use frontend/customer and commerce command names."
+      ],
+      "verification": {
+        "runs": [
+          "builder"
+        ],
+        "evidence": [
+          "remediation-logs/builder.log"
+        ],
+        "result": "Neutral partner discovery/planning/generation tests pass; frontend/customer and commerce command names replace generic Agora/Kickoff aliases. No maintained old callers remain.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-12",
+      "title": "Seventeen setup presentation declarations repeat BackOffice defaults",
+      "status": "CLOSED",
+      "changes": [
+        "Remove seventeen repeated profile fields and resolve their reusable defaults through BackOffice; preserve all ten compared profile digests."
+      ],
+      "verification": {
+        "runs": [
+          "defaults-manifest",
+          "configuration",
+          "kickoff-adoption"
+        ],
+        "evidence": [
+          "remediation-profile-kickoffLocal.json",
+          "remediation-profile-kickoffDockerLocal.json"
+        ],
+        "result": "17 equivalent fields now inherit BackOffice defaults. Explicit project policy and deployment targets remain in Kickoff. All five profiles preserve semantics in both static environment projections.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-13",
+      "title": "MongoDB scalar coupling escapes the database-provider boundary",
+      "status": "CLOSED",
+      "changes": [
+        "Move identifier/scalar provider behavior to existing Database/MongoDB owners; retain Profile redaction and failure boundaries."
+      ],
+      "verification": {
+        "runs": [
+          "provider-privacy",
+          "source-boundaries"
+        ],
+        "evidence": [
+          "remediation-logs/provider-privacy.log",
+          "remediation-logs/source-boundaries.log"
+        ],
+        "result": "Generated ID paths use the database provider owner; real MongoDB IDs and synthetic opaque IDs pass, malformed IDs deny, and Profile privacy/serialization guards remain intact. Deployed controllers were not rebuilt.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-14",
+      "title": "Some tracked data files are outside active manifest selections",
+      "status": "CLOSED",
+      "changes": [
+        "Retain the exact Rules predecessor through the existing manifest contract; preserve 56 unselected documentation files as inert owner fixtures; support canonical docs-vNNN retention."
+      ],
+      "verification": {
+        "runs": [
+          "source-boundaries",
+          "release-integrity"
+        ],
+        "evidence": [
+          "remediation-historical-source.json",
+          "remediation-retention-provenance.json",
+          "remediation-preservation-verification.json"
+        ],
+        "result": "All 358 active sections and prerequisite pins validate; 1,680 distinct active files are unchanged. One exact Rules predecessor is retained through nImport; 56 unmatched historical files are inert fixtures. Canonical docs-vNNN retention is covered.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    },
+    {
+      "code": "AUD-15",
+      "title": "Circa acceptance scripts still contain reusable verification mechanics",
+      "status": "CLOSED",
+      "changes": [
+        "Move scenario execution/restart, Product republish and Digital reminder mechanics into existing Framework owners; keep project selections in Kickoff."
+      ],
+      "verification": {
+        "runs": [
+          "neutral-acceptance",
+          "kickoff-adoption"
+        ],
+        "evidence": [
+          "remediation-logs/neutral-acceptance.log",
+          "remediation-logs/kickoff-adoption.log"
+        ],
+        "result": "Shared execution, restart, Product republish and Digital prerequisite mechanics are in existing Framework owners. Partner-neutral and Circa adoption cases preserve explicit approval, no replay, exact manifests and NOT_EXECUTED source qualification.",
+        "finalGate": "framework-full"
+      },
+      "closedAt": "2026-11-14T21:02:11.167801+00:00"
+    }
+  ],
+  "verificationBoundary": "Source remediation and isolated owner/Native HTTP verification. Shared deployed runtime/business acceptance is not claimed; application data remains unchanged; Docker live testing is paused.",
+  "remainingGate": null,
+  "counts": {
+    "fixed": 15,
+    "closed": 15,
+    "awaitingFinalGate": 0,
+    "unfixed": 0
+  },
+  "completedAt": "2026-11-14T21:02:11.167801+00:00"
+}

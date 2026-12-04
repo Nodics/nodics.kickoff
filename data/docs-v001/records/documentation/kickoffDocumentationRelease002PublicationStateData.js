@@ -11,7 +11,12 @@
 
 'use strict';
 
-/** @description Generated Nodics Kickoff documentation publication state metadata. */
+/**
+ * @module nodics.kickoff/data/docs-v001/records/documentation/kickoffDocumentationRelease002PublicationStateData
+ * @layer data
+ * @owner nodics.kickoff
+ * @override Update the project’s documentation through the owning CMS release and retain the original manifest for replay.
+ * @description Generated Nodics Kickoff documentation publication state metadata. */
 module.exports = {
   "record0": {
     "code": "kickoffDocsPublicationproductkickoffdocumentationproduct",
@@ -20,7 +25,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -55,7 +60,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -89,7 +94,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -123,7 +128,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -157,7 +162,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -193,7 +198,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -229,7 +234,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -265,7 +270,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -301,7 +306,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -337,7 +342,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -373,7 +378,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -409,7 +414,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -445,7 +450,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -481,7 +486,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -517,7 +522,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -553,7 +558,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -589,7 +594,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -625,7 +630,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -661,7 +666,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -697,7 +702,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -731,7 +736,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -765,7 +770,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -799,7 +804,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -833,7 +838,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -867,7 +872,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -901,14 +906,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "2dd3257a7adbf164d6dc2bd39d6182b99a48d263775aa91d936671070bf28113",
+    "checksum": "66f04411839ae6eff5b90ba8708718fd6a0fc90a4ae01303c70ab4d99c903922",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.draft.update"
@@ -937,14 +942,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "75c8c37a63ee3dc2bd28b8862e52799212df204f767e144cc9a9fe17b9549af2",
+    "checksum": "1939eaf267acf8e15c125b8bb404161781ef6af0bccd31af1df57f7b0749f4cc",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.draft.update"
@@ -973,14 +978,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "d6621016346f58d2b8322ffe3effaae7a5af6bf02aac0d1414e46e0915acb40e",
+    "checksum": "e24a0800522dba2c4f45d28ae08d010e8938fec36bd89d84705108ea48759ee1",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.draft.update"
@@ -1009,7 +1014,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1045,14 +1050,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "2cf9258a4a74997881b57cb1ebcd8c5b204ae45a9f74228122cd338ca104f8fa",
+    "checksum": "c644fe973ff3e73f28cef180baffdd47335a63cf86fd09c5a3c9000718432c7e",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.draft.update"
@@ -1081,14 +1086,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "aa7065f5eb0f6689ad368eb5f6691ba7513d34bec6b3fb53b330c51a04eff7bb",
+    "checksum": "36c0f207d5ca1ef07f0c5f0e3703f3104c18a529f763509cd1f6c8b7da9a4905",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.draft.update"
@@ -1117,7 +1122,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1153,14 +1158,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "e96524aa95c8e1511fcbd378b1e4c30812fb3681acd8482a63c91e8e6db052c7",
+    "checksum": "a013b359e1869dda8838adb795ed0281f9ba7f99e285fb471d90740f652278a9",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.draft.update"
@@ -1189,14 +1194,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "8957e848effc2843e92920d2fbf678b190dd278ec2b1c23cd199910e85cb98e1",
+    "checksum": "92888de80f227f9647de00318af42bb413feac13f4a75e86371eec6579ccea11",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.draft.update"
@@ -1225,7 +1230,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1259,7 +1264,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1293,7 +1298,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1327,7 +1332,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1361,7 +1366,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1395,7 +1400,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1429,7 +1434,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1463,7 +1468,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1497,14 +1502,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "13b6de21faa1d5219eb3c0632a13046f62c4310cae3921212a8d066d0b021357",
+    "checksum": "3bcdd4e34df112e45edb4398be3bc1a0100aadaa03426f7b89dcb8bfa8482597",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -1531,14 +1536,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "590dc12e120d1068056bc97dd534b1fa95c75ac42ab23c5d39975fe365aaaecf",
+    "checksum": "6d54ed18dbcef186deffb8ef687b621d6508275b5c67272f61f3c820965cd91f",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -1565,14 +1570,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "bf649c39195e74eab7061302cc83234603b2e6119a6b3d00164b8792dc989670",
+    "checksum": "a1e883b43eb3e05135a316e96f9c4a5c966ea92840d5b58137187181d60798f9",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -1599,7 +1604,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1633,14 +1638,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "53d2a5ad7048d1bbb7ae38e5bbc56516010b0c878a737ec680907de4cb00a151",
+    "checksum": "b74d5eadc982b00cc0ec1fe0a238479fa605ebd68d9d2d05a79559630320213c",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -1667,14 +1672,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "4de00c41a4b35cc7a261692fa2488f7ff8e45ddfbf511778110e590c02fc454e",
+    "checksum": "b1d924db0a600b3bf4f3f47c26a246f8f5a2c49df65e2de4c76b626a253f028a",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -1701,7 +1706,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1735,14 +1740,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "653099f51a7362fa39ebaa7a2404e83adfc9ad449495243d2187226324a639d5",
+    "checksum": "175199a3cdb41aaf7eb823b3d2625024dafec3744df1d564eab0227079af6c7f",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -1769,14 +1774,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "a30fa46a98f588a6aa47d47c470b108589ad6aaa19f80be18e61d67432341dd1",
+    "checksum": "f003de99d759e67cfd90aa5fcff155db3c2b1f068ceb830cbc525d9281713f0f",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -1803,7 +1808,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1837,7 +1842,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1871,7 +1876,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1905,7 +1910,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1939,7 +1944,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -1973,7 +1978,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -2007,14 +2012,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "d92b06c49c1256b4706bfc1f208fe0263120ac5cfdf9116b3e7680b42f330624",
+    "checksum": "78df2fd7d6e7e29b085f9277a2dc763c219864357705f3da6f6b839cd7f83206",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -2041,14 +2046,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "76948f61d4b3538d6af02cd775ab090e3aaf4d934b7fd0a3f4432dc47f92db24",
+    "checksum": "5634542d234f46c4d57711b12f8849a1e0aec7d49cef7965a26c6264384b9a2b",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -2075,14 +2080,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "acc484e43b16c4a1e61e6a0ab6f4733ae1c153b731df40ce0ddf609c9459b092",
+    "checksum": "703c6b59c3f56bbb45902795e1d4b5accd06e1f86e3d85d458ba6daaea4c04c4",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -2109,7 +2114,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -2143,14 +2148,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "5e8c714ad523d32136bdb0c5629f945c148d34b4fc00ca651f572e077010f091",
+    "checksum": "858c22d93cb28deeda461ba59740fece3c31b52db7eb73ec6967d3e9f02d5e00",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -2177,14 +2182,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "28ec9413ef17f6bf13535457f44868a52672b3be28c43806c849dafbdd1a6a9d",
+    "checksum": "81ca2dd4045391df8bfc296d82da8d8a19fd3b6f3885e2284a854c6e4fdb2d55",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -2211,7 +2216,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
@@ -2245,14 +2250,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "8fbd968d10e67f072ccea95d966af93022dc6cca9eee0e54016b52df549d8b76",
+    "checksum": "350281c41f78b7e1c5fdf504f92018ed5837cf346742cec84faeb18a4417ac4b",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"
@@ -2279,14 +2284,14 @@ module.exports = {
     "lifecycleState": "STAGED",
     "publicationCode": "kickoffDocumentation",
     "workflowReference": "kickoffDocumentationReviewWorkflow",
-    "stagedVersion": "0.0.3",
+    "stagedVersion": "0.0.0",
     "validationResult": {
       "generated": true,
       "sourceAuthority": "data/docs-v001/records/documentation",
       "publicationPath": "STAGED_REVIEW_APPROVAL_ONLINE",
       "publicVisibleOnlyWhenOnlineAndPublic": true
     },
-    "checksum": "f0972dde941008ec9bcff062de76dd3cc3b283d256135f47bcd63903348a695d",
+    "checksum": "0d5ef06531afa147f433722c252d77590bfa9f94d5410718a7e531a5ee8808e2",
     "managedInAxis": true,
     "axisAuthoringPermissions": [
       "documentation.search.preview"

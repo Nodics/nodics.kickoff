@@ -7,6 +7,39 @@ framework or eWaste owners. Profile owns standard bootstrap users, access mechan
 and runtime assignments; modules contribute their own permissions and business-area
 definitions. Demo identities/accounts/assignments are optional Kickoff data.
 
+Before exercising Commerce's public Circa lookups on a new or upgraded Local
+deployment, explicitly review and install the `circa.ewaste:circaRuntimeEnterpriseLookup`
+Sample release on Platform as a native Platform administrator. The targets must
+already exist. The release adds the four missing Profile approvals and preserves
+existing approval status. Manage later approvals through Profile's existing
+Principal Scope Assignment owner.
+
+Waste's separate private Customer evidence approval uses
+`circa.ewaste:circaRuntimeCustomerEvidence`. Review and install this optional
+Sample release on Local Platform to admit the exact Waste deployment for
+GreenPerks Online. The receiver still requires private capture protection.
+
+Local Circa Telegram sign-in uses the optional
+`circa.ewaste:circaTelegramExternalApplication` Sample release. Review and
+install this release on Platform through the owner-authorized data-release
+workflow once the selected Enterprise is available. Profile keeps the current
+enrollment and uses it for sign-in, refresh and handoff. The release inserts an
+enrollment only when one is absent. Existing disabled or changed enrollments stay
+under Profile administration. The separate Process delivery admission remains in
+force. Provision the bot credential through the governed stores authorized for
+Platform verification and Process delivery. Confirm a real Telegram sign-in
+after adoption.
+
+Customer self-registration uses the separate explicit Local
+`circa.ewaste:circaCustomerBrowserSignup` Sample. Review and install it on
+Platform through the owner-authorized data-release workflow, outside the
+sealed Circa setup plan. Profile reads the canonical Enterprise and resolves
+the selected Circa origins through existing nRouter endpoint aliases. The
+installer adds a missing admission and preserves existing active or disabled
+operator decisions. Profile offers native administrator inspect and configure
+commands under `/identity/browser-signup` for the equivalent approved
+transition on an existing installation.
+
 Axis presents business area + No access / View / Edit / Full control + Scope.
 Full control never bypasses approval, ledger/financial rules, simulation gates or
 tenant isolation. The authorized refactor has no backwards compatibility or new
@@ -33,11 +66,11 @@ receipts; they do not mandate legacy access definitions or authorize data replay
 The refactored source uses owner-contributed definitions and optional demo
 assignments. Current installed state requires separate authorized verification.
 
-Current source selects `waste-policy` and `customer-workspace` at `0.0.1` from
+Current source selects `waste-policy` and `customer-workspace` at `0.0.2` from
 `sample-v001`, independently of framework-owned core references. Policy samples
 are materialized records, not partial overrides composed from a Circa core lane.
 Old core selections survive only in historical evidence and receipts, never as
-current import instructions. All unreleased Init, Core and Sample sections use version `0.0.1`. Documentation packs have independent versions. Profile still owns tenant, enterprise,
+current import instructions. Each section declares its current version and file checksums in its owner manifest. The reviewed setup plan retains its exact release pins. Profile still owns tenant, enterprise,
 credentials and eligibility checks; Commerce owns coupon issuance and inventory
 admission. Source changes do not establish installed adoption.
 
@@ -47,12 +80,14 @@ Release `environmentScope: ["ALL"]` makes the same source packs discoverable
 across environments through nImport's existing contract. It does not import
 them automatically or authorize any operation. Each environment selects its
 setup profile, providers and policies through normal configuration inheritance;
-server layers retain exact runtime identity and deployment selections. Profile's
-`profileTenantProvisioning.runtimeRemoteModuleExtensions` selects remote-only
-namespace adoption, while default-false
-`identityGovernance.migration.runtimeDeploymentBootstrapEnabled` explicitly
-selects deployment bootstrap. Neither selector supplies permissions. Permission
-definitions and roles come from implementing-owner data packs; Profile authenticates the installation service account and signs the selected deployment coordinates and modules.
+server layers retain exact runtime identity and deployment selections. Profile
+defaults `profile.tenantProvisioning.runtimeDeploymentBootstrapEnabled` to true
+and projects the Enterprise code after an approved bind when the Tenant has no
+explicit auth configuration. Exact persisted Profile approvals govern dedicated
+Tenant provisioning and token renewal at either setting. Permission definitions
+and roles come from implementing-owner data packs. Profile authenticates the
+installation service account and signs the approved deployment coordinates and
+modules.
 Startup validates retained authority without restoring permissions, credentials
 or lockouts. Subsequent access changes require governed Profile/Axis operations;
 configuration changes never rewrite tenant namespace ceilings or assignments.
@@ -63,9 +98,7 @@ reward references are governed project business selections, not framework defaul
 Never adopt demo credentials or
 fictional credit, stock or fulfillment into a real customer deployment.
 
-Simulation remains disabled by default, explicitly deployment-allowlisted and
-unverified. A hosted demo must select its own environment name and reviewed
-provider settings; copying a Local qualification flag is not qualification.
+Carbon and material-value simulation default to disabled. Each Waste owner checks the tenant, receiver, enterprise and qualification in its adopted approval records. The separate mock-provider and synthetic-evidence decisions govern reads and use of matching scenario evidence. The E15 and E16 source Samples describe the scenarios. Generic Sample import refuses their read-only destinations. Provisioning requires a separately approved owner write path.
 Existing codes containing `Local`, including role, release, product and policy
 identifiers, are retained immutable references, not environment predicates.
 Changing them would break installed assignments, receipt pins and transactions.
@@ -133,10 +166,10 @@ do not establish that either credit was imported.
 The demo includes seven enterprises, fourteen partner staff plus seven operational
 staff (twenty-one total), three customer personas, four redemption
 outlets and thirty-five GreenPerks offers on top of the original customer-facing
-assets and coupon cards. See the framework-owned Circa guide in
-`nodics.ai/nodics.accelerators/modules/waste/modules/eWaste/data/docs-v001/records/documentation/circaDocumentationComponentData.js`
-and read [the application contract](llm/contracts/circa-application.md) before
-preparing or recovering an installed environment.
+assets and coupon cards. The eWaste `referenceDocumentation` pack selects
+the current Circa CMS guides through the owner manifest. Read the guides and
+[the application contract](llm/contracts/circa-application.md) before preparing
+or recovering an installed environment.
 
 ### Predefined Demo Accounts
 
@@ -193,8 +226,7 @@ installed grants, balances, physical treatment or full E2E qualification.
 
 `circa.ewaste` composes the Circa website over the reusable `eWaste` domain
 accelerator. It owns reference identity, presentation values, acceptance fixture
-inputs, release/scenario selections and governed sample content. Deployment
-configuration owns operational valuation, provider and simulation selections.
+inputs, release/scenario selections and governed sample content. Waste owners resolve operational policy and simulation approvals for the current tenant. Their provider modules supply technical defaults, and deployments can override transport or adapter settings.
 Profile and the
 implementing framework/eWaste owners own registration, contact, channel and
 reusable journey behavior.
@@ -206,11 +238,11 @@ assets, wallets, orders, coupons, media and locations. Sample records are
 intended for explicitly selected fresh demonstration deployments; they must not be
 reimported over real transaction history.
 
-The EXPLICIT `waste-policy` 0.0.1 sample contains complete demo policy records.
-Neutral eWaste 0.0.1 remains a separate core reference selection.
-The required `waste` 0.0.1 sample contains no taxonomy/profile writes and is for
+The EXPLICIT `waste-policy` 0.0.2 sample contains complete demo policy records.
+The eWaste `core-reference` 0.0.2 release remains a separate core reference selection.
+The required `waste` 0.0.2 sample contains no taxonomy/profile writes and is for
 separately verified fresh environments only.
-See [source and installed adoption boundaries](llm/contracts/circa-application.md#existing-data-compatibility).
+See [source and installed adoption boundaries](llm/contracts/circa-application.md#current-source-selection-and-retained-history).
 
 Circa checks arrival without creating a submission. Photo preparation analyzes
 temporary bytes first, then saves Media and a prepared Waste draft after success.
@@ -222,12 +254,11 @@ Use focused reference composition checks and implementing-owner tests. See
 the framework-owned Circa connected journey guide and
 [application contracts](llm/contracts/README.md) for configuration and acceptance.
 
-Telegram delivery configuration is supplied by Communication on the Engagement
-runtime, not by this Platform-loaded application module. Local contributes only
-the reference/path binding to its existing Telegram provider selection. External
-identity configuration remains on Platform. Rebuild/restart affected runtimes
-before checking schemas; business activation, private credentials and capture
-qualification remain separate approvals. No old runtime records are migrated.
+For Telegram sign-in, Profile checks the application's adopted identity enrollment on
+Platform. Communication on Process checks its own adopted outbound selection for
+the same tenant. Provision the credential through the approved slot on each consumer.
+A successful sign-in establishes the verified customer identity. A delivery check
+requires the signed receiver's own admission and an actual delivery receipt.
 
 Published page composition and artwork are delivered from WCMS Online. The
 `operations` sample release supplies independent verifier/approver roles and
@@ -242,7 +273,7 @@ actual Telegram end-to-end qualification.
 
 Location recovery distinguishes unavailable and expired readings. Desktop capture may fall back to browser geolocation; arrival requires fresh usable coordinates and direct distance within the configured inclusive radius. Accuracy is optional observation metadata, never an arrival gate. A failed check preserves saved evidence and cannot confirm arrival.
 
-The `customer-workspace` 0.0.1 sample release adds `/account/waste` WCMS composition for
+The `customer-workspace` 0.0.2 sample release adds `/account/waste` WCMS composition for
 customer listing, Quick view and full item detail, with no transactional samples.
 It owns the banner, labels and detail section order. Customer initialization
 includes this release before publishing the Circa site. Existing installations
@@ -281,14 +312,14 @@ Remove superseded reference adapters, routes and ownership metadata during the
 authorized source refactor. Empty compatibility scaffolding is not required.
 Real partner modules retain supported customization through the existing hierarchy.
 
-Operational selections are deployment-owned in `envs/kickoffLocal/config/properties.js`
-and `envs/kickoffDockerLocal/config/properties.js`, scoped by runtime role. This
-content pack keeps only identity, branding, presentation, acceptance fixtures and
-explicit release composition. It does not configure valuation rates, safety policy,
-provider credentials, shipping, publication automation or capability enablement.
-Profile owns credential validation metadata; environment profiles bind logical
-credential references without redefining that authority. The resolved-policy
-regression covers all twenty Native/Docker runtimes, including unselected roles.
+This pack supplies the Circa identity, branding, reference setup selections and
+reviewed observation. Native Local's shared properties inherit Framework defaults.
+The seven servers have separate owners and database placement. Their package
+metadata selects the modules available on each receiver. Operators adopt the
+exact tenant, application and Store decisions through the corresponding owner.
+The same scope is checked on first use, retry and recovery. For the native
+receiver checks, run `node --test test/dedicatedReceiverCutoverContract.test.js`
+from the Kickoff project. Browser delivery requires separate acceptance.
 
 Impact assessment is mandatory in the eWaste owner journey. Reference consumers
 preserve domain-prepared assessment and provider/profile failures for retry;
@@ -298,3 +329,52 @@ The [Enterprise role baseline](llm/contracts/enterprise-role-baseline.md) compos
 complete administrator participation and bounded operator delegation from owner
 roles. It documents fresh setup ordering, import effects and the separate reviewed
 installed-data migration, and records the native revision 19 source qualification.
+
+## Owner-composed setup
+
+The ownership review identified 44 Circa reference choices and 49 shared
+prerequisites. The current Sample recipe selects seven reusable eWaste blocks
+by qualified code. Keep the shared prerequisites and their defaults with eWaste. BackOffice expands selected
+owner blocks before applying the six reference variants and hashing the effective
+profile. Native's sealed 93-stage plan, three batch boundaries, 17 enterprise-bound
+AFTER stages and exact publication choices remain independent governed evidence.
+Use the existing effective-profile harness for adoption checks; raw source-list
+positions are no longer effective stage positions. Keep expected role scope pinned
+to independent reviewed evidence. The Circa data manifest names the
+`eWaste:eWasteIdentityDefinitions` template for `circaIdentityAuthority`. nImport
+discovers it from module metadata and the deployment receiver graph. The
+customer module supplies the profile wording. eWaste owns the 27 reusable
+release references. Explicit preparation and employee assignment each require
+their own authorised action.
+
+Acceptance scenarios now use the existing project testing scope:
+`test/fixtures/acceptance.json` contains common reference inputs, and
+`test/fixtures/acceptance/kickoffLocal.json` contains Native deployment evidence
+and probes. Paths are relative to the project root. The unchanged canonical
+commands and named profiles use nTooling's existing projectRuntimeAcceptance API.
+Do not restore tooling.acceptance scenario data here. Keep actual runtime policy
+in its owning layer. Historical tuples remain historical; missing/current evidence
+must pass the existing owner APIs before any readiness claim.
+
+Use the existing manifest-owned Sample JSON for the three L08 issuer and three
+merchant-outlet publication plans. Their stage selectors keep the reviewed
+order, phase, destination and operator scope. The Native catalogue is a distinct
+reviewed selection with 35 successor intents. Keep that selection explicit
+and preserve the independent revision-25 evidence and the original Sample
+catalogue. A later payload change requires governed review of the sealed profile.
+
+## Sealed setup evidence placement
+
+The selected revision-25 envelope and independent reviewed catalogue live under
+`test/evidence/setup-observation/` in this module:
+`circa-native-reviewed-revision-25.json` and `circa-native-reviewed-catalogue.json`.
+Keep the 93 ordered stages, revision 25 and exact file bytes immutable. The
+Circa Sample selects its reviewed preparation and binds nPublish to the source
+module, evidence path and checksum. nPublish reads revision 25 from the verified
+envelope. The runtime inherits the selection when it includes the Sample.
+The independent catalogue stays separate from the original importable sample
+publication plan and the existing selected runtime publication intent. Its
+presence is not a default, approval, current readiness, a new release or
+permission to replay operations.
+Historical plans and the prior relocation journal retain their original bytes.
+A changed plan/catalogue requires the existing governed review process.

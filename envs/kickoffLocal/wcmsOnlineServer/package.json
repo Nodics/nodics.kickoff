@@ -5,18 +5,57 @@
   "private": true,
   "main": "nodics.js",
   "nodics": {
+    "activeModules": {
+      "modules": [
+        "redisCache",
+        "wcmsExperience",
+        "kickoffCore",
+        "kickoffApi",
+        "kickoffInt"
+      ]
+    },
+    "runtimeRole": {
+      "code": "WCMS_ONLINE",
+      "publication": "ONLINE"
+    },
     "kind": "server",
     "extends": [
-      "nodics.wcms",
-      "nodics.discovery"
+      { "functionalModule": "wcms" },
+      "discovery"
     ],
     "runtimeModuleRoots": [
       "nodics.wcms",
       "nodics.discovery",
-      "nodics.platform"
+      "nodics.platform",
+      "nodics.docs"
     ],
     "runtimeConfigurationContributions": [
-      { "moduleName": "axis", "namespace": "cms" }
+      {
+        "moduleName": "axis",
+        "namespace": "cms",
+        "path": [
+          "publication",
+          "baselines"
+        ]
+      },
+      {
+        "moduleName": "axis",
+        "namespace": "data",
+        "path": [
+          "contentPacks",
+          "packs",
+          "axisDocumentation"
+        ]
+      },
+      {
+        "moduleName": "docs",
+        "namespace": "data",
+        "path": [
+          "contentPacks",
+          "packs",
+          "nodicsDocumentation"
+        ]
+      }
     ],
     "runtimeModule": true,
     "loadableByNodicsModuleLoader": true,
@@ -31,7 +70,6 @@
     },
     "displayName": "WCMS Online Server",
     "runtimeAliases": [
-      "wcmsOnline",
       "cmsOnline"
     ],
     "runtimeIdentity": {

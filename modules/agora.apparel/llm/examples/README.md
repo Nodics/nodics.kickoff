@@ -2,8 +2,8 @@
 
 ## Bind an existing reward-checkout fixture
 
-Run from the Kickoff root with local PLATFORM, COMMERCE and LOYALTY runtimes
-already available and the Apparel composition active. The shell variables below
+Run from the Kickoff root with Platform, Commerce and Apparel active. Native
+Local serves the Operational Loyalty API on Commerce. The shell variables below
 must come from your authorized test setup or secret store; no example invents
 customer IDs, contact details or a spending ceiling. Required-value expressions
 stop before execution when any prerequisite has not been supplied.
@@ -21,7 +21,7 @@ NODICS_LOYALTY_CHECKOUT_ADDRESS_REGION="${TEST_ADDRESS_REGION:?required}" \
 NODICS_LOYALTY_CHECKOUT_ADDRESS_POSTAL_CODE="${TEST_ADDRESS_POSTAL_CODE:?required}" \
 NODICS_LOYALTY_CHECKOUT_ADDRESS_COUNTRY="${TEST_ADDRESS_COUNTRY:?required}" \
 NODICS_LOYALTY_CHECKOUT_CUSTOMER_TOKEN="${TEST_CUSTOMER_TOKEN:?authorized customer token required}" \
-NODICS_LOYALTY_ACCEPTANCE_SERVICE_TOKEN="${TEST_LOYALTY_READ_TOKEN:?authorized Loyalty service token required}" \
+NODICS_LOYALTY_ACCEPTANCE_SERVICE_TOKEN="${TEST_LOYALTY_READ_TOKEN:?authorized Loyalty wallet and Commerce payment evidence token required}" \
 AXIS_AUTH_TOKEN="${TEST_EMPLOYEE_TOKEN:?authorized employee token required}" \
 npm run acceptance:loyalty-reward-checkout -- --execute
 ```
@@ -33,7 +33,7 @@ resolves the selected environment and semantic runtime roles normally; this
 example introduces no endpoint catalogue or credentials into project properties.
 
 Use `npm run acceptance:loyalty-reward-checkout -- --help` for inert help.
-Exit 1 means failure/prerequisite rejection. Exit 2 means API checks passed but
-the documented independent-record/persistence evidence gaps remain; it is not
-full qualification. No automatic rerun, permission repair or wallet cleanup is
-authorized by either result.
+A complete, correlated owner API result exits 0. A missing prerequisite,
+denial or evidence mismatch exits 1. Inspect the retained cart and order
+before retrying a failed checkout. Separate Loyalty persistence checks cover
+raw stored fields.

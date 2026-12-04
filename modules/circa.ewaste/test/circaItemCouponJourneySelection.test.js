@@ -1,6 +1,18 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaItemCouponJourneySelection @description Verifies source-pinned application selections against actual Commerce records and inert owner-runner refusal; no native invocation or funding. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaItemCouponJourneySelection @description Verifies source-pinned application selections against actual Commerce records and inert owner-runner refusal; no native invocation or funding. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -45,23 +57,31 @@ test("fixture is nonimportable and every source pin matches existing immutable b
   assert(!fs.readFileSync(path.join(__dirname, "fixtures/circaItemCouponJourneySelectionFactory.js"), "utf8").includes("fetch("));
 });
 
-test("Circa run codes retain the actual Order policy prefix and owner-safe command boundaries without normalization", async () => {
-  const policy = require("./helpers/deploymentPolicy").runtime("commerceServer").order;
+test("Historical Circa run codes preserve their reviewed prefix and command bounds without granting current Order admission", async () => {
+  const policy = require("./helpers/deploymentPolicy").runtime("commerceServer", "kickoffLocal").order;
   const dispute = require(path.join(frameworkRoot, "nodics.commerce/modules/checkout/modules/order/src/service/defaultOrderDisputeService"));
   const merchant = require(path.join(frameworkRoot, "nodics.commerce/modules/digitalCommerce/modules/digitalCore/src/service/defaultDigitalCommerceMerchantService"));
   const fail = message => { throw new Error(message); };
   const longest = Math.max(...[...fixture.selection.itemCases, fixture.selection.refundCase].map(c => c.caseCode.length));
   assert.equal(longest, 20);
-  assert.deepEqual(policy.disputes.orderCodePrefixes, ["CIRCA_ORDER_"]);
-  assert.deepEqual(policy.refunds.orderCodePrefixes, ["CIRCA_ORDER_"]);
+  const archive = require("./fixtures/circaResolvedDeploymentPolicyBeforeExtraction.json")
+    .find(row => row.environment === "kickoffLocal" && row.server === "commerceServer" && row.selected).expected;
+  const archivedPolicies = ["disputes", "refunds"].map(operation => ({
+    enabled: archive["order." + operation + ".enabled"], orderCodePrefixes: archive["order." + operation + ".orderCodePrefixes"],
+  }));
+  for (const current of [policy.disputes, policy.refunds]) {
+    assert.deepEqual(current.orderCodePrefixes, []);
+    assert.throws(() => dispute.configuredAdmission.call({ fail }, { code: options().runCode }, current),
+      /outside the review policy/);
+  }
   for (const runCode of ["CIRCA_ORDER_", options().runCode, "CIRCA_ORDER_Aa0._:-", "CIRCA_ORDER_" + "x".repeat(18)]) {
     const input = { ...options(), runCode }, selection = create(input);
     assert.equal(selection.runCode, runCode);
     assert.equal(input.runCode, runCode);
     for (const c of [...selection.itemCases, selection.refundCase]) {
       const identity = selection.runCode + ":" + c.caseCode;
-      for (const selectedPolicy of [policy.disputes, policy.refunds]) {
-        await dispute.policyAdmission.call({ fail }, {}, { code: identity + ":order" }, selectedPolicy);
+      for (const historicalPolicy of archivedPolicies) {
+        assert.equal(dispute.configuredAdmission.call({ fail }, { code: identity + ":order" }, historicalPolicy).basis, "LEGACY_ORDER");
       }
       for (const suffix of [":purchase", ":confirm", ":dispute", ":refund"]) {
         const key = identity + suffix;
@@ -204,7 +224,7 @@ test("current owner runner rejects the obsolete aggregate selection before any H
     ["customer", s.customer.enterpriseCode], ["greenperksCafeOperator", "GREENPERKS_RETAIL"],
     ["greenperksBistroOperator", "GREENPERKS_RETAIL"], [s.refundReview.sessionKey, s.customer.enterpriseCode],
   ].map(([key, enterpriseCode]) => [key, { enterpriseCode, authorization: "Bearer ISOLATED_TEST_ONLY" }]));
-  await assert.rejects(runner.runCouponAcquisitionAcceptance({ execute: true, baseUrl: "http://127.0.0.1:1",
+  await assert.rejects(runner.runCouponAcquisitionAcceptance({ execute: true, baseUrl: "https://localhost",
     selection: s, sessions, fundingObservation: { available: "118", observedAt: new Date().toISOString(),
       walletCode: s.payment.walletCode, ownerId: s.customer.ownerId, enterpriseCode: s.customer.enterpriseCode,
       programCode: "circa", rewardTypeCode: "points" },

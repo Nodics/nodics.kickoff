@@ -9,7 +9,9 @@
 
  */
 "use strict";
-/** @module circa.ewaste/test/circaItemSimulationSelection @description Checks inherited standard staff-recording selection and refusal of unselected integrated delivery for 29 unchanged application bundles; not live redemption acceptance. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaItemSimulationSelection @description Checks inherited standard staff-recording selection and refusal of unselected integrated delivery for 29 unchanged application bundles; not live redemption acceptance. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { test } = require("node:test");
@@ -21,20 +23,17 @@ const boundary = service("nodics.commerce/modules/fulfillment/modules/fulfillmen
 const campaigns = Object.values(require("../data/sample-v001/commerce/records/circaPromotionData"))
   .filter(row => row.actions?.benefitType === "ITEM");
 
-test("native Local and Docker inherit unselected integrated benefits and the standard merchant-screen provider", () => {
+test("Native Local inherits unselected integrated benefits and the standard merchant-screen provider", () => {
   for (const server of ["commerceServer", "commerceStagedServer"]) {
     const native = loadRuntime(server, "kickoffLocal");
-    const docker = loadRuntime(server, "kickoffDockerLocal");
     assert.equal(native.environment.class, "LOCAL");
     assert.equal(native.promotion.merchantBenefits.enabled, false);
     assert.equal(native.digitalCore.merchantRedemption.providerService, "DefaultDigitalCommerceMerchantScreenProviderService");
     assert.equal(native.promotion.merchantBenefits.itemEvidenceMode, "VERIFIED");
     assert.equal(native.promotion.merchantBenefits.itemEvidenceService, null);
     assert.equal(native.promotion.merchantBenefits.qualified, false);
-    assert.deepEqual(native.fulfillmentCore.itemSimulation.environmentAllowlist, ["kickoffLocal"]);
-    assert.equal(native.fulfillmentCore.itemSimulation.enabled, true);
-    assert.equal(docker.promotion.merchantBenefits.itemEvidenceMode, "VERIFIED");
-    assert.equal(docker.fulfillmentCore.itemSimulation.enabled, false);
+    assert.deepEqual(native.fulfillmentCore.itemSimulation.environmentAllowlist, []);
+    assert.equal(native.fulfillmentCore.itemSimulation.enabled, false);
   }
 });
 
@@ -66,27 +65,29 @@ test("all 29 Circa ITEM promises remain unchanged and cannot invoke unselected i
   assert.deepEqual(campaigns, before);
 });
 
-test("native Online Commerce preserves coupon and ownership admission while integrated benefits remain unqualified", () => {
-  for (const [server, environment] of [["commerceServer", "kickoffLocal"], ["commerceStagedServer", "kickoffLocal"],
-    ["commerceServer", "kickoffDockerLocal"]]) {
-    const p = loadRuntime(server, environment);
-    const selected = server === "commerceServer" && environment === "kickoffLocal";
-    assert.equal(p.promotion.sellerAuthorization.enabled, selected);
-    assert.equal(p.promotion.sellerAuthorization.qualified, selected);
-    assert.equal(p.promotion.purchasedRights.enabled, selected);
-    assert.equal(p.promotion.purchasedRights.qualified, selected);
-    assert.equal(p.digitalCore.merchantRedemption.enabled, true);
-    assert.equal(p.digitalCore.merchantRedemption.storeScope.enabled, selected);
-    assert.equal(p.digitalCore.merchantRedemption.storeScope.qualified, selected);
-    assert.equal(p.apiExposure.categories.commerceSellerAuthorizationManagement.enabled, selected);
+test("native Commerce preserves coupon and ownership admission and inherits Promotion pacing", () => {
+  const operational = require("../../../envs/kickoffLocal/commerceServer/config/properties");
+  assert.equal(operational.promotion?.setupPacing, undefined);
+  for (const server of ["commerceServer", "commerceStagedServer"]) {
+    const p = loadRuntime(server, "kickoffLocal");
+    const selected = server === "commerceServer";
+    assert.equal(p.promotion.sellerAuthorization.enabled, undefined);
+    assert.equal(p.promotion.sellerAuthorization.qualified, undefined);
+    assert.equal(p.promotion.purchasedRights.enabled, undefined);
+    assert.equal(p.promotion.purchasedRights.qualified, undefined);
+    assert.equal(p.digitalCore.merchantRedemption.enabled, null);
+    assert.equal(p.digitalCore.merchantRedemption.storeScope.enabled, null);
+    assert.equal(p.digitalCore.merchantRedemption.storeScope.qualified, null);
+    assert.equal(p.apiExposure.categories.commerceSellerAuthorizationManagement.receiverSelected, selected);
     assert.equal(p.promotion.merchantBenefits.qualified, false);
     assert.equal(p.promotion.merchantBenefits.pricedSource.qualified, false);
     assert.equal(p.digitalCore.merchantRedemption.pricedProvider.qualified, false);
-    assert.equal(p.pricing.merchantEvidence.qualified, selected);
-    assert.equal(p.digitalCore.digitalOwnership.qualified, selected);
-    assert.deepEqual(p.promotion.setupPacing, selected
-      ? { preflightDelayMs: 1200, issuanceDelayMs: 3600 }
-      : { preflightDelayMs: 0, issuanceDelayMs: 0 });
+    assert.equal(p.pricing.merchantEvidence.qualified, undefined);
+    assert.equal(p.apiExposure.categories.commerceMerchantPricing.receiverSelected, selected);
+    assert.equal(p.digitalCore.digitalOwnership.enabled, null);
+    assert.equal(operational.digitalCore, undefined);
+    assert.equal(p.digitalCore.digitalOwnership.qualified, selected ? null : false);
+    assert.deepEqual(p.promotion.setupPacing, { preflightDelayMs: 0, issuanceDelayMs: 0 });
     assert.equal(p.httpHardening.rateLimit.enabled, true);
     assert.equal(p.httpHardening.rateLimit.max, 600);
     assert.equal(p.httpHardening.rateLimit.windowMs, 60000);

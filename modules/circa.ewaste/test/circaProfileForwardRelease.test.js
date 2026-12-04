@@ -1,6 +1,18 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaProfileForwardRelease @description Verifies the unified v001 Profile sample selector and first-start setup contract. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaProfileForwardRelease @description Verifies the unified v001 Profile sample selector and first-start setup contract. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const fs = require("node:fs");
@@ -72,8 +84,9 @@ test("customer sample keeps generated Profile import semantics", () => {
     current.profile.circaAddressData.options.enterpriseCode,
     undefined,
   );
-  const packages = require("../../../config/circa-setup-data-packages.json");
-  const selected = packages.find(
+  const { applicationProfile, loadRuntime } = require("../../../test/helpers/configuration");
+  const profile = applicationProfile(loadRuntime("platformServer"), "circa");
+  const selected = profile.dataPackages.find(
     (item) => item.code === "circa.ewaste:profile",
   );
   assert.equal(selected.targetRuntimeRole, "PLATFORM");

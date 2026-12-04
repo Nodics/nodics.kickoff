@@ -1,5 +1,7 @@
 # Circa Reviewed Promotion Setup
 
+All 38 fixed-expiry offers reached their original deadline on 8 November 2026 in Dubai. The two selections below document historical adoption and receipt recovery. A fresh acceptance purchase needs an independently approved, currently valid offer and seller decision.
+
 The remaining three RenewWorks/LoopCycle replacements have a separate
 [source-pinned adoption selection](remaining-fixed-expiry-operational-selection.md).
 It records first-time admission of the existing 3000/5000/3000 caps, planned
@@ -7,52 +9,36 @@ version-3 publication pins and the original-issuer authoring gate. Do not replay
 the separately tracked 35 GreenPerks replacements. The dated 2026-10-23 capability
 observations below are historical, not a current permissions or adoption verdict.
 
-## Current Offer Migration Blocker
+## Fixed-expiry reference and original authoring review
 
-The 38 `sample-v001` Promotion policies now use the current CouponOffer contract.
-Installed legacy policies and their receipts remain unchanged; source conversion
-does not qualify checkout for those installed offers.
-The nonimportable `test/fixtures/circaCouponOfferMigrationReview.json` records
-the approved terms, source implementation and blocked live adoption. NEW offers use purchase-independent
-`FIXED` expiry; this decision is settled, not a choice between FIXED, NONE or
-purchase-relative expiry. Do not carry the legacy 30-days-from-purchase promise
-into new offers. Existing issued rights and historical receipts remain unchanged.
+The 38 `sample-v001` Promotion policies use the CouponOffer contract. Their
+approved expiry is `2026-11-08T19:59:59.999Z`, the end of 8 November 2026 in
+Asia/Dubai. Each offer has a lifetime supply of 100 and a lifetime limit of one
+purchase per canonical Customer or Enterprise owner. Expiry is independent of
+purchase time and distinct from seller-consent expiry. Pricing, outlet
+restrictions and benefit terms retain their original owner references.
 
-The human approved NEW Local offers with expiry at the end of November 8, 2026
-in Asia/Dubai: `2026-11-08T19:59:59.999Z` (23:59:59.999 UTC+04:00), lifetime
-supply of 100 TOTAL per offer, and one purchase per canonical Customer or
-Enterprise owner. This is independent of purchase time and separate from the
-seller-consent expiry. Preserve declared non-expiry benefits and restrictions.
-Approval does not establish implementation, publication, issuance or checkout.
+The nonimportable `test/fixtures/circaCouponOfferMigrationReview.json` captures
+the original source mapping and the authoring boundary observed on 23 October
+2026. At that point both Retail and Online returned `canCreate:false` on
+Commerce Staged. That capability result recorded no cause for the denial.
+The review preceded the creation of separate replacement offers.
 
-New source capture/publication validation must reject a Product-bound coupon
-without a valid current offer. Existing retained-policy reads and historical
-receipts remain unchanged. Until reviewed terms can be represented, do not
-claim this source pack is publishable or that its coupon journey passed.
+Later owner records contain 35 GreenPerks Retail drafts and three drafts from
+the original RenewWorks and LoopCycle issuers. Each used a distinct Promotion
+identity ending in `_FIXED20261108` and reached Staged ACTIVE, version 3,
+revision 3. Use the [35-offer Retail selection](local-fixed-expiry-operational-selection.md)
+and the [three-offer issuer selection](remaining-fixed-expiry-operational-selection.md)
+for the corresponding identities, ordered owner operations and evidence.
+Publication, consent, participation, issuance, checkout and redemption each
+require their own evidence for the exact offer and Store. Staged ACTIVE
+alone establishes only that lifecycle state.
 
-With these exact terms approved, correct the unreleased reference in place and
-reseal affected source manifests/instruction fingerprints through owner tooling.
-That is not installed adoption. Existing immutable offers/coupons/publications
-must not be converted, overwritten, reissued or replaced. Use explicit normal
-owner-created offers with distinct new live identities, publication, seller consent,
-redeemer participation and issuance for any separately authorized live adoption.
-Retain semantic source IDs in the unreleased baseline; never import the changed
-baseline over this installed environment. Coordinate any required runtime restart
-with the topology owner; the source guard is not proof of deployed enforcement.
-Fresh source qualification can instead use a separately authorized empty test
-environment, never a reset/replay of this funded acceptance environment.
-
-The 2026-10-23 signed Commerce Staged reads for both existing Retail and Online
-administrators returned `canCreate:false` and read-only authoring. Do not infer
-whether permission or source-storage qualification caused this from the boolean
-alone. The new-draft service also fixes issuer and vendor to the signed enterprise;
-the reviewed marketplace distribution needs GREENPERKS_ONLINE as vendor. Resolve
-these owner boundaries before any creation, without an auth-scope override,
-permission grant, compatibility prefill, or direct persistence. Proposed live
-Product, SKU, Pricing and Promotion identities append `_FIXED20261108` to their
-source identities; they are new records, not aliases for installed coupons.
-No such live records have been created. Publication, consent, participation,
-issuance, checkout and redemption remain unexecuted for the new identities.
+Fresh source validation rejects a Product-bound coupon without a valid
+current offer. Keep original issued rights, installed releases and historical
+receipts. For recovery, use the existing owner inspection and original-run
+recovery path. A source import over a funded environment or a scope override
+cannot establish a replacement offer's authority.
 
 ## Authority And Baseline
 

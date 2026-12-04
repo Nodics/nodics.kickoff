@@ -11,17 +11,15 @@
 
 "use strict";
 
-/** @module circa.ewaste/test/circaWastePolicyContract @description Verifies Circa-owned Waste policy data extends eWaste without owning framework concerns. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaWastePolicyContract @description Verifies Circa-owned Waste policy data extends eWaste without owning framework concerns. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const projectRoot = path.resolve(__dirname, "../../..");
-const frameworkRoot = path.resolve(
-  projectRoot,
-  process.env.NODICS_FRAMEWORK_ROOT || "../nodics.ai",
-);
+const { frameworkRoot } = require("../../../test/helpers/configuration");
 const contributionPolicy = require(
   path.join(
     frameworkRoot,

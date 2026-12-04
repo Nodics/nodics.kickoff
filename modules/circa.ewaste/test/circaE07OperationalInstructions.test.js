@@ -1,9 +1,22 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaE07OperationalInstructions @description Checks two reviewed E07 source selections against canonical capture and immutable contribution readers; never calls runtime APIs. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaE07OperationalInstructions @description Checks two reviewed E07 source selections against canonical capture and immutable contribution readers; never calls runtime APIs. @layer test @owner circa.ewaste */
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
-const root = path.resolve(__dirname, ".."), framework = path.resolve(root, "../../../nodics.ai");
+const root = path.resolve(__dirname, "..");
+const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const owner = path.join(framework, "nodics.commerce/modules/baseCommerce/modules/promotion");
 const publication = require(path.join(owner, "src/service/defaultPromotionPublicationService"));
 const draft = require(path.join(owner, "src/service/defaultPromotionDraftService"));
@@ -75,7 +88,8 @@ test("issuance references the exact new budget checksum and never selects prior 
   }
   for (const phase of ["Budget", "Issuance"]) {
     const s = section(phase);
-    assert.equal(s.sourceRoot, "sample-v001"); assert.equal(s.version, "0.0.1");
+    assert.equal(s.sourceRoot, "sample-v001");
+    assert.equal(s.version, phase === "Budget" ? "0.0.1" : "0.0.0");
     assert.equal(s.selectionPolicy, "EXPLICIT"); assert.deepEqual(s.environmentScope, ["LOCAL"]);
     assert.equal(s.installer, "PROMOTION_CAMPAIGN_ISSUANCE"); assert.equal(s.destinationRole, "COMMERCE");
     assert.equal(s.lifecycle, "OPERATIONAL_VERSIONED"); assert.equal(s.publicationPolicy, "NONE");

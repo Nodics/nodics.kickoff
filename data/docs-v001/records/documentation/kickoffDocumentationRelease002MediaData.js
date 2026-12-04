@@ -11,7 +11,12 @@
 
 'use strict';
 
-/** @description Module-owned documentation images hydrated through Media provider storage. */
+/**
+ * @module nodics.kickoff/data/docs-v001/records/documentation/kickoffDocumentationRelease002MediaData
+ * @layer data
+ * @owner nodics.kickoff
+ * @override Update the project’s documentation through the owning CMS release and retain the original manifest for replay.
+ * @description Module-owned documentation images hydrated through Media provider storage. */
 module.exports = {
   "record0": {
     "code": "kickoffDocsImage_2e4c1fe55087470f1bf8e91d",

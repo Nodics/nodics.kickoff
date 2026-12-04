@@ -4,7 +4,7 @@ Captured from the Local acceptance checklist during its 2026-09-28 documentation
 alignment. This is historical source/test evidence, not current setup guidance or
 a statement that the live environment is ready. Earlier open items may be
 superseded by later entries. Do not execute embedded commands as a runbook.
-Use [the current checklist](../../data/core-v001/records/documentation/kickoffDocumentationComponentData.js) for setup and
+Use [the current checklist](../../data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js) for setup and
 verification. This file is intentionally outside the published catalogue.
 
 ### Lightweight customer implementation (2026-09-27)

@@ -1,9 +1,21 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaMonetaryOutletProposal @description Pins proposed LOCAL business values with actual pure owner arithmetic and Cart model contracts; no import, native qualification, customer grants or journey proof. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaMonetaryOutletProposal @description Pins proposed LOCAL business values with actual pure owner arithmetic and Cart model contracts; no import, native qualification, customer grants or journey proof. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
-const fs = require("node:fs");
+const exactFixtureSource = require("../../../test/helpers/exactFixtureSource");
 const path = require("node:path");
 const { test } = require("node:test");
 const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
@@ -22,13 +34,11 @@ const shortCode = row => row.code.replace("CIRCA_COUPON_", "").replace(/_PROMO$/
 
 test("Local inherits unselected monetary benefit transport rather than pinning a Commerce alias", () => {
   const defaults = service("modules/baseCommerce/modules/promotion/config/properties").promotion.merchantBenefits;
-  for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-    const runtime = loadRuntime("commerceServer", environment);
-    assert.deepEqual(runtime.promotion.merchantBenefits, defaults);
-    assert.equal(runtime.promotion.merchantBenefits.enabled, false);
-    assert.equal(runtime.promotion.merchantBenefits.pricedSource.qualified, false);
-    assert.equal(runtime.digitalCore.merchantRedemption.pricedProvider.qualified, false);
-  }
+  const runtime = loadRuntime("commerceServer", "kickoffLocal");
+  assert.deepEqual(runtime.promotion.merchantBenefits, defaults);
+  assert.equal(runtime.promotion.merchantBenefits.enabled, false);
+  assert.equal(runtime.promotion.merchantBenefits.pricedSource.qualified, false);
+  assert.equal(runtime.digitalCore.merchantRedemption.pricedProvider.qualified, false);
 });
 
 test("unreleased proposal remains outside import packs and pins its reviewed source bytes without approval", () => {
@@ -38,7 +48,7 @@ test("unreleased proposal remains outside import packs and pins its reviewed sou
   assert.equal(proposal.review.approved, false);
   assert.equal(proposal.review.independentOwnerGatesWaived, false);
   assert.equal(proposal.review.customerOrProductionPolicy, false);
-  const bytes = fs.readFileSync(require.resolve("./fixtures/history/circaPromotionReviewedData"));
+  const bytes = exactFixtureSource(require.resolve("./fixtures/history/circaPromotionReviewedData"), proposal.sourceTerms.sha256);
   assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), proposal.sourceTerms.sha256);
   assert(!JSON.stringify(manifest).includes("circaMonetaryOutletProposal"));
   assert.equal(proposal.sourceTerms.changeExistingPackBytes, false);

@@ -60,15 +60,17 @@ business releases are independently selected and governed; neither grants access
 or imports the other. These rules define the target ownership contract; updating
 guidance alone does not prove source migration or installed adoption.
 
-Reference configuration contains presentation values, acceptance fixture inputs and
-explicit composition selections only; reusable configuration defaults and behavior
+Reference configuration contains presentation values and explicit composition
+selections only; acceptance inputs belong in project testing scope and reusable configuration defaults and behavior
 belong to implementing owners. Historical applicationCode, orderCodePrefix and
 release identities in installed evidence must not be rewritten during source work.
 Import samples only into a new environment through governed destination APIs;
 never reset transactional ownership or opening ledgers during a code refactor.
 
 Reference adoption selects only EXPLICIT `sample-v001` demo sections.
-`waste-policy` and `customer-workspace` are version 0.0.1 samples. Policy records
+Use the release versions in the Circa data manifest for `waste-policy` and
+`customer-workspace`. Waste receives the policy and WCMS Staged receives the
+customer workspace. Policy records
 are complete materialized demo values, not cross-lane partial core overrides.
 Neutral eWaste core reference selection remains separate. No src or nested modules
 directory is permitted, including empty scaffolding. Read the historical data
@@ -248,6 +250,64 @@ operational-authority metadata, and never rewrite historical acceptance receipts
 
 ## Waste opening samples
 
+Native runtime overrides belong on the consuming runtimes. Keep the illustrative
+weight valuation rates in the existing Circa test. Live approval follows the
+Framework eWaste reward assessment and its selected Rules policy.
+
 The shared Waste sample installs collection points, submissions, evidence and verification records. Native Local selects two further batches on its Waste runtime. Waste Impact installs illustrative estimates from the reviewed impact payload. Waste Core installs each opening creation event and then its asset. Both installers require a human with Sample import and Waste approval permissions, a matching deployment review, the selected tenant and enterprise, and operational co-location of the domain owners listed by preflight. The Docker deployment uses the shared sample only.
 
+Native Local adopts `circa.ewaste:wasteOpeningSampleApprovals` through nAuth on
+Waste before retiring the two matching deployment review entries. Preserve the
+original release codes and checksums. Adopt `circa.ewaste:marketplaceBinding`
+through nImport on Waste before retiring the three marketplace properties. The
+marketplace record selects the Store and Loyalty terms for the exact application
+and tenant. Neither sample changes the sealed setup or runs automatically.
+
 For a missing owner, restore the declared Local composition before retrying. For an interrupted batch, run preflight again. Exact existing records count as current. A conflicting or modified record stops installation for operator inspection. Opening estimates and asset references do not post rewards, issue carbon credits or authorize subsequent transfers.
+
+## Owner-composed setup
+
+The ownership review identified 44 Circa reference choices and 49 shared
+prerequisites. The current Sample recipe selects seven reusable eWaste blocks
+by qualified code. Keep the shared prerequisites and their defaults with eWaste. BackOffice expands selected
+owner blocks before applying the six reference variants and hashing the effective
+profile. Native's sealed 93-stage plan, three batch boundaries, 17 enterprise-bound
+AFTER stages and exact publication choices remain independent governed evidence.
+Use the existing effective-profile harness for adoption checks; raw source-list
+positions are no longer effective stage positions. Keep expected role scope pinned
+to independent reviewed evidence. The Circa data manifest names the
+`eWaste:eWasteIdentityDefinitions` template for `circaIdentityAuthority`. nImport
+discovers it from module metadata and the deployment receiver graph. The
+customer module supplies the profile wording. eWaste owns the 27 reusable
+release references. Explicit preparation and employee assignment each require
+their own authorised action.
+
+Use the existing manifest-owned Sample JSON for the three L08 issuer and three
+merchant-outlet publication plans. Their stage selectors keep the reviewed
+order, phase, destination and operator scope. The Circa manifest adopts the
+eWaste Core guided recipe on the Operational eWaste receiver and appends the
+explicit Circa Waste Policy Sample step. The Native catalogue is a distinct
+reviewed selection with 35 successor intents. Its 46-item authoring plan lives
+in the manifest's `circaReviewedCataloguePreparation` source contribution.
+BackOffice reads that exact plan through the existing explicit reference recipe.
+Preserve the independent revision-25 evidence and the original Sample catalogue.
+A later payload change requires governed review of the sealed profile.
+
+## Sealed setup evidence placement
+
+The selected revision-25 envelope and independent reviewed catalogue live under
+`test/evidence/setup-observation/` in this module:
+`circa-native-reviewed-revision-25.json` and `circa-native-reviewed-catalogue.json`.
+Keep the 93 ordered stages, revision 25 and exact file bytes immutable. The
+Circa module binds the plan's source module, evidence path and checksum.
+nPublish reads the revision from the verified envelope.
+Read the stage role from the same deployment alias selected for its target.
+Bind the profile site to the selected CMS baseline root and reuse the
+application identity and visual in `eWaste.application`. Compare the fully
+resolved profile and ordered stages against the seal after a binding change.
+The independent catalogue stays separate from the original importable sample
+publication plan and the existing selected runtime publication intent. Its
+presence is not a default, approval, current readiness, a new release or
+permission to replay operations.
+Historical plans and the prior relocation journal retain their original bytes.
+A changed plan/catalogue requires the existing governed review process.

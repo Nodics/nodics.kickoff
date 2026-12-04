@@ -1,11 +1,23 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaEnterpriseRoleBaseline @description Verifies complete bounded role composition, dependency closure and additive adoption without live imports. @owner circa.ewaste @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaEnterpriseRoleBaseline @description Verifies complete bounded role composition, dependency closure and additive adoption without live imports. @owner circa.ewaste @layer test */
 const test = require("node:test"), assert = require("node:assert/strict"), path = require("node:path");
 const baseline = require("./enterpriseRoleBaselineFixture");
 const rows = Object.values(require("../data/sample-v001/staff-access/records/circaCommerceStaffAssignmentData"));
 const employees = Object.values(require("../data/sample-v001/operations/records/circaOperationalEmployeeData"));
-const { frameworkRoot, loadRuntime, activeModuleNames } = require("../../../test/helpers/configuration");
+const { applicationProfile, frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
 const required = ["loyalty.wallet.read", "loyalty.rewards.transfer", "loyalty.transfers.manage",
   "loyalty.partnerConversion.read", "loyalty.partnerConversion.execute",
   "commerce.cart.own", "commerce.checkout.place", "commerce.lifecycle.own.create", "commerce.order.own.read",
@@ -63,19 +75,17 @@ test("initial Enterprise admins compose existing capability groups after init90 
   }
   assert.equal(employees.filter(row => adminCodes.includes(row.code)).length, 7);
   const backoffice = require(path.join(baseline.roots.backoffice, "src/service/defaultBackofficeApplicationInitializationService"));
-  for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-    const steps = backoffice.preparationSteps(loadRuntime("platformServer", environment).backofficeApplicationInitialization.profiles.circa);
-    const identity = steps.find(step => step.code === "circa.ewaste:operations");
-    const assignments = steps.find(step => step.code === "circa.ewaste:circaCommerceStaffAssignments");
-    assert.equal(identity.order, 95);
-    assert(identity.order < assignments.order);
-    for (const code of ["digitalCore:enterpriseParticipationAccess", "loyaltyWallet:enterpriseParticipationAccess"]) {
-      const definition = steps.find(step => step.code === code);
-      assert.equal(definition.order, 90);
-      assert.equal(definition.dataType, "init");
-      assert.equal(definition.required, true);
-      assert(definition.order < identity.order);
-    }
+  const steps = backoffice.preparationSteps(applicationProfile(loadRuntime("platformServer", "kickoffLocal"), "circa"));
+  const identity = steps.find(step => step.code === "circa.ewaste:operations");
+  const assignments = steps.find(step => step.code === "circa.ewaste:circaCommerceStaffAssignments");
+  assert.equal(identity.order, 95);
+  assert(identity.order < assignments.order);
+  for (const code of ["digitalCore:enterpriseParticipationAccess", "loyaltyWallet:enterpriseParticipationAccess"]) {
+    const definition = steps.find(step => step.code === code);
+    assert.equal(definition.order, 90);
+    assert.equal(definition.dataType, "init");
+    assert.equal(definition.required, true);
+    assert(definition.order < identity.order);
   }
 });
 
@@ -103,7 +113,7 @@ test("sealed transitive dependencies install identity definitions only; no finan
       else assert(file.startsWith("init-v001/") && file.includes("/identity/"), key + ":" + file);
     }
   }
-  const packages = require("../../../config/circa-setup-data-packages.json");
+  const packages = require("../data/sample-v001/application-preparation/recipe.json").dataPackages;
   const identityIndex = packages.findIndex(p => p.code === "circa.ewaste:operations");
   const assignmentIndex = packages.findIndex(p => p.code === "circa.ewaste:circaCommerceStaffAssignments");
   assert(identityIndex >= 0 && assignmentIndex > identityIndex);
@@ -119,7 +129,7 @@ test("real Profile adoption appends the full group union once and rejects identi
   global.CONFIG = { get: () => ({}) };
   global.CLASSES = { NodicsError: class extends Error { constructor(code) { super(code); this.code = code; } } };
   const service = require(path.join(frameworkRoot, "nodics.platform/modules/profile/src/service/employee/defaultEmployeeService"));
-  const ok = result => ({code:"SUC_TEST", count:result.length, result});
+  const ok = result => ({code:"SUC_FIND_00000", count:result.length, result});
   const authData = {userGroups:["original-import-owner"]};
   const instructions = rows.filter(r => r.code.endsWith("-administrator"));
   const current = new Map(instructions.map(row => [row.code, {_id:row.code, code:row.code, loginId:row.loginId, active:true,
@@ -130,6 +140,7 @@ test("real Profile adoption appends the full group union once and rejects identi
   global.SERVICE = {
     DefaultIdentityCatalogueService:{roles:async () => roles},
     DefaultUserGroupService:{get:async r => {
+      assert.equal(r.tenant, "default");
       assert.equal(r.authData, authData);
       assert(r.searchOptions.pageSize > r.query.code.$in.length);
       return ok(r.query.code.$in.map(code => ({code, active})));
@@ -138,13 +149,14 @@ test("real Profile adoption appends the full group union once and rejects identi
   };
   const owner = {...service, get:async r => ok([...current.values()].filter(row => r.query.$or.some(q => Object.entries(q).every(([k,v]) => row[k] === v))).map(row => structuredClone(row))),
     update:async r => {
+      assert.equal(r.tenant, "default");
       assert.equal(r.authData, authData);
       const row = [...current.values()].find(row => row._id === r.query._id);
       assert.deepEqual(r.query.userGroups, row.userGroups);
       assert.equal(r.query.password, row.password); assert.equal(r.query.authVersion, row.authVersion);
       assert.deepEqual(Object.keys(r.model), ["userGroups"]);
       row.userGroups = r.model.userGroups; row.authVersion++; writes++;
-      return {code:"SUC_TEST", result:{acknowledged:true, matchedCount:1}};
+      return {code:"SUC_UPD_00000", result:{acknowledged:true, matchedCount:1, modifiedCount:1}};
     }};
   const request = {tenant:"default",authData,models:instructions};
   await owner.addReferenceGroupsAll(request);
@@ -158,21 +170,28 @@ test("real Profile adoption appends the full group union once and rejects identi
   await assert.rejects(owner.addReferenceGroupsAll(request)); assert.equal(writes, 7);
 });
 
-test("actual nImport resolves the complete Init graph before the separate Sample assignment", t => {
-  const saved = Object.fromEntries(["CONFIG", "NODICS", "CLASSES"].map(k => [k, global[k]]));
-  t.after(() => Object.assign(global, saved));
-  const config = loadRuntime("platformServer");
-  global.CONFIG = {get:key => config[key]};
-  global.CLASSES = {NodicsError:class extends Error {constructor(code,message) {super(message);this.code=code;}}};
-  global.NODICS = {getActiveModules:() => activeModuleNames(config),
-    getRawModule:name => baseline.roots[name] ? {name,path:baseline.roots[name],index:"100"} : undefined};
-  const owner = require(path.join(frameworkRoot,"nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
-  const setup = require("../../../config/circa-setup-data-packages.json");
+test("actual nImport resolves the complete Init graph before the separate Sample assignment", async t => {
+  const projector = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const input = { projectRoot: path.resolve(__dirname, "../../.."), frameworkRoot, environment: "kickoffLocal",
+    server: "platformServer", includeApplicationProfiles: true };
+  const globals = ["NODICS", "CONFIG", "CLASSES", "SERVICE", "UTILS", "ENUMS", "PIPELINE", "FACADE", "CONTROLLER", "TEST", "_"];
+  const previous = globals.map(name => [name, Object.getOwnPropertyDescriptor(global, name)]);
+  const variables = Object.keys(projector.coordinates(input).variables).map(name => [name, process.env[name]]);
+  t.after(() => {
+    for (const [name, descriptor] of previous)
+      if (descriptor) Object.defineProperty(global, name, descriptor); else delete global[name];
+    for (const [name, value] of variables)
+      if (value === undefined) delete process.env[name]; else process.env[name] = value;
+  });
+  const projection = await projector.resolve(input);
+  const owner = SERVICE.DefaultDataReleaseService;
+  const setup = projection.applicationProfiles.circa.dataPackages;
   const roots = setup.filter(p => p.order === 90).map(pack => {
     const [moduleName,sectionCode] = pack.code.split(":");
     return owner.discoverManifestRelease({moduleName,sectionCode},"init");
   });
   const plan = owner.resolvePrerequisiteReleases(roots,"init","default");
+  assert.ok(roots.length > 0);
   const done = new Set();
   for (const release of plan.releases) {
     assert.equal(release.dataType,"init");

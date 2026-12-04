@@ -1,0 +1,16 @@
+{
+  "contractVersion": 1,
+  "tenant": "default",
+  "placement": {
+    "projectCode": "nodics.kickoff",
+    "environmentCode": "kickoffLocal",
+    "serverCode": "commerceStagedServer"
+  },
+  "stores": [
+    {
+      "storeCode": "circaMainStore",
+      "enterpriseCode": "GREENPERKS_ONLINE",
+      "currency": "POINTS"
+    }
+  ]
+}

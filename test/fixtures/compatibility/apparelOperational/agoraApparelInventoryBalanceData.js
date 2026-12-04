@@ -11,7 +11,9 @@
 
 "use strict";
 
-/** @module agora.apparel/data/agoraApparelInventoryBalanceData.js
+/**
+ * @override Create a separate owner fixture for changed data and preserve the original checksum for historical replay.
+ * @module agora.apparel/data/agoraApparelInventoryBalanceData.js
  * @description Enterprise-scoped local reference records for governed Commerce publication.
  * @layer data
  * @owner agora.apparel

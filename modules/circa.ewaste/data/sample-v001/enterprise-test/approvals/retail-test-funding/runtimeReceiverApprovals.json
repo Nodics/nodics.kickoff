@@ -1,0 +1,24 @@
+{
+  "contractVersion": 1,
+  "receiver": {
+    "project": "nodics.kickoff",
+    "environment": "kickoffLocal",
+    "server": "commerceServer"
+  },
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "loyaltyWallet",
+      "scopeCode": "enterpriseTestFunding",
+      "action": "ADOPT",
+      "digest": "86f4a89b471a85b4b47ac11357e60006bc0b51201aa45c1d95322580b76aa1c2",
+      "entries": [
+        {
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "programCode": "circa",
+          "rewardTypeCode": "points"
+        }
+      ]
+    }
+  ]
+}

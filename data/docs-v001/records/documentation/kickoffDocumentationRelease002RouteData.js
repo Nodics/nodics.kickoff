@@ -11,7 +11,12 @@
 
 'use strict';
 
-/** @description Generated Nodics Kickoff documentation routes. */
+/**
+ * @module nodics.kickoff/data/docs-v001/records/documentation/kickoffDocumentationRelease002RouteData
+ * @layer data
+ * @owner nodics.kickoff
+ * @override Update the project’s documentation through the owning CMS release and retain the original manifest for replay.
+ * @description Generated Nodics Kickoff documentation routes. */
 module.exports = {
   "record0": {
     "code": "kickoffDocsRoutekickoffOverview",

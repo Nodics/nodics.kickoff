@@ -14,8 +14,8 @@
 /**
  * @module kickoffLocal/processServer/config/prescripts
  * @description Reserved pre-start script contribution for the local Kickoff Process server.
- * @layer environment-server-config
- * @owner nodics.kickoff
+ * @layer config
+ * @owner processServer
  * @override Customer projects may add process-server pre-start scripts in their own runtime layer.
  */
 module.exports = {};

@@ -1,8 +1,19 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
 /** @module circa.ewaste/test/fixtures/circaItemCouponJourneySelectionFactory
  * @description Binds explicitly reviewed native actors to pinned Circa ITEM test selections; no execution, credentials, funding or import.
- * @layer test-fixture @owner circa.ewaste
+ * @layer test @owner circa.ewaste
+ * @override Provide project-specific variants in the project test tree and select them explicitly from the consuming test.
  */
 const crypto = require("node:crypto");
 const fs = require("node:fs");

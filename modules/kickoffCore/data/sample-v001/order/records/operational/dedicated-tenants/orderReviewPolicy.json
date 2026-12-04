@@ -1,0 +1,40 @@
+{
+  "contractVersion": 2,
+  "tenants": [
+    "AXIS_SERIES_F_ACCEPTANCE",
+    "CIRCA_SAMPLE_ONBOARDING",
+    "CIRCA_SAMPLE_ACTIVATION",
+    "axis-operations-149"
+  ],
+  "placement": {
+    "project": "nodics.kickoff",
+    "environment": "kickoffLocal",
+    "server": "commerceServer",
+    "publication": "OPERATIONAL"
+  },
+  "decisions": {
+    "DISPUTE": {
+      "orderCodePrefixes": [
+        "CIRCA_ORDER_"
+      ],
+      "stores": [
+        {
+          "storeCode": "agoraApparelStore",
+          "moduleName": "agora"
+        }
+      ]
+    },
+    "REFUND": {
+      "orderCodePrefixes": [
+        "CIRCA_ORDER_"
+      ],
+      "stores": [
+        {
+          "storeCode": "agoraApparelStore",
+          "moduleName": "agora",
+          "ownerPort": "fulfillmentCore"
+        }
+      ]
+    }
+  }
+}

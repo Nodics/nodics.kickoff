@@ -1,0 +1,9 @@
+{
+  "brandName": "Circa",
+  "brandByline": "by Nodics",
+  "sampleMode": true,
+  "walletLabels": {
+    "points": "Reward points",
+    "circaCarbon": "Carbon units"
+  }
+}

@@ -15,6 +15,7 @@
  * @description Enterprise-scoped local reference records for governed Commerce publication.
  * @layer data
  * @owner agora.apparel
+ * @override Customer projects may replace their own Sample rows through a reviewed release.
  * @lifecycle PUBLISHABLE
  * @destination COMMERCE_STAGED
  */
@@ -24,9 +25,6 @@ module.exports = Object.freeze({
     tenant: "default",
     name: "Agora apparel Warehouse",
     status: "ACTIVE",
-    fulfillmentTypes: ["SHIP_TO_HOME"],
-    storeCode: "agoraApparelStore",
-    pickupEnabled: false,
     priority: 1,
     revision: 1,
     active: true,

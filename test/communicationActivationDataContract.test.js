@@ -9,11 +9,21 @@
 
  */
 
+/**
+ * @module nodics.kickoff/test/communicationActivationDataContract.test
+ * @description Checks that native Platform inherits owner Communication activation packages.
+ * @layer test
+ * @owner nodics.kickoff
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
+
+
 "use strict";
 
 const assert = require("assert");
 const path = require("node:path");
-const { loadRuntime, frameworkRoot } = require("./helpers/configuration");
+const test = require("node:test");
+const { loadRuntime, frameworkRoot, reviewedReceiverApproval, reviewedCommunicationTemplates } = require("./helpers/configuration");
 const agent = require(
   path.join(
     frameworkRoot,
@@ -26,8 +36,10 @@ const catalogue = require(
     "nodics.platform/modules/backoffice/src/service/registry/defaultFunctionalModuleCatalogueService",
   ),
 );
-for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-  const properties = loadRuntime("platformServer", environment);
+test("Native Platform inherits owner Communication activation packages", t => {
+  const properties = loadRuntime("platformServer", "kickoffLocal");
+  const globals = { CONFIG: global.CONFIG, NODICS: global.NODICS };
+  t.after(() => Object.assign(global, globals));
   global.CONFIG = { get: (key) => properties[key] };
   global.NODICS = { getServerName: () => "processServer" };
   const ownerPackages = agent.buildActivationDataPackages("commsCore", {
@@ -36,23 +48,36 @@ for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
   const packages = catalogue.getActivationDataPackages("nodics.communication", {
     activationDataPackages: ownerPackages,
   });
-  assert(
-    packages.length > 0,
-    "Selected environment must adopt owner activation packages",
-  );
+  assert(packages.length > 0, "Selected environment must adopt owner activation packages");
   assert(packages.every((item) => item.targetServer === "processServer"));
-  assert.equal(
-    properties.backofficeFunctionalModuleActivationData.modules[
-      "nodics.communication"
-    ],
-    undefined,
-  );
-}
-
-console.log("Kickoff communication activation-data selectors validated");
+  assert.equal(properties.backofficeFunctionalModuleActivationData.modules["nodics.communication"], undefined);
+});
 
 /** Project-specific SMTP adoption checks use the existing effective-runtime harness. */
-const test = require("node:test");
+async function selectedSmtpTransport(runtime) {
+  const delivery = require(path.join(frameworkRoot,
+    "nodics.communication/modules/commsCore/src/service/defaultCommunicationRuntimeService"));
+  const decision = reviewedReceiverApproval("processCommunicationDeliverySelections")
+    .policies.find(policy => policy.scopeCode === "employeeSmtpDelivery");
+  const globals = { CONFIG: global.CONFIG, NODICS: global.NODICS, SERVICE: global.SERVICE };
+  global.CONFIG = { get: key => runtime[key] };
+  global.NODICS = { getModule: name => name === "commsSchema" ? {} : undefined };
+  global.SERVICE = {
+    DefaultRuntimeReceiverApprovalService: {
+      scope: (tenant, owner, operation) => {
+        assert.deepEqual([tenant, owner, operation], ["default", "commsSchema", "employeeSmtpDelivery"]);
+        return { code: operation };
+      },
+      read: async () => ({ status: "APPROVED", entries: decision.entries }),
+    },
+  };
+  try {
+    return await delivery.channelSelection("default", runtime.communication, "EMAIL");
+  } finally {
+    Object.assign(global, globals);
+  }
+}
+
 const approvedLocalCaptureRecipients = [
   "first@selected-capture.test",
   "second@selected-capture.local",
@@ -61,23 +86,29 @@ const approvedLocalCaptureRecipients = [
 test("Local employee email remains disabled and credential-free until explicit runtime input", () => {
   const runtime = loadRuntime("processServer", "kickoffLocal", {});
   assert.equal(runtime.smtpCommsProvider.enabled, false);
-  assert.equal(runtime.smtpCommsProvider.mode, "SMTP");
+  assert.equal(runtime.smtpCommsProvider.mode, "SANDBOX");
+  assert.equal(runtime.smtpCommsProvider.sandboxOnly, true);
   assert.equal(runtime.smtpCommsProvider.testOnly, true);
   assert.equal(runtime.smtpCommsProvider.liveQualified, false);
+  assert.equal(runtime.smtpCommsProvider.senderReference, "employeeMail");
+  assert.equal(runtime.smtpCommsProvider.credentialReference, "employeeMail");
   assert.deepEqual(
     runtime.smtpCommsProvider.allowedRecipients,
     [],
   );
   assert.equal(
-    runtime.runtimeConfiguration.credentials.kickoffEmployeeMail.pass,
+    runtime.runtimeConfiguration.credentials.employeeMail.pass,
     null,
   );
-  assert.equal(runtime.communication.senders.kickoffEmployeeMail.address, null);
+  assert.equal(runtime.communication.senders.employeeMail.address, null);
   assert.equal(
     runtime.communication.providerTypes.SMTP.service,
     "DefaultSmtpCommunicationProviderService",
   );
-  assert.equal(runtime.communication.providers.EMAIL.type, "SMTP");
+  assert.deepEqual(runtime.communication.providers, {});
+  const smtp = reviewedReceiverApproval("processCommunicationDeliverySelections")
+    .policies.find(policy => policy.scopeCode === "employeeSmtpDelivery");
+  assert.deepEqual(smtp.entries, [{ type: "SMTP", mode: "SMTP", sandboxOnly: false }]);
 });
 test("Local employee SMTP overrides bind in the sending runtime and inherit secure defaults", () => {
   const runtime = loadRuntime("processServer", "kickoffLocal", {
@@ -100,31 +131,26 @@ test("Local employee SMTP overrides bind in the sending runtime and inherit secu
   assert.equal(runtime.smtpCommsProvider.smtp.secure, false);
   assert.equal(runtime.smtpCommsProvider.smtp.requireTLS, true);
   assert.equal(
-    runtime.runtimeConfiguration.credentials.kickoffEmployeeMail.user,
+    runtime.runtimeConfiguration.credentials.employeeMail.user,
     "sender@example.test",
   );
 });
-test("Employee email binding does not spread credentials into Platform or other deployments", () => {
+test("Employee email binding keeps its credentials out of Native Platform", () => {
   const variables = {
     NODICS_EMPLOYEE_SMTP_ENABLED: "true",
     NODICS_EMPLOYEE_EMAIL_SENDER: "sender@example.test",
     NODICS_EMPLOYEE_SMTP_PASSWORD: "fixture-only",
   };
-  for (const [server, environment] of [
-    ["platformServer", "kickoffLocal"],
-    ["engagementServer", "kickoffDockerLocal"],
-  ]) {
-    const runtime = loadRuntime(server, environment, variables);
-    assert.equal(
-      runtime.runtimeConfiguration?.credentials?.kickoffEmployeeMail,
-      undefined,
-    );
-    assert.equal(
-      runtime.communication?.senders?.kickoffEmployeeMail,
-      undefined,
-    );
-    assert.notEqual(runtime.smtpCommsProvider?.enabled, true);
-  }
+  const runtime = loadRuntime("platformServer", "kickoffLocal", variables);
+  assert.equal(
+    runtime.runtimeConfiguration?.credentials?.employeeMail,
+    undefined,
+  );
+  assert.equal(
+    runtime.communication?.senders?.employeeMail,
+    undefined,
+  );
+  assert.notEqual(runtime.smtpCommsProvider?.enabled, true);
 });
 test("Employee SMTP uses typed environment bindings and refuses malformed enablement", () => {
   assert.throws(
@@ -152,7 +178,7 @@ test("Implicit TLS may be explicitly selected without weakening inherited certif
   assert.equal(runtime.smtpCommsProvider.smtp.allowInsecureLoopback, false);
   assert.equal(runtime.smtpCommsProvider.enabled, false);
 });
-test("Approved Local capture uses the existing SMTP owner with only approved test recipients and loopback-only plaintext", () => {
+test("Approved Local capture uses the existing SMTP owner with only approved test recipients and loopback-only plaintext", async () => {
   const runtime = loadRuntime("processServer", "kickoffLocal", {
     NODICS_EMPLOYEE_SMTP_ENABLED: "true",
     NODICS_EMPLOYEE_EMAIL_SENDER: "noreply@nodics-local.test",
@@ -179,10 +205,8 @@ test("Approved Local capture uses the existing SMTP owner with only approved tes
       "nodics.communication/modules/smtpCommsProvider/src/service/defaultSmtpCommunicationProviderService",
     ),
   );
-  const options = provider.smtpOptions(
-    runtime.smtpCommsProvider,
-    runtime.runtimeConfiguration.credentials.kickoffEmployeeMail,
-  );
+  const selected = { ...runtime.smtpCommsProvider, ...await selectedSmtpTransport(runtime) };
+  const options = provider.smtpOptions(selected, runtime.runtimeConfiguration.credentials.employeeMail);
   assert.equal(options.host, "127.0.0.1");
   assert.equal(options.requireTLS, false);
   assert.equal(options.auth.user, "noreply@nodics-local.test");
@@ -193,9 +217,9 @@ test("Approved Local capture uses the existing SMTP owner with only approved tes
     () =>
       provider.smtpOptions(
         {
-          ...runtime.smtpCommsProvider,
+          ...selected,
           smtp: {
-            ...runtime.smtpCommsProvider.smtp,
+            ...selected.smtp,
             host: "smtp.example.test",
           },
         },
@@ -208,24 +232,17 @@ test("Approved Local capture uses the existing SMTP owner with only approved tes
 test("Local stored verification selects only Profile without granting qualification or sending", () => {
   const local = loadRuntime("processServer", "kickoffLocal", {});
   assert.equal(local.communicationVerification.stored.enabled, false);
-  assert.deepEqual(
-    local.communicationVerification.stored.trustedSourceModules,
-    ["profile"],
-  );
+  assert.deepEqual(local.communicationVerification.stored.trustedSourceModules, []);
+  const { policies } = reviewedReceiverApproval("processCommunicationApprovals");
+  const approved = policies.find(policy => policy.scopeCode === "verificationSources");
+  assert.equal(approved.moduleName, "commsSchema");
+  assert.deepEqual(approved.entries, ["profile"]);
   assert.equal(local.log.requestPrivacy.qualified, false);
   const selected = loadRuntime("processServer", "kickoffLocal", {
     NODICS_EMPLOYEE_VERIFICATION_STORE_ENABLED: "true",
   });
   assert.equal(selected.communicationVerification.stored.enabled, true);
   assert.equal(selected.smtpCommsProvider.enabled, false);
-  const docker = loadRuntime("engagementServer", "kickoffDockerLocal", {
-    NODICS_EMPLOYEE_VERIFICATION_STORE_ENABLED: "true",
-  });
-  assert.equal(docker.communicationVerification.stored.enabled, false);
-  assert.deepEqual(
-    docker.communicationVerification.stored.trustedSourceModules,
-    [],
-  );
 });
 test("Resolved Kickoff email settings are accepted by the existing provider without opening transport", async () => {
   const runtime = loadRuntime("processServer", "kickoffLocal", {
@@ -250,7 +267,7 @@ test("Resolved Kickoff email settings are accepted by the existing provider with
         throw new Error("Configuration test must never send");
       },
     };
-    const health = await owner.health();
+    const health = await owner.health(undefined, await selectedSmtpTransport(runtime));
     assert.equal(health.status, "CONFIGURED");
     assert.equal(health.transportVerified, false);
     assert.equal(health.liveQualified, false);
@@ -271,7 +288,7 @@ test("Enabling employee SMTP without required inputs does not claim readiness", 
         "nodics.communication/modules/smtpCommsProvider/src/service/defaultSmtpCommunicationProviderService",
       ),
     );
-    assert.equal((await provider.health()).status, "UNCONFIGURED");
+    assert.equal((await provider.health(undefined, await selectedSmtpTransport(runtime))).status, "UNCONFIGURED");
   } finally {
     global.CONFIG = saved;
   }
@@ -333,31 +350,54 @@ test("Local deployment adopts Profile resource defaults without activating Profi
       assert.equal(template.status, "ACTIVE");
       assert.ok(template.htmlTemplate.includes("<html"));
     }
-    assert.deepEqual(runtime.properties.communication.trustedSourceModules, [
-      "eWaste",
-      "profile",
-      "digitalCore",
-    ]);
+    const policy = runtime.properties.communication;
+    assert.deepEqual(policy.trustedSourceModules, []);
     assert.equal(
-      runtime.properties.communication.templates.WASTE_REVIEW_OUTCOME_V1,
+      policy.templates.WASTE_REVIEW_OUTCOME_V1,
       undefined,
     );
-    for (const channel of ["TELEGRAM", "IN_APP"]) {
-      const outcome = templates.resolve(
-        { templateCode: "WASTE_REVIEW_OUTCOME_V1", channel, locale: "en" },
-        runtime.properties.communication,
-      );
-      assert.equal(outcome.version, 2);
-      assert.equal(outcome.ownerModule, "eWaste");
-      assert.equal(outcome.purpose, "WASTE_REVIEW_OUTCOME");
+    const reviewed = reviewedCommunicationTemplates();
+    assert.equal(reviewed.templates.length, 2);
+    assert.equal(reviewed.versions.length, 3);
+    for (const reference of reviewed.versions) {
+      const parent = reviewed.templates.find(row => row.code === reference.templateCode);
+      const { templateCode, channel, locale, resourceCode } = reference;
+      const command = { templateCode, channel, locale };
+      assert.equal(reference.status, "ACTIVE");
+      assert.equal(parent.status, "ACTIVE");
+      assert.equal(parent.currentVersion, reference.version);
+      assert.equal(resourceCode, templateCode);
+      assert(parent.channels.includes(channel));
+      assert.equal(templates.resolve(command, policy), undefined);
+      const selected = { ...policy, templateResources: {
+        ...policy.templateResources,
+        selections: { ...policy.templateResources.selections, [resourceCode]: true },
+      } };
+      const [owner] = parent.sourceModules;
+      assert.equal(templates.resolve(command, policy, owner), undefined);
+      assert.equal(templates.resolve(command, selected), undefined);
+      const denied = {
+        ...selected,
+        templateResources: {
+          ...selected.templateResources,
+          modules: { ...selected.templateResources.modules, [owner]: false },
+        },
+      };
+      assert.equal(templates.resolve(command, denied, owner), undefined);
+      const outcome = templates.resolve(command, selected, owner);
+      assert.equal(outcome.version, reference.version);
+      assert.equal(outcome.ownerModule, parent.sourceModules[0]);
+      assert.equal(outcome.purpose, parent.purpose);
+      assert.equal(outcome.resourceIdentity.checksum, reference.checksum);
     }
-    assert.deepEqual(
-      runtime.properties.communication.providers.TELEGRAM.credentialReferences,
-      ["telegram.bot.circa"],
-    );
+    assert.deepEqual(runtime.properties.communication.providers, {});
+    const outbound = reviewedReceiverApproval("processCommunicationDeliverySelections")
+      .policies.find(policy => policy.scopeCode === "telegramOutboundDelivery");
+    assert.deepEqual(outbound.entries, [{ type: "TELEGRAM", credentialReference: "telegram.bot.circa" }]);
     assert.equal(runtime.properties.smtpCommsProvider.enabled, false);
-    assert.equal(profile.enterpriseManagement.registration.enabled, false);
-    assert.equal(profile.profileEmployeeRecovery.enabled, false);
+    const platform = loadRuntime("platformServer", "kickoffLocal", {});
+    assert.equal(platform.enterpriseManagement.registration.enabled, false);
+    assert.equal(platform.profileEmployeeRecovery.enabled, false);
   } finally {
     Object.assign(global, previous);
   }
@@ -410,7 +450,17 @@ test("Local resources retain source/purpose/channel authorization before any int
         "nodics.communication/modules/commsCore/src/service/defaultCommunicationRuntimeService",
       ),
     );
+    const { entries: admittedSources } = reviewedReceiverApproval("processCommunicationApprovals").policies
+      .find(({ scopeCode }) => scopeCode === "intentSources");
     global.SERVICE = {
+      DefaultRuntimeReceiverApprovalService: {
+        open: async (request, moduleName, scopeCode) => {
+          assert.equal(request.tenant, "fixture");
+          assert.equal(moduleName, "commsSchema");
+          assert.equal(scopeCode, "intentSources");
+          return { entries: admittedSources };
+        },
+      },
       DefaultCommunicationCoreService: require(
         path.join(
           frameworkRoot,
@@ -444,6 +494,10 @@ test("Local resources retain source/purpose/channel authorization before any int
       locale: "en",
       idempotencyKey: "fixture",
     };
+    await assert.rejects(
+      owner.request({ tenant: "fixture" }, { ...command, sourceModule: "unlisted" }),
+      /Communication source is not configured/,
+    );
     for (const change of [
       { sourceModule: "eWaste" },
       { purpose: "OTHER" },
@@ -459,7 +513,7 @@ test("Local resources retain source/purpose/channel authorization before any int
 });
 test("Employee resource adoption remains explicit and isolated from other deployments", () => {
   const server = require("../envs/kickoffLocal/processServer/config/properties");
-  assert.equal(server.communication.templates, undefined);
+  assert.equal(server.communication, undefined);
   assert.equal(
     server.activeModules.compositions.employeeMail.selection,
     "employee",
@@ -470,24 +524,27 @@ test("Employee resource adoption remains explicit and isolated from other deploy
   assert.equal(project.activeModules.compositions.employeeMail, undefined);
   const selected = loadRuntime("processServer", "kickoffLocal", {});
   assert.equal(selected.communication.templateResources.modules.profile, true);
-  for (const [server, environment] of [
-    ["platformServer", "kickoffLocal"],
-    ["engagementServer", "kickoffDockerLocal"],
-  ]) {
-    const runtime = loadRuntime(server, environment, {});
-    assert.notEqual(
-      runtime.communication?.templateResources?.modules?.profile,
-      true,
-    );
-    assert.notEqual(runtime.smtpCommsProvider?.enabled, true);
-  }
+  const runtime = loadRuntime("platformServer", "kickoffLocal", {});
+  assert.notEqual(
+    runtime.communication?.templateResources?.modules?.profile,
+    true,
+  );
+  assert.notEqual(runtime.smtpCommsProvider?.enabled, true);
 });
 
 
-test("Local Process placement resolves the Framework employee Communication connection", () => {
-  const local = loadRuntime("platformServer", "kickoffLocal");
+test("Local Process placement resolves the Framework employee Communication connection", t => {
+  const local = loadRuntime("platformServer", "kickoffLocal", {
+    NODICS_EMPLOYEE_RECOVERY_ENABLED: "true", NODICS_RECOVERY_INVENTORY_QUALIFIED: "true",
+    NODICS_RECOVERY_CREDENTIAL_WRITE_QUALIFIED: "true",
+  });
+  const previous = global.CONFIG;
+  t.after(() => { global.CONFIG = previous; });
+  global.CONFIG = { get: key => local[key] };
+  const recovery = require(path.join(frameworkRoot, "nodics.platform/modules/profile/src/service/employee/defaultEmployeeRecoveryService"));
   const connection = local.enterpriseManagement.accessAssignments.registrationVerification.connectionName;
-  assert.equal(connection, local.profileEmployeeRecovery.mail.connectionName);
+  assert.equal(Object.hasOwn(local.profileEmployeeRecovery.mail, "connectionName"), false);
+  assert.equal(connection, recovery.policy().mail.connectionName);
   assert.ok(local.servers[connection]);
   assert.deepEqual(local.servers[connection].endpoint, local.servers.processServer.endpoint);
   assert.equal(local.servers[connection].remoteOnly, true);
@@ -496,12 +553,8 @@ test("Local Process placement resolves the Framework employee Communication conn
 test("Local employee verification inherits Framework challenge and proof lifetimes", () => {
   const defaults = require(path.join(frameworkRoot, "nodics.communication/modules/commsVerification/config/properties")).communicationVerification;
   const selected = require("../envs/kickoffLocal/processServer/config/properties").communicationVerification;
-  assert.equal(selected.ttlSeconds, undefined);
-  assert.equal(selected.stored.proofTtlSeconds, undefined);
+  assert.equal(selected, undefined);
   const local = loadRuntime("processServer", "kickoffLocal", {});
   assert.equal(local.communicationVerification.ttlSeconds, defaults.ttlSeconds);
   assert.equal(local.communicationVerification.stored.proofTtlSeconds, defaults.stored.proofTtlSeconds);
-  const docker = loadRuntime("engagementServer", "kickoffDockerLocal", {});
-  assert.equal(docker.communicationVerification.ttlSeconds, defaults.ttlSeconds);
-  assert.equal(docker.communicationVerification.stored.proofTtlSeconds, defaults.stored.proofTtlSeconds);
 });

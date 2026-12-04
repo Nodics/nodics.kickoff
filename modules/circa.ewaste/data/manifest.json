@@ -1,7 +1,52 @@
 {
   "contractVersion": 2,
   "module": "circa.ewaste",
+  "initializationProfiles": {
+    "circaIdentityAuthority": {
+      "template": "eWaste:eWasteIdentityDefinitions",
+      "label": "Circa identity authority",
+      "description": "Fresh Circa installations require this explicit role-definition prerequisite before demo setup. Existing demo installations are not replayed.",
+      "completionMessage": "Circa role definitions are installed. Staff assignments remain separate governed actions."
+    },
+    "wasteFoundation": {
+      "template": "eWaste:wasteFoundation",
+      "receiver": {
+        "moduleName": "eWaste",
+        "publication": "OPERATIONAL"
+      },
+      "sampleReleases": [
+        "circa.ewaste:waste-policy"
+      ]
+    }
+  },
   "sections": {
+    "eWasteExperiencePresentation": {
+      "kind": "SOURCE_CONTRIBUTION",
+      "version": "0.0.0",
+      "description": "Optional Circa Sample branding, wallet labels and storefront demonstration presentation.",
+      "sourceRoot": "sample-v001",
+      "files": {
+        "sample-v001/experience/records/presentation.json": "efed16ae11393439bb02b098dcdf69b7f216e08382220cde5338ff9269c40915"
+      }
+    },
+    "locationMapViewports": {
+      "kind": "SOURCE_CONTRIBUTION",
+      "version": "0.0.0",
+      "description": "Sample viewport for the Circa collection-centre map with tenant-owned provider inheritance.",
+      "sourceRoot": "sample-v001",
+      "files": {
+        "sample-v001/location-map/records/locationMapViewports.json": "310e12e3cee561bfe5a4a120f2e055584c8a26295467ff8915e15abda5348e51"
+      }
+    },
+    "circaPreparationRecipe": {
+      "kind": "SOURCE_CONTRIBUTION",
+      "version": "0.0.0",
+      "description": "Owner-reviewed application preparation sequence for the selected Sample profile.",
+      "sourceRoot": "sample-v001",
+      "files": {
+        "sample-v001/application-preparation/recipe.json": "d4ef39e4f67908d94a10f5ebb8fa686357eb05e7c75000b70418c1b0f3d2db8b"
+      }
+    },
     "circaLocalEnterpriseTestProgram": {
       "kind": "DATA_RELEASE",
       "dataType": "sample",
@@ -24,6 +69,52 @@
       "files": {
         "sample-v001/enterprise-test/headers/circaEnterpriseTestProgramHeader.js": "fff7455f3875b750dd6760172dcc9906ef634ecf40aef89b0ff231b732ffc4e1",
         "sample-v001/enterprise-test/records/circaEnterpriseTestProgramData.js": "c996d924c28544107f7096d622b291b7e713605dbe57cdb687de13b4d3ac8fe6"
+      }
+    },
+    "circaLocalRetailTestProvisioningApproval": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "description": "Exact reviewed Local Retail Enterprise test-wallet provisioning admission on Operational Commerce",
+      "owningDomain": "loyaltyWallet",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/enterprise-test/approvals/retail-test-wallet/runtimeReceiverApprovals.json": "09cb5fa53d277a572a77429b745f18b6e46c4dc2049a9a5cff3087b8acbdce06"
+      }
+    },
+    "circaLocalRetailTestFundingApproval": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "description": "Exact reviewed Local Retail Enterprise test-wallet funding admission on Operational Commerce",
+      "owningDomain": "loyaltyWallet",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/enterprise-test/approvals/retail-test-funding/runtimeReceiverApprovals.json": "92a796b2755a0bba65b5f6672fe2f46d9f3f5f9d92edbb487038e9e8ed7c6df7"
       }
     },
     "profile": {
@@ -178,11 +269,226 @@
       },
       "selectionPolicy": "EXPLICIT"
     },
-    "circaCarbonMock": {
+    "marketplaceBinding": {
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
       "version": "0.0.1",
+      "description": "Select the existing Store and points programme for the default tenant's Circa application.",
+      "owningDomain": "eWaste",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "files": {
+        "sample-v001/marketplace-binding/headers/circaEWasteMarketplaceBindingHeader.js": "a6bc044b40323eac683b131045665c4614442256a9708d5a8fae2adc54476a72",
+        "sample-v001/marketplace-binding/records/circaEWasteMarketplaceBindingData.js": "362cdae77ab8f008f97bf619cd7ca03d003dfdab13fdadf331c3207023450b76"
+      }
+    },
+    "marketplaceOperationPolicy": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "description": "Adopts listing admission and sale enablement and qualification on the active Native Circa Store binding. Grants and original evidence remain separately checked.",
+      "owningDomain": "eWaste",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "files": {
+        "sample-v001/marketplace-operation-policy/headers/circaEWasteMarketplaceOperationPolicyHeader.js": "0bcace8a5adad314fbd5b70104f1b3d7cec9ab15fc0b1a9c9d0360c2a0b373d1",
+        "sample-v001/marketplace-operation-policy/records/circaEWasteMarketplaceOperationPolicyData.js": "2d3e91243d73f43fefb5a5c9ca26dbaed44721cd382a3709e0c594ebd25caef2"
+      },
+      "displayName": "Circa marketplace operation policy"
+    },
+    "journeyPolicy": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "displayName": "Circa tenant journey policy",
+      "description": "Reviewed Local fallback arrival distance and initial review queue for the default tenant's Circa application.",
+      "owningDomain": "eWaste",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "files": {
+        "sample-v001/journey-policy/headers/circaEWasteJourneyPolicyHeader.js": "f0d4ddd331fe1912e43f7cac4f3e25860b64491f5b32c8312076913dd6280046",
+        "sample-v001/journey-policy/records/circaEWasteJourneyPolicyData.js": "3706289c7c760e2f00c4f8dc9a29f73f00042412caf09459d903b8baa28203d5"
+      }
+    },
+    "journeyOutcomePolicy": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "displayName": "Circa review outcome delivery policy",
+      "description": "Adopts the existing Local notification policy on the exact reviewed Circa journey record.",
+      "owningDomain": "eWaste",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "files": {
+        "sample-v001/journey-outcome-policy/headers/circaEWasteJourneyOutcomePolicyHeader.js": "a48cf8da20ceeab42af01ce2559009948ab78618774b9ad38bf11eb5a69c1e3a",
+        "sample-v001/journey-outcome-policy/records/circaEWasteJourneyOutcomePolicyData.js": "b2576e3d0f8bd43f2ccb6ec4917c2a5a4b1049ec8214322f6a7a1afa3bf2ba94"
+      }
+    },
+    "journeyChannelPolicy": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "displayName": "Circa channel sign-in policy",
+      "description": "Adopts the Native channel decision on the existing active Circa journey in its default tenant. Profile enrollment remains independent.",
+      "owningDomain": "eWaste",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "files": {
+        "sample-v001/journey-channel-policy/headers/circaEWasteJourneyChannelPolicyHeader.js": "ffaab85ebbd0b512781f059f51d67a43dd0efe4c2578d83459cdc82f8e13bed5",
+        "sample-v001/journey-channel-policy/records/circaEWasteJourneyChannelPolicyData.js": "42969a64da5099425d3ea2db9364865bb2d7dd4544b94428ae8a48dbc5e446bd"
+      }
+    },
+    "journeyPhotoPolicy": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "displayName": "Circa photo recognition policy",
+      "description": "Adopts photo recognition for the existing active default-tenant Circa journey. Environmental assessment remains independent.",
+      "owningDomain": "eWaste",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "files": {
+        "sample-v001/journey-photo-policy/headers/circaEWasteJourneyPhotoPolicyHeader.js": "a4d89818878fd1d44d196a4c84b62116ed81e71360d84120ca78d660aec6d0c1",
+        "sample-v001/journey-photo-policy/records/circaEWasteJourneyPhotoPolicyData.js": "2711878409a7836e4164b28b019af68be4ddda0a6a31b470cd125270c3173257"
+      }
+    },
+    "impactProviderPolicy": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "displayName": "Circa retained impact provider policy",
+      "description": "Applies the reviewed eWaste advisory calculator to the existing default-tenant Circa impact profile with its historical identity intact.",
+      "owningDomain": "wasteImpact",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "files": {
+        "sample-v001/impact-provider-policy/headers/circaWasteImpactProviderPolicyHeader.js": "144995420023f4d270038f67062e03e102bbbf8facc2eedd91220c2cb0324468",
+        "sample-v001/impact-provider-policy/records/circaWasteImpactProviderPolicyData.js": "74df423a7d09e5f756eef7fcca7e0a7bb3e4f25d7c5b767d3d110d2d9262205c"
+      }
+    },
+    "locationPublicSurfaceTenantPin": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "displayName": "Circa collection centre usage tenant pin",
+      "description": "Pins the exact original Location Map usage already installed in the default tenant before the separate public surface approval.",
+      "owningDomain": "locationMap",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "LOCATION_MAP_USAGE_TENANT_PIN",
+      "files": {
+        "sample-v001/location-usage-tenant-pin/locationMapUsageTenantPin.json": "e690b3174291140b0e3cdf2aa7209f83c8e166f092aa1a5efac3880eff117790"
+      }
+    },
+    "locationPublicSurface": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "displayName": "Circa public collection centre map",
+      "description": "Adopts exact anonymous collection-centre map access for the Circa surface in the default tenant. Does not select a provider or supply credentials.",
+      "owningDomain": "locationMap",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "files": {
+        "sample-v001/location-public-surface/headers/circaLocationPublicSurfaceHeader.js": "9f23bdaffcc7dceafc67edbbe337cb0a290db13d3ddfd6c2f439c6b8cf81f987",
+        "sample-v001/location-public-surface/records/circaLocationPublicSurfaceData.js": "582eb1beb46d7840091230c0edac074f9b411ca6edd88d313121494ee67c2399"
+      }
+    },
+    "circaCarbonMock": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
       "displayName": "Circa simulated Carbon evidence",
       "description": "Explicit synthetic E15 evidence only; no original submissions, holdings, grants or financial snapshots.",
       "owningDomain": "wasteCarbon",
@@ -198,15 +504,15 @@
       "removalPolicy": "RETAIN",
       "selectionPolicy": "EXPLICIT",
       "files": {
-        "sample-v001/carbon-mock/headers/circaCarbonMockHeader.js": "c676b8254d3ebd1b2323c080a2c616b0db41dba3214c2765180c869e35cf4344",
-        "sample-v001/carbon-mock/records/circaCarbonMockEvidenceData.js": "e90eeb6cea8d5b4f51e62a3bc615cbca7f32c7bc1669cf1751ca56ef828b7f8b"
+        "sample-v001/carbon-mock/headers/circaCarbonMockHeader.js": "3f6fe74f62ae82e3b5adf0e0ae560573523996fb32d5fc7a02d151fb812da229",
+        "sample-v001/carbon-mock/records/circaCarbonMockEvidenceData.js": "ea99d95877418283478872c25bb90080c8537e5e61513710f9422f057ce2d5c0"
       }
     },
     "circaMaterialValueMock": {
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.1",
+      "version": "0.0.0",
       "displayName": "Circa simulated material-value prerequisites",
       "description": "Five synthetic E16 prerequisites only: new submission, receipt, policy, valuation and payment evidence. No actual physical receipt, recycler funds, earning, ledger or permission writes.",
       "owningDomain": "wasteReward",
@@ -222,19 +528,65 @@
       "removalPolicy": "RETAIN",
       "selectionPolicy": "EXPLICIT",
       "files": {
-        "sample-v001/material-value-mock/headers/circaMaterialValueMockHeader.js": "9ece60b4b6ad571fc13f15eedcb5f33bf35468a9c8a9ea088d04ff7df8af8996",
-        "sample-v001/material-value-mock/records/circaMaterialMockSubmissionData.js": "ae179ae82c99dd1c284ab8ccd07f5e7d42fc5a12c0c92d8c0cb6ea959b31fe83",
-        "sample-v001/material-value-mock/records/circaMaterialMockReceiptData.js": "af1f50e1b7bccc1f586283c51b348aadfafd96c5893fe87aae915c41536c2a6c",
-        "sample-v001/material-value-mock/records/circaMaterialMockPolicyData.js": "50f17a50ef4a453eb6e2e5bc15822abbe11bf8e28eb54425d8c336ad1ec24e29",
-        "sample-v001/material-value-mock/records/circaMaterialMockValuationData.js": "b57808211f1593047fb707e6a9df51c7faef059cc79dfbf46354119bddba5b8b",
-        "sample-v001/material-value-mock/records/circaMaterialMockPaymentData.js": "f25103bd5cd7d364bd29f564981446575bdbddebfbe420b1e6173151113d10da"
+        "sample-v001/material-value-mock/headers/circaMaterialValueMockHeader.js": "a6e5ca1790012cb812f6728096057146b46c8bab3596d6e196d0e49fc8620741",
+        "sample-v001/material-value-mock/records/circaMaterialMockSubmissionData.js": "26e482468965f2e490500283afa02269bb6c15d49b49ae6162ffac70682bf4d3",
+        "sample-v001/material-value-mock/records/circaMaterialMockReceiptData.js": "ac3e1f6f2d03a79eaaabfad296a86a449fb4de4d594bf1784e6ef8e3390e81a0",
+        "sample-v001/material-value-mock/records/circaMaterialMockPolicyData.js": "ad7359c37253cd82f6215eb350b1c1517fd86f4185d9ceafe352cb1b6578984e",
+        "sample-v001/material-value-mock/records/circaMaterialMockValuationData.js": "4eddbd88d63fbefed1f5cc961450be91af29577a4d6a1d22c0e3d33ac7e4b2a4",
+        "sample-v001/material-value-mock/records/circaMaterialMockPaymentData.js": "90ca52eb84405f5c9da009b3de7c6d52188a3e608a6caaeaafee638588326a48"
+      }
+    },
+    "circaCarbonSimulationApproval": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Review the exact Local wasteCarbon mock provider and synthetic evidence permissions for the Circa simulation.",
+      "owningDomain": "wasteCarbon",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/carbon-mock/approval/runtimeReceiverApprovals.json": "dba9dc65a5967cf6bb71c78a89a21b889fb77fa62c217b92b33fdc9a6345ac9c"
+      }
+    },
+    "circaMaterialValueSimulationApproval": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Review the exact Local wasteReward mock provider and synthetic evidence permissions for the Circa simulation.",
+      "owningDomain": "wasteReward",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/material-value-mock/approval/runtimeReceiverApprovals.json": "d7056c53a6afe77588200d157de941865de7617d0161f636373508b3bcce625a"
       }
     },
     "circaPartnerRewardMock": {
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.1",
+      "version": "0.0.0",
       "displayName": "Circa simulated partner reward bindings",
       "description": "Explicit test-only Retail to Online mock integration and account link; no wallet, credit, program or permission writes.",
       "owningDomain": "loyaltyWallet",
@@ -250,9 +602,9 @@
       "removalPolicy": "RETAIN",
       "selectionPolicy": "EXPLICIT",
       "files": {
-        "sample-v001/partner-reward-mock/headers/circaPartnerRewardMockHeader.js": "381a6bddf7013f254905557530c0d927eb7bbd458d110a3cbf1f3d52c4f9199b",
-        "sample-v001/partner-reward-mock/records/circaPartnerRewardMockIntegrationData.js": "e7a275a8572dbaede773035ddf168f0c2d8bc8bd1b446f9343c3d77b00b466a3",
-        "sample-v001/partner-reward-mock/records/circaPartnerRewardMockAccountData.js": "cceab787534e3e1fdc0ec023d65f7004b55ef07b581b02fe9ee9ac670e764cac"
+        "sample-v001/partner-reward-mock/headers/circaPartnerRewardMockHeader.js": "cf7cdb2148ca7ddf0806ebee54d98ff8c54725da95a6a533cf0568a6b03f2f0b",
+        "sample-v001/partner-reward-mock/records/circaPartnerRewardMockIntegrationData.js": "7b6e5d12e40e9e93916acf1a9119a416b38bf235bff2fe1131a5daa94fa2a8f7",
+        "sample-v001/partner-reward-mock/records/circaPartnerRewardMockAccountData.js": "d03b5b3043da4aa47dcdf5bdd63353117f94219f956970711aac0c457add241e"
       }
     },
     "loyalty": {
@@ -375,7 +727,7 @@
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.1",
+      "version": "0.0.0",
       "displayName": "Circa Digital bundle listing destinations",
       "description": "Reviewed Circa default and GREENPERKS_RETAIL participant listing destinations using existing Store, Product category, Pricing book and Loyalty reward references.",
       "owningDomain": "circa.ewaste",
@@ -391,8 +743,8 @@
       "removalPolicy": "RETAIN",
       "selectionPolicy": "EXPLICIT",
       "files": {
-        "sample-v001/digital-listing-context/headers/circaDigitalBundleListingContextHeader.js": "fd3bf2b41fa177449800a2d781f7b8919cf980063ac2c6859427212418f7b251",
-        "sample-v001/digital-listing-context/records/circaDigitalBundleListingContextData.js": "60b0a0d34bcbcb30e6be2c1a72784fae3fc2f42f433345910b4948038b91d644"
+        "sample-v001/digital-listing-context/headers/circaDigitalBundleListingContextHeader.js": "1a31541288cb6ea22919c2f4a58694d5871251a74e5198e25b619595ed77208c",
+        "sample-v001/digital-listing-context/records/circaDigitalBundleListingContextData.js": "229c24dfb3fe0b010fb2e597d1ecdeec4f155f99d831ec291f02ccb67052ea81"
       }
     },
     "operations": {
@@ -421,6 +773,102 @@
         "sample-v001/operations/records/circaOutletAddressData.js": "7e789529521f20eaf29bfefdd562dc20af3a22613a963e38d6400f69ec22725b"
       },
       "selectionPolicy": "EXPLICIT"
+    },
+    "circaRuntimeEnterpriseLookup": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "displayName": "Circa Commerce enterprise placement approvals",
+      "description": "Explicit Profile approval of the Commerce deployment's placement-only lookup for four existing reference enterprises.",
+      "owningDomain": "profile",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PLATFORM",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "selectionPolicy": "EXPLICIT",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "installer": "RUNTIME_ENTERPRISE_LOOKUP",
+      "files": {
+        "sample-v001/runtime-enterprise-lookup/records/runtimeEnterpriseLookup.json": "ed996c802c6351c66756b070e62ecc39d8099d371c15d6c580ffc7d9ac82341a"
+      }
+    },
+    "circaRuntimeCustomerEvidence": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "displayName": "Circa Waste customer evidence approval",
+      "description": "Explicit Profile approval of the Waste deployment's exact covered customer evidence read for GreenPerks Online.",
+      "owningDomain": "profile",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PLATFORM",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "selectionPolicy": "EXPLICIT",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "installer": "RUNTIME_CUSTOMER_EVIDENCE",
+      "files": {
+        "sample-v001/runtime-customer-evidence/records/runtimeCustomerEvidence.json": "64cd518454aca3caaec6f47a47a50c7041ec51a0f0b3695141b6471b66121d5c"
+      }
+    },
+    "circaTelegramExternalApplication": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "displayName": "Circa Local Telegram sign-in enrollment",
+      "description": "Explicitly enrolls the Circa reference application with Profile for the selected Enterprise and bot credential reference.",
+      "owningDomain": "profile",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PLATFORM",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "selectionPolicy": "EXPLICIT",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "installer": "EXTERNAL_APPLICATION_ENROLLMENT",
+      "files": {
+        "sample-v001/external-application-enrollment/records/externalApplicationEnrollment.json": "bc01f4d237558336fc39f69472418c63083a60bb8b5c93d0f0a45622d457cc65"
+      }
+    },
+    "circaCustomerBrowserSignup": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "displayName": "Circa Local browser signup admission",
+      "description": "Approves Circa customer self-registration for the selected Enterprise and existing browser endpoints.",
+      "owningDomain": "profile",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PLATFORM",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "selectionPolicy": "EXPLICIT",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "installer": "CUSTOMER_BROWSER_SIGNUP_ADMISSION",
+      "files": {
+        "sample-v001/browser-signup-admission/records/customerBrowserSignupAdmission.json": "ba459a00efbb2a86b274115bc3e0cacc6f3ec56bc17e4b77f707c1f2267c9912"
+      }
     },
     "circaCommerceStaffAssignments": {
       "kind": "DATA_RELEASE",
@@ -529,7 +977,7 @@
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.2",
+      "version": "0.0.0",
       "displayName": "Sunmarke School location",
       "description": "Corrects Sunmarke School to its official Google Maps place pin, not the map viewport centre.",
       "owningDomain": "location",
@@ -553,7 +1001,7 @@
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.2",
+      "version": "0.0.0",
       "displayName": "Sunmarke School waste",
       "description": "Adds only the Sunmarke School, JVT collection-centre reference record.",
       "owningDomain": "waste",
@@ -577,7 +1025,7 @@
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.2",
+      "version": "0.0.0",
       "description": "Complete 84-root coverage inventory. Mixed enterprise policy roots must be submitted through the separate exact catalogue and issuer publication selections; this inventory grants no scope override.",
       "owningDomain": "circa.ewaste",
       "lifecycle": "PUBLISHABLE",
@@ -617,6 +1065,30 @@
       "files": {
         "sample-v001/store/headers/circaStoreReferenceHeader.js": "47e7c02fe790173fc55b1371de74f1fdff9f55529d3119d160f1f6debe0c8f65",
         "sample-v001/store/records/circaStoreData.js": "40a3bcc4a6558f415ff59492e32c407975e37f47d96fb10ae7cbaa01f9477548"
+      }
+    },
+    "salesChannels": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "selectionPolicy": "EXPLICIT",
+      "displayName": "Circa sales channels",
+      "description": "Reviewed browser and Telegram placement channels for the existing default-tenant Circa Store.",
+      "owningDomain": "store",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "files": {
+        "sample-v001/sales-channels/headers/circaSalesChannelHeader.js": "bc705911bf4203538867d6c12b3cf98577ce72bdb45a60b5e1ff2d951ae9dffd",
+        "sample-v001/sales-channels/records/circaSalesChannelData.js": "43d2853a530c8f366b5275a72812b0b9b6eeff273219d66b7c2ef11102abb459"
       }
     },
     "circaGreenPerksBudget": {
@@ -854,6 +1326,15 @@
         "sample-v001/publication/catalogue/records/publicationPlan.json": "52b7a31f6b1dd4d18a96a345c4ddafb3996c2ca940023e939eda3f1ed76e8c44"
       },
       "displayName": "Circa catalogue publication"
+    },
+    "circaReviewedCataloguePreparation": {
+      "kind": "SOURCE_CONTRIBUTION",
+      "version": "0.0.0",
+      "description": "Exact reviewed Circa catalogue preparation source for the BackOffice reference recipe.",
+      "sourceRoot": "sample-v001",
+      "files": {
+        "sample-v001/publication/catalogue/records/reviewedPublicationPlan.json": "58833871e8a8e922666a3f0b341a9efe6ba709450ea32ae0dcad24ee8242af80"
+      }
     },
     "circaLocalDemoCredit": {
       "kind": "DATA_RELEASE",
@@ -1167,7 +1648,7 @@
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.2",
+      "version": "0.0.0",
       "owningDomain": "circa.ewaste",
       "lifecycle": "REFERENCE",
       "destinationRole": "PLATFORM",
@@ -1183,8 +1664,8 @@
       "displayName": "Circa Local unused coupon reviewer assignment",
       "description": "Additive Profile role for the original GREENPERKS_ONLINE administrator only; preserves credentials, groups and employee state.",
       "files": {
-        "sample-v001/refund-exception-staff/headers/circaLocalUnusedRefundExceptionStaffHeader.js": "fc229c575a22a3175d9d6d37dbb8e504fda697ff8b3f68f9c4474780da970033",
-        "sample-v001/refund-exception-staff/records/circaLocalUnusedRefundExceptionStaffData.js": "6e292b5153ee486b6c64b1762bd1dbfbe6681f32663c98c16c94837117ac8e57"
+        "sample-v001/refund-exception-staff/headers/circaLocalUnusedRefundExceptionStaffHeader.js": "abb28f9b88e1be8a12e95bd0b0e2584ec1eb60191b4f94e51f00db375b727fe4",
+        "sample-v001/refund-exception-staff/records/circaLocalUnusedRefundExceptionStaffData.js": "c33d012eaba0685abcb44f0ae74c631fa85d83b7f39f4795705e98c01fc8c496"
       }
     },
     "circaLocalDemoCreditStaffAssignment": {
@@ -1453,7 +1934,7 @@
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.1",
+      "version": "0.0.0",
       "selectionPolicy": "EXPLICIT",
       "displayName": "Circa E07 certificate and combined coupon issuance",
       "description": "Exactly 100 units for each new E07 offer, bound to its original E07 budget admission and current seller consent. No existing batch replay.",
@@ -1672,6 +2153,29 @@
       },
       "sourceRoot": "sample-v001",
       "selectionPolicy": "EXPLICIT"
+    },
+    "wasteOpeningSampleApprovals": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.1",
+      "description": "Review the exact Local impact and asset opening releases for the default tenant and Enterprise.",
+      "owningDomain": "wasteCore",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/opening-approvals/runtimeReceiverApprovals.json": "6a1ca593076f97eab66094785b7b4f0a7113716e0e0694b2545c334dd4b79ef5"
+      }
     },
     "waste-opening-impact": {
       "kind": "DATA_RELEASE",

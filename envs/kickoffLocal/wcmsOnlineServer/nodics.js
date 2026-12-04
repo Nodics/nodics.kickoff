@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module wcmsOnlineServer @description Composes the Local WCMS publication target and public delivery runtime. */
+/**
+ * @module wcmsOnlineServer
+ * @description Composes the Local WCMS publication target and public delivery runtime.
+ * @layer module
+ * @owner wcmsOnlineServer
+ * @override A project module can implement its own lifecycle hooks through nConfig.
+ */
 module.exports = {
     /**
      * Initializes this Kickoff lifecycle boundary.

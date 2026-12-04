@@ -19,7 +19,13 @@
  * @override Customer projects may extend or replace this artifact in their own project layer.
  */
 
-module.exports = { record0: { code: 'agoraApparelHomePageType', kind: 'PAGE', contractVersion: 0, active: true }, record1: { code: 'agoraApparelProductCardType', kind: 'COMPONENT', contractVersion: 0, active: true } };
+module.exports = {
+    record0: { code: 'agoraApparelHomePageType', kind: 'PAGE', contractVersion: 0, active: true },
+    record1: { code: 'agoraApparelProductCardType', kind: 'COMPONENT', contractVersion: 0, active: true },
+    record2: { code: 'agoraApparelCollectionIndexPageType', kind: 'PAGE', contractVersion: 1, active: true },
+    record3: { code: 'agoraApparelProductListingPageType', kind: 'PAGE', contractVersion: 1, active: true },
+    record4: { code: 'agoraCollectionIndexType', kind: 'COMPONENT', contractVersion: 1, active: true }
+};
 
 
 // Explicit fresh-source ownership; never infer ownership for installed records.

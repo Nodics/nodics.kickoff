@@ -1,4 +1,22 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @module nodics.kickoff/test/localPublishingContractFreeze.test
+ * @description Verifies the receiver, admission and recovery contracts for Native Staged and Online publishing.
+ * @layer test
+ * @owner nodics.kickoff
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
+
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -10,10 +28,10 @@ const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const frameworkRoot = configuration.frameworkRoot;
 const require = createRequire(import.meta.url);
-const dataReleases = require(
+const probe = require(
   path.join(
     frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService.js",
+    "nodics.foundation/modules/nTooling/src/service/project/defaultProjectConfigurationProbeService.js",
   ),
 );
 const contentPacks = require(
@@ -61,22 +79,10 @@ const releases = [
     section: "axisBaseline",
   },
   {
-    baseline: "axisassistant",
-    file: path.join(
-      frameworkRoot,
-      "nodics.platform/modules/axis/data/manifest.json",
-    ),
-    section: "core-v001",
+    baseline: "agoraapparel",
+    file: path.join(projectRoot, "modules/agora.apparel/data/manifest.json"),
+    section: "agoraApparelContentCatalog",
   },
-  ...["apparel", "electronics", "telco"].map((domain) => ({
-    baseline: "agora" + domain,
-    file: path.join(
-      projectRoot,
-      "modules/agora." + domain + "/data/manifest.json",
-    ),
-    section:
-      "agora" + domain[0].toUpperCase() + domain.slice(1) + "ContentCatalog",
-  })),
   {
     baseline: "circa",
     file: path.join(projectRoot, "modules/circa.ewaste/data/manifest.json"),
@@ -84,7 +90,10 @@ const releases = [
   },
 ];
 
-const supportedEnvironments = ["kickoffLocal", "kickoffDockerLocal"];
+const projection = require(path.join(frameworkRoot,
+  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const supportedEnvironments = ["kickoffLocal", "kickoffDockerLocal"]
+  .filter(environment => environment === "kickoffLocal" || fs.existsSync(path.join(projectRoot, "envs", environment, "package.json")));
 const environmentArgument = process.argv.slice(2);
 assert.ok(environmentArgument.length <= 1, "Pass at most one --environment selection");
 const selectedEnvironment = environmentArgument[0]?.replace(/^--environment=/, "");
@@ -93,17 +102,19 @@ if (selectedEnvironment) {
     supportedEnvironments.includes(selectedEnvironment), "Unknown publication-check environment");
 }
 for (const environment of selectedEnvironment ? [selectedEnvironment] : supportedEnvironments) {
-  const staged = configuration.loadRuntime("wcmsStagedServer", environment);
+  const { properties: staged } = await projection.resolve({
+    projectRoot, frameworkRoot, environment, server: "wcmsStagedServer",
+    variables: { NODICS_AGORA_DOMAINS: "all" },
+  });
   const online = configuration.loadRuntime("wcmsOnlineServer", environment);
   assert.equal(staged.cms.publication.runtimeRole, "STAGED");
+  assert.equal(staged.cms.publication.baselines.axisassistant, undefined);
   assert.equal(online.cms.publication.runtimeRole, "ONLINE");
   assert.equal(staged.publishEnabled, true);
   assert.equal(online.publishEnabled, false);
-  assert.equal(
-    online.cms.publication.baselines?.kickoffdocs,
-    undefined,
-    "Customer documentation authoring selection must not leak into Online",
-  );
+  assert.throws(() => baselines.assertStaged.call({ settings: () => online.cms.publication }),
+    /CMS_BASELINE_SOURCE_ROLE_INVALID/, "Online refuses customer documentation baseline execution");
+  assert.equal(online.apiExposure.categories.dataImport.enabled, false);
   assert.notEqual(
     staged.database.default.mongodb.master.databaseName,
     online.database.default.mongodb.master.databaseName,
@@ -112,33 +123,16 @@ for (const environment of selectedEnvironment ? [selectedEnvironment] : supporte
     configuration.loadRuntime("processServer", environment).runtimeRole.code,
     "PROCESS",
   );
-  // nImport owns optional enabled semantics and template expansion. Prove actual
-  // selection instead of requiring a redundant raw enabled:true override.
-  const resolveProfiles = (configuration) => dataReleases.initializationProfiles.call({
-    configuration: () => configuration,
-    error: (code, message) => Object.assign(new Error(message), { code }),
-  });
-  if (environment === "kickoffLocal") {
-    assert.ok(resolveProfiles(staged.data.dataReleases).localWcmsFoundation);
-    const disabledProfiles = structuredClone(staged.data.dataReleases);
-    disabledProfiles.initializationProfiles.localWcmsFoundation.enabled = false;
-    assert.equal(resolveProfiles(disabledProfiles).localWcmsFoundation, undefined);
-  } else {
-    assert.equal(
-      resolveProfiles(staged.data.dataReleases).localWcmsFoundation,
-      undefined,
-      "Docker does not select the native Local foundation profile",
-    );
-  }
+  const profiles = probe.read({ projectRoot, frameworkRoot, environment,
+    server: "wcmsStagedServer" }).initializationProfiles;
+  assert.deepEqual(profiles.find(profile => profile.code === "wcmsFoundation"),
+    { code: "wcmsFoundation", template: "wcmsFoundation" });
   for (const release of releases) {
     const manifest = readJson(release.file);
-    const baseline = release.baseline
-      ? staged.cms.publication.baselines[release.baseline]
-      : Object.values(staged.cms.publication.baselines).find(
-          (value) => value.contentPackCode === release.pack,
-        );
-    // Axis owns the standard assistant release descriptor in both deployments.
-    // Matching this pin does not install its Core data or qualify Docker storage.
+    const baselineCode = release.baseline || Object.keys(staged.cms.publication.baselines).find(
+      code => staged.cms.publication.baselines[code].contentPackCode === release.pack,
+    );
+    const baseline = baselines.descriptor(baselineCode);
     assert.equal(
       baseline?.releaseVersion,
       manifest.sections[release.section].version,
@@ -147,54 +141,21 @@ for (const environment of selectedEnvironment ? [selectedEnvironment] : supporte
         (release.pack || release.baseline) +
         " baseline must match its selected immutable release",
     );
+    if (release.baseline) {
+      assert.equal(baseline.releaseCode, manifest.module + ":" + release.section,
+        baselineCode + " must select its own content source");
+    }
     if (release.pack) {
-      const previousConfig = global.CONFIG,
-        previousNodics = global.NODICS,
-        previousService = global.SERVICE;
-      try {
-        global.CONFIG = { get: (key) => staged[key] };
-        global.SERVICE = { DefaultContentPackService: contentPacks };
-        global.NODICS = {
-          getEnvironmentPath: () => projectRoot,
-          getNodicsHome: () => path.join(frameworkRoot, "nodics.foundation"),
-        };
-        // Inspect actual source files and hashes; never import or query runtime state.
-        const available = contentPacks.inspectRelease(
-          contentPacks.resolvePackContext(release.pack),
-        );
-        assert.equal(
-          available.available,
-          true,
-          environment + " " + release.pack + " source must be available",
-        );
-        assert.equal(available.version, baseline.releaseVersion);
-        assert.equal(available.manifest.destinationRole, "WCMS_STAGED");
-        assert.equal(available.manifest.lifecycle, "PUBLISHABLE");
-        assert.equal(
-          available.manifest.initialPublicationPolicy,
-          "ADMIN_INITIATED",
-        );
-        const baselineCode = Object.keys(staged.cms.publication.baselines).find(
-          (code) => staged.cms.publication.baselines[code] === baseline,
-        );
-        assert.ok(
-          available.manifest.sites.includes(
-            baselines.descriptor(baselineCode).rootCode,
-          ),
-        );
-        assert.equal(
-          available.contentPath,
-          path.resolve(
-            path.dirname(release.file),
-            available.manifest.contentPath,
-          ),
-          "The configured pack must resolve its current manifest-owned content root",
-        );
-      } finally {
-        global.CONFIG = previousConfig;
-        global.NODICS = previousNodics;
-        global.SERVICE = previousService;
-      }
+      // Inspect actual source files and hashes without importing or querying runtime state.
+      const available = contentPacks.inspectRelease(contentPacks.resolvePackContext(release.pack));
+      assert.equal(available.available, true, environment + " " + release.pack + " source must be available");
+      assert.equal(available.version, baseline.releaseVersion);
+      assert.equal(available.manifest.destinationRole, "WCMS_STAGED");
+      assert.equal(available.manifest.lifecycle, "PUBLISHABLE");
+      assert.equal(available.manifest.initialPublicationPolicy, "ADMIN_INITIATED");
+      assert.ok(available.manifest.sites.includes(baseline.rootCode));
+      assert.equal(available.contentPath, path.resolve(path.dirname(release.file), available.manifest.contentPath),
+        "The configured pack must resolve its current manifest-owned content root");
     }
   }
 }

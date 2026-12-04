@@ -11,15 +11,13 @@
 
 "use strict";
 
-/** @module circa.ewaste/test/circaReferenceRelease @description Qualifies real Circa successor selection and effective records using the eWaste-owned offline harness. @owner circa.ewaste @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaReferenceRelease @description Qualifies real Circa successor selection and effective records using the eWaste-owned offline harness. @owner circa.ewaste @layer test */
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
-const framework = path.resolve(
-  __dirname,
-  "../../..",
-  process.env.NODICS_FRAMEWORK_ROOT || "../nodics.ai",
-);
+const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const ew = path.join(
   framework,
   "nodics.accelerators/modules/waste/modules/eWaste",
@@ -190,7 +188,7 @@ test("the required demo pack remains explicit v001 and separate from reference d
   assert(!targets.includes("wasteCategory"));
   assert(!targets.includes("wasteItemType"));
   assert(!targets.includes("wasteImpactProfile"));
-  const packs = require("../../../config/circa-setup-data-packages.json");
+  const packs = require("../data/sample-v001/application-preparation/recipe.json").dataPackages;
   assert.equal(
     packs.find((pack) => pack.code === "circa.ewaste:waste").required,
     true,

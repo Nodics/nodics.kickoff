@@ -11,7 +11,12 @@
 
 'use strict';
 
-/** @description Nodics Kickoff documentation renderer mappings consumed by Axis. */
+/**
+ * @module nodics.kickoff/data/docs-v001/records/documentation/kickoffDocumentationRelease002RendererData
+ * @layer data
+ * @owner nodics.kickoff
+ * @override Update the project’s documentation through the owning CMS release and retain the original manifest for replay.
+ * @description Nodics Kickoff documentation renderer mappings consumed by Axis. */
 module.exports = {
   "record0": {
     "code": "kickoffDocumentationArticlePageType",

@@ -10,6 +10,7 @@
  */
 
 /**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/circaBiddingAuctionAcceptanceFixture
  * @description Verifies Circa's project-owned Bidding selection and thin Product delegation adapter.
  * @layer test
@@ -79,7 +80,7 @@ test("republish adapter invokes only canonical Product prepare and publish autho
   } });
   const result = await advanceRepublish(evidence, {
     environment: {
-      NODICS_BIDDING_PRODUCT_ORIGIN: "http://127.0.0.1:4352",
+      NODICS_BIDDING_PRODUCT_ORIGIN: "https://localhost",
       NODICS_BIDDING_PRODUCT_TOKEN: "runtime-product-token",
       NODICS_BIDDING_PRODUCT_TIMEOUT_MS: "30000",
     },
@@ -123,7 +124,7 @@ test("republish adapter refuses malformed evidence, remote targets and uncertain
     cancelledRoundCode: "AUCTION_CANCELLED_1",
   };
   const local = {
-    NODICS_BIDDING_PRODUCT_ORIGIN: "http://127.0.0.1:4352",
+    NODICS_BIDDING_PRODUCT_ORIGIN: "https://localhost",
     NODICS_BIDDING_PRODUCT_TOKEN: "runtime-product-token",
     NODICS_BIDDING_PRODUCT_TIMEOUT_MS: "30000",
   };
@@ -140,6 +141,9 @@ test("republish adapter refuses malformed evidence, remote targets and uncertain
     /EXACT_PRODUCT_REPUBLISH_EVIDENCE_REQUIRED/);
   await assert.rejects(advanceRepublish(evidence, {
     environment: { ...local, NODICS_BIDDING_PRODUCT_ORIGIN: "https://commerce.example.test" }, fetch,
+  }), /LOCAL_PRODUCT_ORIGIN_REQUIRED/);
+  await assert.rejects(advanceRepublish(evidence, {
+    environment: { ...local, NODICS_BIDDING_PRODUCT_ORIGIN: "http://localhost" }, fetch,
   }), /LOCAL_PRODUCT_ORIGIN_REQUIRED/);
   assert.equal(calls, 0);
   await assert.rejects(advanceRepublish(evidence, { environment: local, fetch }),

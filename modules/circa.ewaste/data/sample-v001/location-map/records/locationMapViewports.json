@@ -1,0 +1,9 @@
+[
+  {
+    "surfaceCode": "CIRCA",
+    "usageCode": "COLLECTION_CENTRE_MAP",
+    "defaultCenterLatitude": 25.2048,
+    "defaultCenterLongitude": 55.2708,
+    "defaultZoom": 9
+  }
+]

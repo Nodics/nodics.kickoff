@@ -1,0 +1,71 @@
+{
+  "scope": "isolated existing BackOffice describe consumer; unrelated preparation, artwork and plan rendering stubbed. No source, plan, APIs or runtime changed. Effective profileDigest and live readiness not qualified.",
+  "results": [
+    {
+      "file": "modules/agora.apparel/config/properties.js",
+      "profile": "agoraapparel",
+      "removedDefaultEquivalentPaths": [
+        "presentation.activationPolicy.approvalRequiredForOnline",
+        "presentation.activationPolicy.sampleDataTrigger",
+        "presentation.kind"
+      ],
+      "retainedPolicy": {
+        "requiredDataTrigger": "USER"
+      },
+      "describeUnchanged": true
+    },
+    {
+      "file": "modules/agora.electronics/config/properties.js",
+      "profile": "agoraelectronics",
+      "removedDefaultEquivalentPaths": [
+        "presentation.activationPolicy.approvalRequiredForOnline",
+        "presentation.activationPolicy.sampleDataTrigger",
+        "presentation.kind"
+      ],
+      "retainedPolicy": {
+        "requiredDataTrigger": "USER"
+      },
+      "describeUnchanged": true
+    },
+    {
+      "file": "modules/agora.telco/config/properties.js",
+      "profile": "agoratelco",
+      "removedDefaultEquivalentPaths": [
+        "presentation.activationPolicy.approvalRequiredForOnline",
+        "presentation.activationPolicy.sampleDataTrigger",
+        "presentation.kind"
+      ],
+      "retainedPolicy": {
+        "requiredDataTrigger": "USER"
+      },
+      "describeUnchanged": true
+    },
+    {
+      "file": "modules/circa.ewaste/config/properties.js",
+      "profile": "circa",
+      "removedDefaultEquivalentPaths": [
+        "presentation.activationPolicy.approvalRequiredForOnline",
+        "presentation.activationPolicy.sampleDataTrigger",
+        "presentation.kind"
+      ],
+      "retainedPolicy": {
+        "requiredDataTrigger": "USER"
+      },
+      "describeUnchanged": true
+    },
+    {
+      "file": "modules/kickoffCore/config/properties.js",
+      "profile": "kickoffdocs",
+      "removedDefaultEquivalentPaths": [
+        "presentation.activationPolicy.approvalRequiredForOnline",
+        "presentation.activationPolicy.requiredDataTrigger",
+        "presentation.activationPolicy.sampleDataTrigger",
+        "presentation.kind",
+        "presentation.requiredServers"
+      ],
+      "retainedPolicy": {},
+      "describeUnchanged": true
+    }
+  ],
+  "totalEquivalentLeaves": 17
+}

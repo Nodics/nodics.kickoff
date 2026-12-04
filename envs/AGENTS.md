@@ -26,10 +26,9 @@ validate the active owner and index order. Preserve explicit reset, secret,
 provider qualification and authority boundaries. See
 [the project configuration guide](../data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js).
 
-Product owns locale defaults, and Workflow owns dead-letter retry bounds. Keep
-only actual locale differences and explicit requeue enablement here. A locale
-override on a runtime without Product is not justified merely by differing from
-its baseline: remove it when there is no consumer or deliberate selection.
+Product owns locale defaults. Keep only actual locale differences on runtimes
+that consume them. Workflow owns dead-letter limits and the governed requeue
+admission. Preserve its original signed operator and incident checks.
 Do not restore the retired eWaste refund defaultOwnerPort. Order selects Digital
 or the existing evidence-bound Fulfillment owner; absent an admitted owner, retain
 NO_AUTOMATIC_REVERSAL_OWNER rather than guessing a replacement or restoring an adapter.
@@ -41,18 +40,17 @@ Do not copy equal security/provider values as pins. Mandatory safeguards belong
 to their framework owner; retain only genuine environment differences and
 verify effective resolution before removing repetitions.
 
-Local declares customer browser origins while inheriting framework browser origins.
-Docker Local declares its published ports through `httpHardening.cors`; later layers can narrow the policy.
+nRouter derives Native Local browser origins from active accelerator and receiver
+metadata. Preserve each runtime's explicit denials and intentional exceptions.
 Frontend servers, containers, health gates and UI tests belong to their application
 repositories. Backend properties must not contain a `frontends` catalogue.
 nRouter supplies origin construction and header defaults; server denials remain
 security policy. Local provider defaults remain framework-owned.
 
-Inherit CMS, Editorial and Process neutral transport defaults; retain explicit
-connections, qualification opt-ins, runtime role selection and action allowlists.
-Domain providers, publication role mappings and schema defaults are inherited.
-Docker's explicit versioning-off role overrides preserve its unqualified storage
-state; do not remove them as duplicate defaults or silently enable publication. Do not
-restore branchless database `selected` bindings: they resolve to no contribution.
+Inherit CMS, Editorial and Process neutral transport defaults, domain provider
+defaults and schema definitions. Keep only intentional connection, qualification
+and role selections. Workflow resolves its approved deployed actions through
+receiver-owned records. Preserve the exact owner, scope and revocation checks.
+Do not restore branchless database `selected` bindings: they resolve to no contribution.
 Verify schema-derived participation and database isolation through the existing
 configuration inheritance test before removing any actual module exception.

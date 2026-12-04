@@ -1,12 +1,24 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaStoreReferencePack @description Exercises isolated Store release selection, canonical nImport record handoff and fail-closed receipt boundaries without live persistence. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaStoreReferencePack @description Exercises isolated Store release selection, canonical nImport record handoff and fail-closed receipt boundaries without live persistence. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
 const fs = require("node:fs");
 const crypto = require("node:crypto");
-const framework = path.resolve(__dirname, "../../../../nodics.ai");
+const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const importRoot = path.join(
   framework,
   "nodics.foundation/modules/nData/nImport/import",
@@ -111,7 +123,7 @@ test("Store-only v001 reference selection retains identities, hashes and require
       code: row.code + "-location",
     });
   }
-  const packages = require("../../../config/circa-setup-data-packages.json");
+  const packages = require("../data/sample-v001/application-preparation/recipe.json").dataPackages;
   const index = packages.findIndex(
     (pack) => pack.code === "circa.ewaste:store",
   );
@@ -123,7 +135,10 @@ test("Store-only v001 reference selection retains identities, hashes and require
   );
   assert.equal(packages[index].required, true);
   assert.equal(packages[index].trigger, "USER");
-  assert.equal(packages[index].targetRuntimeRole, "COMMERCE");
+  const { applicationProfile, loadRuntime } = require("../../../test/helpers/configuration");
+  const profile = applicationProfile(loadRuntime("platformServer"), "circa");
+  const selected = profile.dataPackages.find(pack => pack.code === packages[index].code);
+  assert.equal(selected.targetRuntimeRole, "COMMERCE");
   assert.equal(
     packages[index].phase,
     undefined,

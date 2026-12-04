@@ -11,7 +11,9 @@
 
 
 'use strict';
-/** @module test/wasteManagementAcceptanceCommandContract @description Checks customer adoption of framework-owned Waste gates without copying their invariants. @layer test @owner nodics.kickoff */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module test/wasteManagementAcceptanceCommandContract @description Checks customer adoption of framework-owned Waste gates without copying their invariants. @layer test @owner nodics.kickoff */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -31,7 +33,9 @@ assert(effective.modules.includes(waste.server), 'Selected Waste server must be 
 assert.equal(effective.properties.runtimeRole.code, 'WASTE');
 assert.equal(effective.properties.runtimeRole.publication, 'OPERATIONAL');
 assert(effective.modules.includes('locationCore'));
-assert.equal(effective.properties.database.locationMap.mongodb.master.databaseName, 'kickoffLocalLocation');
+assert.equal(effective.databaseGroupMembership.locationMap, 'nodics.location');
+assert.equal(effective.properties.database['nodics.location'].inheritToMembers, true);
+assert.equal(effective.properties.database['nodics.location'].mongodb.master.databaseName, 'kickoffLocalLocation');
 assert.equal(effective.properties.servers.default.endpoint.httpPort, waste.port);
 assert.equal(effective.properties.apiExposure.categories.wasteInternal.enabled, true);
 for (const name of ['nodics.waste', 'wasteCore', 'wasteMaterial', 'wasteCollection',
@@ -77,13 +81,7 @@ for (const [schema, code] of [
   ['wasteCollectionAcceptanceRule', 'CIRCA_DROP_OFF_SMART_HOME']
 ]) assert(recordsBySchema[schema]?.some(record => record.code === code), 'Customer overlay must contain ' + code);
 
-const releaseOwner = require(path.join(frameworkRoot, 'nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService'));
-const profile = releaseOwner.initializationProfiles.call({ ...releaseOwner,
-  configuration: () => effective.properties.data.dataReleases,
-}).localWasteFoundation;
-assert.equal(profile.enabled, true);
-assert.deepEqual(profile.steps, [
-  { dataType: 'core', releaseCodes: ['wasteMaterial:core-v001', 'eWaste:core-reference'] },
-  { dataType: 'sample', releaseCodes: ['circa.ewaste:waste-policy'] },
-], 'Framework references precede the explicit demo policy without importing demo transactions');
+assert.deepEqual(effective.initializationProfiles.find(profile => profile.code === 'wasteFoundation'),
+  { code: 'wasteFoundation', template: 'wasteFoundation' },
+  'The owner-manifest profile remains available to the existing CLI');
 console.log('Waste framework acceptance adoption validated');

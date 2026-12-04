@@ -1,8 +1,7 @@
 # Nodics Kickoff Agent Contract
 
-- `agora.apparel`, `agora.electronics`, `agora.telco` and `circa.ewaste` are
-  demo data/composition ONLY. They consume `apparel`, `electronics`, `telco`
-  and `eWaste` respectively. Keep reference identities, branding, media, sample
+- `agora.apparel` and `circa.ewaste` are
+  demo data/composition ONLY. They consume `agora` and `eWaste` respectively. Keep reference identities, branding, media, sample
   records and explicit composition selections here; reusable behavior, defaults
   and access definitions belong to their existing implementing framework or
   accelerator owners. Do not retain reference adapters or create a catch-all.
@@ -67,24 +66,21 @@ data/
   files concise.
 - Project, environment, and server contributions load after product modules by
   index and customize services through the standard merge process.
-- Before the first customer release, maintain one current `v001` baseline per
-  owning module and data type. Fold approved changes into that baseline and remove
-  superseded source snapshots and retained-root compatibility metadata. Release 0 Init, Core and Sample sections
-  use manifest version `0.0.1`. Do not invent additional
-  shipped datasets merely because a Local test installation already exists.
-  Keep deliberately versioned upgrade fixtures under their test owner, separate
-  from shipped data. Historical execution evidence remains unchanged.
-  Consolidating source does not rewrite installed receipts or authorize a reset:
-  use separately approved governed fresh initialization for live adoption, never
-  bypass checksum drift or replay baseline identity/finance over an existing
-  installation. Real customer releases will use normal version governance.
+- Before the first production release, follow the Framework Release 0
+  owner-baseline contract for Init, Core, Sample and CMS data. When an owner
+  has multiple releases of the same dataset, ship its latest payload as
+  `0.0.0` in the applicable `v001` source tree. Keep independently selected
+  datasets separate and keep historical and deliberately versioned test
+  releases outside shipping data. Exact signed setup pins keep their
+  reviewed version and checksum until their owners approve a replacement. Preserve installed receipts and use the
+  governed initialization and adoption paths for installed environments.
+  Production releases use normal version governance.
 - Add environments and servers only when Nodics Kickoff owns those runnable
   topologies.
 - Keep runtime clean/build behavior scoped to the effective module graph for the
   server where the command is executed.
-- Follow the Phase 0 contract from the checked-out `nodics.ai` framework
-  repository at `nodics.foundation/modules/nSetup/llm/contracts/modularization-phase0-contract.md` before
-  changing Nodics Kickoff dependency resolution, module skeletons, or runtime scripts.
+- Use the checked-out Framework’s `nodics.foundation/modules/nSetup/llm/contracts/` directory when changing Kickoff.
+  Read `module-group-participation-contract.md` for dependency resolution, `module-structure-contract.md` for module skeletons and `customer-project-mode-contract.md` for project-owned runtime scripts.
 
 ## AI tool GitHub entry path
 
@@ -180,6 +176,10 @@ preserve real endpoints, explicit opt-ins and exact release choices while moving
 reusable mechanics to their implementing owners. A previous audit, equal-value
 pin or source-shaped test is not a blanket exception. Preserve qualification,
 approval, tenant isolation and simulation safeguards during correction.
+
+Keep root npm forwarders aligned with nTooling's derived project command map.
+Discover backend start commands from current environment server packages.
+Co-hosted capabilities use their hosting runtime's start command.
 
 Copilot knowledge selection is governed runtime data. Do not restore source
 catalogs in Kickoff, Circa, Agora or deployment properties. Keep content with its
@@ -277,3 +277,12 @@ paths, lifecycle or UI tests in backend properties or backend acceptance runners
 Frontend applications own their servers, outage/retry presentation, and frontend
 tests. Backend CORS and browser-session contracts are tested through APIs using
 explicit security policy; they do not confer frontend lifecycle ownership.
+
+Acceptance scenarios now use the existing project testing scope:
+`test/fixtures/acceptance.json` contains common reference inputs, and
+`test/fixtures/acceptance/kickoffLocal.json` contains Native deployment evidence
+and probes. Paths are relative to the project root. The unchanged canonical
+commands and named profiles use nTooling's existing projectRuntimeAcceptance API.
+Do not restore tooling.acceptance scenario data here. Keep actual runtime policy
+in its owning layer. Historical tuples remain historical; missing/current evidence
+must pass the existing owner APIs before any readiness claim.

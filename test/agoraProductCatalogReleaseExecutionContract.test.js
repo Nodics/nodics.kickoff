@@ -12,6 +12,7 @@ const path = require("node:path");
 const test = require("node:test");
 
 /**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/agoraProductCatalogReleaseExecutionContract
  * @description Verifies the Agora Product seed release is discoverable, Commerce-Staged gated, and executable through nImport without a live database.
  * @layer test
@@ -62,7 +63,7 @@ test("Agora Apparel commerce catalog release follows Commerce Staged nImport exe
   assert(release, "agoraApparelCommerceCatalog release should be discoverable");
   assert.equal(release.dataType, "sample");
   assert.equal(release.sourceRoot, "sample-v001");
-  assert.equal(release.version, "0.0.2");
+  assert.equal(release.version, "0.0.13");
   assert.equal(release.lifecycle, "PUBLISHABLE");
   assert.equal(release.destinationRole, "COMMERCE_STAGED");
   assert.deepEqual(release.environmentScope, [
@@ -99,6 +100,14 @@ test("Agora Apparel commerce catalog release follows Commerce Staged nImport exe
       file.endsWith("agoraApparelCouponData.js"),
     ),
   );
+  const targets = dataReleaseService.releaseDestinationTargets(release);
+  for (const [moduleName, schemaName] of [
+    ["agoraCatalog", "apparelStyle"], ["agoraCatalog", "apparelVariantProfile"],
+    ["product", "product"], ["product", "category"], ["product", "productVariant"],
+  ]) {
+    assert(targets.some(target => target.moduleName === moduleName && target.schemaName === schemaName),
+      moduleName + " must own the release destination for " + schemaName);
+  }
   assert.equal(dataReleaseService.validateDestination(release), true);
 
   const releaseRequest = {

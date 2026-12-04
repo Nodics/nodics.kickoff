@@ -11,10 +11,16 @@
 
 "use strict";
 
-/** @module test/circaPlatformSourceCatalogueVisibility @description Verifies Local Platform consumes exact framework-owned Circa prerequisite sources without capability activation. @layer test @owner nodics.kickoff */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module test/circaPlatformSourceCatalogueVisibility @description Verifies Local Platform consumes exact framework-owned Circa prerequisite sources without capability activation. @layer test @owner nodics.kickoff */
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { frameworkRoot, activeModuleNames, loadRuntime } = require("./helpers/configuration");
+const path = require("node:path");
+const { applicationProfile, frameworkRoot, loadRuntime } = require("./helpers/configuration");
+const projection = require(path.join(frameworkRoot,
+  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projectRoot = path.resolve(__dirname, "..");
 
 const expected = [
   { moduleName: "product", sections: ["accessGroups"] },
@@ -31,19 +37,18 @@ const expected = [
   },
 ];
 
-test("Circa preparation selects Platform access data without activating Commerce or Loyalty on Platform", () => {
-  const platform = loadRuntime("platformServer", "kickoffLocal", {});
-  const preparation = platform.backofficeApplicationInitialization.profiles.circa.preparation;
+test("Circa preparation selects Platform access data without activating Commerce or Loyalty on Platform", async () => {
+  const platform = await projection.resolve({ projectRoot, frameworkRoot, environment: "kickoffLocal", server: "platformServer", includeApplicationProfiles: true });
+  const { preparation } = platform.applicationProfiles.circa;
   const platformSteps = preparation.prerequisites.filter(
     step => step.targetRuntimeRole === "PLATFORM" && step.targetServer === "platformServer",
   );
-  const releases = platform.data.dataReleases;
-  const profile = releases.initializationProfileDefaults[releases.initializationProfiles.circaIdentityAuthority.template];
+  const profile = SERVICE.DefaultDataReleaseService.initializationProfiles().circaIdentityAuthority;
   const selected = new Set([
     ...platformSteps.map(step => step.code),
     ...profile.steps.flatMap(step => step.releaseCodes),
   ]);
-  const active = new Set(activeModuleNames(platform));
+  const active = new Set(platform.ownershipEvidence.registrations.map(entry => entry.moduleName));
 
   for (const { moduleName, sections } of expected) {
     assert.equal(active.has(moduleName), false, moduleName);
@@ -55,20 +60,17 @@ test("Circa preparation selects Platform access data without activating Commerce
 });
 
 test("native receivers discover and admit Circa Init sources and their exact prerequisites", async () => {
-  const path = require("node:path");
-  const projection = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
   const platform = loadRuntime("platformServer", "kickoffLocal");
-  const profile = platform.backofficeApplicationInitialization.profiles.circa;
+  const profile = applicationProfile(platform, "circa");
   const backoffice = require(path.join(frameworkRoot,
     "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
   const steps = backoffice.preparationSteps(profile).filter(step => step.required && step.dataType === "init");
   for (const [server, role] of [["platformServer", "PLATFORM"], ["processServer", "PROCESS"]]) {
-    await projection.resolve({ projectRoot: path.resolve(__dirname, ".."), frameworkRoot, environment: "kickoffLocal", server });
+    await projection.resolve({ projectRoot, frameworkRoot, environment: "kickoffLocal", server });
     const imports = SERVICE.DefaultDataReleaseService;
     const catalogue = imports.discoverReleases("init");
     const checked = new Set();
-    function check(code, pin) {
+    function check(code, pin, visited = checked) {
       const matches = catalogue.filter(release => release.releaseCode === code);
       assert.equal(matches.length, 1, server + "/" + code);
       const [release] = matches;
@@ -77,18 +79,29 @@ test("native receivers discover and admit Circa Init sources and their exact pre
         assert.equal(release.version, pin.version, code);
         assert.equal(release.checksum, pin.checksum, code);
       }
-      if (checked.has(code)) return;
-      checked.add(code);
+      if (visited.has(code)) return;
+      visited.add(code);
       assert.equal(imports.validateDestination(release), true, code);
       for (const prerequisite of release.prerequisites)
-        check(prerequisite.moduleName + ":" + prerequisite.sectionCode, prerequisite);
+        check(prerequisite.moduleName + ":" + prerequisite.sectionCode, prerequisite, visited);
     }
     const selected = steps.filter(step => step.targetRuntimeRole === role);
     assert(selected.length > 0, server);
     for (const step of selected) check(step.code);
     if (role === "PLATFORM") {
-      for (const step of imports.initializationProfiles().circaIdentityAuthority.steps)
-        for (const code of step.releaseCodes) check(code);
+      check("pricing:administrativeAuthoringPermission");
+      check("pricing:administrativePublicationPermission");
+      check("loyaltyWallet:transferPermissions");
+      check("loyaltyWallet:permissionCatalogue");
+      const guided = imports.initializationProfiles().circaIdentityAuthority;
+      const guidedClosure = new Set();
+      for (const step of guided.steps)
+        for (const code of step.releaseCodes) check(code, undefined, guidedClosure);
+      assert.equal(guidedClosure.size, 92);
+      assert.deepEqual(guided.steps.flatMap(step => step.releaseCodes).filter(code => !checked.has(code)),
+        ["order:specialAccessGroups", "order:specialAccessRoles"]);
+    } else {
+      assert.equal(imports.initializationProfiles().circaIdentityAuthority, undefined);
     }
   }
 });

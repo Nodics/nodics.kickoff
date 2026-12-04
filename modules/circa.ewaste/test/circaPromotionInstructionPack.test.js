@@ -1,6 +1,18 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaPromotionInstructionPack @description Verifies approved Circa source terms, immutable issuer instructions and canonical owner reads without installed or live acceptance claims. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaPromotionInstructionPack @description Verifies approved Circa source terms, immutable issuer instructions and canonical owner reads without installed or live acceptance claims. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const fs = require("node:fs");
@@ -8,7 +20,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const moduleRoot = path.resolve(__dirname, "..");
 const dataRoot = path.join(moduleRoot, "data");
-const framework = path.resolve(moduleRoot, "../../../nodics.ai");
+const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const promotionRoot = path.join(framework, "nodics.commerce/modules/baseCommerce/modules/promotion");
 const publication = require(path.join(promotionRoot, "src/service/defaultPromotionPublicationService"));
 test.beforeEach(t => {

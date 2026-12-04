@@ -13,7 +13,7 @@
 
 /**
  * @module envs/kickoffLocal/wasteServer/config/postscripts
- * @description Defines Kickoff project-owned post-start lifecycle hooks for this boundary.
+ * @description Reserves the extension point for wasteServer post-start scripts. This file contributes no entries.
  * @layer config
  * @owner wasteServer
  * @override Customer projects may extend or replace this artifact in their own project layer.

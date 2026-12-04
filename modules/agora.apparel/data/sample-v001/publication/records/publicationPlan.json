@@ -1157,13 +1157,13 @@
       }
     },
     {
-      "code": "agora-apparel-promotion-agoraStylePass5PercentRule-v001",
+      "code": "agora-apparel-promotion-agoraStylePass5PercentRule-v002",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "agoraStylePass5PercentRule",
-      "sourceVersion": "068e4975cbee13f07c2b6945e5a58e537795d4c88f02401b521c48f789297471",
+      "sourceVersion": "d599f1e23348ca27f6284bc59fb1238ac0a617f9dbea3e2a39a197ce222a2b9e",
       "input": {
-        "publicationCode": "agora-apparel-promotion-agoraStylePass5PercentRule-v001",
+        "publicationCode": "agora-apparel-promotion-agoraStylePass5PercentRule-v002",
         "rootType": "promotion",
         "rootCode": "agoraStylePass5PercentRule",
         "references": [
@@ -1176,13 +1176,13 @@
       }
     },
     {
-      "code": "agora-apparel-promotion-agoraCapsuleEdit10PercentRule-v001",
+      "code": "agora-apparel-promotion-agoraCapsuleEdit10PercentRule-v002",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "agoraCapsuleEdit10PercentRule",
-      "sourceVersion": "dab938121c15195686014c7fe71f888f5135363f0eea97b506314659db9a87d3",
+      "sourceVersion": "9f45b338a6ed1615bb4a149eb406c017a85e2f6e328d4e11571cd7ab12ae1ee5",
       "input": {
-        "publicationCode": "agora-apparel-promotion-agoraCapsuleEdit10PercentRule-v001",
+        "publicationCode": "agora-apparel-promotion-agoraCapsuleEdit10PercentRule-v002",
         "rootType": "promotion",
         "rootCode": "agoraCapsuleEdit10PercentRule",
         "references": [
@@ -1195,13 +1195,13 @@
       }
     },
     {
-      "code": "agora-apparel-promotion-agoraPrivateSale20PercentRule-v001",
+      "code": "agora-apparel-promotion-agoraPrivateSale20PercentRule-v002",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "agoraPrivateSale20PercentRule",
-      "sourceVersion": "3c88115f8c03a8e845a0e6aa3068be15fea73bc32f5443ccaa796782904587fa",
+      "sourceVersion": "da8c4442a148ddc3453d34fab71e51c31bd17404beff70021d051f935bcec577",
       "input": {
-        "publicationCode": "agora-apparel-promotion-agoraPrivateSale20PercentRule-v001",
+        "publicationCode": "agora-apparel-promotion-agoraPrivateSale20PercentRule-v002",
         "rootType": "promotion",
         "rootCode": "agoraPrivateSale20PercentRule",
         "references": [

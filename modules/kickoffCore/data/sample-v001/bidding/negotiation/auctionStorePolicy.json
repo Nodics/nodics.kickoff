@@ -1,0 +1,15 @@
+{
+  "contractVersion": 2,
+  "tenant": "default",
+  "baseChecksum": "57fe963ce544cd025cefd47f0e3719822bb42d61c433caf139dc89bd5f29b485",
+  "stores": [
+    {
+      "storeCode": "circaMainStore",
+      "negotiation": {
+        "policyVersion": "circa-digital-bids-v1",
+        "amountScale": 0,
+        "maximumAmount": "100000"
+      }
+    }
+  ]
+}

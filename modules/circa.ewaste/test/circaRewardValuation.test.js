@@ -10,17 +10,26 @@
  */
 
 "use strict";
-/** @module circa.ewaste/test/circaRewardValuation @description Keeps customer rewards separate from WARM coefficients and issued credits, including unavailable assessments. @owner circa.ewaste @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaRewardValuation @description Keeps customer rewards separate from WARM coefficients and issued credits, including unavailable assessments. @owner circa.ewaste @layer test */
+const path = require("node:path");
+const { frameworkRoot } = require("../../../test/helpers/configuration");
 const { test, beforeEach, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
-const valuation = require("../../../../nodics.ai/nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteWeightRewardValuationService");
+const valuation = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteWeightRewardValuationService"));
+const { runtime } = require("./helpers/deploymentPolicy");
+const samplePolicy = {
+  version: "circa-weight-rewards-v2",
+  programCode: "circa",
+  pointsRewardTypeCode: "points",
+  carbonRewardTypeCode: "circaCarbon",
+  pointsPerKg: 10,
+  carbonUnitsPerEstimatedKg: 1,
+};
 let policy;
 beforeEach(() => {
-  global.SERVICE = {
-    DefaultEWasteWeightRewardValuationService: require("../../../../nodics.ai/nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteWeightRewardValuationService"),
-  };
-  policy = { ...require("./helpers/deploymentPolicy").runtime().eWaste.rewardValuation };
-  global.CONFIG = { get: () => ({ rewardValuation: policy }) };
+  policy = { ...samplePolicy };
   global.CLASSES = {
     NodicsError: class extends Error {
       constructor(code, message) {
@@ -31,22 +40,29 @@ beforeEach(() => {
   };
 });
 afterEach(() => {
-  delete global.SERVICE;
-  delete global.CONFIG;
   delete global.CLASSES;
 });
 test("invalid configured rates are rejected", () => {
   policy.pointsPerKg = -1;
-  assert.throws(() => valuation.assess({}), {
+  assert.throws(() => valuation.assess({}, policy), {
     code: "ERR_EWASTE_VALUATION_UNAVAILABLE",
   });
 });
-test("Circa selects configured rates through the framework valuation owner", () => {
+test("Circa sample rates exercise the framework valuation owner", () => {
   const input = { asset: { metadata: { facts: { weight: 2 } } } };
-  const result = valuation.assess(input);
+  const result = valuation.assess(input, policy);
   assert.equal(result.version, "circa-weight-rewards-v2");
+  assert.equal(result.illustrative, true);
   assert.equal(result.rewards[0].programCode, "circa");
   assert.equal(result.rewards[0].amount, "20.00");
   policy.pointsPerKg = 7;
-  assert.equal(valuation.assess(input).rewards[0].amount, "14.00");
+  assert.equal(valuation.assess(input, policy).rewards[0].amount, "14.00");
+});
+test("Native Waste inherits the unconfigured weight valuation default", () => {
+  const effective = runtime("wasteServer", "kickoffLocal");
+  assert.equal(effective.eWaste.rewardValuation, null);
+  assert.equal(effective.eWaste.rewardRules.propertyProviderCode, "eWaste.reward");
+  assert.throws(() => valuation.assess({}, effective.eWaste.rewardValuation), {
+    code: "ERR_EWASTE_VALUATION_UNAVAILABLE",
+  });
 });

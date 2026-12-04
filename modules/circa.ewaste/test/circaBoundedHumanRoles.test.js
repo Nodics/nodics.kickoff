@@ -1,6 +1,18 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaBoundedHumanRoles @description Verifies approved exact human roles and real additive Profile adoption without native calls. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaBoundedHumanRoles @description Verifies approved exact human roles and real additive Profile adoption without native calls. @layer test @owner circa.ewaste */
 const test = require("node:test"), assert = require("node:assert/strict"), path = require("node:path");
 const fs = require("node:fs"), crypto = require("node:crypto");
 const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
@@ -23,7 +35,7 @@ test("Local unused-coupon review grants one permission to only the original admi
   const manifest = require("../data/manifest.json");
   for (const name of ["circaLocalUnusedRefundExceptionStaffAssignment"]) {
     const section = manifest.sections[name];
-    assert.equal(section.dataType, "sample"); assert.equal(section.version, "0.0.2");
+    assert.equal(section.dataType, "sample"); assert.equal(section.version, "0.0.0");
     assert.equal(section.destinationRole, "PLATFORM"); assert.equal(section.selectionPolicy, "EXPLICIT");
     assert.deepEqual(section.environmentScope, ["ALL"]);
     assert.equal(Object.keys(section.files).length, 2);
@@ -113,7 +125,7 @@ test(`real Profile additive adoption preserves state, CAS and no-op replay for $
     displayName: "Existing human", scopes: ["retained-scope"] };
   let current = structuredClone(original), writes = 0;
   const authData = { userGroups: ["original-import-owner"] };
-  const ok = result => ({ code: "SUC_FIXTURE_READ", count: result.length, result });
+  const ok = result => ({ code: "SUC_FIND_00000", count: result.length, result });
   global.SERVICE = {
     DefaultIdentityCatalogueService: { roles: async () => Object.fromEntries([
       ...Object.values(require(frameworkRoot + "/nodics.loyalty/modules/loyaltyWallet/data/init-v001/records/identity/loyaltyWalletSpecialAccessRoleData")),
@@ -122,15 +134,18 @@ test(`real Profile additive adoption preserves state, CAS and no-op replay for $
       ...Object.values(require(frameworkRoot + "/nodics.commerce/modules/checkout/modules/order/data/init-v001/records/identity/orderSpecialAccessRoleData")),
     ].map(row => [row.code, row])) },
     DefaultUserGroupService: { get: async read => {
+      assert.equal(read.tenant, "default");
       assert.equal(read.authData, authData); return ok(groupCodes.map(code => ({ code, active: true })));
     } },
     DefaultEnterpriseService: { get: async read => {
+      assert.equal(read.tenant, "default");
       assert.equal(read.authData, authData); return ok([{ _id: "enterprise", code: instruction.enterpriseCode, active: true }]);
     } },
   };
   const real = require(path.join(frameworkRoot, "nodics.platform/modules/profile/src/service/employee/defaultEmployeeService"));
   const owner = { ...real, get: async read => {
-    assert.equal(read.authData, authData); return ok([structuredClone(current)]);
+    assert.equal(read.tenant, "default");
+      assert.equal(read.authData, authData); return ok([structuredClone(current)]);
   }, update: async request => {
     assert.equal(request.authData, authData);
     assert.deepEqual(request.model, { userGroups: [...original.userGroups, ...groupCodes] });
@@ -139,7 +154,7 @@ test(`real Profile additive adoption preserves state, CAS and no-op replay for $
     assert.equal(request.query.password, original.password);
     assert.equal(request.query["metadata.enterpriseCode"], instruction.enterpriseCode);
     current = { ...current, userGroups: request.model.userGroups, authVersion: 9 }; writes++;
-    return { code: "SUC_FIXTURE_UPDATE", result: { acknowledged: true, matchedCount: 1 } };
+    return { code: "SUC_UPD_00000", result: { acknowledged: true, matchedCount: 1, modifiedCount: 1 } };
   } };
   assert.deepEqual(await owner.addReferenceGroupsAll({ tenant: "default", authData, models: [instruction] }), { result: [{ code: instruction.code }] });
   assert.deepEqual(current, { ...original, userGroups: [...original.userGroups, ...groupCodes], authVersion: 9 });

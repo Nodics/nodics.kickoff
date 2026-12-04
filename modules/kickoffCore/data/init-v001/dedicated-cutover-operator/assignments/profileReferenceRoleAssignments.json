@@ -1,0 +1,38 @@
+{
+  "contractVersion": 1,
+  "assignments": [
+    {
+      "tenantCode": "AXIS_SERIES_F_ACCEPTANCE",
+      "enterpriseCode": "AXIS_SERIES_F_ACCEPTANCE",
+      "code": "series-f.admin@axis-acceptance.test",
+      "loginId": "series-f.admin@axis-acceptance.test",
+      "roleCodes": ["KICKOFF_DEDICATED_CUTOVER_OPERATOR"],
+      "groupCodes": ["kickoffDedicatedCutoverOperatorUserGroup"]
+    },
+    {
+      "tenantCode": "CIRCA_SAMPLE_ACTIVATION",
+      "enterpriseCode": "CIRCA_SAMPLE_ACTIVATION",
+      "code": "activation.administrator@circa.local",
+      "loginId": "activation.administrator@circa.local",
+      "roleCodes": ["KICKOFF_DEDICATED_CUTOVER_OPERATOR"],
+      "groupCodes": ["kickoffDedicatedCutoverOperatorUserGroup"]
+    },
+    {
+      "tenantCode": "CIRCA_SAMPLE_ONBOARDING",
+      "enterpriseCode": "CIRCA_SAMPLE_ONBOARDING",
+      "code": "onboarding.administrator@circa.local",
+      "loginId": "onboarding.administrator@circa.local",
+      "roleCodes": ["KICKOFF_DEDICATED_CUTOVER_OPERATOR"],
+      "groupCodes": ["kickoffDedicatedCutoverOperatorUserGroup"]
+    },
+    {
+      "tenantCode": "axis-operations-149",
+      "enterpriseCode": "axis-operations-149",
+      "code": "admin@circa-ui-acceptance-20261013.test",
+      "loginId": "admin@circa-ui-acceptance-20261013.test",
+      "roleCodes": ["KICKOFF_DEDICATED_CUTOVER_OPERATOR"],
+      "groupCodes": ["kickoffDedicatedCutoverOperatorUserGroup"]
+    }
+  ],
+  "permissions": ["commerce.dispute.review", "commerce.refund.execute", "import.sample.run"]
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Isolated nConfig and actual BackOffice/nPublish owners; no runtime execution",
+  "results": [
+    {
+      "code": "circa",
+      "equal": true,
+      "beforeDigest": "3b040154325c997dd8696a2710716729a1c9e2d4e6d0f05284f4b70d82c3a88c",
+      "afterDigest": "3b040154325c997dd8696a2710716729a1c9e2d4e6d0f05284f4b70d82c3a88c",
+      "packageCount": 62
+    },
+    {
+      "code": "agoraapparel",
+      "equal": true,
+      "beforeDigest": "d9f371352a74351258eac220eacad37ebe8eef469c3ea1adfe36cafc7d14e8f3",
+      "afterDigest": "d9f371352a74351258eac220eacad37ebe8eef469c3ea1adfe36cafc7d14e8f3",
+      "packageCount": 7
+    },
+    {
+      "code": "agoraelectronics",
+      "equal": true,
+      "beforeDigest": "328c37a912cc8fcbe545ef27eaa76dd24c13b335c12e7e8657ed566a282369e4",
+      "afterDigest": "328c37a912cc8fcbe545ef27eaa76dd24c13b335c12e7e8657ed566a282369e4",
+      "packageCount": 4
+    },
+    {
+      "code": "agoratelco",
+      "equal": true,
+      "beforeDigest": "0e4dea6dd5cecee0926da9ac47da61eb883f67f60e5f79da827cd73cf9ab5b0f",
+      "afterDigest": "0e4dea6dd5cecee0926da9ac47da61eb883f67f60e5f79da827cd73cf9ab5b0f",
+      "packageCount": 4
+    },
+    {
+      "code": "kickoffdocs",
+      "equal": true,
+      "beforeDigest": "21954b4d0aae084ebe09bedd220d53fc837841e263d278c2cb4491094937c33e",
+      "afterDigest": "21954b4d0aae084ebe09bedd220d53fc837841e263d278c2cb4491094937c33e",
+      "packageCount": 0
+    }
+  ]
+}

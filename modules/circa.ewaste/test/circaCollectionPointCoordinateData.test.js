@@ -1,3 +1,21 @@
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @module circa.ewaste/test/circaCollectionPointCoordinateData.test
+ * @description Checks that circa active data sources are claimed by current manifests with matching payload checksums.
+ * @layer test
+ * @owner circa.ewaste
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
 "use strict";
 
 const test = require("node:test");
@@ -41,10 +59,7 @@ test("Circa active data sources are claimed by current manifests with matching p
     "circa.ewaste.sunmarke",
   );
 });
-const frameworkRoot = path.resolve(
-  __dirname,
-  process.env.NODICS_FRAMEWORK_ROOT || "../../../../nodics.ai",
-);
+const { frameworkRoot } = require("../../../test/helpers/configuration");
 const networkLocations = require("../data/sample-v001/network-locations/records/location/sampleCollectionCentreLocationData");
 
 const { distance } = require(

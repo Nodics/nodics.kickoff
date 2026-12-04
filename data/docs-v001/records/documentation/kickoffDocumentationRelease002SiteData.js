@@ -11,7 +11,12 @@
 
 'use strict';
 
-/** @description Nodics Kickoff documentation site. */
+/**
+ * @module nodics.kickoff/data/docs-v001/records/documentation/kickoffDocumentationRelease002SiteData
+ * @layer data
+ * @owner nodics.kickoff
+ * @override Update the project’s documentation through the owning CMS release and retain the original manifest for replay.
+ * @description Nodics Kickoff documentation site. */
 module.exports = {
   "record0": {
     "code": "kickoffDocumentationSite",

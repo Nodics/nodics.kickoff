@@ -1,0 +1,14 @@
+{
+  "contractVersion": 1,
+  "tenant": "default",
+  "stores": [
+    {
+      "storeCode": "circaMainStore",
+      "enterpriseCode": "GREENPERKS_ONLINE",
+      "currency": "POINTS",
+      "orderCodePrefix": "CIRCA_ORDER_BID_",
+      "allowOwnerReference": true,
+      "taxRootCode": "circaSamplePointsPolicy"
+    }
+  ]
+}

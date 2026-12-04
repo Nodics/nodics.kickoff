@@ -1,0 +1,350 @@
+{
+  "rootDir": "/Users/himkardwivedi/Apps/HimkarPrj/nodicsRoot/nodics.kickoff",
+  "modulesChecked": 29,
+  "findings": [
+    {
+      "severity": "error",
+      "module": "envs",
+      "code": "missing-config-file",
+      "message": "Missing required configuration file `config/properties.js`."
+    },
+    {
+      "severity": "error",
+      "module": "envs",
+      "code": "missing-config-file",
+      "message": "Missing required configuration file `config/prescripts.js`."
+    },
+    {
+      "severity": "error",
+      "module": "envs",
+      "code": "missing-config-file",
+      "message": "Missing required configuration file `config/postscripts.js`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/commerceServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/commerceServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/commerceServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/commerceStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/commerceStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/commerceStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/engagementServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/engagementServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/engagementServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/locationServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/locationServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/locationServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/loyaltyServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/loyaltyServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/loyaltyServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/platformServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/platformServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/platformServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/processServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/processServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/processServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/wasteServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/wasteServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/wasteServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/wcmsOnlineServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/wcmsOnlineServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/wcmsOnlineServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/wcmsStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/wcmsStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffDockerLocal/wcmsStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal",
+      "code": "owns-missing-source",
+      "message": "`src/search` exists but `nodics.owns` does not include `search`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/commerceServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/commerceServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/commerceServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/commerceStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/commerceStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/commerceStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/platformServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/platformServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/platformServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/processServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/processServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/processServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/wasteServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/wasteServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/wasteServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/wcmsOnlineServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/wcmsOnlineServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/wcmsOnlineServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/wcmsStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/service` exists but `nodics.owns` does not include `service`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/wcmsStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/controller` exists but `nodics.owns` does not include `controller`."
+    },
+    {
+      "severity": "warning",
+      "module": "envs/kickoffLocal/wcmsStagedServer",
+      "code": "owns-missing-source",
+      "message": "`src/facade` exists but `nodics.owns` does not include `facade`."
+    },
+    {
+      "severity": "warning",
+      "module": "modules/agora.apparel",
+      "code": "properties-executable-logic",
+      "message": "`config/properties.js` must remain a thin configuration contribution. Move runtime imports to module-owned source utilities or services."
+    },
+    {
+      "severity": "warning",
+      "module": "modules/kickoffCore",
+      "code": "active-modules-outside-server",
+      "message": "`activeModules` should normally belong to server `config/properties.js`."
+    }
+  ],
+  "errorCount": 3,
+  "warningCount": 54
+}

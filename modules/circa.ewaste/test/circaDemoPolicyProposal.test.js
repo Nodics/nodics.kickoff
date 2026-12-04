@@ -1,6 +1,18 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaDemoPolicyProposal @description Checks human-approved local-demo terms without importing operational authority or waiving independent owner gates. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaDemoPolicyProposal @description Checks human-approved local-demo terms without importing operational authority or waiving independent owner gates. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const proposal = require("./fixtures/circaDemoPolicyProposal.json");

@@ -11,7 +11,9 @@
 
 'use strict';
 
-/** @module circa.ewaste/test/circaNetworkDataContract @description Verifies collection-centre samples stay linked and split by runtime authority. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaNetworkDataContract @description Verifies collection-centre samples stay linked and split by runtime authority. @layer test @owner circa.ewaste */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -104,7 +106,7 @@ const centreScopes = scopes.filter(scope => scope.scopeType === 'BUSINESS_UNIT')
 assert(centreScopes.length > 0);
 for (const scope of centreScopes) assert(pointCodes.has(scope.scopeCode), scope.code);
 
-const framework = path.resolve(__dirname, '../../..', process.env.NODICS_FRAMEWORK_ROOT || '../nodics.ai');
+const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const vocabulary = (owner, section, schema) => {
     const data = path.join(framework, owner, 'data');
     const release = require(path.join(data, 'manifest.json')).sections[section];

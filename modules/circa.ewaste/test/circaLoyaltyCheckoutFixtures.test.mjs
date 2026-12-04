@@ -1,5 +1,17 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
-/** @module circa.ewaste/test/circaLoyaltyCheckoutFixtures @description Verifies the Circa-owned Loyalty Reward checkout selection and its effective local configuration. @owner circa.ewaste @layer test */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaLoyaltyCheckoutFixtures @description Verifies the Circa-owned Loyalty Reward checkout selection and its effective local configuration. @owner circa.ewaste @layer test */
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -8,9 +20,10 @@ import test from "node:test";
 
 const require = createRequire(import.meta.url);
 const projectRoot = fileURLToPath(new URL("../../..", import.meta.url));
-const foundation = path.dirname(require.resolve("nodics.foundation/package.json"));
+const foundation = path.join(require("../../../test/helpers/configuration").frameworkRoot, "nodics.foundation");
 const application = require("../config/properties");
-const declared = application.tooling.acceptance.circaLoyaltyRewardCheckout;
+const declared = require("../../../test/fixtures/acceptance.json").circaLoyaltyRewardCheckout;
+const { readProjectAcceptanceInputs } = await import(path.join(foundation, "modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs"));
 const products = Object.values(
   require("../data/sample-v001/commerce/records/circaProductData"),
 );
@@ -51,7 +64,7 @@ test("Circa owns stable coupon, wallet and cart fixture identities only", () => 
         storeCode: "circaMainStore",
         channelCode: "web",
         locale: "en",
-        jurisdiction: "AE",
+        jurisdiction: "CIRCA_SAMPLE",
         currency: "POINTS",
       },
     },
@@ -79,7 +92,7 @@ test("Circa fixture selects a current digital coupon with a bounded POINTS price
   assert.ok(Number(price.unitAmount) <= Number(declared.maximumRewardAmount));
 });
 
-test("kickoffLocal Platform exposes the selected Circa fixture without replacing the legacy default", () => {
+test("Native command inputs supply the Circa fixture outside startup properties", () => {
   const probe = require(
     path.join(
       foundation,
@@ -92,7 +105,9 @@ test("kickoffLocal Platform exposes the selected Circa fixture without replacing
     server: "platformServer",
   });
   assert.ok(result.modules.includes("circa.ewaste"));
-  const resolved = result.properties.tooling.acceptance.circaLoyaltyRewardCheckout;
+  const inputs = readProjectAcceptanceInputs(projectRoot, { environment: "kickoffLocal" }, { server: "platformServer" }, result.properties.tooling?.acceptance || {}, result.properties, {});
+  const resolved = inputs.circaLoyaltyRewardCheckout;
+  assert.equal(result.properties.tooling?.acceptance?.circaLoyaltyRewardCheckout, undefined);
   assert.deepEqual(resolved.customer, {
     email: "customer@circa.local",
     firstName: "Circa",
@@ -108,7 +123,7 @@ test("kickoffLocal Platform exposes the selected Circa fixture without replacing
   assert.equal(resolved.productCode, declared.productCode);
   assert.equal(resolved.walletCode, declared.walletCode);
   assert.equal(
-    result.properties.tooling.acceptance.loyaltyRewardCheckout.productCode,
+    inputs.loyaltyRewardCheckout.productCode,
     "agoraStylePass5Coupon",
   );
 });

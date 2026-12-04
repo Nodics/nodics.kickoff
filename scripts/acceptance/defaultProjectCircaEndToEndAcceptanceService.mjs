@@ -1,13 +1,22 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 /**
+ * @override Extend the owning command through its supported project inputs and preserve the documented output contract.
  * @module scripts/acceptance/defaultProjectCircaEndToEndAcceptanceService
  * @description Coordinates approved Circa owner acceptance suites for kickoffLocal without owning their assertions.
- * @layer project-acceptance
+ * @layer test
  * @owner nodics.kickoff
  */
-import crypto from "node:crypto";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { inspectCircaDigitalBundlePublicationPrerequisite } from "./prerequisites/circaDigitalBundlePublicationPrerequisite.mjs";
@@ -15,19 +24,15 @@ import { inspectCircaCouponReminderDeliveryPrerequisite } from "./prerequisites/
 import { inspectCircaWriteRecoveryResiliencePrerequisite } from "./prerequisites/circaWriteRecoveryResiliencePrerequisite.mjs";
 
 const require = createRequire(import.meta.url);
+const runtimeStart = require("nodics.foundation/modules/nTooling/src/service/project/defaultProjectRuntimeStartService");
+const acceptance = await import(pathToFileURL(path.join(resolveExecutionRoots().frameworkRoot,
+  "nodics.foundation/modules/nTooling/src/service/project/defaultProjectAcceptanceService.mjs")).href);
+export const ACCEPTANCE_STATUSES = acceptance.ACCEPTANCE_STATUSES;
+export const redactText = acceptance.redactAcceptanceText;
+export const classifyScenario = acceptance.classifyAcceptanceScenario;
+export const classifyOwnerOperation = acceptance.classifyAcceptanceOwnerOperation;
 
-export const ACCEPTANCE_STATUSES = Object.freeze({
-  PASS: "PASS",
-  FAIL: "FAIL",
-  BLOCKED: "BLOCKED",
-  NOT_RUN: "NOT RUN",
-});
 
-/**
- * These are existing capability-owned commands. The coordinator supplies only
- * ordering and execution consent; each command retains its own fixtures,
- * authorization, assertions, defaults, idempotency and evidence semantics.
- */
 export const OWNER_OPERATIONS = Object.freeze({
   "enterprise-actor-owner": Object.freeze({
     owner: "Profile",
@@ -59,12 +64,6 @@ export const OWNER_OPERATIONS = Object.freeze({
     owner: "Product",
     command: "acceptance:commerce-publication",
     arguments: ["--execute", "--approve-publications", "--acceptance=circaCommercePublication"],
-    mutation: "OWNER_API_WRITE",
-  }),
-  "commerce-journey": Object.freeze({
-    owner: "Checkout",
-    command: "acceptance:commerce-journey",
-    arguments: ["--execute"],
     mutation: "OWNER_API_WRITE",
   }),
   "loyalty-reward-checkout": Object.freeze({
@@ -134,8 +133,7 @@ export const OWNER_OPERATIONS = Object.freeze({
     command: "acceptance:commerce-search-ranking",
     arguments: ["--execute", "--acceptance=circaCommerceSearchRanking"],
     mutation: "READ_ONLY",
-    sourcePrerequisite:
-      "Circa has no reviewed search-ranking profile backed by an indexed boosted and ordinary coupon order.",
+    prerequisite: "commerce-read-profile",
   }),
   "digital-coupon-reminder-source": Object.freeze({
     owner: "Digital Core",
@@ -196,16 +194,14 @@ export const OWNER_OPERATIONS = Object.freeze({
     command: "acceptance:coupon-catalogue-availability",
     arguments: ["--execute", "--acceptance=circaCouponCatalogueAvailability"],
     mutation: "READ_ONLY",
-    sourcePrerequisite:
-      "Circa has no reviewed available-versus-sold-out coupon catalogue profile backed by current Product owner state.",
+    prerequisite: "commerce-read-profile",
   }),
   "commercial-agreement": Object.freeze({
     owner: "Commercial Agreement",
     command: "acceptance:commercial-agreement",
     arguments: ["--execute", "--acceptance=circaCommercialAgreement"],
     mutation: "READ_ONLY",
-    sourcePrerequisite:
-      "Circa has no reviewed commercial-agreement profile backed by retained fixed-price and subscription agreement histories.",
+    prerequisite: "commerce-read-profile",
   }),
   "capability-registry": Object.freeze({
     owner: "BackOffice",
@@ -247,9 +243,9 @@ export const CIRCA_SCENARIOS = Object.freeze({
   E02: scenario("P02", ["loyalty-participant-transfer"], null),
   E03: scenario("P03-P04", ["waste-backoffice-observation", "waste-management-journey", "commerce-publication",
     "digital-bundle-publication"],
-  "Digital Core owns the complete reservation/publication proof, but Circa has no governed realized-carbon lot or valid project selection yet."),
+  "The Digital publication operation checks one selected listing. E03 requires separate certificate-only, carbon-only and mixed listings, plus rejection and reservation evidence."),
   E04: scenario("P03", ["digital-whole-bundle-gift"], null),
-  E05: scenario("P05", ["commerce-journey", "loyalty-reward-checkout", "digital-fixed-bundle-sale"], null),
+  E05: scenario("P05", ["loyalty-reward-checkout", "digital-fixed-bundle-sale"], null),
   E06: scenario("P06", ["bidding-auction"], null),
   E07: scenario("P07-P08", ["coupon-acquisition"],
     "Checkout Core now owns the exact three-consideration acquisition and finality suite, but Circa lacks reviewed customer-owned certificate holdings and the matching project profile."),
@@ -273,7 +269,7 @@ export const CIRCA_SCENARIOS = Object.freeze({
     "No installed Waste Reward runner proves payment-evidence qualification and contributor reward release.",
     "Positive material-value release requires qualified recycler-payment evidence."),
   E17: scenario("P17", ["capability-registry", "functional-journey", "write-recovery-resilience"],
-    "nTooling now owns the cross-owner restart/fault coordinator, but no two Circa owner commands yet expose its stable operation-key, fault-injection and reconciliation contract."),
+    "The recovery operation checks its selected owner commands. E17 also requires coverage across all write journeys, session refresh, permission changes and notification privacy."),
 });
 
 const SCENARIO_CODES = Object.freeze(Object.keys(CIRCA_SCENARIOS));
@@ -306,78 +302,19 @@ export function helpText() {
 
 /** Parses only coordinator controls; business policy remains capability-owned. */
 export function parseArguments(argv = []) {
-  const parsed = { execute: false, help: false, runId: null, scenarios: [], approvals: [] };
-  for (const argument of argv) {
-    if (argument === "--help" || argument === "-h") parsed.help = true;
-    else if (argument === "--execute") parsed.execute = true;
-    else if (argument.startsWith("--run-id=")) parsed.runId = argument.slice(9);
-    else if (argument.startsWith("--scenario=")) parsed.scenarios.push(...argument.slice(11).split(",").filter(Boolean));
-    else if (argument.startsWith("--approve=")) parsed.approvals.push(argument.slice(10));
-    else throw new Error(`Unknown Circa E2E coordinator option: ${argument}`);
-  }
-  parsed.scenarios = [...new Set(parsed.scenarios.length ? parsed.scenarios : SCENARIO_CODES)];
-  parsed.approvals = [...new Set(parsed.approvals)];
-  for (const code of parsed.scenarios) {
-    if (!CIRCA_SCENARIOS[code]) throw new Error(`Unknown Circa E2E scenario: ${code}`);
-  }
-  for (const code of parsed.approvals) {
-    if (!OWNER_OPERATIONS[code]) throw new Error(`Unknown Circa owner operation approval: ${code}`);
-  }
-  if (parsed.execute && !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/u.test(parsed.runId || "")) {
-    throw new Error("--execute requires a stable --run-id using 1-96 letters, digits, dot, underscore, colon or hyphen");
-  }
-  return parsed;
-}
-
-const digest = value => crypto.createHash("sha256").update(String(value)).digest("hex");
-
-/** Redacts bounded owner output before it enters coordinator evidence. */
-export function redactText(value, limit = 4000) {
-  const redacted = String(value || "")
-    .replace(/(["']?(?:authorization|auth[_-]?token|access[_-]?token|token|api[_-]?key|password|secret|cookie|credential)["']?\s*[:=]\s*)(["'])(.*?)\2/giu,
-      "$1$2[REDACTED]$2")
-    .replace(/(authorization\s*[:=]\s*)(bearer\s+)?[^\s,;]+/giu, "$1[REDACTED]")
-    .replace(/((?:auth[_-]?token|access[_-]?token|token|api[_-]?key|password|secret|cookie|credential)\s*[:=]\s*)[^\s,;]+/giu,
-      "$1[REDACTED]")
-    .replace(/\bBearer\s+[A-Za-z0-9._~+/=-]+/gu, "Bearer [REDACTED]")
-    .replace(/([a-z][a-z0-9+.-]*:\/\/)[^\s/@]+@/giu, "$1[REDACTED]@");
-  return redacted.length > limit ? `${redacted.slice(0, limit)}\n[TRUNCATED]` : redacted;
+  return acceptance.parseAcceptanceScenarioArguments(argv, scenarioSelection);
 }
 
 /** Resolves only roots already supplied by the nTooling project executor. */
 export function resolveExecutionRoots(environment = process.env) {
   const projectRoot = path.resolve(environment.NODICS_PROJECT_ROOT || process.cwd());
-  const foundationRoot = path.dirname(require.resolve("nodics.foundation/package.json"));
-  const frameworkRoot = path.resolve(environment.NODICS_FRAMEWORK_ROOT || path.dirname(foundationRoot));
+  const frameworkRoot = runtimeStart.resolveFrameworkRoot(projectRoot, environment);
   return { projectRoot, frameworkRoot };
 }
 
 /** Runs one existing owner command exactly once; no retry or owner assertion is added here. */
-export function executeOwnerOperation(operation, context, spawn = spawnSync) {
-  const bridge = path.join(
-    context.frameworkRoot,
-    "nodics.foundation/modules/nTooling/bin/nodics-project.js",
-  );
-  const argumentsList = operation.arguments.map(argument =>
-    argument.replaceAll("{runId}", context.runId).replaceAll("{operationKey}", context.operationKey));
-  if (operation.appendRunId === true) argumentsList.push(`--run-id=${context.runId}`);
-  for (const code of operation.approvedOperations || []) argumentsList.push(`--approve-operation=${code}`);
-  const result = spawn(process.execPath, [bridge, "project:run", operation.command, ...argumentsList], {
-    cwd: context.projectRoot,
-    env: {
-      ...process.env,
-      NODICS_PROJECT_ROOT: context.projectRoot,
-      NODICS_FRAMEWORK_ROOT: context.frameworkRoot,
-      NODICS_ENVIRONMENT: "kickoffLocal",
-      ENV: "kickoffLocal",
-      NODICS_ACCEPTANCE_COORDINATOR_RUN_ID: context.runId,
-      NODICS_ACCEPTANCE_COORDINATOR_OPERATION_KEY: context.operationKey,
-    },
-    encoding: "utf8",
-    maxBuffer: 1024 * 1024,
-  });
-  if (result.error) throw result.error;
-  return { exitCode: result.status === null ? 1 : result.status, stdout: result.stdout, stderr: result.stderr };
+export function executeOwnerOperation(operation, context, spawn) {
+  return acceptance.executeAcceptanceOwnerOperation(operation, { ...context, environmentCode: "kickoffLocal" }, spawn);
 }
 
 /** Runs either a framework owner command or the one explicit project runtime boundary step. */
@@ -395,143 +332,22 @@ export async function executeCoordinatorOperation(operation, context) {
   return executeOwnerOperation(operation, context);
 }
 
-/** Classifies a scenario without weakening missing-owner or external boundaries. */
-export function classifyScenario({ execute, operationResults, scenarioDefinition }) {
-  if (!execute) return ACCEPTANCE_STATUSES.NOT_RUN;
-  if (operationResults.some(result => result.status === ACCEPTANCE_STATUSES.FAIL)) return ACCEPTANCE_STATUSES.FAIL;
-  if (operationResults.some(result => result.status !== ACCEPTANCE_STATUSES.PASS)) return ACCEPTANCE_STATUSES.BLOCKED;
-  if (scenarioDefinition.gap || scenarioDefinition.externalBoundary) return ACCEPTANCE_STATUSES.BLOCKED;
-  return ACCEPTANCE_STATUSES.PASS;
-}
-
-/** Classifies an owner command by its exact process result. */
-export function classifyOwnerOperation(operation, result) {
-  const exitCode = Number.isInteger(result?.exitCode) ? result.exitCode : 1;
-  if (exitCode === 0) return { status: ACCEPTANCE_STATUSES.PASS };
-  return { status: ACCEPTANCE_STATUSES.FAIL };
-}
-
 const PROJECT_PREREQUISITES = Object.freeze({
+  "commerce-read-profile": (roots, operation) => acceptance.inspectReadOnlyAcceptanceProfile(
+    roots, operation, scenarioSelection.environment, "COMMERCE"),
   "circa-digital-bundle-publication": inspectCircaDigitalBundlePublicationPrerequisite,
   "circa-coupon-reminder-delivery": inspectCircaCouponReminderDeliveryPrerequisite,
   "circa-write-recovery-resilience": inspectCircaWriteRecoveryResiliencePrerequisite,
 });
 
 /** Coordinates selected scenarios and returns redacted, bounded evidence. */
+const scenarioSelection = Object.freeze({ scenarios: CIRCA_SCENARIOS, operations: OWNER_OPERATIONS,
+  label: "Circa E2E", ownerLabel: "Circa", reportLabel: "Circa E01-E17", operationNamespace: "circa-e2e", environment: "kickoffLocal" });
 export async function runCircaEndToEndAcceptance(parsed, dependencies = {}) {
-  const roots = dependencies.roots || resolveExecutionRoots(dependencies.environment);
-  const runReference = parsed.runId ? digest(parsed.runId).slice(0, 16) : null;
-  const selectedDefinitions = parsed.scenarios.map(code => [code, CIRCA_SCENARIOS[code]]);
-  const selectedOperations = [...new Set(selectedDefinitions.flatMap(([, definition]) => definition.operations))];
-  const approved = new Set(parsed.approvals);
-  const operationResults = {};
-  const runOwner = dependencies.executeOperation || executeCoordinatorOperation;
-  const executionPreflight = {};
-
-  if (parsed.execute) {
-    for (const code of selectedOperations) {
-      const operation = OWNER_OPERATIONS[code];
-      if (!approved.has(code)) {
-        executionPreflight[code] = { reason: `Missing explicit --approve=${code}.` };
-      } else if (operation.sourcePrerequisite) {
-        executionPreflight[code] = { reason: operation.sourcePrerequisite };
-      } else if (operation.prerequisite) {
-        const inspect = PROJECT_PREREQUISITES[operation.prerequisite];
-        if (!inspect) throw new Error(`Unknown Circa project prerequisite: ${operation.prerequisite}`);
-        const prerequisite = await inspect(roots, operation);
-        if (!prerequisite.ready) executionPreflight[code] = {
-          reason: prerequisite.reasonCode,
-          prerequisiteEvidence: prerequisite.evidence,
-        };
-      }
-    }
-    for (const [, definition] of selectedDefinitions) {
-      const blocker = definition.operations.find(code => executionPreflight[code]);
-      if (!blocker) continue;
-      for (const code of definition.operations) {
-        if (!executionPreflight[code]) executionPreflight[code] = {
-          reason: `Scenario preflight blocked before owner mutation: ${blocker}.`,
-        };
-      }
-    }
-  }
-
-  for (const code of selectedOperations) {
-    const operation = OWNER_OPERATIONS[code];
-    const operationKey = digest(`circa-e2e|kickoffLocal|${parsed.runId || "dry-run"}|${code}`);
-    if (!parsed.execute) {
-      operationResults[code] = { code, owner: operation.owner, command: operation.command || null,
-        adapter: operation.adapter || null,
-        mutation: operation.mutation, operationKey, status: ACCEPTANCE_STATUSES.NOT_RUN,
-        reason: "Dry run; no owner command executed." };
-      continue;
-    }
-    if (executionPreflight[code]) {
-      operationResults[code] = { code, owner: operation.owner, command: operation.command || null,
-        adapter: operation.adapter || null,
-        mutation: operation.mutation, operationKey, status: ACCEPTANCE_STATUSES.BLOCKED,
-        ...executionPreflight[code] };
-      continue;
-    }
-    const dependency = (operation.dependsOn || []).find(dependencyCode =>
-      operationResults[dependencyCode]?.status !== ACCEPTANCE_STATUSES.PASS);
-    if (dependency) {
-      operationResults[code] = { code, owner: operation.owner, command: operation.command || null,
-        adapter: operation.adapter || null,
-        mutation: operation.mutation, operationKey, status: ACCEPTANCE_STATUSES.BLOCKED,
-        reason: `Required prior operation did not pass: ${dependency}.` };
-      continue;
-    }
-    try {
-      const result = await runOwner(operation, { ...roots, runId: parsed.runId, operationKey });
-      const exitCode = Number.isInteger(result?.exitCode) ? result.exitCode : 1;
-      const classification = classifyOwnerOperation(operation, result);
-      operationResults[code] = {
-        code, owner: operation.owner, command: operation.command || null,
-        adapter: operation.adapter || null, mutation: operation.mutation,
-        operationKey, ...classification,
-        exitCode,
-        stdoutSha256: digest(result?.stdout || ""),
-        stderrSha256: digest(result?.stderr || ""),
-        stdout: redactText(result?.stdout),
-        stderr: redactText(result?.stderr),
-      };
-    } catch (error) {
-      operationResults[code] = {
-        code, owner: operation.owner, command: operation.command || null,
-        adapter: operation.adapter || null, mutation: operation.mutation,
-        operationKey, status: ACCEPTANCE_STATUSES.FAIL, reason: redactText(error?.message || error),
-      };
-    }
-  }
-
-  const scenarios = selectedDefinitions.map(([code, definition]) => {
-    const evidence = definition.operations.map(operationCode => operationResults[operationCode]);
-    return {
-      code,
-      packets: definition.packets,
-      status: classifyScenario({ execute: parsed.execute, operationResults: evidence, scenarioDefinition: definition }),
-      ownerOperations: definition.operations,
-      gap: definition.gap,
-      externalBoundary: definition.externalBoundary,
-    };
-  });
-  const summary = Object.values(ACCEPTANCE_STATUSES).reduce((counts, status) => {
-    counts[status] = scenarios.filter(item => item.status === status).length;
-    return counts;
-  }, {});
-  return {
-    schemaVersion: "1.0.0",
-    acceptance: "Circa E01-E17",
-    environment: "kickoffLocal",
-    mode: parsed.execute ? "EXECUTE" : "DRY_RUN",
-    runReference,
-    idempotency: "Owner suites retain operation semantics; this coordinator executes each approved command once and never retries.",
-    externalProviderQualification: "REFUSED_BY_COORDINATOR",
-    operations: selectedOperations.map(code => operationResults[code]),
-    scenarios,
-    summary,
-  };
+  return acceptance.runAcceptanceScenarios(parsed, scenarioSelection, { ...dependencies,
+    roots: dependencies.roots || resolveExecutionRoots(dependencies.environment),
+    prerequisites: PROJECT_PREREQUISITES,
+    executeOperation: dependencies.executeOperation || executeCoordinatorOperation });
 }
 
 /** CLI entrypoint used by nTooling project acceptance discovery. */

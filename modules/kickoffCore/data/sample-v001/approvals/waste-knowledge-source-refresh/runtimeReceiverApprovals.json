@@ -1,0 +1,27 @@
+{
+  "contractVersion": 1,
+  "tenant": "default",
+  "receiver": {
+    "project": "nodics.kickoff",
+    "environment": "kickoffLocal",
+    "server": "wasteServer"
+  },
+  "policies": [
+    {
+      "moduleName": "copilotKnowledge",
+      "scopeCode": "workflowSourceRefresh",
+      "action": "ADOPT",
+      "digest": "0f5295e57c9844a9c9c3318688e82bd4ce5f9ace02247c814f3b97ed9e119d25",
+      "entries": [
+        {
+          "enterpriseCode": "default",
+          "serverCode": "processServer",
+          "instanceCode": "kickoff-local-process-1",
+          "definitionCode": "knowledgeSourceRefresh",
+          "version": 1,
+          "sourceCode": "circa-published-customer-policies-native"
+        }
+      ]
+    }
+  ]
+}

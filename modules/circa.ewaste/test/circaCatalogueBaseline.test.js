@@ -1,6 +1,18 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaCatalogueBaseline @description Checks consolidated reference classification and Media identity without claiming installed publication or supply. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaCatalogueBaseline @description Checks consolidated reference classification and Media identity without claiming installed publication or supply. @layer test @owner circa.ewaste */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

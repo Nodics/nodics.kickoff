@@ -24,7 +24,7 @@ PLATFORM Init releases and pinned prerequisites. Order owns the reusable
 `commerce.refund.exception.adjudicate`. Resolve owner versions and checksums from
 Order's manifest. Then explicitly select
 `circa.ewaste:circaLocalUnusedRefundExceptionStaffAssignment`, the environment-portable
-REFERENCE sample 0.0.1 under `sample-v001`. It adds those exact role/group references
+REFERENCE sample 0.0.2 under `sample-v001`. Revision 25 does not include this separate exception. It adds those exact role/group references
 to the original `circa-online-administrator` through Profile's additive
 reference-group owner. No Circa role pack or configuration vocabulary remains.
 Neither selection changes credentials, replaces prior groups, grants scopes,
@@ -37,12 +37,14 @@ replay. Existing installations require separately reviewed Profile access
 reconciliation; selecting new source definitions never re-executes the original
 refund or qualifies installed authority.
 
-The exact original case/purchase binding belongs to the native Commerce server
-configuration, not to reusable framework defaults or the role. Docker and
-non-Local runtimes remain disabled. Future fresh demos must obtain their own
-reviewed exact exception, or publish an independently reviewed refund policy
-before purchases. Never retarget installed historical purchases to make a test
-pass and never reimport the original credit or wallet snapshot.
+The existing review fixture records the exact Native Local case and purchase
+coordinates. Order records approval through its governed refund exception command
+on the Operational owner, with fresh signed authority and the current case
+revision. The approval binds the selected environment, tenant, Enterprise and
+original purchase. Future demos must obtain their own reviewed exact exception
+or publish an independently reviewed refund policy before purchases. Never
+retarget installed historical purchases to make a test pass or reimport the
+original credit or wallet snapshot.
 
 ## Owner Execution And Evidence
 

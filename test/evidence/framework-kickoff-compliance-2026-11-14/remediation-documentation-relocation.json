@@ -1,0 +1,103 @@
+[
+  {
+    "from": "nodics.foundation/modules/nAuth/authentication-security-guide.md",
+    "to": "nodics.foundation/modules/nAuth/llm/contracts/authentication-security-guide.md",
+    "originalSha256": "4997a41996457f973e8652dcbc7b3b6fbb656205e0c0d77a1fbfc60f0fa8b08e",
+    "newSha256": "590492006757b55725fb2f0c18d3be32999ac58be7a1a392934e201f33758768",
+    "prosePreserved": true,
+    "headings": [
+      "# nAuth",
+      "## Credential Boundaries",
+      "## When To Use This Module",
+      "## Configuration",
+      "## Identity governance",
+      "## Distributed authentication threat and acceptance contract",
+      "## Deployment and migration order",
+      "## Failure, Observability, And Performance",
+      "## Verification",
+      "## Common Mistakes",
+      "## Continue"
+    ]
+  },
+  {
+    "from": "nodics.foundation/modules/nService/service-runtime-guide.md",
+    "to": "nodics.foundation/modules/nService/llm/contracts/service-runtime-guide.md",
+    "originalSha256": "8567a58ded10714cf061687549d1c17d80b5e077f8427d41c62c55b7d9ade7ec",
+    "newSha256": "3d91fa93e04eae205e5e39618fc3ac846051a8b5029580ccc3947e96e0d301fb",
+    "prosePreserved": true,
+    "headings": [
+      "# nService",
+      "## When To Use This Module",
+      "## Service Model",
+      "## Capability",
+      "## Runtime Flow",
+      "## Configuration And Security",
+      "## Override Path",
+      "## Extension Contract",
+      "## Tests",
+      "## What To Avoid",
+      "## Integration And Contract Boundaries",
+      "## Observability, Performance, And Resilience",
+      "## Common Mistakes",
+      "## Continue",
+      "## Tenant startup completion"
+    ]
+  },
+  {
+    "from": "nodics.foundation/modules/nTooling/tooling-operations-guide.md",
+    "to": "nodics.foundation/modules/nTooling/llm/contracts/tooling-operations-guide.md",
+    "originalSha256": "16db9af62de30747ecf25642dc2893d4a891f33f4a3e221eaf17b3c1dc3fd7cf",
+    "newSha256": "193f51fee54f964bbe37f3e9953431370d83545a125d534744cc4058dd1cce1b",
+    "prosePreserved": true,
+    "headings": [
+      "# nTooling",
+      "## Capability",
+      "## Local Runtime Isolation",
+      "## Maintenance Outage",
+      "## Post-Reset Readiness",
+      "## Command Contract",
+      "## Extension Path",
+      "## Tests",
+      "## What To Avoid"
+    ]
+  },
+  {
+    "from": "nodics.platform/modules/backoffice/backoffice-operations-guide.md",
+    "to": "nodics.platform/modules/backoffice/llm/contracts/backoffice-operations-guide.md",
+    "originalSha256": "b9bcff32e4690ddfff61fcb74a614cdc6b9a0b9ef8499f10e0761d7aa194efdf",
+    "newSha256": "b8e4aac8d055a59b4e380ca516e19a0a4a6389b4061d603611fd7bc7400bc7cd",
+    "prosePreserved": true,
+    "headings": [
+      "# backoffice",
+      "## Responsibilities",
+      "## Explicit Exclusions",
+      "## Runtime Interaction",
+      "## Operational Readiness Timeline",
+      "## Go-Live Recovery Matrix",
+      "## Guided Repair Execution",
+      "## Runtime Communication Diagnostics",
+      "## Customization",
+      "## Application Bootstrap Acceptance",
+      "## Recover a governed readiness repair"
+    ]
+  },
+  {
+    "from": "nodics.platform/modules/profile/profile-identity-onboarding-guide.md",
+    "to": "nodics.platform/modules/profile/llm/contracts/profile-identity-onboarding-guide.md",
+    "originalSha256": "f9aa7bcdc712505ed87b9df141fdce7e8f89760ccbfd515e5c07bc73b9b755cd",
+    "newSha256": "3991ac25b38941202e1bc938ec2e500d8584455f0a5df405bb7a7971428b7772",
+    "prosePreserved": true,
+    "headings": [
+      "# profile",
+      "## Responsibility",
+      "## Developer Notes",
+      "## Documentation",
+      "## Verification",
+      "## Enterprise access-assignment safeguards",
+      "## Internal verification transport",
+      "## Invited employee registration",
+      "## Employee application intake",
+      "## Application review recovery"
+    ]
+  }
+]

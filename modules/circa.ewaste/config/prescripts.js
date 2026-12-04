@@ -11,5 +11,11 @@
 
 'use strict';
 
-/** @module circa.ewaste/config/prescripts @description Preserves an empty demo boundary; startup behavior belongs to implementing framework owners. @layer config @owner circa.ewaste */
+/**
+ * @module circa.ewaste/config/prescripts
+ * @description Preserves an empty demo boundary; startup behavior belongs to implementing framework owners.
+ * @layer config
+ * @owner circa.ewaste
+ * @override Later configuration layers can contribute entries at this extension point.
+ */
 module.exports = {};

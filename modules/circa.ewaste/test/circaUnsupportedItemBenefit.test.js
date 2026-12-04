@@ -9,7 +9,9 @@
 
  */
 "use strict";
-/** @module circa.ewaste/test/circaUnsupportedItemBenefit @description Verifies all Circa source ITEM campaigns consume the canonical typed eligibility guard, independently of monetary selection; no installed issuance or fulfillment. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaUnsupportedItemBenefit @description Verifies all Circa source ITEM campaigns consume the canonical typed eligibility guard, independently of monetary selection; no installed issuance or fulfillment. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { test } = require("node:test");
@@ -32,11 +34,14 @@ for (const enabled of [false, true]) {
     global.CONFIG = { get: () => ({ merchantBenefits: { enabled } }) };
     global.SERVICE = {
       DefaultCouponService: {
-        get: async request => ({ code: "SUC_GET", result: Object.entries(request.query).every(([key, value]) => coupon[key] === value)
-          ? [structuredClone(coupon)] : [] }),
+        get: async request => {
+          const result = Object.entries(request.query).every(([key, value]) => coupon[key] === value)
+            ? [structuredClone(coupon)] : [];
+          return { code: "SUC_FIND_00000", count: result.length, result };
+        },
         update: async () => { writes++; assert.fail("ITEM admission must precede persistence"); },
       },
-      DefaultPromotionService: { get: async () => ({ code: "SUC_GET", result: [structuredClone(current)] }) },
+      DefaultPromotionService: { get: async () => ({ code: "SUC_FIND_00000", count: 1, result: [structuredClone(current)] }) },
       DefaultCouponBatchService: { get: async () => assert.fail("ITEM Product must fail before batch lookup") },
       DefaultPromotionMerchantBenefitService: { validate: async () => { monetaryCalls++; assert.fail("ITEM cannot reach monetary validation"); } },
     };

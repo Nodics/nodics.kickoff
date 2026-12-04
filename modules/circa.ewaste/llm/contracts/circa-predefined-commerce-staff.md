@@ -9,31 +9,37 @@ consent, budgets, financial approval or qualification.
 ## Forward Explicit Release
 
 `circa.ewaste:circaCommerceStaffAssignments` is a distinct sample-v001/0.0.1
-REFERENCE release, PLATFORM, LOCAL and explicitly opted-in
-LOCAL_PRODUCTION_SIMULATION demo classes only, EXPLICIT selection, RETAIN removal.
-It does not admit real PRODUCTION or shared known passwords. Private-secret
-provisioning, governance and installed qualification remain separate; portability
-of these same release-backed instructions is not a completed production rollout.
-It owns only its new `staff-access/headers` and `staff-access/records` files.
-The existing operations, outlet-access and all Profile role packs remain
-byte-identical; no installed receipt is rewritten and no Init is replayed.
+REFERENCE release for Platform with EXPLICIT selection and RETAIN removal. Its
+environment scope is `ALL`. Profile still requires the original active employees,
+matching Enterprises and independently authorised group changes. The assignment
+contains role and group references only.
+The release owns its staff-access header and assignment records. Revision 25
+includes **ten employee assignments** across seven Enterprises. All seven
+administrators receive the five participant roles for their own cart, checkout,
+lifecycle actions, Order reads and bidding. The table shows the additional
+responsibilities. The three operators receive only the merchant role from this
+release. [Assignment records](../../data/sample-v001/staff-access/records/circaCommerceStaffAssignmentData.js)
 
-| Existing employee | Enterprise | Added responsibilities |
+| Employee | Enterprise | Additional roles for administrators, or sole operator role |
 | --- | --- | --- |
-| circa-online-administrator | GREENPERKS_ONLINE | COMMERCE_SETUP_PUBLISHER, COMMERCE_AXIS_REFUND_REVIEWER |
-| circa-retail-administrator | GREENPERKS_RETAIL | COMMERCE_SETUP_PUBLISHER, COMMERCE_COUPON_ISSUER |
-| circa-repair-administrator | RENEWWORKS_REPAIR_REUSE | COMMERCE_SETUP_PUBLISHER, COMMERCE_COUPON_ISSUER |
-| circa-recycling-administrator | LOOPCYCLE_RECYCLING | COMMERCE_SETUP_PUBLISHER, COMMERCE_COUPON_ISSUER |
-| circa-retail-operator | GREENPERKS_RETAIL | MERCHANT_OPERATOR |
-| circa-repair-operator | RENEWWORKS_REPAIR_REUSE | MERCHANT_OPERATOR |
-| circa-recycling-operator | LOOPCYCLE_RECYCLING | MERCHANT_OPERATOR |
+| circa-online-administrator | GREENPERKS_ONLINE | `COMMERCE_SETUP_PUBLISHER`, `COMMERCE_AXIS_REFUND_REVIEWER` |
+| circa-retail-administrator | GREENPERKS_RETAIL | `COMMERCE_SETUP_PUBLISHER`, `COMMERCE_COUPON_ISSUER`, `PROMOTION_EDIT` |
+| circa-repair-administrator | RENEWWORKS_REPAIR_REUSE | `COMMERCE_SETUP_PUBLISHER`, `COMMERCE_COUPON_ISSUER`, `PROMOTION_EDIT` |
+| circa-recycling-administrator | LOOPCYCLE_RECYCLING | `COMMERCE_SETUP_PUBLISHER`, `COMMERCE_COUPON_ISSUER`, `PROMOTION_EDIT` |
+| circa-integrated-administrator | CIRCA_INTEGRATED_SERVICES | Five participant roles only |
+| circa-logistics-administrator | LOOPLINK_LOGISTICS | Five participant roles only |
+| circa-group-administrator | GREENPERKS_GROUP | Five participant roles only |
+| circa-retail-operator | GREENPERKS_RETAIL | `MERCHANT_OPERATOR` |
+| circa-repair-operator | RENEWWORKS_REPAIR_REUSE | `MERCHANT_OPERATOR` |
+| circa-recycling-operator | LOOPCYCLE_RECYCLING | `MERCHANT_OPERATOR` |
 
-The publisher resolves to commerceSetupPublisherUserGroup plus the separately
-released commercePublicationStarterUserGroup. The issuer adds only
-commerceCouponIssuerUserGroup; merchants add only commerceMerchantUserGroup.
+Publishers receive `commerceSetupPublisherUserGroup` and the separately released
+`commercePublicationStarterUserGroup`. The three issuers additionally receive
+`commerceCouponIssuerUserGroup` and `promotionBusinessEditUserGroup`. The three
+merchant operators receive `commerceMerchantUserGroup` from this release.
 The marketplace does not receive coupon issuance. All assignments pin both
-original employee code and loginId, exact enterprise, roleCodes and expected
-groupCodes. Source data contains no credentials, employee snapshots, activation,
+original employee code and loginId, exact enterprise, `roleCodes` and expected
+`groupCodes`. Source data contains no credentials, employee snapshots, activation,
 authVersion values, administrative groups, runtime grants or scope replacements.
 Only the marketplace administrator adds commerceAxisRefundReviewerUserGroup,
 whose canonical group supplies refund/return review and execution plus bounded
@@ -41,28 +47,31 @@ Axis shell/dashboard/bootstrap access, without administrator ancestry or Profile
 assignment powers. It operates under the original GREENPERKS_ONLINE enterprise,
 not a substituted customer session or foreign merchant authority.
 
-## Required Fresh Preparation Order
+## Staff preparation in revision 25
 
-These are separately required owner selections in the application's PLATFORM
-BEFORE phase, not a claim that nImport invents cross-module dependencies from
-file order. BackOffice owns the dependency-ordered preparation and Axis exposes
-its exact stage projection. Customer applications do not add a second installer.
+BackOffice owns the reviewed preparation. Axis exposes its stages and nImport
+validates each selected release and its prerequisites. The ordinal positions
+below identify entries in the sealed plan. An operator can use the existing
+installation receipts to see which prerequisites still need adoption.
+[Revision 25](../../test/evidence/setup-observation/circa-native-reviewed-revision-25.json)
 
-1. Normal Profile initialization prepares existing merchant/base group definitions.
-2. Select the implementing owners' `product:accessGroups`,
-   `publish:accessGroups`, `promotion:accessGroups` and `order:accessGroups`
-   sections at their current manifest-pinned versions. These provide the
-   setup-publisher, publication-starter, coupon-issuer and refund-reviewer
-   contributions under Profile governance; no retired Profile core role pack
-   is required.
-3. Prepare Circa's existing operations sample 0.0.1 for the fresh demo employees,
-   enterprise masters and original operational scopes.
-4. Select circa.ewaste:circaMerchantOutletAccess sample 0.0.1, retaining the four
-   exact DIRECT STORE ALLOW records for retail cafe/bistro, repair and recycling.
-5. Select circa.ewaste:circaCommerceStaffAssignments sample 0.0.1 through the
-   Profile-owned additive operation; then refresh affected original sessions.
-6. Continue the separately governed publication, consent, budget and issuance
-   stages under their original genuine enterprise operators.
+| Plan position | Platform release and effect |
+| --- | --- |
+| 8–10 | Product, Promotion and Order contribute their access groups. |
+| 11 | `circa.ewaste:circaMerchantOutletAccess@0.0.1` selects four direct Store permissions for retail cafe/bistro, repair and recycling. |
+| 50 | `circa.ewaste:operations@0.0.3` supplies the demo employees and their operational references. Its employee records share a first-use credential. Using these identities outside an isolated demo requires private enrollment and an approved successor release. |
+| 51–52 | Digital and Loyalty supply their enterprise participation access releases at version `0.0.2`. |
+| 72 | `publish:accessGroups@0.0.4` contributes the publication-starter group. |
+| 77 | `circa.ewaste:circaCommerceStaffAssignments@0.0.1` adds the selected groups to existing employees through Profile. Refresh the affected sessions after an actual group change. |
+
+The BackOffice preparation recipe assigns order 11 to the outlet grant, 90 to the
+two enterprise participation definitions, 95 to operations and 100 to the
+staff assignment. Those ordering values govern preparation. The positions in
+the table let an operator find the original evidence in revision 25.
+
+Owner group and role releases prepare the referenced vocabulary. Seller consent,
+budgets, publication approvals and issuance each require their own authorized
+operator and owner records.
 
 The same predefined role/outlet selections are visible for an existing installed
 demo, but installed CURRENT dependencies are not reimported. Select only missing

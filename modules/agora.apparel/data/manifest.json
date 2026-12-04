@@ -2,11 +2,20 @@
   "contractVersion": 2,
   "module": "agora.apparel",
   "sections": {
+    "agoraapparelPreparationRecipe": {
+      "kind": "SOURCE_CONTRIBUTION",
+      "version": "0.0.0",
+      "description": "Owner-reviewed application preparation sequence for the selected Sample profile.",
+      "sourceRoot": "sample-v001",
+      "files": {
+        "sample-v001/application-preparation/recipe.json": "0d1ab1d20ba33bd7be7e622a9ce520d9337e65b64b583e0f2ff7df033750823d"
+      }
+    },
     "agoraApparelPublicationPlan": {
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.2",
+      "version": "0.0.3",
       "description": "Apparel exact governed publication setup intents",
       "owningDomain": "agora.apparel",
       "lifecycle": "PUBLISHABLE",
@@ -22,14 +31,14 @@
       "removalPolicy": "UNPUBLISH_OR_RETIRE",
       "selectionPolicy": "EXPLICIT",
       "files": {
-        "sample-v001/publication/records/publicationPlan.json": "9f7e4da79fc765b688313e43dde60b0f977f954fabc0b43e46b6b302c462cc39"
+        "sample-v001/publication/records/publicationPlan.json": "a051032bd3337631fe2c97e802be91bd74876f8f13d708bcb9f11f56e029bb8e"
       }
     },
     "agoraApparelPromotionSetup": {
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.2",
+      "version": "0.0.1",
       "description": "Agora Apparel pinned campaign and generated coupon issuance intent",
       "owningDomain": "agora.apparel",
       "lifecycle": "OPERATIONAL_VERSIONED",
@@ -46,7 +55,7 @@
       "selectionPolicy": "EXPLICIT",
       "installer": "PROMOTION_CAMPAIGN_ISSUANCE",
       "files": {
-        "sample-v001/operations/records/promotionSetup.json": "e0f231dca0baea391fb9331e2f246c4a6820ef11ef6a7cf38bf8f9944ad5341a"
+        "sample-v001/operations/records/promotionSetup.json": "cc0931ec43321527a8be25daa2857c1ccd6bd8c237333466a4d99e1d34b4c075"
       }
     },
     "agoraApparelStoreReference": {
@@ -80,7 +89,7 @@
       "selectionPolicy": "EXPLICIT",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.2",
+      "version": "0.0.13",
       "description": "Agora Apparel commerce catalog",
       "owningDomain": "agora.apparel",
       "lifecycle": "PUBLISHABLE",
@@ -95,8 +104,8 @@
       "initialPublicationPolicy": "ADMIN_INITIATED",
       "removalPolicy": "UNPUBLISH_OR_RETIRE",
       "files": {
-        "sample-v001/commerce/headers/agoraApparelCatalogHeader.js": "31ec1f6f10cf6a8b54323594a9be21b7f585ca6837d12e5835e67f7efc992f9e",
-        "sample-v001/commerce/headers/commerceSearch/agoraApparelCommerceSearchHeader.js": "c76e4cfb3100654ad124076f52d1094dc13efb0924fb7be2dbe5ae089038a39e",
+        "sample-v001/commerce/headers/agoraApparelCatalogHeader.js": "c1c2520f82b817f59fbbebf7d5e17c952862717537c5cc025639209bb616c539",
+        "sample-v001/commerce/headers/commerceSearch/agoraApparelCommerceSearchHeader.js": "256592807d7cff076b909149ca713d45c644a3fcb13581c5924f64a13ada4b96",
         "sample-v001/commerce/records/agoraApparelCategoryData.js": "34c2d06ffbd43a4deb0306a36d82b0b142f84ac25f03e98b8af1bd5208fac849",
         "sample-v001/commerce/records/agoraApparelCategoryLocalizationData.js": "30078164be00c2b30c5ddf61f052b357d3df751c34d35f2f0710ba647ed64c5b",
         "sample-v001/commerce/records/agoraApparelPriceBookData.js": "78841d9123423df546874dfa2aa780778cca031495929f47933c44cb7b45d6c1",
@@ -105,11 +114,11 @@
         "sample-v001/commerce/records/agoraApparelProductLocalizationData.js": "ad7e1b5fabfcca2cd50c3c9e65cfd351c4982d1242fd785261e4ac02b4b21ba7",
         "sample-v001/commerce/records/agoraApparelProductVariantData.js": "af06f421ddc43ae2c8572657406f202c2ad7137f57f4a10b7d78f57f4ffb6a60",
         "sample-v001/commerce/records/agoraApparelProductVariantLocalizationData.js": "1c8418658a42a583169d6b6959a9e66d5e23278cde2fecc6b74cdaaf58dafead",
-        "sample-v001/commerce/records/agoraApparelPromotionData.js": "4f932e773b0c0a80a1b3b5c92055ded4c60b4c0cca28b41525750229acd23c5b",
+        "sample-v001/commerce/records/agoraApparelPromotionData.js": "0027fb1e7ee54eaeff74ab051826e7989c9233583e20d48695f5ef5b46fbf382",
         "sample-v001/commerce/records/agoraApparelStyleData.js": "50142ed96b9930ed21aaa92e5a1bd1968b29c84a90c46b0d20bee1392efbfeec",
         "sample-v001/commerce/records/agoraApparelTaxPolicyData.js": "21501a0923962b981b243236be54a93c5c1035892f21205ff5e896d54446924d",
         "sample-v001/commerce/records/agoraApparelVariantProfileData.js": "a2b4a113eeb40885eb14d48442e58ed55fa5f5c33e17e28799abd1c927519e36",
-        "sample-v001/commerce/records/agoraApparelWarehouseData.js": "734873af4e94aaf3a3b6387e36c6420c2cf5e8c1e8922ed53aba223febd27d64",
+        "sample-v001/commerce/records/agoraApparelWarehouseData.js": "1042134b9a3d6c3eafd8758c3c1ed30ff67529ba481501921fbc496b9579bb81",
         "sample-v001/commerce/records/commerceSearch/agoraApparelCommerceSearchRuleData.js": "4eda811766c653fc3f7b4768d3bd08625258b98fdd84423b55295041e9de4cee"
       }
     },
@@ -118,7 +127,7 @@
       "selectionPolicy": "EXPLICIT",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.2",
+      "version": "0.0.10",
       "description": "Agora Apparel content and renderer catalog",
       "owningDomain": "agora.apparel.wcms",
       "lifecycle": "PUBLISHABLE",
@@ -216,11 +225,11 @@
         "sample-v001/content/assets/agora-cms-media/files/agora-owned-testimonial-sybil.jpg": "961a304efaf73d58f5b110845898cf585871de6c40e36c601a286212169a5923",
         "sample-v001/content/headers/agoraApparelContentHeader.js": "d60d881b8202ce6343b5ef011ed15d3a3d3e088f4b92e51f9218d599a03e9c0d",
         "sample-v001/content/records/agoraApparelContentCatalogData.js": "0730de13e6426955767bf65bccb777414b724f43d5d4b28d44bc888c55a1164d",
-        "sample-v001/content/records/agoraApparelExperiencePlacementData.js": "a543ad4af8f4087cfbecf69047e056bcd05c20e327cecec445701e6f03642d07",
+        "sample-v001/content/records/agoraApparelExperiencePlacementData.js": "cabfca25469096b6ca6fd0cabb3aecb8e80f36c7ec9cd1aa918d2c2640e8b9b7",
         "sample-v001/content/records/agoraApparelPageData.js": "5953ecbe78e54ff78bfde763a7f67116004631c2b3633ddbc9bcf494236632cb",
-        "sample-v001/content/records/agoraApparelRendererData.js": "3525c19b25fa35d84e1706172b62a9745fa205d925b5ac69e362c16f2418f65e",
+        "sample-v001/content/records/agoraApparelRendererData.js": "859446d8f1cbb9293dc9b7d8fc583a4ff1766360037125b2a2c361d7ebad90f9",
         "sample-v001/content/records/agoraApparelRouteData.js": "67fe75d60360e46c556cdfd53a62ce8be65a371ba71a79c40bb87bca5bc5cd39",
-        "sample-v001/content/records/agoraApparelSharedComponentData.js": "a8ddd95521f69f85fa07164f2aa1dc61e5c49453213a8d370ce6cd54e9fb7caf",
+        "sample-v001/content/records/agoraApparelSharedComponentData.js": "17358afc44ed74b62a1971ff42b7890d25685dcbb8756268961dec0b28ad5b9a",
         "sample-v001/content/records/agoraApparelSharedComponentMediaData.js": "d8d9238df3956eb2e117a7b7cf46e21a35e2a7889944f3f95a16e46d26299571",
         "sample-v001/content/records/agoraApparelSharedComponentTypeGroupData.js": "592e545fc8acefbbbedcd4d3cd903ca738f44828d120111c175358a92d5ef497",
         "sample-v001/content/records/agoraApparelSharedMediaData.js": "99906d59d01829e570acfd09ec4bdd20abba0fec2d73c234f8b1ce9dd44b6e7c",
@@ -230,14 +239,14 @@
         "sample-v001/content/records/agoraApparelSharedTemplateData.js": "140d17c6f9f4c2045514912c0f04fe9a17c27507c153dbf773f5a1f4fa3380d5",
         "sample-v001/content/records/agoraApparelSharedTypeCodeData.js": "d20084d8ae2bef4b9d9904a124a53926ba54a7cf60d558ceee87f384a83222a4",
         "sample-v001/content/records/agoraApparelSiteData.js": "f3b394f40bd932da28ede73bcca86462e9c0f821e6716082a57cbebd8ac69867",
-        "sample-v001/content/records/agoraApparelTypeCodeData.js": "1430a3d54cdab07e11e7db666cb9634385521ad6bd1cef78c8c85992f1e1b8f6"
+        "sample-v001/content/records/agoraApparelTypeCodeData.js": "abd3611eb7cadaf1c43f4c189063b1d7b03982c8e32f51e30ad0a97e9f667386"
       }
     },
     "agoraApparelOpeningStock": {
       "kind": "DATA_RELEASE",
       "dataType": "sample",
       "sourceRoot": "sample-v001",
-      "version": "0.0.2",
+      "version": "0.0.0",
       "description": "Agora Apparel sample opening stock intake through Inventory owner operations",
       "owningDomain": "agora.apparel",
       "lifecycle": "OPERATIONAL_VERSIONED",

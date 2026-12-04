@@ -13,10 +13,10 @@
 
 /**
  * @module nodics.kickoff/modules/kickoffApi/config/properties
- * @description Nodics Kickoff API project-module configuration defaults.
+ * @description Empty project-module configuration for intentional API overrides.
  * @layer config
  * @owner kickoffApi
- * @override Later active modules may override these defaults through configuration layering.
+ * @override Defaults and validation remain with the implementing Framework module.
  */
 module.exports = {
 

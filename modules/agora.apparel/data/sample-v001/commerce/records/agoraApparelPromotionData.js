@@ -21,6 +21,13 @@
 module.exports = Object.freeze({
   record0: {
     code: "agoraStylePass5PercentRule",
+    couponOffer: {
+      version: 1,
+      supply: { mode: "LIMITED", quantity: 100 },
+      expiry: { mode: "FIXED", at: "2027-01-01T00:00:00.000Z" },
+      requirements: { type: "PAYMENT", priceRef: "agoraStylePass5CouponPrice" },
+      terms: [],
+    },
     enterpriseRef: { moduleName: "profile", schemaName: "enterprise", code: "default" },
     issuerEnterpriseRef: { moduleName: "profile", schemaName: "enterprise", code: "default" },
     vendorEnterpriseRef: { moduleName: "profile", schemaName: "enterprise", code: "default" },
@@ -51,6 +58,13 @@ module.exports = Object.freeze({
   },
   record1: {
     code: "agoraCapsuleEdit10PercentRule",
+    couponOffer: {
+      version: 1,
+      supply: { mode: "LIMITED", quantity: 50 },
+      expiry: { mode: "FIXED", at: "2027-01-01T00:00:00.000Z" },
+      requirements: { type: "PAYMENT", priceRef: "agoraCapsuleEdit10CouponPrice" },
+      terms: [],
+    },
     enterpriseRef: { moduleName: "profile", schemaName: "enterprise", code: "default" },
     issuerEnterpriseRef: { moduleName: "profile", schemaName: "enterprise", code: "default" },
     vendorEnterpriseRef: { moduleName: "profile", schemaName: "enterprise", code: "default" },
@@ -81,6 +95,13 @@ module.exports = Object.freeze({
   },
   record2: {
     code: "agoraPrivateSale20PercentRule",
+    couponOffer: {
+      version: 1,
+      supply: { mode: "LIMITED", quantity: 20 },
+      expiry: { mode: "FIXED", at: "2027-01-01T00:00:00.000Z" },
+      requirements: { type: "PAYMENT", priceRef: "agoraPrivateSale20CouponPrice" },
+      terms: [],
+    },
     enterpriseRef: { moduleName: "profile", schemaName: "enterprise", code: "default" },
     issuerEnterpriseRef: { moduleName: "profile", schemaName: "enterprise", code: "default" },
     vendorEnterpriseRef: { moduleName: "profile", schemaName: "enterprise", code: "default" },

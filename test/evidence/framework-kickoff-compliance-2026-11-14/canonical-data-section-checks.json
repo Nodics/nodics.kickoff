@@ -1,0 +1,5136 @@
+[
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/apparel/modules/apparelProduct/data/manifest.json",
+    "module": "apparelProduct",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/domainCommerceCore/data/manifest.json",
+    "module": "domainCommerceCore",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/electronics/modules/electronicsProduct/data/manifest.json",
+    "module": "electronicsProduct",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/nexus/modules/nexus.web/data/manifest.json",
+    "module": "nexus.web",
+    "section": "nexusCorporateSite",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "bf0b52115e233213658907f15f93083c20bf2346bf9099909d132a3a0411bac1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/nexus/modules/nexus.web/data/manifest.json",
+    "module": "nexus.web",
+    "section": "nexusEditorialSource",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7b07431179d887b07a69fcfe592a8e8ac624171701553f867bc0b3aa62b922ef",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/nexus/modules/nexus.web/data/manifest.json",
+    "module": "nexus.web",
+    "section": "nexusEngagementOperational",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "e12b1f9a0311b82ec0e97e39f6ceb5a1c2751e86ebb2474ace3f87416993d969",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/nexus/modules/nexus.web/data/manifest.json",
+    "module": "nexus.web",
+    "section": "nexusCorporateMediaReferences",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "71f53459168f62dc274c4a863fa1287bd4f4b422bc8f5cb2325a895900136170",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/nexus/modules/nexus.web/data/manifest.json",
+    "module": "nexus.web",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/telco/modules/telcoSubscription/data/manifest.json",
+    "module": "telcoSubscription",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/waste/modules/eWaste/data/manifest.json",
+    "module": "eWaste",
+    "section": "core-reference",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "8c95221b5c75a0a522d0fe87c7207ff156135e3e40afa3d26bbff10bfa9b9e4b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/waste/modules/eWaste/data/manifest.json",
+    "module": "eWaste",
+    "section": "backoffice-capability",
+    "kind": "SOURCE_CONTRIBUTION",
+    "status": "pass",
+    "check": "aggregate-envelope-only"
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/waste/modules/eWaste/data/manifest.json",
+    "module": "eWaste",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 41
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/waste/modules/eWaste/data/manifest.json",
+    "module": "eWaste",
+    "section": "referenceDocumentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 4
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/waste/modules/eWaste/data/manifest.json",
+    "module": "eWaste",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0925394823ef40d6d1ed6968e448e86beb87214735c04756e0586c3c0c294485",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.accelerators/modules/waste/modules/eWaste/data/manifest.json",
+    "module": "eWaste",
+    "section": "drop-off-location",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d2c54211d2bf8e0c83b6452cbc63d8ffc1cf6d2ba4f1215b9e776f6850647156",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/commerceSearch/modules/commerceSearchCore/data/manifest.json",
+    "module": "commerceSearchCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "20944c16c4d799ddec4050c66fc104fc6e3ba40a1606fc390ada240335bfea99",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/commerceSearch/modules/commerceSearchCore/data/manifest.json",
+    "module": "commerceSearchCore",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/commercialAgreement/data/manifest.json",
+    "module": "commercialAgreement",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "2b1f25aeea9e693449030f23a43a84fdafd69b3f241fadbba2575e3a0c671d03",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/commercialAgreement/data/manifest.json",
+    "module": "commercialAgreement",
+    "section": "agreementWorkspace",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "8c6851178eff64e70317658d21da095afeb093e1b16f1b17eab1ca8451b21c32",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/commercialAgreement/data/manifest.json",
+    "module": "commercialAgreement",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/inventory/data/manifest.json",
+    "module": "inventory",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "39a027106d9be809e1a809c0290808dc283faac29f6f7dbcb316ef2092a16baf",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/inventory/data/manifest.json",
+    "module": "inventory",
+    "section": "inventoryPublicationWorkflow",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "626e73c42b98add683b3487b3c9d45ddd1bf3ba81b263ab9a44fedddb90990f9",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/inventory/data/manifest.json",
+    "module": "inventory",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/inventory/data/manifest.json",
+    "module": "inventory",
+    "section": "specialAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "e008e48771ebded0d9dbb11f34ec6a8ebdf6fd14cd968110ce45336b4fce5679",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "inventory:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/inventory/data/manifest.json",
+    "module": "inventory",
+    "section": "specialAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7771dc08d2d91a0195a958d4f45d9e6549e60f63aeefea99323df77ee086cfd8",
+    "prerequisiteChecks": [
+      {
+        "target": "inventory:specialAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/pricing/data/manifest.json",
+    "module": "pricing",
+    "section": "administrativePublicationPermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "62df10e2af903b756c0ecc85cad572ce3667bb061f5a619a51b415b39b880011",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/pricing/data/manifest.json",
+    "module": "pricing",
+    "section": "administrativeAuthoringPermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "58ca62d40098c97ca8427855d85c1de5e2d592f86a002b454dce6c663cd50b2b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/pricing/data/manifest.json",
+    "module": "pricing",
+    "section": "merchantEvidencePermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d4ecb77128a1e56297eb992caaeb9356b9a51e0adce26191f6a9fafe34e68fcd",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/pricing/data/manifest.json",
+    "module": "pricing",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "66a39f80bced4791582594168c4b9097455bd1d37481e0491665bc095a4fd721",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/pricing/data/manifest.json",
+    "module": "pricing",
+    "section": "pricingPublicationWorkflow",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "31e905d7038433a1d6880186d8858d05ad148283dd2df2abbbfc8f09da5f0a00",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/pricing/data/manifest.json",
+    "module": "pricing",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/product/data/manifest.json",
+    "module": "product",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9445bba8f5f3bb3a2d068efeeeb09b7e554ff88216377e81e75a56a522fa2af9",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/product/data/manifest.json",
+    "module": "product",
+    "section": "enterpriseRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "c53ad995aeb446b4b55cf53462b6775e8436c8130f8c2d911c5497b59ccb1568",
+    "prerequisiteChecks": [
+      {
+        "target": "product:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "publish:accessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/product/data/manifest.json",
+    "module": "product",
+    "section": "productPublicationWorkflow",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "07193fe46238c3323e38a24de16588e032c0471f61fe277598a8f11d37c02f2f",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/product/data/manifest.json",
+    "module": "product",
+    "section": "sample-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7e677a8acac7bb27f8cf3ff619cb890b621539781b8a9d995a8b5606dadf7344",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/product/data/manifest.json",
+    "module": "product",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/product/data/manifest.json",
+    "module": "product",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7709ab168d1333f6c14e81882071cb576cbbbe0c2e46795de1bbf3ac6675c9fb",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "backoffice:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "product:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "promotion:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "publish:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/product/data/manifest.json",
+    "module": "product",
+    "section": "businessAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0342c825765613bd85e227191f60bb411306f5eb000b68ef2c52a546cb256823",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "product:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/product/data/manifest.json",
+    "module": "product",
+    "section": "businessAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "572820f9d0579c34ff32237962509028aee5c2133e346917a229775163d66170",
+    "prerequisiteChecks": [
+      {
+        "target": "product:businessAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/promotion/data/manifest.json",
+    "module": "promotion",
+    "section": "couponOfferPresentation",
+    "kind": "SOURCE_CONTRIBUTION",
+    "status": "pass",
+    "check": "aggregate-envelope-only"
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/promotion/data/manifest.json",
+    "module": "promotion",
+    "section": "acquisitionRefreshSchedule",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "51487941a8a81a7343d19184434e2994ee809f7c60e82a04f6627cd01764438d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/promotion/data/manifest.json",
+    "module": "promotion",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "402b7ebffc05ac529f465c228700437b830cfb0f873a15ac92d5b7b5b9a3a9c8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/promotion/data/manifest.json",
+    "module": "promotion",
+    "section": "enterpriseRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "486c58fb3295f555ef843ad8fbf601bedaf8475058607151afcb9df9d0436ebc",
+    "prerequisiteChecks": [
+      {
+        "target": "promotion:accessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/promotion/data/manifest.json",
+    "module": "promotion",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/promotion/data/manifest.json",
+    "module": "promotion",
+    "section": "promotionPublicationWorkflow",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "da6e648f01e1884733ea63450584dc4fa9747a80cf8b5469153418b8c8811c9b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/promotion/data/manifest.json",
+    "module": "promotion",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "642958f362319e7b5457ac5270630f19c6b30800e1e3df1e584ed7c7677ed245",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "backoffice:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "import:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "promotion:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/promotion/data/manifest.json",
+    "module": "promotion",
+    "section": "businessAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "070c871c1a5ede568ab3665b258b7104cdc3b0f42acb0644b7ef0355aa4c1d64",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "promotion:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/promotion/data/manifest.json",
+    "module": "promotion",
+    "section": "businessAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "c48e8b95c7c64a075764d16c6223d7f2784cf49db95044142c10e6e09f4d6a7e",
+    "prerequisiteChecks": [
+      {
+        "target": "promotion:businessAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/shoppingList/data/manifest.json",
+    "module": "shoppingList",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "15e3d0d0541dab1e8c850ca7650c8127d0cef53df891931bcb5f76b5f6dccd1b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/shoppingList/data/manifest.json",
+    "module": "shoppingList",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/store/data/manifest.json",
+    "module": "store",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a4989b176f5eb13747bbca9d31972e4e6525e04269d25246f40c756c549b60d3",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/store/data/manifest.json",
+    "module": "store",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4ac4660d7d4b6cbab800c5713617e90f75fff82bc13e5e95758a266d829cb2fb",
+    "prerequisiteChecks": [
+      {
+        "target": "cart:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "catalog:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "commerceSearchCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "fulfillmentCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "inventory:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "order:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "paymentCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "pricing:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "product:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "promotion:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "store:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "tax:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/tax/data/manifest.json",
+    "module": "tax",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "076049ab3ff8f4854907d197ca630e89afcb32f25b2fcb8901529e9538bbeb8a",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/baseCommerce/modules/tax/data/manifest.json",
+    "module": "tax",
+    "section": "taxPublicationWorkflow",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "266ea78d0910e26974b59ec020fa6d1f41e16af45143984ce7bdc9f908db82ff",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/bidding/data/manifest.json",
+    "module": "bidding",
+    "section": "participantTransactionAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "2928993a506e6c0e14cd63de87120f660dd202c48e3bad660778df1d03222f71",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/bidding/data/manifest.json",
+    "module": "bidding",
+    "section": "auctionCloseSchedule",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "56ceb9435f12b90293c5d39da690ce7220fc6c357ca6887a6612557ae56aa60d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/bidding/data/manifest.json",
+    "module": "bidding",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "51aaaa1db53964a57a5d8e9f47d903743eae12c0c2cc2ffa25c17e5a90248fc8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/bidding/data/manifest.json",
+    "module": "bidding",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/cart/data/manifest.json",
+    "module": "cart",
+    "section": "participantTransactionAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "86b10e5d9c27575733986b09b3d5ad10709c493766abef06c2acede8575ab956",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/cart/data/manifest.json",
+    "module": "cart",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "22e57e29550e28cfe59b12556a8c015c74b99e2ebe8a0f3cfef1172630a7ff10",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/cart/data/manifest.json",
+    "module": "cart",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/checkoutCore/data/manifest.json",
+    "module": "checkoutCore",
+    "section": "participantTransactionAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "28ab6239579ff2f9755f7a40ef385eac9ed728491b6c6c70cf9b402c29f5312c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/checkoutCore/data/manifest.json",
+    "module": "checkoutCore",
+    "section": "enterpriseSpendingAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "62e00eef23286153cdaf25a7ed74b9a035c3f4416d14344adc9f8d44c06ed2a9",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "checkoutCore:enterpriseSpendingPermission",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/checkoutCore/data/manifest.json",
+    "module": "checkoutCore",
+    "section": "enterpriseSpendingAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d8440647f1291a35094156e9d68e5b5971fdc8ba385b5b3a171abeccdd349571",
+    "prerequisiteChecks": [
+      {
+        "target": "checkoutCore:enterpriseSpendingAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/checkoutCore/data/manifest.json",
+    "module": "checkoutCore",
+    "section": "enterpriseSpendWorkspace",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "cb2a4fd45b547cbf7b6b24341d97d7261b18a575036ab4bd2ddece1d7255627e",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/checkoutCore/data/manifest.json",
+    "module": "checkoutCore",
+    "section": "enterpriseSpendingPermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "72fd14ff78a816913788b75bc0cfa914fe8c87c5f30919fc941bd581f6a97a4c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/checkoutCore/data/manifest.json",
+    "module": "checkoutCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "cbde0dbbc1d48eb02f78e504ca89c2615f09d0207a67be9bfecd2913cbf77b49",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/checkoutCore/data/manifest.json",
+    "module": "checkoutCore",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "participantTransactionAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "5fe8dbe92cbadb4dacd95098fd910f3a91ac567c381fa3a3a0db5612f73ea9d1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7b8cfbcac58a8f106aa3e066bd200a0ea32e3b23fc22619602ea85a5e241c421",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "enterpriseRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "5a61dbf63c90cc73884e7c86604c5c174fd8a5262e37e8fd6dc97fd61c0e0cb0",
+    "prerequisiteChecks": [
+      {
+        "target": "order:accessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "214c4a0b8ed588a745a3a5046d79ac826e711cde0d2e788339ad6c331f071048",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "backoffice:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "fulfillmentCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "order:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "specialAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d40a1fd3d663a7bff2a9ffba949311c70efaccc6050b84cb291abe859d8248a5",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "order:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "specialAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "f942a0f7c98568ed0cba0892e17be2c939fa236d91ca821b109f2a0fd4d6ce2f",
+    "prerequisiteChecks": [
+      {
+        "target": "order:specialAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "businessAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "60c7982b011f94fdc8fb08891822c39fe644d0d1912b5da9bd52ea7f52c1943b",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "order:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "businessAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1273055eea2f9284d047574fa66a5169af2163da075d9fc656b45e907314d11c",
+    "prerequisiteChecks": [
+      {
+        "target": "order:businessAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/checkout/modules/order/data/manifest.json",
+    "module": "order",
+    "section": "participantReadAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a390ab68b9076563be20e40907565fe4dcf0628e183f9e600257a18fc065bdf2",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "participantTransactionAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d97d7235bdd6ced642fab639d02958ffdf4d54471d84d95b03fe7f926a01db1f",
+    "prerequisiteChecks": [
+      {
+        "target": "digitalCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:bundleParticipantPermissions",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "giftExpirySchedule",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0a0f9c14a386df5431e97d127ac395fa4d0410b40dee6f0026919a5884388c67",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "bundleParticipantPermissions",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "cefeccf352ca72d3fd91b90497869e0dc76fadcb52b516dfb4e8272d22d6cea9",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "bundleRuntimePermissions",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a1f62547a0a158030aaed1356a40bd28618d3563bcc3d398a4b72e679da7883c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "participantAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "de2518518f39bf3ac39a8abe119a382749d68d975aeb2ea5bc9de0c9cb899311",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:bundleParticipantPermissions",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "5d7626014d06296a0e33e00e4a22d18fa8a6e52d48bb41e8daaecbe787e49ae1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "3f83909885dfa658d2f50405849a24b87ef3e4f1ee7ddef9d6269c831357050c",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "store:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "enterpriseRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1a43a19b7a089d16867bef1f20904090ac72046948642c8ed1050b93b68c42a2",
+    "prerequisiteChecks": [
+      {
+        "target": "digitalCore:accessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "participantReadAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "6f00e9e812fb6f2b7d8b86c14f1fa2c34907af36aa1a4d0cd76f207ded1322a8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "enterpriseParticipationAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7a684cdd1f8782e72341b4c29c875f878d48184cef93cc1e9880c25ac340c890",
+    "prerequisiteChecks": [
+      {
+        "target": "digitalCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:participantReadAccess",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:participantTransactionAccess",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:bundleParticipantPermissions",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:enterpriseParticipationPermissions",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "enterpriseParticipationPermissions",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "3704d2d74cb501f847cc8eb5ed757ea235892dcc719727f238f93d8b561408f1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "couponReminderWorkflow",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d434568da6b1dd388fc5b295bee51df928eca9a3a509238bac861a56b0e9f04f",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "couponReminderTrigger",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "6411d7ad3dc2cbbbfb484e696a71aeaa1326bb13991925d53061c440aafb0f20",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/manifest.json",
+    "module": "digitalCore",
+    "section": "couponReminderSchedule",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "3bd8455ba0abd3423dd6ad3b7a1668f8799d1273e1ab6d366c657737affad28c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/fulfillment/modules/fulfillmentCore/data/manifest.json",
+    "module": "fulfillmentCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d43b69913c35c3d2fafe0f4f34a6df6f8c5aada28883cf634bfb27705704c39b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/fulfillment/modules/fulfillmentCore/data/manifest.json",
+    "module": "fulfillmentCore",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/payment/modules/paymentCore/data/manifest.json",
+    "module": "paymentCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "dfd04d385707064e2593fc6bb275bc9d1a87c11d389d6e7ab401cc7c2aef659f",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.commerce/modules/payment/modules/paymentCore/data/manifest.json",
+    "module": "paymentCore",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.communication/modules/commsCore/data/manifest.json",
+    "module": "commsCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "3381a705a2b839eb13a371a7e43a5832d0b7aaffd15c95607a2cebf238e61b9b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.communication/modules/commsCore/data/manifest.json",
+    "module": "commsCore",
+    "section": "runtime-defaults",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "17bb6aa14f64dfa2b315f2684c1c740fb4b44e09fd51726e02de3922ff571fe8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.communication/modules/commsCore/data/manifest.json",
+    "module": "commsCore",
+    "section": "sample-templates",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1a09e62740d984b829054eb17dfad714daffd0a462b6e9afee09fc9d64f208b6",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.communication/modules/commsCore/data/manifest.json",
+    "module": "commsCore",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 33
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.communication/modules/commsVerification/data/manifest.json",
+    "module": "commsVerification",
+    "section": "verificationExecutePermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "83881e76a7af2cd366b47b2b96f3a7cded5c9b283f8374ac2b56f56c78100f2b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotApi/data/manifest.json",
+    "module": "copilotApi",
+    "section": "knowledgeRefreshWorkflow",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "771b6d45582cdb53f2b009030bb93e3c9d946346a49f4869413a8faf214ef701",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotCapability/data/manifest.json",
+    "module": "copilotCapability",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "64f1dac8c318dd919ffe04a72cde3511d316d163fd21b4b687c9b3514bfcbd3d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotCapability/data/manifest.json",
+    "module": "copilotCapability",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 32
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotConversation/data/manifest.json",
+    "module": "copilotConversation",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "ad9f0b084372c0952e69859cc493422e49cd6b9fe09fd7960c3bc876be2cd25f",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotConversation/data/manifest.json",
+    "module": "copilotConversation",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotCore/data/manifest.json",
+    "module": "copilotCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "c4d459186950e05493a5348233674a61f4c5cddf5b444a61eaabdb6b3dd40ed1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotEvaluation/data/manifest.json",
+    "module": "copilotEvaluation",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotKnowledge/data/manifest.json",
+    "module": "copilotKnowledge",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "dd36db1ba809193dae71ea5d51dfc3d2897fdf8ab80d0b67bd39300bfd4446b4",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotKnowledge/data/manifest.json",
+    "module": "copilotKnowledge",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 32
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotProviders/modules/copilotProvider/data/manifest.json",
+    "module": "copilotProvider",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.copilot/modules/copilotWorkbench/data/manifest.json",
+    "module": "copilotWorkbench",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 37
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.discovery/modules/discoveryConfig/data/manifest.json",
+    "module": "discoveryConfig",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "2b8b05f5ca1c5dc1e38df3319261db2e7ab613d84e5349053a36bd82eafa0038",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.discovery/modules/discoveryProjection/data/manifest.json",
+    "module": "discoveryProjection",
+    "section": "init-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "56638d8c5b0cd5e1d95016efb7e83619684d24b50c5a2f2288227c01351b4d57",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.discovery/modules/discoveryPublication/data/manifest.json",
+    "module": "discoveryPublication",
+    "section": "init-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "cdccddf570b3423afe30927d225784e454b0fbbf56d64348fbafdfddfd39b8e0",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.discovery/modules/discoveryRuntime/data/manifest.json",
+    "module": "discoveryRuntime",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.docs/data/manifest.json",
+    "module": "nodics.docs",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 179
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.docs/data/manifest.json",
+    "module": "nodics.docs",
+    "section": "foundation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 29
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/contactSubmission/data/manifest.json",
+    "module": "contactSubmission",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "f84fb798ac0708ca44767fc454361bfd9b8fb84bc0fa2c14f3543c9acf96e09d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/contactSubmission/data/manifest.json",
+    "module": "contactSubmission",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/customerFeedback/data/manifest.json",
+    "module": "customerFeedback",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b860bb789c2a345f54f15ccef0095b315dc658371647f1236adc1034e3500528",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/customerFeedback/data/manifest.json",
+    "module": "customerFeedback",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/customerReview/data/manifest.json",
+    "module": "customerReview",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0bf2379f6155c80c050753e4c0f5ad72128bd355327a40b47f9906d080fdfa77",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/customerReview/data/manifest.json",
+    "module": "customerReview",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 32
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/engagementCore/data/manifest.json",
+    "module": "engagementCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1c4a300c72d8a2c6194d7fa8ac111671f7a4c718421aaada74cb05bf3ff8dc3c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/engagementCore/data/manifest.json",
+    "module": "engagementCore",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 32
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/engagementCore/data/manifest.json",
+    "module": "engagementCore",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "41608c5410ae443e7752726b36e4b3d113409071d0b648f6ca2d7b63708a632e",
+    "prerequisiteChecks": [
+      {
+        "target": "commsCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "customerFeedback:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "customerReview:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "engagementCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "testimonial:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.engagement/modules/testimonial/data/manifest.json",
+    "module": "testimonial",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4c966fc3028bdc9c9899afcf01df11647e9c45e995ea410407395c464ed008a8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nAuth/data/manifest.json",
+    "module": "auth",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "06ad5ee344b908ee4749d2126146813c9ebfe0a906b20d20590624d279923a68",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nCache/cache/data/manifest.json",
+    "module": "cache",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "8b8d77f652bee079c130885ce21b648dc86bee9ffb75ca65d714f452c1465e82",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nCache/cache/data/manifest.json",
+    "module": "cache",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nCache/redisCache/data/manifest.json",
+    "module": "redisCache",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nCatalog/data/manifest.json",
+    "module": "catalog",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "85aa1657fb6ce92d185d96053cdbd8a012a2f7f3a8d2381b85457b0809cea5f1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nCatalog/data/manifest.json",
+    "module": "catalog",
+    "section": "init-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "f10ed7a81c3d0ae017448b2e7cadee2d035f78bb436735954d2e82bcf140cadb",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nCatalog/data/manifest.json",
+    "module": "catalog",
+    "section": "sample-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7a70374bd0bb57f6d4eb186d2fc2693bf97efccf313f033e233f25454b18dadd",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nCommon/data/manifest.json",
+    "module": "nCommon",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nConfig/data/manifest.json",
+    "module": "config",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0848e22b77a57d81d5896b33a1e9933e53c82ca9c146c18ac5ef4e31ba12affe",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nConfig/data/manifest.json",
+    "module": "config",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "93f8971273a009cc9433863ed32bc22b05b77d0f9d2522c5dd12770e66fb298c",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "backoffice:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cache:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cms:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "commerceSearchCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "config:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotKnowledge:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cronjob:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "discoveryConfig:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "dynamo:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "editorial:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "export:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "import:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "media:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "product:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "publish:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "rulesApi:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "system:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wcmsExperience:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "workflow:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nConfig/data/manifest.json",
+    "module": "config",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 34
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nData/nExport/export/data/manifest.json",
+    "module": "export",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a9e32731b17797817e5bb11ec4b3862671fd8940ff5022590d6087082ace9074",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nData/nImport/import/data/manifest.json",
+    "module": "import",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b2eb5d1d7c50f2f4f885f407144dcf613634ffc2f441cd8b1f0c91e05425c7a1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nData/nImport/import/data/manifest.json",
+    "module": "import",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nData/nImport/import/data/manifest.json",
+    "module": "import",
+    "section": "specialAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "eaf36effce30a89ec56eb46e3fcf66646b3ff37d24583fcfb4a8f1b56e8f9613",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "import:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nData/nImport/import/data/manifest.json",
+    "module": "import",
+    "section": "specialAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1ba08a70c1ed94313618181b95ca4e7e8c5c1482995353c6a928fae46ae02e8f",
+    "prerequisiteChecks": [
+      {
+        "target": "import:specialAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nDatabase/database/data/manifest.json",
+    "module": "database",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 32
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nDynamo/data/manifest.json",
+    "module": "dynamo",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a3edaee6d4ecb18f8c303b17e2cc7d82b8edd8992289dbbfecb356c11465aad9",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nEms/emsClient/data/manifest.json",
+    "module": "emsClient",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nNms/data/manifest.json",
+    "module": "nms",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nOtp/data/manifest.json",
+    "module": "otp",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nPipeline/data/manifest.json",
+    "module": "pipeline",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nPublish/data/manifest.json",
+    "module": "publish",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a02257cb5a9ea08397b4662e2b720f4a2e0f5318421d8a01e7daa7b0e6ca9376",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nPublish/data/manifest.json",
+    "module": "publish",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0a05769f4a5822e7cd8a0abc3b1601a4e3ed6e3c1777704f1bac621730876c9b",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "workflow:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nRouter/data/manifest.json",
+    "module": "router",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nService/data/manifest.json",
+    "module": "nService",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nSystem/data/manifest.json",
+    "module": "system",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4a763a22b9a3282bb86673b57e2dc05eda58ad8b867363a0fb159344fb338730",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nTooling/data/manifest.json",
+    "module": "nTooling",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 39
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nValidator/data/manifest.json",
+    "module": "validator",
+    "section": "sample-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "6733c7f2a7df3c1e547cab7d81fc02a86de418244efd15c351283271f23b52b8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.foundation/modules/nbpm/data/manifest.json",
+    "module": "bpm",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.localization/modules/localizationCore/data/manifest.json",
+    "module": "localizationCore",
+    "section": "localizationSource",
+    "kind": "SOURCE_CONTRIBUTION",
+    "status": "pass",
+    "check": "aggregate-envelope-only"
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.localization/modules/localizationCore/data/manifest.json",
+    "module": "localizationCore",
+    "section": "core-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d04da5bf95607ec0ff5b4d98f91f9d3d4d48ea1fdd0f50a4743706b7502b788d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.localization/modules/localizationCore/data/manifest.json",
+    "module": "localizationCore",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.location/modules/locationApproval/data/manifest.json",
+    "module": "locationApproval",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.location/modules/locationCore/data/manifest.json",
+    "module": "locationCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "faed9d5f2d98d45899bd30cbbbe6fb66c4bf0973a92fcb132b8353a9f39b0c77",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.location/modules/locationDraft/data/manifest.json",
+    "module": "locationDraft",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.location/modules/locationMap/data/manifest.json",
+    "module": "locationMap",
+    "section": "core-map-reference",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4500df729914483e688dbda2b2f872ab756e355b9d0354388b74c4475811776f",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.location/modules/locationMap/data/manifest.json",
+    "module": "locationMap",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.location/modules/locationProjection/data/manifest.json",
+    "module": "locationProjection",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.location/modules/locationSearch/data/manifest.json",
+    "module": "locationSearch",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.location/modules/locationType/data/manifest.json",
+    "module": "locationType",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.location/modules/locationType/data/manifest.json",
+    "module": "locationType",
+    "section": "collection-categories",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "05445724167e18356e63d7c2ba9a45543cf9a30fa3365d1b9fbffad2320f26bf",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyCore/data/manifest.json",
+    "module": "loyaltyCore",
+    "section": "core-reference",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7595c5b67452e510d06484ee803dcf73ee70ad65b7fcf34c386ca7888ddb46ce",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyCore/data/manifest.json",
+    "module": "loyaltyCore",
+    "section": "sample-enterprises",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "fa0c1d018333a864496ed5e1e9cb5f1f0e42e6afd49969c92da61f81ff9676b6",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyLedger/data/manifest.json",
+    "module": "loyaltyLedger",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "92693c21835259c9176252b6e69e0337ea6651f46190f3296e72c756b0a6ca93",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyLedger/data/manifest.json",
+    "module": "loyaltyLedger",
+    "section": "sample-lifecycle",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "6e0332122e9eae3faac3d441b244fabbe9c2035b25c6e0f1935e12e818a93dbb",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyProgram/data/manifest.json",
+    "module": "loyaltyProgram",
+    "section": "partnerEligibilityAdministrationPermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "582f77d6ecc8d69df82b78ca7ff6acec7e763eb1c914e8c787d218dd946dd77d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyProgram/data/manifest.json",
+    "module": "loyaltyProgram",
+    "section": "core-reference",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "dac8fbfcd5f027d95a73f6b4456df365ab5642812d30a5f0dd9088b70e0bf744",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyRedemption/data/manifest.json",
+    "module": "loyaltyRedemption",
+    "section": "sample-lifecycle",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9744291a320826f7f2b833c0e4dbe15dba8eabd4438634050b90fb8fd6854289",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyReservation/data/manifest.json",
+    "module": "loyaltyReservation",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "be1d1ffe0e01f410a82687f64839f0a53e329aa2ba3b151bd312ec456cdeb2a8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyReservation/data/manifest.json",
+    "module": "loyaltyReservation",
+    "section": "sample-lifecycle",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "dbf7dfef965eb9626e2c6097eab9b68be799a48e0ef2adaec0f0b290c66a8fc7",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyRewardType/data/manifest.json",
+    "module": "loyaltyRewardType",
+    "section": "core-reference",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "364792fd5332e6213b3dbfcd87762ff2ff08e8e9ff7ba390327b5b10fa6e7037",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "participantTransactionAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d0aa5acf4a5d57a2ad60e9d5082566c3bea91cb3e6b4004b8a2c4b25a209bba5",
+    "prerequisiteChecks": [
+      {
+        "target": "loyaltyWallet:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyWallet:transferPermissions",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "transferNotificationPermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "80a2ce5c9b1e46ed7775b23921c7f18c47469783a27f8defbb182e0296be8b99",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "participationWorkspace",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7fbe58bdb5db32e4394c93afd31c3b1a122dba8b3fc0c3573a5bf1c2bed3aa8d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "transferPermissions",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "df049e825596d034535eba67b80fa9c8b3ebafc71250696a7a85e385b5ba5770",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "838336cb02e48538bb992bd7d2140b0b784b8ffa582451a18bef88399ed1499f",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "sample-lifecycle",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "127572e465fa36986bb42c3bfd0e0a4e6956c424bc95fbb2cd408edad24c8dea",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "specialAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "32a475b64e4fdfb37f6f979d2d9cad78b759be705cfeaaf080695bb158dc5fc5",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyWallet:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "specialAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d94e84db50bb60b72adfc322d19fd2d81d96c7fb77ecd79b8a762a366b0c62ac",
+    "prerequisiteChecks": [
+      {
+        "target": "loyaltyWallet:specialAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "participantAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "2812e1f5d1fbe85f9eed4bb8c1c87bb819d58566811621f4664aedc5bda21cb4",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyWallet:transferPermissions",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "participantReadAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0fbe30554e6ca16f4958fc6419157d6e42a22a5c3d99130d413d73e62b531fe2",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.loyalty/modules/loyaltyWallet/data/manifest.json",
+    "module": "loyaltyWallet",
+    "section": "enterpriseParticipationAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "c9d9d684724e6148a85638ed0c9e2abd997ad292a69a4c53d70663f1b3933997",
+    "prerequisiteChecks": [
+      {
+        "target": "loyaltyWallet:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyWallet:participantReadAccess",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyWallet:participantTransactionAccess",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyWallet:transferPermissions",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/axis/data/manifest.json",
+    "module": "axis",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "6f411a90fd89c1894fa7a92a1de5d35796dec3481514073a2aa38e0247c44b1c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/axis/data/manifest.json",
+    "module": "axis",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "5c9b06168b5e571dc6bfc2c6160e2aba6ff1f2448c433bedb0ce4d2670ac5cbc",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "backoffice:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cart:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "catalog:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cms:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "commerceSearchCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "commsCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cronjob:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "customerFeedback:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "customerReview:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "discoveryConfig:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "dynamo:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "editorial:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "engagementCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "fulfillmentCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "import:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "inventory:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "media:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "order:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "paymentCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "pricing:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "product:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "promotion:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "publish:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "store:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "system:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "tax:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "testimonial:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wcmsExperience:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "workflow:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/axis/data/manifest.json",
+    "module": "axis",
+    "section": "axisBaseline",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "20adf1ee24eed57731914d590805dd5b8e6a7cde3c9885a1c4e166c8838d84a1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/axis/data/manifest.json",
+    "module": "axis",
+    "section": "core-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "dbc2b9e1cf2083cefc446c7f72fec507288f18de40800f908868c412d218ab25",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/axis/data/manifest.json",
+    "module": "axis",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 18
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/backoffice/data/manifest.json",
+    "module": "backoffice",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "8ad193e9316013aa5a65de9c57d2b3a09cd8855b46d218173353793b448eefba",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/backoffice/data/manifest.json",
+    "module": "backoffice",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 33
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/installer/data/manifest.json",
+    "module": "installer",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/profile/data/manifest.json",
+    "module": "profile",
+    "section": "runtimeEvidencePermissions",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "14baeb9962719b7721398eabc659cc362193e4d975b4b3776de8edb86b5c971d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/profile/data/manifest.json",
+    "module": "profile",
+    "section": "transferNotificationPermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "52fc8534ab8011ee8f537bb3584476582c24a6680300bff039a56e5eb928b002",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/profile/data/manifest.json",
+    "module": "profile",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b37fbb6fcdab6399de2e4feb50eab3c9e0cd73626db22ae920553269c945daf4",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/profile/data/manifest.json",
+    "module": "profile",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1b0ca2b9d8970005795d1da4e6dc20d225f30fac4f470608803a82ddb9889dc7",
+    "prerequisiteChecks": [
+      {
+        "target": "auth:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "axis:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "backoffice:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "bidding:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cart:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "catalog:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "checkoutCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cms:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "commerceSearchCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "commsCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotCapability:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotConversation:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotKnowledge:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "customerFeedback:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "customerReview:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "discoveryConfig:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "editorial:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "engagementCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "fulfillmentCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "import:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "inventory:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "locationCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyLedger:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyReservation:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyWallet:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "media:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "order:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "paymentCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "pricing:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "product:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "promotion:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "publish:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "shoppingList:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "store:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "system:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "tax:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "testimonial:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCollection:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteImpact:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteSubmission:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteVerification:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/profile/data/manifest.json",
+    "module": "profile",
+    "section": "enterpriseRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "f9ac85c0f210f38d23fb24df54e458975c063e7a67ad21c43657ca93a0239afc",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/profile/data/manifest.json",
+    "module": "profile",
+    "section": "init-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "02205db6393b2aa4a93ee291945910181206bd440bf758542317bcfa9fe83464",
+    "prerequisiteChecks": [
+      {
+        "target": "auth:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "axis:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "backoffice:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "bidding:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cache:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cart:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "catalog:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "checkoutCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cms:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "commerceSearchCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "commsCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "commsVerification:verificationExecutePermission",
+        "status": "pass"
+      },
+      {
+        "target": "config:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "config:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "contactSubmission:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotCapability:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotConversation:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "copilotKnowledge:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cronjob:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "customerFeedback:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "customerReview:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:bundleRuntimePermissions",
+        "status": "pass"
+      },
+      {
+        "target": "discoveryConfig:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "dynamo:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "editorial:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "engagementCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "eWaste:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "export:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "fulfillmentCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "import:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "inventory:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "locationCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyLedger:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyReservation:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "loyaltyWallet:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "media:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "order:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "paymentCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "pricing:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "pricing:merchantEvidencePermission",
+        "status": "pass"
+      },
+      {
+        "target": "product:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:runtimeEvidencePermissions",
+        "status": "pass"
+      },
+      {
+        "target": "promotion:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "publish:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "rulesApi:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "shoppingList:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "store:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "system:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "tax:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "testimonial:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCollection:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCarbon:transferFinalizationPermission",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteImpact:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteSubmission:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteVerification:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wcmsExperience:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "workflow:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCarbon:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteReward:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/profile/data/manifest.json",
+    "module": "profile",
+    "section": "sample-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0635733eb72a092f2f725166d4b7acd1ccd7c69cff90c359bd1beca01e8178d6",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/profile/data/manifest.json",
+    "module": "profile",
+    "section": "employeeApplicationReview",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b0f62fe5b7c5017b54b88e9f5cc664c8305233b3b92f1b817c7acf84c9dacdca",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.platform/modules/profile/data/manifest.json",
+    "module": "profile",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 32
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.process/modules/cronjob/data/manifest.json",
+    "module": "cronjob",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4a02154fa5d564a54613fa70aa4105a227e2d96d29f493281c3208add16d30e7",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.process/modules/cronjob/data/manifest.json",
+    "module": "cronjob",
+    "section": "core-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "3c2b14b5ea14871ebcf01eaa238a94a8a29160cad3d1258d5c9f9db751aa78fa",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.process/modules/cronjob/data/manifest.json",
+    "module": "cronjob",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 34
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.process/modules/workflow/data/manifest.json",
+    "module": "workflow",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9566b57a2b8b6230534305adaef173c7e1ecf28d5493c7193e9dd79c54d3a35e",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.process/modules/workflow/data/manifest.json",
+    "module": "workflow",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 44
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.rulesEngine/modules/rulesApi/data/manifest.json",
+    "module": "rulesApi",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "625207a9f8fa737db46265bc2f622b3b317299b597eb0f985460608af623e945",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.rulesEngine/modules/rulesApi/data/manifest.json",
+    "module": "rulesApi",
+    "section": "rulesPolicyApproval",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "f5570e7e2ee390b0d2f54ef6ebfd513f9dd7305fe0b69b367a71e642e3a934a1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.rulesEngine/modules/rulesApi/data/manifest.json",
+    "module": "rulesApi",
+    "section": "backoffice-capability",
+    "kind": "SOURCE_CONTRIBUTION",
+    "status": "pass",
+    "check": "aggregate-envelope-only"
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.rulesEngine/modules/rulesEvaluation/data/manifest.json",
+    "module": "rulesEvaluation",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCarbon/data/manifest.json",
+    "module": "wasteCarbon",
+    "section": "transferFinalizationPermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "86c3ad0b68a5cf3bc191ebd19328d9bd272d8f9ecaf028bb0d4d36adfc8010cd",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCarbon/data/manifest.json",
+    "module": "wasteCarbon",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "6a71b997ef08f8e7626d0a32f9d7177d9ef73f51dc4e87b66758f13cc1b09ba3",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCarbon/data/manifest.json",
+    "module": "wasteCarbon",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCarbon/data/manifest.json",
+    "module": "wasteCarbon",
+    "section": "participantAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "cc08f530ab17a8151e0c81207ad9cc953461b29c238e221215ddecf93e3c454d",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCarbon:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCollection/data/manifest.json",
+    "module": "wasteCollection",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "5921d07d1a077f2a960398ac337eef23c9f3f0a149458d078fb090c96e110939",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCollection/data/manifest.json",
+    "module": "wasteCollection",
+    "section": "collection-capabilities",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a5ca4b6c42441ea28b03e3a5ba2e071a064798bf9b4f79e03acb6173f21b79ab",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCore/data/manifest.json",
+    "module": "wasteCore",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d4233f3cbf14b39e3d302127e985874f92894d05a4076e17f3724d268bfe2fc4",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCore/data/manifest.json",
+    "module": "wasteCore",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1162e4ca6dc54f5e4271a19431e37d8442f4f26a6a3dc2cb08ab267a06d8523c",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "digitalCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "media:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "order:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "product:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "promotion:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "store:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCollection:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCore:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteImpact:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteSubmission:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteVerification:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCarbon:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteReward:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCore/data/manifest.json",
+    "module": "wasteCore",
+    "section": "enterpriseRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9bdab5ab8ca772bb4ec1d8759aabe7c9afc7d0e9cb3c410033d51d10cf4afa39",
+    "prerequisiteChecks": [
+      {
+        "target": "wasteCore:accessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCore/data/manifest.json",
+    "module": "wasteCore",
+    "section": "backoffice-capability",
+    "kind": "SOURCE_CONTRIBUTION",
+    "status": "pass",
+    "check": "aggregate-envelope-only"
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCore/data/manifest.json",
+    "module": "wasteCore",
+    "section": "businessAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "c53ae66a8315b9c61968900076445522c0a1d633908a967587b57909f574c2a2",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wasteCore:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteCore/data/manifest.json",
+    "module": "wasteCore",
+    "section": "businessAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "2377b6b3c3ddde4a061afe9da36f51b5df35c73a45453d3506aad6216889cc53",
+    "prerequisiteChecks": [
+      {
+        "target": "wasteCore:businessAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteImpact/data/manifest.json",
+    "module": "wasteImpact",
+    "section": "carbonEvidencePermission",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "eb81095020141ed7c373789daaa104110053a6bec033617abde0d4c86cce39cf",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteImpact/data/manifest.json",
+    "module": "wasteImpact",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "104c8c6884265790252eece90ec5ebca4472bb0583a7f8ffca55d49a7a3ce9a5",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteImpact/data/manifest.json",
+    "module": "wasteImpact",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteMaterial/data/manifest.json",
+    "module": "wasteMaterial",
+    "section": "core-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "f1910f0e90300be6a8c5c7630a6778277e3671c9e16ed697f73c4a342c40aca3",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteMaterial/data/manifest.json",
+    "module": "wasteMaterial",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteReward/data/manifest.json",
+    "module": "wasteReward",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7f10365d6fdc95a42c8893a9d05e885d88b4d924a2b7b12e32860b61ecfb4777",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteReward/data/manifest.json",
+    "module": "wasteReward",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteReward/data/manifest.json",
+    "module": "wasteReward",
+    "section": "participantAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "791da0a53f21d0511f5ab0f790c28d3410ac86224ae0beae6267f0ccfb2f14f7",
+    "prerequisiteChecks": [
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "wasteReward:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteSubmission/data/manifest.json",
+    "module": "wasteSubmission",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "63cc2e525754b34523b39ff3af722db0ede1c13b57c0a484bb7975aec09a1b63",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.waste/modules/wasteVerification/data/manifest.json",
+    "module": "wasteVerification",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1c10620eebfc5c713eebc6332e49b1f50c80c6c011d191a39e5f817e39d707cc",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "ef0ae0b518de51b906ff36e9c8459c8da923133f3fa056cb83698a17142b3d73",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "accessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "21f0cfcec9774fa3ba4c705c9868ac884bafa4342fa4324640d1dd898f49afc6",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "cms:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "editorial:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "profile:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "publish:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "enterpriseRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4dbbfb472cd8a3a4ba775d4aac342a6610865a1c40b92bd10b40a530be3fcb27",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "init-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d335380fbea4e301728df3ee694e78cd96e1e5cb6020863b96f7f5ea6a8e043a",
+    "prerequisiteChecks": [
+      {
+        "target": "catalog:init-v001",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "cmsPublicationApproval",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d0a499e0cbfc5b98c46aa0fc33bbe7230c0034366e5cdae5d8268dc5549f847e",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "sample-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0a1a7bc056520a37613e07b710e5832b19c4d041da83bdb87f7328e0083a5628",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 31
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "businessAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "27da70956d363dd1c46bd3c31615f688040847949f1ff381b61631233d6a3ff7",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cms:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "businessAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "cda603e97ea76579cd49285f8e82d207369d3b56b38724e228e7642381c83ee5",
+    "prerequisiteChecks": [
+      {
+        "target": "cms:businessAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "publicationReviewPermissions",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "490cb70584fe6620ee2f9c8796fb9b4341c98a2a6c986138e7b14e2a79e0e023",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "publicationReviewGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1d187ebb5c6529beffa16a5a35f116483e485b7291242a389d4e83545138c38f",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "cms:publicationReviewPermissions",
+        "status": "pass"
+      },
+      {
+        "target": "workflow:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/cms/data/manifest.json",
+    "module": "cms",
+    "section": "publicationReviewRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b9698befe62e8f95ab73442c3b29ded840c0e9c4f106a54e51dfb92721781737",
+    "prerequisiteChecks": [
+      {
+        "target": "cms:publicationReviewGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/editorial/data/manifest.json",
+    "module": "editorial",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b96be3694de6ed7b00209597ac395f01676a6a37c8b842f8b969c61fe005edff",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/editorial/data/manifest.json",
+    "module": "editorial",
+    "section": "editorialWorkflows",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "69e9ec007a1e63e003319523adc04fee1b9d4c58dc5e46e33ab43793a94fcf5a",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/editorial/data/manifest.json",
+    "module": "editorial",
+    "section": "init-v001",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9fd5496dfc369bb7735f2e2e82abad365f54e4330bb1af28154576cf5ee3409a",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/media/data/manifest.json",
+    "module": "media",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "10b6487eedd8bc49a00db63d16c3ab0f2901c4aeb223558b2652f679c85b47ef",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/media/data/manifest.json",
+    "module": "media",
+    "section": "mediaPublicationWorkflow",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1aed5ac7d9bac936f8fb42feaccc33d2b0d84d8fad90c336d70eb27fffb127e8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/media/data/manifest.json",
+    "module": "media",
+    "section": "mediaReplicationRetryJob",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "897006afac0c322d4530460bff0e6f2fcc69fbdf7306e3d8aae95c9fa11d6eb9",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/media/data/manifest.json",
+    "module": "media",
+    "section": "mediaCleanupRetentionJob",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b5e8917d56f44cfa8aaa684a473eb1a6c95cb7db6638c0629c2d6e733467ce44",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/media/data/manifest.json",
+    "module": "media",
+    "section": "mediaDataPackStandard",
+    "kind": "SOURCE_CONTRIBUTION",
+    "status": "pass",
+    "check": "aggregate-envelope-only"
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/media/data/manifest.json",
+    "module": "media",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 33
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/wcms/data/manifest.json",
+    "module": "wcms",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 33
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/wcmsExperience/data/manifest.json",
+    "module": "wcmsExperience",
+    "section": "permissionCatalogue",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "aa47c1a6b1d1031406ddb62a8bea39d94e55c7ad89499eda8b4e7b9fc27c320a",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/wcmsExperience/data/manifest.json",
+    "module": "wcmsExperience",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 30
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/wcmsExperience/data/manifest.json",
+    "module": "wcmsExperience",
+    "section": "authoringPermissions",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4c5eb104ec71f45e71f7df0bcdd16cabc3c1704a524c66864c0ece3f61f44a63",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/wcmsExperience/data/manifest.json",
+    "module": "wcmsExperience",
+    "section": "previewAccessGroups",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "74b1bdda11578c5192e02a3a808a18c2cb6b35a08312c8871722462e94ac4359",
+    "prerequisiteChecks": [
+      {
+        "target": "axis:accessGroups",
+        "status": "pass"
+      },
+      {
+        "target": "profile:permissionCatalogue",
+        "status": "pass"
+      },
+      {
+        "target": "wcmsExperience:authoringPermissions",
+        "status": "pass"
+      },
+      {
+        "target": "media:permissionCatalogue",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.ai",
+    "path": "nodics.wcms/modules/wcmsExperience/data/manifest.json",
+    "module": "wcmsExperience",
+    "section": "previewAccessRoles",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "2474be27c54f03902ee1bc54e8797c54f2a037c0eaad7afad49abdbefb5bc955",
+    "prerequisiteChecks": [
+      {
+        "target": "wcmsExperience:previewAccessGroups",
+        "status": "pass"
+      }
+    ]
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "data/manifest.json",
+    "module": "nodics.kickoff",
+    "section": "documentation",
+    "kind": "CONTENT_PACK",
+    "status": "pass",
+    "check": "nTooling.validateDataRelease",
+    "documents": 9
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.apparel/data/manifest.json",
+    "module": "agora.apparel",
+    "section": "agoraApparelPublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "007f45ec4a35e2cc8f8c4ce6ccc3a7af928ae64c44e37b108024666c8e681a22",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.apparel/data/manifest.json",
+    "module": "agora.apparel",
+    "section": "agoraApparelPromotionSetup",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0e425b83a8e7f663eff1fd1ebbddf2a7e23a20eabb2801581a2171043b21b981",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.apparel/data/manifest.json",
+    "module": "agora.apparel",
+    "section": "agoraApparelStoreReference",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "adf86513f08c26dd0e5968eb9f04ad457ec15a6b9c5ffe48dae660e83c168ff5",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.apparel/data/manifest.json",
+    "module": "agora.apparel",
+    "section": "agoraApparelCommerceCatalog",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "34ef958784dd56b4bf035808c4194572b70d9f4ff68e947d455b1d5896814a72",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.apparel/data/manifest.json",
+    "module": "agora.apparel",
+    "section": "agoraApparelContentCatalog",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4f7b9a5c142e0d92b58f02664c2feb761ef7eecbe1770d1e1b512cbf262c5cba",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.apparel/data/manifest.json",
+    "module": "agora.apparel",
+    "section": "agoraApparelOpeningStock",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "299532a39726a9d774ad69358f91651d8053045b5d806ef7cc034ada9133aa67",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.electronics/data/manifest.json",
+    "module": "agora.electronics",
+    "section": "agoraElectronicsCommerceCatalog",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "46cc2b49e4f48ef83fe56664ef5846345f2b06a620ccccb611cf332c68888d5f",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.electronics/data/manifest.json",
+    "module": "agora.electronics",
+    "section": "agoraElectronicsContentCatalog",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "6c1d913505bdcd8d1144738e1a2472fe1a364bbabdc9c30625b012b51c6adabd",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.electronics/data/manifest.json",
+    "module": "agora.electronics",
+    "section": "agoraElectronicsStoreReference",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9210824ce0111e15a3f0b076830626c4d0251ea0509fa66473466d1607f37c0a",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.telco/data/manifest.json",
+    "module": "agora.telco",
+    "section": "agoraTelcoCommerceCatalog",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7fecc3232145e8253e2a0d4a345875d33d0fe25b7eabdb36a8156aa58b4e3b06",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.telco/data/manifest.json",
+    "module": "agora.telco",
+    "section": "agoraTelcoContentCatalog",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d657db5fb6e43e1e3ac56ee5f2f5cc0ae2e678ebfeecf0123fac2583d5b0eb22",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/agora.telco/data/manifest.json",
+    "module": "agora.telco",
+    "section": "agoraTelcoStoreReference",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "f24c9a27c8799fe0b64ec7f470dff4801c31d1af69c41835d1d733965db81ce3",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLocalEnterpriseTestProgram",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "fff00c8b41f86a5a045941d807f5e06be17d57f7bd3d0d56c786c38988ed299b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "profile",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b21ab34b6217117dfdf7b496cc7a745d83d238cd3f7fa62e1df49599882fdb0a",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "customerParticipationAssignments",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "c9dc476a637c70fcacd27628cfdaae95e66b9886874afcc0669975705097933f",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "customerDigitalParticipationAssignments",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "e014cf89cf83ed48165a6166b800e8ad91561833e7a9181c9762b6a21c721862",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "location",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "ee89347a496d737812cb33eb8f6d3ed1067bd026d6eacc81ed0226aa59ea03c5",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "waste",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "870ffa0ca356c29b9b61c60d354077854164d8061bd1527c42b4eb10b2a35aa5",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "waste-policy",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "e2c0e5dddbdfbdadd240e32f64b430fa25a3a94a4092a339353df4ae6c311d70",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaCarbonMock",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b3776d8dea7e67c5385f8c778a2d29e85dc4854a2b557ffb71e3990286c47e39",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaMaterialValueMock",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "af69522b7a7d3740fb6c2d48f2513bc236d984ab1d20ee6a8be509e5db67786d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaPartnerRewardMock",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "15b8f185a7869fe1a6b0b574413175ce09d10c1e9154d706c59a80bacd685279",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "loyalty",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "708f1bc9287e1a36f4392fa454df635cbcccf89344c3fafe92bed6b5b94efbdd",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "content",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1b2eae31d4c08efc6a2b5d11b45b2d98067c5b280b43e7f8335ed771c4cc5865",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "commerce",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "f54b1f691d92235ce10fa5aa4f1950f8ce766892195a958fe40db221380c127e",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaDigitalBundleListingContexts",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "5157399ff873ab1f95eb56abad7b38ff7c3c8cada12001d9260ad8cea9cfd7a9",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "operations",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "baedde9da11675722339473a6906ebb29edd11f97909814c5f944fbba3392b33",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaCommerceStaffAssignments",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "09e5ed4742be2f0cb603c2224d461436f993017425e2ecd07c971563c19392b2",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaMerchantOutletAccess",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "60f67905843db3d6d74a678957fecba5c74ac679d45f667d3a7fc3cdd80a524e",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "customer-workspace",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "92237ba47e380230524f4537a7786da709fbb89368c49005d958553f0832cb80",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "sunmarke-profile",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "3eea6295a6007920c76730dec377d2729a195130eb083ad5157a91ef7c16453b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "sunmarke-location",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "21acdd3e12e386006bfc4dd83c6ff0ee7552e957a35bcaac6d9f7657c5fcb6d7",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "sunmarke-waste",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1877547696fdc4e7d3831f2ea9816d938f3eec2d33a4bee2a8362b458a115c42",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaPublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "55c5d29bea9c285dbef8b4ed7e09500228393483f11257d4994170331830a08f",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "store",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d14599110eb98f24a3ac134c2daf75a1033cd65d7e657f525bc0ff6838e18824",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksBudget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksIssuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d9313e4079a6a397536571f304bfa3bc6738c00c1d5c50056177ce8c5572f0c5",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksPublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4c24f080bc3c7ee981edd7ebafb0cb7ab5d19d5a39296b1db6421b1f2648cc6c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksBudget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "14287985d38f3b836624dece1dbdf6abe9e340990a03f7a69599ecf68682ea5b",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksIssuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "291f37eb61a4be41db5e14b4b0281e4edc322131b88fc130c94ee6d446220a5e",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksPublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d5151913b3d33e8fe0693aaa4651a5353b44361cded0fe9b6979ffc534846115",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleBudget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "5b935a9bdc342723bc4ee2724f9ecc8448611da3516f7cea5add8991715bf4c0",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleIssuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0aeb99b937f006008b9185f0b8939dd480e35cea48ae3bb4aedbe6ec0cd15b84",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCyclePublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1e7fc2384fdd17755ab383205c9e28eb07f4ee063691911176d9f79931f4b66c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaCataloguePublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "6a3b54be00d2e4f30f11f0a013a89c568528ef3293b05a2a1a98d2020b6782b9",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLocalDemoCredit",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "991a3f063caeaef83ada14a426c824650bdc5eef9c9cb43a5872ef2545e1c1d8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLocalE2ECustomerWalletCredit",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "639d05972d3ae328f5b0a903d7ed51b953603eb8d9fbde1ecb5ec73071bc0b90",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaDigitalOwnershipPolicies",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "1ce359de0f8469f79854a71597315fa375d0d0d6f9c75fd51aac90628f5c06ae",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksOutletCommerce",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7475053a219885c2364ceded06d2415864a7af5411eca0ad43594cfdaa07a3a6",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksOutletPublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "92c57a0cc9eba51c23df9faf98349556e5d9c58e58a9f68adcd0cbd25e83301d",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksOutletOpening",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "d0d39b08cbee380e596e764e6f6fdee1f02f911608ee8bcbcff927f3f6d40f78",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksOutletCommerce",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "6b149e3b2d89f2e4a2a0e1a2c36d408bdac76272b2a7d82ac585f243c434a090",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksOutletPublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "2cb21d85c8adaa6c4deb1be61775fba5fe0d701aaf559382c66f13db2626aeaf",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksOutletOpening",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "24f97e85edc297eb6d3f47da118619b3c6c2c7abe3867e009d76d6f27d4e156c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleOutletCommerce",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "85181f49fcd90743951c20a128d03e13c3a6c678f725704ed45c7c40c9b4e329",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleOutletPublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "ae0f208ba1af443dc71d8e039af1112030b44aa9b50e5fd32868de82fb749763",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleOutletOpening",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "151a28920d6f4d5ab124e9ca35134cbd98364e4353949fa711e5d2145b0075d5",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLocalUnusedRefundExceptionStaffAssignment",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "77901683e0bd5e95f4dc9c32fe7c638382433032c513843b3fd6aef658054204",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLocalDemoCreditStaffAssignment",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9b4350399c313d006f22d723151dce0c15036ecd5d6afb1cfcb08ad0c381e884",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLocalOpeningStaffAssignments",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0f081e586eefae3346b7be896b9131bec755c062ef17794d7231edb84e11cf89",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksRemainingFixedExpiryBudget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "43e9af2452387fa9b90781696992ec58bd51e1a8eb837d1b3b0389d3d8663979",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksRemainingFixedExpiryIssuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "c6197bc780bff90a530a85afa06f78e173623cd390161c23932ef2bf2876dc49",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksRemainingFixedExpiryPublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b62b3141837c3df91ea17909d6247db9ace1242156c14fc34e50112826be3335",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleRemainingFixedExpiryBudget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a06a70f705afd30a85cf1291fecc70385fee4fcc858e182acf588b6c76df1ea5",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleRemainingFixedExpiryIssuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a45e6210fb5e210a704dd0a84a4adb508fc5606df888e4b4b51f4f859b455bb5",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleRemainingFixedExpiryPublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "4a3c1554b929c94b52b8751c0a49f6d298d4bf79933c9b436028ac09aabf5cb8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksFixedExpiryBudget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "88104299742b1ad5292c2ca724e1d03468389b2087fd988e4ffe643878a7c304",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksFixedExpiryIssuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "0df12eceeac786c47585f1b1fbb934db860d8115ea4481fa0c208084f07d3040",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaE07Budget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7e5e21c14aeadae5bb60b53fc603cb12571fa6eaccc96be7e27ab713deba72e9",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaE07Issuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b0cbbe2be9c0dbc586b9ec269d4d1dfb0fa6f653679caac9522bf2cae632d66c",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "network-enterprises",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b628c51699887184194eaf13cfdc29fa86e9e5b3637ae1f22c5a3f5c465b1e57",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "network-enterprises-docker",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "b628c51699887184194eaf13cfdc29fa86e9e5b3637ae1f22c5a3f5c465b1e57",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "network-addresses",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9605d9737e04e87fdd1110b768a28bf40d53c7e1c2dc96734fb1a0d5937ecbf2",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "network-addresses-docker",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9605d9737e04e87fdd1110b768a28bf40d53c7e1c2dc96734fb1a0d5937ecbf2",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "network-locations",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a17869d46b4221243da7e9cb84d6afc0996225c051532b49ded19cab8bafdd92",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "network-locations-docker",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a17869d46b4221243da7e9cb84d6afc0996225c051532b49ded19cab8bafdd92",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "network-points",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "61f5c2b2142e8c1d0ec3329c7071fc3a2f9d959deea5968e7baeedc35fe510f7",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "network-points-docker",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "61f5c2b2142e8c1d0ec3329c7071fc3a2f9d959deea5968e7baeedc35fe510f7",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "waste-opening-impact",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "7a73e70a1a98e07ef17c3c00315a5b1b529449bc77081fbc54ab1c814c9d1d15",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "waste-opening-assets",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "94b21da84f05722d642979e1adaf690ecb6b3f98cf22732fc08ab1edf10ead63",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksL08Budget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "8810fc35ffd200e83ea578ddc61f84c4bc110b85c89df997c376667356d7c62a",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksL08Issuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "64dadab12a347aaa287363b8328b6be10438eb07cde5ee5c24e293b7c6c7a888",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksL08Budget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "fe6873f5d61e0af8b1491e7fe5f7caacaf8ba43f4185326d4a7ee2e5efe00624",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksL08Issuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "9153efef51e608f65636c7772f9ded544e5b84f94523b499186ca30310af4fd1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleL08Budget",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "91636834e8690b665e1b1f4b5bccbf6c8f5993264445e4116f5045aab009b67a",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleL08Issuance",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "25034c7a2eba828f37f299923c4a1dff78b6cb9ed6a1d96f1fdd5be3c2e67af8",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaGreenPerksL08PublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "a7bf902af61c2ee57507684cc5283a314689d5295c6f8b07696c6374395290c5",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaRenewWorksL08PublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "11d8f9cb590877f89e413239cbd3bd37439c90f2685ee2bf8339d48ecc81bce1",
+    "prerequisiteChecks": []
+  },
+  {
+    "repo": "nodics.kickoff",
+    "path": "modules/circa.ewaste/data/manifest.json",
+    "module": "circa.ewaste",
+    "section": "circaLoopCycleL08PublicationPlan",
+    "kind": "DATA_RELEASE",
+    "status": "pass",
+    "check": "nImport.inspectSourceManifest",
+    "checksum": "95088a16c8032874dddc04107bfe3741a38ec98d523a373a41bc7387e5a9e79c",
+    "prerequisiteChecks": []
+  }
+]

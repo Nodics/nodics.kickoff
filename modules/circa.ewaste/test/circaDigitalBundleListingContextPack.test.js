@@ -1,6 +1,18 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaDigitalBundleListingContextPack @description Pins the Circa-owned governed listing selection without moving framework defaults into Kickoff. @owner circa.ewaste @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaDigitalBundleListingContextPack @description Pins the Circa-owned governed listing selection without moving framework defaults into Kickoff. @owner circa.ewaste @layer test */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const manifest = require("../data/manifest.json");
@@ -29,7 +41,7 @@ test("Circa listing destination remains a governed customer data release", () =>
 test("Retail has one explicit scoped selection and exact v001 manifest/header integrity", () => {
   const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
   const release = manifest.sections.circaDigitalBundleListingContexts;
-  assert.equal(release.version, '0.0.1');
+  assert.equal(release.version, '0.0.0');
   assert.equal(release.sourceRoot, 'sample-v001');
   assert.equal(Object.keys(records).length, 2);
   const retail = records.record1;

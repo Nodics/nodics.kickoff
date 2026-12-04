@@ -1,99 +1,19 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
 
 /**
  * @module nodics.kickoff/config/properties
- * @description Selects project deployment reset targets; employee-mail defaults are inherited from Framework.
+ * @description Holds intentional project-wide overrides of Framework defaults.
  * @owner nodics.kickoff
- * @layer configuration
- * @override A sending deployment must deliberately select employee mail;
- * selection does not enable SMTP or grant Profile registration authority.
+ * @layer config
+ * @override Later configuration layers can contribute entries at this extension point.
  */
-module.exports = {
-  backofficeLocalReset: {
-    providers: {
-      $config: "replace",
-      value: [
-        {
-          code: "wcmsStaged",
-          connectionName: "wcmsStaged",
-          targetAuthority: {
-            server: "wcmsStagedServer",
-            publication: "STAGED",
-          },
-        },
-        {
-          code: "wcmsOnline",
-          connectionName: "wcmsOnline",
-          targetAuthority: {
-            server: "wcmsOnlineServer",
-            publication: "ONLINE",
-          },
-        },
-        {
-          code: "process",
-          connectionName: "process",
-          targetAuthority: {
-            server: "processServer",
-            publication: "OPERATIONAL",
-          },
-        },
-        {
-          code: "location",
-          connectionName: "location",
-          targetAuthority: {
-            server: "locationServer",
-            publication: "OPERATIONAL",
-          },
-        },
-        {
-          code: "commerce",
-          connectionName: "commerce",
-          targetAuthority: {
-            server: "commerceServer",
-            publication: "OPERATIONAL",
-          },
-        },
-        {
-          code: "commerceStaged",
-          connectionName: "commerceStaged",
-          targetAuthority: {
-            server: "commerceStagedServer",
-            publication: "STAGED",
-          },
-        },
-        {
-          code: "engagement",
-          connectionName: "engagement",
-          targetAuthority: {
-            server: "engagementServer",
-            publication: "OPERATIONAL",
-          },
-        },
-        {
-          code: "loyalty",
-          connectionName: "loyalty",
-          targetAuthority: {
-            server: "loyaltyServer",
-            publication: "OPERATIONAL",
-          },
-        },
-        {
-          code: "waste",
-          connectionName: "waste",
-          targetAuthority: {
-            server: "wasteServer",
-            publication: "OPERATIONAL",
-          },
-        },
-        {
-          code: "platform",
-          connectionName: "default",
-          targetAuthority: {
-            server: "platformServer",
-            publication: "OPERATIONAL",
-          },
-        },
-      ],
-    },
-  },
-};
+module.exports = {};

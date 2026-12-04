@@ -1,12 +1,25 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module test/localLoyaltyReadEvidenceSelection @description Source-only Local selection acceptance through the real Loyalty endpoint controller/facade and runtime guard. Generated persistence is read-only stubbed; no JWT or installed-runtime claim. @owner nodics.kickoff */
+/**
+ * @layer test
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module test/localLoyaltyReadEvidenceSelection @description Source-only Local selection acceptance through the real Loyalty endpoint controller/facade and runtime guard. Generated persistence is read-only stubbed; no JWT or installed-runtime claim. @owner nodics.kickoff */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const { loadRuntime } = require("./helpers/configuration");
-const foundation = path.dirname(require.resolve("nodics.foundation/package.json"));
-const root = path.join(path.dirname(foundation), "nodics.loyalty");
+const { frameworkRoot, loadRuntime, reviewedReceiverApproval } = require("./helpers/configuration");
+const foundation = path.join(frameworkRoot, "nodics.foundation");
+const root = path.join(frameworkRoot, "nodics.loyalty");
 const owner = relative => require(path.join(root, relative));
 owner("modules/loyaltyWallet/test/helpers/runtimeEnums")();
 
@@ -16,7 +29,9 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
   const previous = Object.fromEntries(names.map(name => [name, Object.getOwnPropertyDescriptor(global, name)]));
   t.after(() => { for (const name of names) { if (previous[name]) Object.defineProperty(global, name, previous[name]); else delete global[name]; } });
   global.CONFIG = { get: key => config[key] };
-  global.NODICS = { getSelectedEnvironmentName: () => "kickoffLocal" };
+  global.NODICS = { getEnvironmentName: () => "nodics.kickoff", getSelectedEnvironmentName: () => "kickoffLocal",
+    getServerName: () => "commerceServer",
+    getModule: name => ({ rawSchema: owner("modules/loyaltyWallet/src/schemas/schemas")[name] }) };
   global.CLASSES = { NodicsError: class extends Error { constructor(code, message) { super(message); this.code = code; } } };
   const authData = { tokenType: "service", principalType: "service", serviceId: "apiAdmin", principalId: "apiAdmin",
     tenant: "default", entCode: "default", runtimeInstanceId: "kickoff-local-commerce-1",
@@ -24,11 +39,36 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
       instanceCode: "kickoff-local-commerce-1", assignmentCode: "kickoff-local-commerce-runtime-deployment" },
     modules: ["loyaltyApi"], permissions: ["loyalty.wallet.read"], userGroups: [], groups: [] };
   global.SERVICE = {
+    DefaultModuleService: { isLocalModuleActive: name => name === "loyaltyWallet" },
     DefaultServiceTokenService: require(path.join(foundation, "modules/nAuth/src/service/identity/defaultServiceTokenService")),
+    DefaultRuntimeReceiverApprovalService: require(path.join(foundation, "modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService")),
+    DefaultIdentityGovernanceService: { getSystemAuthData: () => ({ isSystem: true }) },
     DefaultLoyaltyAmountService: owner("modules/loyaltyCore/src/service/defaultLoyaltyAmountService"),
     DefaultLoyaltyRewardOperationService: owner("modules/loyaltyWallet/src/service/defaultLoyaltyRewardOperationService"),
     DefaultLoyaltyReadEvidenceService: owner("modules/loyaltyWallet/src/service/defaultLoyaltyReadEvidenceService"),
     DefaultLoggerService: { hasPrivateCaptureProtection: () => true },
+  };
+  const approvalOwner = SERVICE.DefaultRuntimeReceiverApprovalService;
+  const release = "commerceReceiverApprovals";
+  const approval = reviewedReceiverApproval(release).policies.find(
+    row => row.moduleName === "loyaltyWallet" && row.scopeCode === "readEvidence");
+  const section = require("../modules/kickoffCore/data/manifest.json").sections[release];
+  const importer = require(path.join(foundation, "modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
+  const adoptionSource = { moduleName: "kickoffCore", releaseCode: "kickoffCore:" + release, version: section.version,
+    checksum: importer.releaseFileChecksum(section.files, []) };
+  const receiver = { project: "nodics.kickoff", environment: "kickoffLocal", server: "commerceServer",
+    moduleName: "loyaltyWallet", publication: config.runtimeRole.publication, role: config.runtimeRole.code };
+  const approvalKey = "receiver-approval-" + approvalOwner.digest(["default", receiver, approval.scopeCode]);
+  const savedApproval = { code: approvalKey, tenant: "default", receiver, scopeCode: approval.scopeCode,
+    active: true, status: "APPROVED", adoptedBy: "source-fixture", adoptionSource,
+    digest: approval.digest, entries: approval.entries };
+  SERVICE.DefaultLoyaltyWalletRuntimeReceiverApprovalService = {
+    get: async request => {
+      approvalOwner.guardRead(request);
+      assert.deepEqual(request.query, { code: approvalKey, tenant: "default" });
+      assert.equal(request.tenant, "default");
+      return { code: "SUC_FIND_00000", result: [structuredClone(savedApproval)], count: 1 };
+    },
   };
   global.FACADE = { DefaultLoyaltyInternalFacade: owner("modules/loyaltyApi/src/facade/defaultLoyaltyInternalFacade") };
   const controller = owner("modules/loyaltyApi/src/controller/defaultLoyaltyInternalController");
@@ -51,7 +91,7 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
       assert.equal(request.authData.principalId, "loyaltyRewardOperationService");
       assert.equal(request.searchOptions.pageSize, 2);
       const result = rows.filter(row => Object.entries(request.query).every(([k, v]) => row[k] === v));
-      return { code: "SUC_GET", result: structuredClone(result), count: result.length };
+      return { code: "SUC_FIND_00000", result: structuredClone(result), count: result.length };
     }, save: () => assert.fail("No writes"), update: () => assert.fail("No writes") };
   }
   const call = body => controller.ledgerEvidence({ tenant: "default", enterpriseCode: "default", authData,
@@ -75,4 +115,11 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
     await assert.rejects(call({ ...payload, enterpriseCode: "foreign" }), { code: "ERR_LOYALTY_EVIDENCE_UNAVAILABLE" });
     assert.equal(reads, count); assert.deepEqual({ wallet, ledger }, before); assert.deepEqual(authData, originalAuth);
   }
+  Object.assign(savedApproval, { active: false, status: "REVOKED", revokedBy: "source-fixture",
+    revocationSource: { ...adoptionSource, releaseCode: "kickoffCore:fixtureRevocation" } });
+  const count = reads;
+  await assert.rejects(call({ enterpriseCode: partition, ownerType: "ENTERPRISE", ownerCode: partition, programCode: "circa",
+    rewardTypeCode: "points", sourceType: "BIDDING", sourceCode: "bid", entryCode: "capture" }),
+  { code: "ERR_LOYALTY_EVIDENCE_UNAVAILABLE" });
+  assert.equal(reads, count);
 });

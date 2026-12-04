@@ -11,7 +11,12 @@
 
 'use strict';
 
-/** @description Documentation asset declarations for governed Media import. */
+/**
+ * @module nodics.kickoff/data/docs-v001/assets/documentation/assetManifest
+ * @layer data
+ * @owner nodics.kickoff
+ * @override Update the project’s documentation through the owning CMS release and retain the original manifest for replay.
+ * @description Documentation asset declarations for governed Media import. */
 module.exports = [
   {
     "mediaCode": "kickoffDocsImage_2e4c1fe55087470f1bf8e91d",

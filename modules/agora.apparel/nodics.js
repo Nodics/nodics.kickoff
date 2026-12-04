@@ -15,7 +15,7 @@
  * @module agora.apparel
  * @description Generated Nodics lifecycle entrypoint for agora.apparel.
  * @layer module
- * @owner generated
+ * @owner agora.apparel
  * @override Later active modules may override lifecycle behavior without modifying this generated boundary.
  */
 module.exports = {

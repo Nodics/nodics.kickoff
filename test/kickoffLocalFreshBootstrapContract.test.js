@@ -1,49 +1,144 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
 
-/** @module test/kickoffLocalFreshBootstrapContract @description Prevents project-local holds from disabling the framework-owned mandatory Init startup lifecycle. @owner nodics.kickoff */
+/**
+ * @layer test
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module test/kickoffLocalFreshBootstrapContract @description Prevents project-local holds from disabling the framework-owned mandatory Init startup lifecycle. @owner nodics.kickoff */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const { loadRuntime, frameworkRoot } = require("./helpers/configuration");
+const { createHash } = require("node:crypto");
+const { loadRuntime, frameworkRoot, activeModuleNames } = require("./helpers/configuration");
+const projectRoot = path.resolve(__dirname, "..");
+const projection = require(path.join(
+  frameworkRoot,
+  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService",
+));
 
-test("kickoffLocal inherits the framework Init startup contract for a fully fresh schema", () => {
-  const owner = require(path.join(
+test("kickoffLocal derives the fresh Platform Init plan from the active owners", async (t) => {
+  const defaults = require(path.join(
     frameworkRoot,
     "nodics.foundation/modules/nData/nImport/import/config/properties",
-  ));
+  )).data.dataReleases.types.init;
   const local = require("../envs/kickoffLocal/config/properties");
-  assert.equal(owner.data.dataReleases.types.init.startupExecution, true);
-  assert.equal(
-    local.data?.dataReleases?.types?.init?.startupExecution,
-    undefined,
-    "Local must not disable or copy the framework-owned Init startup default",
-  );
-  assert.equal(
-    loadRuntime("platformServer", "kickoffLocal").data.dataReleases.types.init.startupExecution,
-    true,
-  );
-  assert.deepEqual(
-    owner.data.dataReleases.types.init.startupProfileSelections,
-    [],
-    "nImport must keep startup profile selection inert by default",
-  );
-  const platform = loadRuntime("platformServer");
-  assert.deepEqual(platform.data.dataReleases.types.init.startupProfileSelections, [{
-    environmentCode: "kickoffLocal", serverCode: "platformServer",
-    profileCodes: ["localAxisIdentityDefinitions", "localContentAccessDefinitions"],
-  }]);
-  assert.deepEqual(platform.data.dataReleases.initializationProfiles.localAxisIdentityDefinitions, { template: "axisAccessDefinitions" });
-  assert.deepEqual(platform.data.dataReleases.initializationProfileDefaults.axisAccessDefinitions.steps, [{
-    dataType: "init", releaseCodes: ["axis:accessGroups"],
-  }]);
-  assert.deepEqual(platform.data.dataReleases.initializationProfiles.localContentAccessDefinitions, { template: "axisContentAccessDefinitions" });
-  assert.deepEqual(platform.data.dataReleases.initializationProfileDefaults.axisContentAccessDefinitions.steps, [{
-    dataType: "init", releaseCodes: ["cms:businessAccessGroups"],
-  }]);
-  for (const server of ["wasteServer", "processServer", "wcmsStagedServer", "wcmsOnlineServer", "commerceServer", "commerceStagedServer"])
-    assert.deepEqual(loadRuntime(server).data.dataReleases.types.init.startupProfileSelections, []);
+  const authoredPlatform = require("../envs/kickoffLocal/platformServer/config/properties");
+  assert.equal(authoredPlatform.data, undefined);
+  assert.equal(defaults.startupExecution, true);
+  assert.deepEqual(defaults.startupProfileSelections, []);
+  for (const authored of [local, authoredPlatform]) {
+    const releases = authored.data?.dataReleases;
+    assert.equal(releases?.types?.init?.startupExecution, undefined);
+    assert.equal(releases?.types?.init?.startupProfileSelections, undefined);
+    assert.equal(releases?.initializationProfiles?.axisIdentityDefinitions, undefined);
+    assert.equal(releases?.initializationProfiles?.contentAccessDefinitions, undefined);
+    assert.equal(releases?.initializationProfileDefaults?.axisAccessDefinitions, undefined);
+    assert.equal(releases?.initializationProfileDefaults?.axisContentAccessDefinitions, undefined);
+  }
 
+  const platform = await projection.resolve({
+    projectRoot,
+    frameworkRoot,
+    server: "platformServer",
+    environment: "kickoffLocal",
+    variables: {
+      NODICS_BOOTSTRAP_ADMIN_PASSWORD: "fixture-admin-password-for-offline-plan",
+      NODICS_BOOTSTRAP_SERVICE_PASSWORD: "fixture-service-password-for-offline-plan",
+      NODICS_API_KEY: "fixture-runtime-proof-for-offline-plan-only",
+    },
+  });
+  const policy = platform.properties.data.dataReleases.types.init;
+  assert.equal(policy.startupExecution, true);
+  assert.deepEqual(policy.startupProfileSelections, []);
+  assert(NODICS.isModuleActive("profile"));
+
+  const receiptsByTenant = new Map();
+  const owner = {
+    ...SERVICE.DefaultDataReleaseService,
+    getInstallations: async (tenant) => receiptsByTenant.get(tenant) || [],
+    executePreparedPlan: async (_request, plan) => plan,
+  };
+  assert.deepEqual(owner.selectedStartupProfileCodes(policy), []);
+  const ownedStartupProfiles = Object.entries(owner.ownedInitializationProfiles())
+    .filter(([, profile]) => profile.startup)
+    .map(([code, { dataTemplate, steps }]) => ({ code, template: dataTemplate, steps }));
+  assert.deepEqual(ownedStartupProfiles, [
+    {
+      code: "axisIdentityDefinitions", template: "axisAccessDefinitions",
+      steps: [{ dataType: "init", releaseCodes: ["axis:accessGroups"] }],
+    },
+    {
+      code: "contentAccessDefinitions", template: "axisContentAccessDefinitions",
+      steps: [{ dataType: "init", releaseCodes: ["cms:businessAccessGroups"] }],
+    },
+  ]);
+  const startupCodes = ownedStartupProfiles.map(({ code }) => code);
+  assert.deepEqual(
+    platform.initializationProfiles.filter(({ code }) => startupCodes.includes(code)),
+    ownedStartupProfiles.map(({ code, template }) => ({ code, template })),
+  );
+
+  // Empty receipts and Enterprise rows represent fresh storage. Capture the approved plan before any import.
+  t.mock.method(SERVICE.DefaultEnterpriseTenantProvisioningService, "rows", async () => []);
+  const plan = await owner.installStartupReleases({ tenant: "default" });
+  assert.equal(plan.dataType, "init");
+  assert.deepEqual(plan.requestSelection.requestedReleaseCodes, [
+    "axis:accessGroups",
+    "cms:businessAccessGroups",
+    "copilotProvider:platformBudget",
+    "profile:init-v001",
+  ]);
+  const releaseCodes = plan.releases.map(({ releaseCode }) => releaseCode);
+  assert.equal(releaseCodes.length, 68);
+  assert.equal(
+    createHash("sha256").update(JSON.stringify(releaseCodes)).digest("hex"),
+    "1386c4ce72cf7d35c61df7489959e1aa5feac4140a7a3867615273ff47d744b8",
+    "The ordered startup release graph must match the reviewed Native Platform plan",
+  );
+
+  const dedicated = { tenant: "fixture-dedicated" };
+  await assert.rejects(owner.installStartupReleases(dedicated), /Referenced partition prerequisite is not current/);
+  receiptsByTenant.set("default", plan.releases.map((release) => ({
+    code: owner.installationCode("default", release),
+    tenant: "default",
+    environment: "kickoffLocal",
+    releaseCode: release.releaseCode,
+    moduleName: release.moduleName,
+    dataType: "init",
+    version: release.version,
+    checksum: release.checksum,
+    status: "CURRENT",
+  })));
+  const derived = await owner.installStartupReleases(dedicated);
+  assert(derived.referenceReleases.length > 0);
+  assert(derived.releases.every((release) => release.tenant === dedicated.tenant));
+  assert(derived.referenceReleases.every((release) => release.tenant === "default"));
+  try {
+    policy.startupProfileSelections = [{
+      environmentCode: "kickoffLocal", serverCode: "platformServer", profileCodes: startupCodes,
+    }];
+    const explicit = await owner.installStartupReleases(dedicated);
+    assert.deepEqual(derived.releases, explicit.releases);
+    assert.deepEqual(derived.referenceReleases, explicit.referenceReleases);
+  } finally {
+    policy.startupProfileSelections = [];
+  }
+
+  for (const server of ["wasteServer", "processServer", "wcmsStagedServer", "wcmsOnlineServer", "commerceServer", "commerceStagedServer"]) {
+    const runtime = loadRuntime(server);
+    assert.deepEqual(runtime.data.dataReleases.types.init.startupProfileSelections, [], server);
+    assert.equal(activeModuleNames(runtime).includes("profile"), false, server);
+  }
 });
 
 test("kickoffLocal intentionally seeds the stable proof used after fresh Init", () => {

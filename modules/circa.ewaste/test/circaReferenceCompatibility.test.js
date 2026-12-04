@@ -11,18 +11,16 @@
 
 "use strict";
 
-/** @module circa.ewaste/test/circaReferenceCompatibility @description Offline APP-01/02 qualification of real Circa records against the neutral eWaste candidate; no import or migration executor. @owner circa.ewaste @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaReferenceCompatibility @description Offline APP-01/02 qualification of real Circa records against the neutral eWaste candidate; no import or migration executor. @owner circa.ewaste @layer test */
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { isDeepStrictEqual } = require("node:util");
 const path = require("node:path");
 const fs = require("node:fs");
 const crypto = require("node:crypto");
-const frameworkRoot = path.resolve(
-  __dirname,
-  "../../..",
-  process.env.NODICS_FRAMEWORK_ROOT || "../nodics.ai",
-);
+const { frameworkRoot } = require("../../../test/helpers/configuration");
 const eWasteRoot = path.join(
   frameworkRoot,
   "nodics.accelerators/modules/waste/modules/eWaste",
@@ -215,7 +213,23 @@ test("sample replay after core policy clobbers the policy; final policy restores
   ]);
   assert.equal(right.MOBILE_DEVICE.name.en, "Circa Mobile Device");
   assert.equal(right.MOBILE_DEVICE.revision, 2);
-  const defaults = reference("eWasteCollectionPresetData");
+  const reviewedRules = customerPolicy("circaWastePolicyAcceptanceRuleData");
+  const materializedRules = Object.values(require("../data/sample-v001/waste-policy/records/eWasteAcceptanceRuleData"));
+  for (const reviewed of reviewedRules) {
+    assert.deepEqual(
+      materializedRules.filter(rule => rule.code === reviewed.code),
+      [reviewed],
+      "The selected Circa Sample must preserve the original decision, category and receipt requirement",
+    );
+  }
+  const presetFile = "core-v001/records/waste/eWasteCollectionPresetData.js";
+  const coreData = path.join(eWasteRoot, "data");
+  const source = path.join(coreData, presetFile);
+  const historicalDigest = "f5fabc7c03f682c9f3a120945959b6947612c3676a50971bbc452d3bfc741cc1";
+  const section = require(path.join(coreData, "manifest.json")).sections["core-reference"];
+  assert.equal(section.files[presetFile], historicalDigest);
+  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(source)).digest("hex"), historicalDigest);
+  const defaults = Object.values(require(source));
   const overrides = customerPolicy("circaWastePolicyCollectionPresetData");
   const presets = policy.resolveByCode([
     contribution(defaults),
@@ -272,17 +286,22 @@ test("Circa profiles retain their distinct semantics and all current taxonomy re
 
 test("actual Circa selectors declare the owner references and keep sample imports user-triggered", () => {
   const properties = require("../config/properties");
-  const foundation =
-    properties.data.dataReleases
-      .initializationProfileDefaults.localWasteFoundation.steps.value;
-  assert.equal(properties.data.dataReleases.initializationProfiles, undefined, "loading Circa alone must not select an operator run");
-  assert.deepEqual(foundation[0].releaseCodes, [
+  const { applicationProfile, loadRuntime } = require("../../../test/helpers/configuration");
+  const waste = loadRuntime("wasteServer", "kickoffLocal");
+  const foundation = require(path.join(eWasteRoot, "data/manifest.json")).initializationProfileTemplates.wasteFoundation;
+  const adopted = require("../data/manifest.json").initializationProfiles.wasteFoundation;
+  assert.equal(properties.data?.dataReleases?.initializationProfiles, undefined, "loading Circa alone must not select an operator run");
+  assert.equal(waste.data.dataReleases.initializationProfiles?.wasteFoundation, undefined);
+  assert.deepEqual(foundation.steps, [{ dataType: "core", releaseCodes: [
     "wasteMaterial:core-v001",
     "eWaste:core-reference",
-  ]);
-  assert.deepEqual(foundation[1], { dataType: "sample", releaseCodes: ["circa.ewaste:waste-policy"] });
-  const packs =
-    require("../../../config/circa-setup-data-packages.json");
+  ] }]);
+  assert.deepEqual(adopted, {
+    template: "eWaste:wasteFoundation",
+    receiver: { moduleName: "eWaste", publication: "OPERATIONAL" },
+    sampleReleases: ["circa.ewaste:waste-policy"],
+  });
+  const packs = applicationProfile(loadRuntime("platformServer", "kickoffLocal"), "circa").dataPackages;
   for (const code of [
     "eWaste:core-reference",
     "circa.ewaste:waste-policy",

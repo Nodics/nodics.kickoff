@@ -1,6 +1,18 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module kickoff/test/projectAcceptanceFixtures @description Customer bootstrap, documentation and deployment selections only. @owner nodics.kickoff @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module kickoff/test/projectAcceptanceFixtures @description Customer bootstrap, documentation and deployment selections only. @owner nodics.kickoff @layer test */
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const {
@@ -9,6 +21,10 @@ const {
   loadEnvironment,
 } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
+const commandInputs = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs"));
+const declaredInputs = require("./fixtures/acceptance.json");
+const acceptanceFor = (server, environment = "kickoffLocal", variables = {}) =>
+  commandInputs.projectRuntimeAcceptance(projectRoot, loadEnvironment(environment), { server }, variables);
 const apparelPromotionRoots = [
   "agoraStylePass5PercentRule",
   "agoraCapsuleEdit10PercentRule",
@@ -27,10 +43,9 @@ const circaPromotionRoots = ["greenperks", "renewworks", "loopcycle"].flatMap(
 );
 const outletProposal = require("../modules/circa.ewaste/test/fixtures/circaMonetaryOutletProposal.json");
 const outletStores = outletProposal.outletGoods.map((row) => row.storeCode);
-const outletScopes = outletStores.map((storeCode) => ({
-  tenant: "default",
-  storeCode,
-}));
+const { policies } = require("../modules/kickoffCore/data/sample-v001/publication/records/publicationDeliveryPolicies.json");
+const bindings = require(path.join(frameworkRoot,
+  "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
 function outletRoots(domain) {
   if (domain === "promotion") return {};
   return Object.fromEntries(
@@ -96,44 +111,36 @@ assert.deepEqual(
   apparelPromotionRoots,
   "Selected Apparel promotion roots must match the canonical source campaigns",
 );
-for (const [domain, circaRoots, apparelRoots] of [
+const policyRoots = [
   ["pricing", ["circaPointsPriceBook"], ["agoraApparelRetailUsd"]],
   ["inventory", ["circaDigitalRegistry"], ["agoraApparelWarehouse"]],
   ["tax", ["circaSamplePointsPolicy"], ["agoraAeVatPolicy"]],
   ["promotion", localCircaPromotionRoots, apparelPromotionRoots],
+];
+for (const [selection, apparelSelected] of [
+  ["all", true], ["none", false], ["apparel", true],
 ]) {
-  const local = loadRuntime("commerceServer", "kickoffLocal", {
-    NODICS_AGORA_DOMAINS: "apparel",
-  })[domain].publication.delivery;
-  const stores = domain === "promotion" ? [] : outletStores,
-    roots = outletRoots(domain);
-  assert.deepEqual(local.storeCodes, [
-    "circaMainStore",
-    ...stores,
-    "agoraApparelStore",
-  ]);
-  assert.deepEqual(local.rootCodesByStore, {
-    circaMainStore: circaRoots,
-    ...roots,
-    agoraApparelStore: apparelRoots,
-  });
-  if (domain === "pricing") assert.equal(local.rowReleases, true);
-  for (const selection of ["none", "electronics", "telco"]) {
-    const other = loadRuntime("commerceServer", "kickoffLocal", {
-      NODICS_AGORA_DOMAINS: selection,
-    })[domain].publication.delivery;
-    assert.deepEqual(other.storeCodes, ["circaMainStore", ...stores]);
-    assert.deepEqual(other.rootCodesByStore, {
+  const variables = { NODICS_AGORA_DOMAINS: selection };
+  const runtime = loadRuntime("commerceServer", "kickoffLocal", variables);
+  const storesFor = (domain) => policies.find(policy => policy.ownerModule === domain && policy.tenant === "default")
+    .stores.filter(({ composition }) => !composition ||
+      bindings.resolveDomainComposition(runtime.activeModules.compositions[composition.name], "", variables)
+        .domains.includes(composition.member));
+  for (const [domain, circaRoots, apparelRoots] of policyRoots) {
+    const stores = storesFor(domain);
+    const roots = outletRoots(domain);
+    assert.deepEqual(stores.map(store => store.storeCode), ["circaMainStore", ...Object.keys(roots),
+      ...(apparelSelected ? ["agoraApparelStore"] : [])]);
+    assert.deepEqual(Object.fromEntries(stores.map(store => [store.storeCode, store.rootCodes])), {
       circaMainStore: circaRoots,
       ...roots,
+      ...(apparelSelected ? { agoraApparelStore: apparelRoots } : {}),
     });
-    if (domain === "pricing") assert.equal(other.rowReleases, true);
   }
-  assert.equal(
-    loadRuntime("commerceServer", "kickoffDockerLocal")[domain].publication
-      .delivery.rootCodesByStore,
-    undefined,
-  );
+  assert.deepEqual(storesFor("product").map(store => store.storeCode), ["circaMainStore", ...outletStores,
+    ...(apparelSelected ? ["agoraApparelStore"] : [])],
+  "Apparel Product delivery must follow the selected application");
+  assert.equal(runtime.pricing.publication.delivery?.rowReleases, undefined);
 }
 assert.equal(
   require(
@@ -141,41 +148,14 @@ assert.equal(
       frameworkRoot,
       "nodics.commerce/modules/baseCommerce/modules/pricing/config/properties",
     ),
-  ).pricing.publication.delivery.rowReleases,
-  false,
+  ).pricing.publication.delivery?.rowReleases,
+  undefined,
 );
-assert.equal(
-  loadRuntime("commerceServer", "kickoffDockerLocal").pricing.publication
-    .delivery.rowReleases,
-  false,
-);
-assert.deepEqual(
-  loadRuntime("commerceServer", "kickoffLocal").product.discovery
-    .activationScopes,
-  [
-    { tenant: "default", storeCode: "circaMainStore" },
-    ...outletScopes,
-    { tenant: "default", storeCode: "agoraApparelStore" },
-    { tenant: "default", storeCode: "agoraElectronicsStore" },
-    { tenant: "default", storeCode: "agoraTelcoStore" },
-  ],
-);
-assert.deepEqual(
-  loadRuntime("commerceServer", "kickoffLocal", {
-    NODICS_AGORA_DOMAINS: "apparel",
-  }).product.discovery.activationScopes,
-  [
-    { tenant: "default", storeCode: "circaMainStore" },
-    ...outletScopes,
-    { tenant: "default", storeCode: "agoraApparelStore" },
-  ],
-  "Inactive Agora domains must not participate in activated Product delivery",
-);
-const resetProfiles = require("../modules/kickoffCore/config/properties")
-  .localResetProvider.profiles;
+
+const retiredResetScope = require("./fixtures/nativeLiveResetScopeBeforeRetirement.json");
 for (const role of ["COMMERCE", "COMMERCE_STAGED"]) {
   assert.deepEqual(
-    resetProfiles[role].searchIndexes,
+    retiredResetScope.nativeScopes.find(scope => scope.role.code === role).searchIndexes,
     [
       { moduleName: "product", indexName: "productLocalized" },
       { moduleName: "product", indexName: "productSearchProjection" },
@@ -185,20 +165,19 @@ for (const role of ["COMMERCE", "COMMERCE_STAGED"]) {
       },
     ],
     role +
-      " must cover all selected Commerce projections without granting physical deletion",
+      " retains the former logical index scope as evidence without granting deletion",
   );
 }
 
-for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-  const selection = loadRuntime("platformServer", environment).tooling
-    .acceptance.localBootstrap;
+{
+  const selection = acceptanceFor("platformServer").applicationBootstrap;
   assert.equal(
     selection.platformInitializationProfile,
-    "localPlatformFoundation",
+    "platformFoundation",
   );
   assert.equal(
     selection.locationInitializationProfile,
-    "localLocationFoundation",
+    "locationFoundation",
   );
   assert.equal(selection.verifyDefaultLocationMap, true);
   assert.equal(selection.publicOriginKey, "nexus");
@@ -209,7 +188,7 @@ for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
     },
     { profileCode: "circa", deliveryProbe: { site: "circaSite", path: "/" } },
   ]);
-  assert.deepEqual(selection.applicationUpdates, []);
+  assert.equal(selection.applicationUpdates, undefined);
   assert.deepEqual(selection.requiredCapabilities, [
     "nodics.process",
     "nodics.communication",
@@ -236,27 +215,18 @@ for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
     "kickoffDocumentation",
   ]);
   assert.deepEqual(selection.documentationPacks.kickoffDocumentation, {
-    code: "kickoffDocumentation",
     profileCode: "kickoffdocs",
-    minimumRoutes: 4,
-    navigationComponent: "kickoffDocumentationNavigation",
     site: "kickoffDocumentationSite",
     path: "/docs/nodics-kickoff",
   });
 }
 
-const environmentTools = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs",
-  ),
-);
-const acceptance = environmentTools.projectRuntimeAcceptance(
+const acceptance = commandInputs.projectRuntimeAcceptance(
   projectRoot,
   loadEnvironment("kickoffLocal"),
   { role: "PLATFORM" },
 );
-const packs = acceptance.localBootstrap;
+const packs = acceptance.applicationBootstrap;
 assert.deepEqual(
   packs.documentationPackCodes.map(
     (code) => packs.documentationPacks[code].path,
@@ -266,16 +236,22 @@ assert.deepEqual(
 assert(
   acceptance.guidedInitialization.publicationProfiles.includes("agoraapparel"),
 );
-const customer = require("../modules/kickoffCore/config/properties").tooling
-  .acceptance.localBootstrap;
+const customer = declaredInputs.applicationBootstrap;
 assert.deepEqual(Object.keys(customer.documentationPacks), [
   "kickoffDocumentation",
 ]);
-const publicationCatalogs = require("../modules/kickoffCore/config/properties")
-  .tooling.acceptance.commercePublication.catalogs.value;
-const apparelCatalogue = publicationCatalogs.find(
-  (catalog) => catalog.includes === "apparel",
-).value;
+const publicationCatalogs = declaredInputs.commercePublication.catalogs.value;
+assert.equal(publicationCatalogs.length, 1);
+const [selectedCatalogue] = publicationCatalogs;
+assert.deepEqual(
+  [selectedCatalogue.$config, selectedCatalogue.name, selectedCatalogue.field, selectedCatalogue.includes],
+  ["selected", "agora", "domains", "apparel"],
+);
+const apparelCatalogue = selectedCatalogue.value;
+assert.equal(apparelCatalogue.catalogVersion, "agoraApparelStaged");
+assert.equal(apparelCatalogue.storeCode, "agoraApparelStore");
+assert.deepEqual(apparelCatalogue.mediaModules, ["agora.apparel"]);
+assert.deepEqual(Object.keys(apparelCatalogue.publications).sort(), ["inventory", "media", "pricing", "product", "promotion", "tax"]);
 const apparelProducts = Object.values(
   require("../modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelProductData"),
 ).filter(
@@ -289,96 +265,62 @@ assert.equal(
   61,
   "Apparel acceptance must include all 58 physical and 3 digital products",
 );
-assert.deepEqual(
-  apparelCatalogue.productCodes,
-  apparelProducts.map((product) => product.code),
-  "The complete source catalogue, not a representative product, defines Apparel acceptance",
-);
-assert.equal(
-  new Set(apparelCatalogue.productCodes).size,
-  apparelProducts.length,
-);
+assert.equal(Object.hasOwn(apparelCatalogue, "productCodes"), false);
 assert.equal(
   apparelCatalogue.discoveryPagination,
   undefined,
   "Inherit Product-owned acceptance pagination defaults",
 );
 const targetBindings = {};
-for (const catalog of publicationCatalogs) {
-  for (const [domain, receipt] of Object.entries(catalog.value.publications)) {
-    const prefix =
-      "NODICS_AGORA_" +
-      catalog.includes.toUpperCase() +
-      "_" +
-      domain.toUpperCase() +
-      "_PUBLICATION_";
-    for (const [field, suffix] of Object.entries({
-      code: "CODE",
-      rootCode: "ROOT_CODE",
-      sourceVersion: "SOURCE_VERSION",
-      targetVersion: "TARGET_VERSION",
-    })) {
-      assert.deepEqual(
-        receipt[field],
-        { $config: "env", name: prefix + suffix, fallback: "" },
-        catalog.includes +
-          ":" +
-          domain +
-          " must bind exact " +
-          field +
-          " without inventing evidence",
-      );
-    }
-    targetBindings[prefix + "TARGET_VERSION"] =
-      "isolated-target-" + catalog.includes + "-" + domain;
+for (const [domain, receipt] of Object.entries(apparelCatalogue.publications)) {
+  if (domain === "product") {
+    assert.deepEqual(receipt, { $config: "replace", value: [] }, "Full Product publication needs its original evidence");
+    continue;
   }
+  const prefix = "NODICS_AGORA_APPAREL_" + domain.toUpperCase() + "_PUBLICATION_";
+  for (const [field, suffix] of Object.entries({
+    code: "CODE",
+    rootCode: "ROOT_CODE",
+    sourceVersion: "SOURCE_VERSION",
+    targetVersion: "TARGET_VERSION",
+  })) {
+    assert.deepEqual(receipt[field], { $config: "env", name: prefix + suffix, fallback: "" }, domain + " " + field);
+  }
+  targetBindings[prefix + "TARGET_VERSION"] = "isolated-apparel-target-" + domain;
 }
-for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-  const defaults = loadRuntime("commerceStagedServer", environment).tooling
-    .acceptance.commercePublication.catalogs;
-  const customized = loadRuntime(
-    "commerceStagedServer",
-    environment,
-    targetBindings,
-  ).tooling.acceptance.commercePublication.catalogs;
-  assert.equal(defaults.length, publicationCatalogs.length);
-  assert.deepEqual(
-    defaults.find((catalog) => catalog.catalogVersion === "agoraApparelStaged")
-      .productCodes,
-    apparelCatalogue.productCodes,
-    environment + " must retain complete Apparel acceptance coverage",
-  );
-  for (let index = 0; index < defaults.length; index++) {
-    for (const [domain, receipt] of Object.entries(
-      defaults[index].publications,
-    )) {
-      assert.equal(
-        receipt.targetVersion,
-        "",
-        "Absent owner evidence must remain unqualified",
-      );
-      assert.equal(
-        customized[index].publications[domain].targetVersion,
-        "isolated-target-" + publicationCatalogs[index].includes + "-" + domain,
-      );
-      assert.equal(
-        customized[index].publications[domain].sourceVersion,
-        receipt.sourceVersion,
-        "Target customization must not substitute for source evidence",
-      );
-    }
+const source = acceptanceFor("commerceStagedServer").commercePublication;
+assert.deepEqual(source.catalogs.map(row => row.catalogVersion), ["agoraApparelStaged"]);
+assert.deepEqual(acceptanceFor("commerceStagedServer", "kickoffLocal", { NODICS_AGORA_DOMAINS: "none" }).commercePublication.catalogs, []);
+const customized = acceptanceFor("commerceStagedServer", "kickoffLocal", targetBindings).commercePublication.catalogs;
+assert.deepEqual(customized.map(row => row.catalogVersion), ["agoraApparelStaged"]);
+require("node:test")("Native resolves the saleable Apparel catalogue in release order", async () => {
+  const ownerPath = path.join(frameworkRoot,
+    "nodics.commerce/modules/baseCommerce/modules/product/src/service/acceptance/defaultCommercePublicationAcceptanceService.mjs");
+  const { resolveCommercePublicationFixtures } = await import(require("node:url").pathToFileURL(ownerPath));
+  const { catalogs } = resolveCommercePublicationFixtures(source, {
+    projectRoot, configuration: loadEnvironment("kickoffLocal"),
+  });
+  const [apparel] = catalogs;
+  assert.deepEqual(apparel.productCodes, apparelProducts.map(product => product.code));
+});
+for (const [domain, receipt] of Object.entries(source.catalogs[0].publications)) {
+  const overridden = customized[0].publications[domain];
+  if (domain === "product") {
+    assert.deepEqual(receipt, []);
+    assert.deepEqual(overridden, []);
+    continue;
   }
+  assert.equal(receipt.targetVersion, "", "Absent owner evidence must remain unqualified");
+  assert.deepEqual(overridden, { ...receipt, targetVersion: "isolated-apparel-target-" + domain });
 }
 const staged = loadRuntime("wcmsStagedServer", "kickoffLocal");
-assert.equal(staged.cms.publication.workflow.target.connectionName, "process");
-assert.equal(staged.cms.publication.target.connectionName, "cmsOnline");
+assert.equal(staged.cms.publication.workflow.target.connectionName, null);
+assert.equal(staged.cms.publication.workflow.target.publication, "OPERATIONAL");
+assert.equal(staged.cms.publication.target.connectionName, null);
+assert.equal(staged.cms.publication.target.publication, "ONLINE");
 assert.equal(staged.editorial.publication.target.moduleName, "editorial");
 const comms = loadRuntime("processServer", "kickoffLocal").communication;
-const provider = require(
-  path.join(
-    frameworkRoot,
-    "nodics.communication/modules/commsCore/src/service/defaultCommunicationRuntimeService",
-  ),
-).providerPolicy(comms, "TELEGRAM");
-assert.deepEqual(provider.credentialReferences, ["telegram.bot.circa"]);
+// Activation and the permitted credential slot come from an adopted receiver decision.
+assert.equal(comms.providers?.TELEGRAM, undefined);
+assert.equal(comms.providerTypes.TELEGRAM.credentialReferences, undefined);
 console.log("Kickoff application fixtures and deployment selections validated");

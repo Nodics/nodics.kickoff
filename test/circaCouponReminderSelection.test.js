@@ -1,5 +1,17 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
-/** @module kickoff/test/circaCouponReminderSelection @description Qualifies exact Local reminder selections and the immutable Process contribution without executing jobs or importing business data. @owner nodics.kickoff @layer test */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module kickoff/test/circaCouponReminderSelection @description Qualifies exact Local reminder selections and the immutable Process contribution without executing jobs or importing business data. @owner nodics.kickoff @layer test */
 const test = require("node:test"),
   assert = require("node:assert/strict"),
   path = require("node:path"),
@@ -9,60 +21,74 @@ const {
   loadRuntime,
   activeModuleNames,
   frameworkRoot,
+  reviewedReceiverApproval,
+  reviewedCommunicationTemplates,
 } = require("./helpers/configuration");
+test.beforeEach(t => {
+  const registries = ["CONFIG", "NODICS", "SERVICE", "CLASSES", "CONTROLLER", "CSS", "ENUMS", "FACADE", "PIPELINE", "TEST", "UTILS"];
+  const originals = registries.map(name => [name, Object.getOwnPropertyDescriptor(global, name)]);
+  t.after(() => {
+    for (const [name, descriptor] of originals) {
+      if (descriptor) Object.defineProperty(global, name, descriptor);
+      else delete global[name];
+    }
+  });
+});
+
 test("Local Engagement retains qualified reminder source and template selections after role projection", () => {
   const engagement = loadRuntime("processServer", "kickoffLocal");
-  assert(engagement.communication.trustedSourceModules.includes("digitalCore"));
-  assert(engagement.communication.trustedSourceModules.includes("eWaste"));
-  assert(engagement.communication.trustedSourceModules.includes("profile"));
+  assert.deepEqual(engagement.communication.trustedSourceModules, []);
+  const approval = reviewedReceiverApproval("processCommunicationApprovals").policies.find(entry => entry.scopeCode === "intentSources");
+  assert.deepEqual(approval.entries, ["eWaste", "profile", "digitalCore"]);
   assert.equal(
     engagement.communication.templateResources.modules.digitalCore,
-    true,
+    undefined,
   );
-  assert.equal(
-    engagement.communication.templateResources.selections
-      .DIGITAL_COUPON_EXPIRING_IN_APP,
-    true,
-  );
-  assert.equal(
-    engagement.communication.sourceEligibilityTransport.allowInsecureLoopback,
-    true,
-  );
+  assert.deepEqual(engagement.communication.templateResources.selections, {});
+  const template = reviewedCommunicationTemplates().templates.find(row => row.code === "DIGITAL_COUPON_EXPIRING_IN_APP");
+  assert.deepEqual(template.sourceModules, ["digitalCore"]);
+  assert.deepEqual(template.channels, ["IN_APP"]);
+  assert.equal(Object.hasOwn(engagement.communication.sourceEligibilityTransport, "allowInsecureLoopback"), false);
   assert.equal(activeModuleNames(engagement).includes("digitalCore"), false);
-  assert.notEqual(
-    loadRuntime(
-      "engagementServer",
-      "kickoffDockerLocal",
-    ).communication.trustedSourceModules.includes("digitalCore"),
-    true,
-  );
+  const staged = loadRuntime("commerceStagedServer", "kickoffLocal");
+  assert.notEqual(staged.communication?.trustedSourceModules?.includes("digitalCore"), true);
 });
 test("Local reminder uses selected runtimes and IN_APP-only owner selection", () => {
   const commerce = loadRuntime("commerceServer", "kickoffLocal"),
-    engagement = loadRuntime("processServer", "kickoffLocal"),
     platform = loadRuntime("platformServer", "kickoffLocal"),
     process = loadRuntime("processServer", "kickoffLocal");
   const p = commerce.digitalCore.couponReminders;
-  assert.equal(p.enabled, true);
-  assert.equal(p.leadTimeSeconds, 1296000);
+  assert.equal(Object.hasOwn(p, "enabled"), false);
+  const owner = require(path.join(frameworkRoot,
+    "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties"));
+  const authored = require("../envs/kickoffLocal/commerceServer/config/properties");
+  assert.equal(authored.digitalCore.couponReminders?.leadTimeSeconds, undefined);
+  assert.equal(p.leadTimeSeconds, owner.digitalCore.couponReminders.leadTimeSeconds);
   assert.equal(p.delivery.channel, "IN_APP");
+  const approvals = reviewedReceiverApproval("commerceReceiverApprovals").policies;
   for (const field of ["sourceCallers", "sweepCallers", "dispatchCallers"]) {
-    assert.equal(p[field].length, 1);
-    assert.equal(p[field][0].enterpriseCode, "GREENPERKS_ONLINE");
-    assert.equal(p[field][0].principalEnterpriseCode, "default");
+    assert.deepEqual(p[field], []);
+    const { entries } = approvals.find(row => row.moduleName === "digitalCore" && row.scopeCode === field);
+    assert.equal(entries.length, 1);
+    assert.equal(entries[0].enterpriseCode, "GREENPERKS_ONLINE");
+    assert.equal(entries[0].principalEnterpriseCode, "default");
   }
-  assert.equal(platform.profileCouponNotifications.enabled, true);
-  const packages = platform.backofficeFunctionalModuleActivationData.modules;
-  const routes = packages["nodics.commerce"].dataPackages.filter(pack => pack.code.startsWith("digitalCore:couponReminder"));
-  assert.deepEqual(routes.map(pack => [pack.code, pack.targetModule, pack.targetServer]), [
-    ["digitalCore:couponReminderWorkflow", "workflow", "processServer"],
-    ["digitalCore:couponReminderTrigger", "workflow", "processServer"],
-    ["digitalCore:couponReminderSchedule", "cronjob", "processServer"],
-  ]);
-  assert.equal(packages["nodics.wcms"].dataPackages.find(pack => pack.code === "editorial:editorialWorkflows").targetServer, "processServer");
-  assert.equal(activeModuleNames(engagement).includes("digitalCore"), false);
+  assert.equal(Object.hasOwn(platform.profileCouponNotifications, "enabled"), false);
+  assert.equal(Object.hasOwn(platform.profileCouponNotifications, "allowInsecureLoopback"), false);
+  assert.equal(Object.hasOwn(p.delivery, "allowInsecureLoopback"), false);
+  const definitions = [
+    ["nodics.commerce/modules/digitalCommerce/modules/digitalCore", "digitalCore", ["couponReminderWorkflow", "couponReminderTrigger", "couponReminderSchedule"]],
+    ["nodics.wcms/modules/editorial", "editorial", ["editorialWorkflows"]],
+  ];
+  for (const [owner, name, sections] of definitions) {
+    assert.equal((process.data.dataReleases.contributions || []).some(entry => entry.moduleName === name), false);
+    const defaults = require(path.join(frameworkRoot, owner, "config/properties"));
+    assert.deepEqual(defaults.data.dataReleases.contributionDefaults[name].processDefinitions.value, sections);
+  }
+  assert(["workflow", "cronjob"].every(moduleName => activeModuleNames(process).includes(moduleName)));
+  assert.equal(activeModuleNames(process).includes("digitalCore"), false);
   assert.deepEqual(
-    engagement.communication.dispatchEligibilityOwners.digitalCore
+    process.communication.dispatchEligibilityOwners.digitalCore
       .DIGITAL_COUPON_EXPIRING,
     {
       moduleName: "digitalCore",
@@ -71,33 +97,30 @@ test("Local reminder uses selected runtimes and IN_APP-only owner selection", ()
       apiName: "/internal/coupons/reminder-dispatch-eligibility",
     },
   );
-  assert.equal(
-    engagement.communication.templateResources.selections
-      .DIGITAL_COUPON_EXPIRING_IN_APP,
-    true,
-  );
-  assert(
-    process.process.actionAdapters.allowedActions.includes(
-      "digitalCore.couponExpirySweep",
-    ),
-  );
+  const workflowApproval = reviewedReceiverApproval("processWorkflowActionApprovals");
+  assert.equal(workflowApproval.receiver.server, "processServer");
+  assert.deepEqual(workflowApproval.tenants, [
+    reviewedReceiverApproval("processWorkflowReceiverApprovals").tenant,
+    ...reviewedReceiverApproval("dedicatedProcessWorkflowReceiverApprovals").tenants,
+  ]);
+  assert.deepEqual(workflowApproval.policies.map(policy => [policy.moduleName, policy.scopeCode, policy.action]),
+    [["workflow", "deployedActionAdapters", "ADOPT"]]);
+  const [approved] = workflowApproval.policies;
+  assert(approved.entries.includes("digitalCore.couponExpirySweep"));
+  const workflowDefaults = require(path.join(frameworkRoot, "nodics.process/modules/workflow/config/properties"));
+  assert.deepEqual(process.process.actionAdapters.allowedActions, workflowDefaults.process.actionAdapters.allowedActions);
+  assert.equal(require("../envs/kickoffLocal/processServer/config/properties").process?.actionAdapters, undefined);
   const historical = require("../modules/circa.ewaste/test/fixtures/circaE07CouponReminderContext.json");
   const job = require(path.join(frameworkRoot, "nodics.commerce/modules/digitalCommerce/modules/digitalCore/data/init-v001/records/jobs/digitalCouponExpiryReminderJobData")).record1;
   assert.equal(job.active, false);
   assert.equal(job.runOnInit, false);
-  assert.equal(
-    process.cronjob.scheduleDrafts.targets.some(
-      target => target.code === job.code ||
-        target.triggerCode === job.jobDetail.processTrigger.triggerCode,
-    ),
-    false,
-  );
+  assert.equal(Object.hasOwn(process.cronjob.scheduleDrafts, "targets"), false);
   assert.equal(job.jobDetail.processTrigger.context?.entitlementCode, undefined);
   assert.equal(JSON.stringify(process.cronjob).includes(historical.entitlementCode), false);
   const offers = Object.values(require("../modules/circa.ewaste/data/sample-v001/commerce/records/circaPromotionData"));
   assert.deepEqual(offers.filter(row => row.couponOffer?.expiryReminderEnabled).map(row => row.code),
     ["CIRCA_COUPON_CPN-GRN-30_PROMO"]);
-  assert.equal(process.process.remoteActions.targets.digitalCore.connectionName, "commerce");
+  assert.equal(process.process.remoteActions.targets.digitalCore, undefined);
   assert.equal(process.cronjob.runOnStartup, false);
 });
 test("optional v001 source passes actual nImport and Process graph contracts without activating a job", () => {
@@ -166,13 +189,13 @@ test("optional v001 source passes actual nImport and Process graph contracts wit
   );
 });
 
-test("Local reminder selects an installed Engagement connection without replacing Framework defaults", () => {
+test("Local reminders inherit owner discovery while Process and Engagement aliases use the same endpoint", () => {
   const commerce = loadRuntime("commerceServer", "kickoffLocal");
   const selection =
     commerce.digitalCore.couponReminders.delivery.communicationConnectionName;
-  assert.equal(selection, "engagement");
-  assert(commerce.servers[selection]);
-  assert.deepEqual(commerce.servers[selection], commerce.servers.engagement);
+  assert.equal(selection, null);
+  const effectiveEndpoint = connection => commerce.servers[connection].abstractEndpoint || commerce.servers[connection].endpoint;
+  assert.deepEqual(effectiveEndpoint("process"), effectiveEndpoint("engagement"));
   const defaults = require(
     path.join(
       frameworkRoot,
@@ -181,6 +204,45 @@ test("Local reminder selects an installed Engagement connection without replacin
   ).digitalCore;
   assert.equal(
     defaults.couponReminders.delivery.communicationConnectionName,
-    "communication",
+    null,
   );
+});
+
+test("reviewed Workflow source preserves detached Init visibility and requires live admission", async () => {
+  const fromFramework = module => require(path.join(frameworkRoot, module));
+  const probe = fromFramework("nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService");
+  const releases = fromFramework("nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService");
+  const registry = fromFramework("nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService");
+  const runtime = await probe.resolve({
+    projectRoot: path.resolve(__dirname, ".."), frameworkRoot, server: "processServer", environment: "kickoffLocal",
+  });
+  const approval = reviewedReceiverApproval("processWorkflowActionApprovals").policies[0];
+  let current = [];
+  Object.assign(SERVICE, {
+    DefaultProcessActionAdapterRegistryService: registry,
+    DefaultRuntimeReceiverApprovalService: {
+      open: async () => ({ entries: current }),
+      assertCurrent: async () => {},
+    },
+  });
+  const legacyProperties = structuredClone(runtime.properties);
+  legacyProperties.process.actionAdapters.allowedActions = approval.entries;
+  CONFIG.setProperties(legacyProperties);
+  const owners = releases.processDefinitionContributions(releases.configuration(), new Set(runtime.modules));
+  const codes = owners.flatMap(({ moduleName, sections }) => sections.map(section => moduleName + ":" + section));
+  const discover = () => releases.discoverReleases("init").filter(release => codes.includes(release.releaseCode));
+  const summary = selected => selected.map(({ releaseCode, version, checksum, selectionPolicy, destinationRole }) =>
+    ({ releaseCode, version, checksum, selectionPolicy, destinationRole }));
+  const baseline = summary(discover());
+  assert.equal(baseline.length, 11);
+  assert(codes.includes("cms:cmsPublicationApproval"));
+  assert(codes.includes("digitalCore:couponReminderSchedule"));
+  const properties = structuredClone(runtime.properties);
+  properties.data.dataReleases.types.sample.enabled = false;
+  CONFIG.setProperties(properties);
+  const candidates = discover();
+  assert.deepEqual(summary(candidates), baseline);
+  await assert.rejects(releases.assertDeployedProcessReleases({}, candidates), /outside the approved action scope/);
+  current = approval.entries;
+  await releases.assertDeployedProcessReleases({}, candidates);
 });

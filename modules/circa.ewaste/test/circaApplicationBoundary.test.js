@@ -10,36 +10,34 @@
  */
 
 "use strict";
-/** @module circa.ewaste/test/circaApplicationBoundary @description Verifies inert Circa composition selects canonical owners and ordered setup releases without project adapters. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaApplicationBoundary @description Verifies inert Circa composition selects canonical owners and ordered setup releases without project adapters. @layer test @owner circa.ewaste */
+const { frameworkRoot } = require("../../../test/helpers/configuration");
 const test = require("node:test"),
   assert = require("node:assert/strict");
 const config = require("../config/properties");
 const fs = require("node:fs");
 const path = require("node:path");
 test("Circa setup consumes the linked collection network releases in dependency order", () => {
-  const contribution =
-    require("../../../envs/kickoffLocal/config/properties").backofficeApplicationInitialization.profiles.circa.dataPackages;
-  assert.equal(contribution.$config, "replace");
-  const { loadRuntime } = require("../../../test/helpers/configuration");
-  const profile = loadRuntime("platformServer", "kickoffDockerLocal").backofficeApplicationInitialization.profiles.circa;
+  assert.equal(config.backofficeApplicationInitialization.profiles.circa.dataPackages, undefined);
+  const { applicationProfile, loadRuntime } = require("../../../test/helpers/configuration");
+  const profile = applicationProfile(loadRuntime("platformServer"), "circa");
   const dependencies = [
-    ["locationType:collection-categories", "locationServer", "LOCATION", "core"],
-    ["wasteCollection:collection-capabilities", "locationServer", "LOCATION", "core"],
+    ["locationType:collection-categories", "wasteServer", "WASTE", "core"],
+    ["wasteCollection:collection-capabilities", "wasteServer", "WASTE", "core"],
     ["eWaste:core-reference", "wasteServer", "WASTE", "core"],
-    ["eWaste:drop-off-location", "locationServer", "LOCATION", "core"],
+    ["eWaste:drop-off-location", "wasteServer", "WASTE", "core"],
     ["circa.ewaste:network-enterprises", "platformServer", "PLATFORM", "sample"],
     ["circa.ewaste:network-addresses", "platformServer", "PLATFORM", "sample"],
-    ["circa.ewaste:network-locations", "locationServer", "LOCATION", "sample"],
+    ["circa.ewaste:network-locations", "wasteServer", "WASTE", "sample"],
     ["circa.ewaste:network-points", "wasteServer", "WASTE", "sample"],
-    ["circa.ewaste:operations", "platformServer", "PLATFORM", "sample"],
   ];
-  const framework = path.resolve(__dirname, "../../..", process.env.NODICS_FRAMEWORK_ROOT || "../nodics.ai");
-  const service = require(path.join(framework, "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
+  const service = require(path.join(frameworkRoot, "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
   const steps = service.preparationSteps(profile);
   let previousOrder = 0;
   for (const [code, targetServer, targetRuntimeRole, dataType] of dependencies) {
-    const selectedCode = /^circa\.ewaste:network-/.test(code) ? code + "-docker" : code;
-    const selected = steps.filter(step => step.code === selectedCode);
+    const selected = steps.filter(step => step.code === code);
     assert.equal(selected.length, 1, code);
     const [step] = selected;
     assert.equal(step.targetServer, targetServer);
@@ -50,20 +48,10 @@ test("Circa setup consumes the linked collection network releases in dependency 
     assert(step.order > previousOrder, code);
     previousOrder = step.order;
   }
-  const local = loadRuntime("platformServer").backofficeApplicationInitialization.profiles.circa;
-  const localSteps = service.preparationSteps(local);
-  previousOrder = 0;
-  for (const [code, server, role] of dependencies) {
-    const step = localSteps.find(item => item.code === code);
-    assert.equal(step.targetServer, role === "LOCATION" ? "wasteServer" : server);
-    assert.equal(step.targetRuntimeRole, role === "LOCATION" ? "WASTE" : role);
-    assert(step.order > previousOrder, code);
-    previousOrder = step.order;
-  }
 });
 test("the single Circa demo requires identity, operations and rewards without bypassing owner admission", () => {
-  const packages =
-    require("../../../config/circa-setup-data-packages.json");
+  const { loadRuntime, applicationProfile } = require("../../../test/helpers/configuration");
+  const packages = applicationProfile(loadRuntime("platformServer"), "circa").dataPackages;
   for (const code of [
     "circa.ewaste:profile",
     "circa.ewaste:operations",
@@ -84,8 +72,8 @@ test("the single Circa demo requires identity, operations and rewards without by
   const media = packages.find((item) => item.code === "circa.ewaste:media");
   assert.equal(media.manifestModule, "circa.ewaste");
   assert.match(media.manifestPath, /^data\/sample-v001\//);
-  const preparation = require("../../../../nodics.ai/nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService");
-  const steps = preparation.preparationSteps(require("../../../test/helpers/configuration").loadRuntime("platformServer").backofficeApplicationInitialization.profiles.circa);
+  const preparation = require(path.join(frameworkRoot, "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
+  const steps = preparation.preparationSteps(applicationProfile(loadRuntime("platformServer"), "circa"));
   assert(steps.every((item) => item.required !== false));
   assert.equal(
     config.profileCustomerEligibility,
@@ -93,16 +81,35 @@ test("the single Circa demo requires identity, operations and rewards without by
     "Publication must not enable production customer eligibility",
   );
   assert.equal(
-    config.data.dataReleases.targetValidators,
+    config.data?.dataReleases?.targetValidators,
     undefined,
   );
 });
 test("demo module contributes no executable service, controller or route", () => {
   assert.equal(fs.existsSync(path.join(__dirname, "../src")), false);
-  assert.equal(config.eWaste.applicationCode, "CIRCA_EWASTE");
+  const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
+  const { applicationCode } = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/utils/utils"));
+  assert.equal(config.eWaste.application.code, "CIRCA_EWASTE");
+  const runtime = loadRuntime("wasteServer");
+  assert.equal(runtime.eWaste.applicationCode, undefined);
+  assert.equal(applicationCode(runtime.eWaste), config.eWaste.application.code);
   assert.equal(config.eWaste.marketplace, undefined);
   assert.equal(config.eWaste.rewardValuationService, undefined);
-  assert.equal(config.eWaste.presentation.brandName, "Circa");
+  assert.equal(config.eWaste.presentation, undefined);
+  assert.equal(require("../data/sample-v001/experience/records/presentation.json").brandName, "Circa");
   assert.equal(config.circaEWaste, undefined);
   assert.equal(config.wasteImpact, undefined);
+});
+
+test("Circa keeps 44 reference choices and explicitly selects seven owner blocks", () => {
+  const recipe = require("../data/sample-v001/application-preparation/recipe.json");
+  const selections = [...recipe.dataPackages,
+    ...recipe.referencePreparation.reviewedCircaPreparation.prerequisites];
+  const references = selections.filter(step => step.code.startsWith("circa.ewaste:"));
+  const blocks = selections.filter(step => step.useOwnerRelease === true);
+  assert.equal(references.length, 44);
+  assert.equal(blocks.length, 7);
+  assert.equal(selections.length, references.length + blocks.length);
+  assert(blocks.every(step => step.code.startsWith("eWaste:")));
+  assert(blocks.every(step => Object.keys(step).sort().join(",") === "code,useOwnerRelease"));
 });

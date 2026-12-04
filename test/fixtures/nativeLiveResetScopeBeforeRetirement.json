@@ -1,0 +1,1399 @@
+{
+  "evidenceType": "RETIRED_LIVE_RESET_SOURCE_SCOPE",
+  "recordedOn": "2026-11-18",
+  "environment": "kickoffLocal",
+  "purpose": "Historical source scope and independent reference assertions. This file is test-only evidence, never a runtime reset policy, authorization or proof of live data deletion.",
+  "source": {
+    "file": "nodics.kickoff/modules/kickoffCore/config/properties.js",
+    "sha256": "9c82b6789d0742a4fe331f6732224767f42d9b6a99fc13b3203fdf7b17abb7f1"
+  },
+  "retiredProfiles": {
+    "PLATFORM": {
+      "modules": {
+        "backoffice": true,
+        "import": true,
+        "localizationCore": true,
+        "profile": true,
+        "search": true,
+        "system": true,
+        "token": true,
+        "validator": true,
+        "catalog": true,
+        "emsClient": true,
+        "bpm": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": []
+      },
+      "searchIndexes": [
+        {
+          "moduleName": "discoveryProjection",
+          "indexName": "discoveryDocumentProjection"
+        }
+      ]
+    },
+    "WCMS_STAGED": {
+      "requiredServiceNames": [
+        "DefaultCmsDocumentationAccessPolicyService",
+        "DefaultCmsDocumentationDashboardService",
+        "DefaultCmsDocumentationNavigationService",
+        "DefaultCmsDocumentationNodeService",
+        "DefaultCmsDocumentationPageService",
+        "DefaultCmsDocumentationProductService",
+        "DefaultCmsDocumentationPublicationStateService",
+        "DefaultCmsDocumentationSearchMetadataService"
+      ],
+      "modules": {
+        "cms": true,
+        "editorial": true,
+        "import": true,
+        "media": true,
+        "publish": true,
+        "search": true,
+        "system": true,
+        "token": true,
+        "validator": true,
+        "emsClient": true,
+        "bpm": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": []
+      },
+      "searchIndexes": [
+        {
+          "moduleName": "discoveryProjection",
+          "indexName": "discoveryDocumentProjection"
+        }
+      ]
+    },
+    "WCMS_ONLINE": {
+      "requiredServiceNames": [
+        "DefaultCmsDocumentationAccessPolicyService",
+        "DefaultCmsDocumentationDashboardService",
+        "DefaultCmsDocumentationNavigationService",
+        "DefaultCmsDocumentationNodeService",
+        "DefaultCmsDocumentationPageService",
+        "DefaultCmsDocumentationProductService",
+        "DefaultCmsDocumentationPublicationStateService",
+        "DefaultCmsDocumentationSearchMetadataService"
+      ],
+      "modules": {
+        "cms": true,
+        "editorial": true,
+        "import": true,
+        "media": true,
+        "publish": true,
+        "search": true,
+        "system": true,
+        "token": true,
+        "validator": true,
+        "emsClient": true,
+        "bpm": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": []
+      },
+      "searchIndexes": [
+        {
+          "moduleName": "discoveryProjection",
+          "indexName": "discoveryDocumentProjection"
+        }
+      ]
+    },
+    "PROCESS": {
+      "modules": {
+        "cronjob": true,
+        "import": true,
+        "system": true,
+        "token": true,
+        "validator": true,
+        "workflow": true,
+        "catalog": true,
+        "emsClient": true,
+        "search": true,
+        "bpm": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": []
+      }
+    },
+    "ENGAGEMENT": {
+      "requiredServiceNames": [
+        "DefaultContactRequestService",
+        "DefaultCommsIntentService"
+      ],
+      "modules": {
+        "commsSchema": true,
+        "contactSubmission": true,
+        "customerFeedback": true,
+        "customerReview": true,
+        "engagementCore": true,
+        "import": true,
+        "publish": true,
+        "system": true,
+        "testimonial": true,
+        "token": true,
+        "validator": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": [
+          "DefaultCatalogService",
+          "DefaultClassConfigurationService",
+          "DefaultConfigurationActivationLogService",
+          "DefaultConfigurationActivationRequestService",
+          "DefaultCronJobLogService",
+          "DefaultCronJobService",
+          "DefaultEmsFailedMessagesService",
+          "DefaultIndexService",
+          "DefaultIndexerLogService",
+          "DefaultIndexerService",
+          "DefaultPipelineService",
+          "DefaultProcessAuditEventService",
+          "DefaultProcessDefinitionService",
+          "DefaultProcessDefinitionVersionService",
+          "DefaultProcessIncidentService",
+          "DefaultProcessInstanceService",
+          "DefaultProcessTaskService",
+          "DefaultProcessTriggerService",
+          "DefaultRouterConfigurationService",
+          "DefaultSchemaAccessPolicyService",
+          "DefaultSchemaConfigurationService",
+          "DefaultSearchService",
+          "DefaultWorkflow2SchemaService"
+        ]
+      }
+    },
+    "COMMERCE": {
+      "requiredServiceNames": [
+        "DefaultCommerceOrderService",
+        "DefaultProductService",
+        "DefaultPaymentTransactionService",
+        "DefaultCartService"
+      ],
+      "modules": {
+        "publish": true,
+        "apparelProduct": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "apparel",
+          "value": true,
+          "otherwise": false
+        },
+        "bidding": true,
+        "cart": true,
+        "checkoutCore": true,
+        "commerceSearchCore": true,
+        "digitalCore": true,
+        "electronicsProduct": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "electronics",
+          "value": true,
+          "otherwise": {
+            "$config": "selected",
+            "name": "agora",
+            "field": "domains",
+            "includes": "telco",
+            "value": true,
+            "otherwise": false
+          }
+        },
+        "fulfillmentCore": true,
+        "import": true,
+        "inventory": true,
+        "order": true,
+        "paymentCore": true,
+        "pricing": true,
+        "product": true,
+        "promotion": true,
+        "search": true,
+        "shoppingList": true,
+        "store": true,
+        "system": true,
+        "tax": true,
+        "telcoCatalog": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "telco",
+          "value": true,
+          "otherwise": false
+        },
+        "telcoProvisioning": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "telco",
+          "value": true,
+          "otherwise": false
+        },
+        "telcoSubscription": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "telco",
+          "value": true,
+          "otherwise": false
+        },
+        "token": true,
+        "validator": true,
+        "catalog": true,
+        "dynamo": true,
+        "cronjob": true,
+        "emsClient": true,
+        "workflow": true,
+        "bpm": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": []
+      },
+      "searchIndexes": [
+        {
+          "moduleName": "product",
+          "indexName": "productLocalized"
+        },
+        {
+          "moduleName": "product",
+          "indexName": "productSearchProjection"
+        },
+        {
+          "moduleName": "commerceSearchCore",
+          "indexName": "commerceSearchRuleProjection"
+        }
+      ]
+    },
+    "COMMERCE_STAGED": {
+      "requiredServiceNames": [
+        "DefaultProductService",
+        "DefaultProductPublicationService"
+      ],
+      "modules": {
+        "publish": true,
+        "apparelProduct": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "apparel",
+          "value": true,
+          "otherwise": false
+        },
+        "bidding": true,
+        "cart": true,
+        "checkoutCore": true,
+        "commerceSearchCore": true,
+        "digitalCore": true,
+        "electronicsProduct": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "electronics",
+          "value": true,
+          "otherwise": {
+            "$config": "selected",
+            "name": "agora",
+            "field": "domains",
+            "includes": "telco",
+            "value": true,
+            "otherwise": false
+          }
+        },
+        "fulfillmentCore": true,
+        "import": true,
+        "inventory": true,
+        "order": true,
+        "paymentCore": true,
+        "pricing": true,
+        "product": true,
+        "promotion": true,
+        "search": true,
+        "shoppingList": true,
+        "store": true,
+        "system": true,
+        "tax": true,
+        "telcoCatalog": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "telco",
+          "value": true,
+          "otherwise": false
+        },
+        "telcoProvisioning": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "telco",
+          "value": true,
+          "otherwise": false
+        },
+        "telcoSubscription": {
+          "$config": "selected",
+          "name": "agora",
+          "field": "domains",
+          "includes": "telco",
+          "value": true,
+          "otherwise": false
+        },
+        "token": true,
+        "validator": true,
+        "catalog": true,
+        "dynamo": true,
+        "emsClient": true,
+        "bpm": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": []
+      },
+      "searchIndexes": [
+        {
+          "moduleName": "product",
+          "indexName": "productLocalized"
+        },
+        {
+          "moduleName": "product",
+          "indexName": "productSearchProjection"
+        },
+        {
+          "moduleName": "commerceSearchCore",
+          "indexName": "commerceSearchRuleProjection"
+        }
+      ]
+    },
+    "LOYALTY": {
+      "requiredServiceNames": [
+        "DefaultLoyaltyWalletService",
+        "DefaultRewardLedgerEntryService"
+      ],
+      "modules": {
+        "import": true,
+        "system": true,
+        "token": true,
+        "validator": true,
+        "loyaltyCore": true,
+        "loyaltyProgram": true,
+        "loyaltyRewardType": true,
+        "loyaltyWallet": true,
+        "loyaltyLedger": true,
+        "loyaltyRedemption": true,
+        "loyaltyReservation": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": [
+          "DefaultCatalogService",
+          "DefaultClassConfigurationService",
+          "DefaultConfigurationActivationLogService",
+          "DefaultConfigurationActivationRequestService",
+          "DefaultEmsFailedMessagesService",
+          "DefaultPipelineService",
+          "DefaultRouterConfigurationService",
+          "DefaultSchemaAccessPolicyService",
+          "DefaultSchemaConfigurationService",
+          "DefaultWorkflow2SchemaService",
+          "DefaultPublicationAuditService",
+          "DefaultPublicationRequestService",
+          "DefaultIndexService",
+          "DefaultIndexerLogService",
+          "DefaultIndexerService",
+          "DefaultSearchService"
+        ]
+      }
+    },
+    "WASTE": {
+      "requiredServiceNames": [
+        "DefaultWasteSubmissionService",
+        "DefaultWasteAssetService",
+        "DefaultWasteImpactResultService",
+        "DefaultWasteRewardAssessmentService"
+      ],
+      "modules": {
+        "dynamo": true,
+        "publish": true,
+        "import": true,
+        "search": true,
+        "system": true,
+        "token": true,
+        "validator": true,
+        "wasteCollection": true,
+        "wasteCompliance": true,
+        "wasteCore": true,
+        "wasteImpact": true,
+        "wasteReward": true,
+        "wasteMaterial": true,
+        "wasteMovement": true,
+        "wasteReceipt": true,
+        "wasteSubmission": true,
+        "wasteVerification": true,
+        "catalog": true,
+        "emsClient": true,
+        "bpm": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": []
+      },
+      "searchIndexes": [
+        {
+          "moduleName": "discoveryProjection",
+          "indexName": "discoveryDocumentProjection"
+        }
+      ]
+    },
+    "LOCATION": {
+      "requiredServiceNames": [
+        "DefaultLocationMapProviderConfigurationService"
+      ],
+      "modules": {
+        "import": true,
+        "locationCore": true,
+        "locationDraft": true,
+        "locationMap": true,
+        "locationProjection": true,
+        "locationSearch": true,
+        "locationType": true,
+        "system": true,
+        "token": true,
+        "validator": true
+      },
+      "serviceNames": {
+        "$config": "replace",
+        "value": [
+          "DefaultLocationApprovalService",
+          "DefaultEmsFailedMessagesService",
+          "DefaultIndexService",
+          "DefaultIndexerLogService",
+          "DefaultIndexerService",
+          "DefaultSearchService",
+          "DefaultWorkflow2SchemaService"
+        ]
+      }
+    }
+  },
+  "removedSelectors": [
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/platformServer/package.json",
+      "index": 1,
+      "selector": {
+        "moduleName": "catalog",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "catalog"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/platformServer/package.json",
+      "index": 2,
+      "selector": {
+        "moduleName": "emsClient",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "emsClient"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/platformServer/package.json",
+      "index": 3,
+      "selector": {
+        "moduleName": "bpm",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "bpm"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/processServer/package.json",
+      "index": 2,
+      "selector": {
+        "moduleName": "catalog",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "catalog"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/processServer/package.json",
+      "index": 3,
+      "selector": {
+        "moduleName": "emsClient",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "emsClient"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/processServer/package.json",
+      "index": 4,
+      "selector": {
+        "moduleName": "search",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "search"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/processServer/package.json",
+      "index": 5,
+      "selector": {
+        "moduleName": "bpm",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "bpm"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceServer/package.json",
+      "index": 1,
+      "selector": {
+        "moduleName": "catalog",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "catalog"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceServer/package.json",
+      "index": 2,
+      "selector": {
+        "moduleName": "dynamo",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "dynamo"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceServer/package.json",
+      "index": 3,
+      "selector": {
+        "moduleName": "cronjob",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "cronjob"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceServer/package.json",
+      "index": 4,
+      "selector": {
+        "moduleName": "emsClient",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "emsClient"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceServer/package.json",
+      "index": 5,
+      "selector": {
+        "moduleName": "workflow",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "workflow"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceServer/package.json",
+      "index": 6,
+      "selector": {
+        "moduleName": "bpm",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "bpm"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceStagedServer/package.json",
+      "index": 1,
+      "selector": {
+        "moduleName": "catalog",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "catalog"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceStagedServer/package.json",
+      "index": 2,
+      "selector": {
+        "moduleName": "dynamo",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "dynamo"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceStagedServer/package.json",
+      "index": 3,
+      "selector": {
+        "moduleName": "emsClient",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "emsClient"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/commerceStagedServer/package.json",
+      "index": 4,
+      "selector": {
+        "moduleName": "bpm",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "bpm"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/wasteServer/package.json",
+      "index": 0,
+      "selector": {
+        "moduleName": "catalog",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "catalog"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/wasteServer/package.json",
+      "index": 1,
+      "selector": {
+        "moduleName": "emsClient",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "emsClient"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/wasteServer/package.json",
+      "index": 2,
+      "selector": {
+        "moduleName": "bpm",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "bpm"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/wcmsStagedServer/package.json",
+      "index": 0,
+      "selector": {
+        "moduleName": "emsClient",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "emsClient"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/wcmsStagedServer/package.json",
+      "index": 1,
+      "selector": {
+        "moduleName": "bpm",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "bpm"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/wcmsOnlineServer/package.json",
+      "index": 1,
+      "selector": {
+        "moduleName": "emsClient",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "emsClient"
+        ]
+      }
+    },
+    {
+      "file": "nodics.kickoff/envs/kickoffLocal/wcmsOnlineServer/package.json",
+      "index": 2,
+      "selector": {
+        "moduleName": "bpm",
+        "namespace": "dataResetProvider",
+        "path": [
+          "contributions",
+          "bpm"
+        ]
+      }
+    }
+  ],
+  "nativeScopes": [
+    {
+      "server": "platformServer",
+      "role": {
+        "code": "PLATFORM",
+        "publication": "OPERATIONAL"
+      },
+      "names": [
+        "DefaultAddressService",
+        "DefaultBackofficeAxisPolicyService",
+        "DefaultBackofficeContractActivationService",
+        "DefaultBackofficeContractSnapshotService",
+        "DefaultBackofficeFunctionalModuleRegistrationService",
+        "DefaultCatalogService",
+        "DefaultConfigurationService",
+        "DefaultContactService",
+        "DefaultCustomerService",
+        "DefaultDataInstallationService",
+        "DefaultDataReleaseExecutionRecordService",
+        "DefaultEmployeeService",
+        "DefaultEmsFailedMessagesService",
+        "DefaultEnterpriseService",
+        "DefaultEventListenerService",
+        "DefaultIdentityMigrationAuditService",
+        "DefaultImportDefinitionService",
+        "DefaultImportRunService",
+        "DefaultIndexService",
+        "DefaultIndexerLogService",
+        "DefaultIndexerService",
+        "DefaultInterceptorService",
+        "DefaultLocalizationKeyService",
+        "DefaultLocalizationOnlinePointerService",
+        "DefaultLocalizationReleaseService",
+        "DefaultLocalizationValueService",
+        "DefaultPasswordService",
+        "DefaultPrincipalScopeAssignmentService",
+        "DefaultSearchService",
+        "DefaultTenantService",
+        "DefaultTokenService",
+        "DefaultUserGroupService",
+        "DefaultUserStateService",
+        "DefaultValidatorService",
+        "DefaultWorkflow2SchemaService"
+      ],
+      "requiredServiceNames": [],
+      "searchIndexes": [
+        {
+          "moduleName": "discoveryProjection",
+          "indexName": "discoveryDocumentProjection"
+        }
+      ]
+    },
+    {
+      "server": "processServer",
+      "role": {
+        "code": "PROCESS",
+        "publication": "OPERATIONAL"
+      },
+      "names": [
+        "DefaultCatalogService",
+        "DefaultConfigurationService",
+        "DefaultCronJobLogService",
+        "DefaultCronJobService",
+        "DefaultDataInstallationService",
+        "DefaultDataReleaseExecutionRecordService",
+        "DefaultEmsFailedMessagesService",
+        "DefaultEventListenerService",
+        "DefaultImportDefinitionService",
+        "DefaultImportRunService",
+        "DefaultIndexService",
+        "DefaultIndexerLogService",
+        "DefaultIndexerService",
+        "DefaultInterceptorService",
+        "DefaultProcessAuditEventService",
+        "DefaultProcessDefinitionService",
+        "DefaultProcessDefinitionVersionService",
+        "DefaultProcessIncidentService",
+        "DefaultProcessInstanceService",
+        "DefaultProcessTaskService",
+        "DefaultProcessTriggerService",
+        "DefaultSearchService",
+        "DefaultTokenService",
+        "DefaultValidatorService",
+        "DefaultWorkflow2SchemaService"
+      ],
+      "requiredServiceNames": [],
+      "searchIndexes": []
+    },
+    {
+      "server": "commerceServer",
+      "role": {
+        "code": "COMMERCE",
+        "publication": "OPERATIONAL"
+      },
+      "names": [
+        "DefaultApparelFitProfileService",
+        "DefaultApparelSizeSystemService",
+        "DefaultApparelStyleService",
+        "DefaultApparelVariantProfileService",
+        "DefaultBiddingAuctionRoundService",
+        "DefaultCartCalculationService",
+        "DefaultCartDiagnosticService",
+        "DefaultCartEntryService",
+        "DefaultCartService",
+        "DefaultCatalogService",
+        "DefaultCategoryLocalizationService",
+        "DefaultCategoryService",
+        "DefaultCheckoutBidService",
+        "DefaultCheckoutCheckpointService",
+        "DefaultCheckoutSessionService",
+        "DefaultClassConfigurationService",
+        "DefaultCommerceCapacityEvidenceService",
+        "DefaultCommerceCompatibilityRecordService",
+        "DefaultCommerceMigrationRecordService",
+        "DefaultCommerceOrderEntryService",
+        "DefaultCommerceOrderService",
+        "DefaultCommerceRecoveryCheckpointService",
+        "DefaultCommerceSearchRuleProjectionService",
+        "DefaultCommerceSearchRuleService",
+        "DefaultCommerceSearchRuleVersionService",
+        "DefaultConfigurationActivationLogService",
+        "DefaultConfigurationActivationRequestService",
+        "DefaultConfigurationService",
+        "DefaultConsignmentService",
+        "DefaultCouponBatchService",
+        "DefaultCouponService",
+        "DefaultCronJobLogService",
+        "DefaultCronJobService",
+        "DefaultDataInstallationService",
+        "DefaultDataReleaseExecutionRecordService",
+        "DefaultDigitalDeliveryService",
+        "DefaultDigitalEntitlementService",
+        "DefaultDigitalProductBindingService",
+        "DefaultDigitalReversalService",
+        "DefaultDiscountDecisionService",
+        "DefaultElectronicsCompatibilityProfileService",
+        "DefaultElectronicsDeviceIdentityPolicyService",
+        "DefaultElectronicsSpecificationProfileService",
+        "DefaultElectronicsWarrantyProfileService",
+        "DefaultEmsFailedMessagesService",
+        "DefaultEventListenerService",
+        "DefaultFulfillmentExceptionService",
+        "DefaultFulfillmentReturnService",
+        "DefaultImportDefinitionService",
+        "DefaultImportRunService",
+        "DefaultIndexService",
+        "DefaultIndexerLogService",
+        "DefaultIndexerService",
+        "DefaultInterceptorService",
+        "DefaultInventoryBalanceService",
+        "DefaultInventoryMovementService",
+        "DefaultInventoryOpeningReceiptRecordService",
+        "DefaultInventoryReservationService",
+        "DefaultOrderHistoryService",
+        "DefaultOrderLifecycleCheckpointService",
+        "DefaultOrderLifecycleRequestService",
+        "DefaultOrderLifecycleVersionService",
+        "DefaultOrderReversalCalculationService",
+        "DefaultPaymentInstrumentReferenceService",
+        "DefaultPaymentReconciliationService",
+        "DefaultPaymentTransactionEntryService",
+        "DefaultPaymentTransactionService",
+        "DefaultPipelineService",
+        "DefaultPointOfServiceService",
+        "DefaultPriceBookService",
+        "DefaultPriceDecisionService",
+        "DefaultPriceQuoteService",
+        "DefaultPriceRowService",
+        "DefaultProcessAuditEventService",
+        "DefaultProcessDefinitionService",
+        "DefaultProcessDefinitionVersionService",
+        "DefaultProcessIncidentService",
+        "DefaultProcessInstanceService",
+        "DefaultProcessTaskService",
+        "DefaultProcessTriggerService",
+        "DefaultProductLocalizationService",
+        "DefaultProductPublicationService",
+        "DefaultProductSearchProjectionService",
+        "DefaultProductService",
+        "DefaultProductVariantLocalizationService",
+        "DefaultProductVariantService",
+        "DefaultPromotionBudgetLedgerService",
+        "DefaultPromotionRedemptionService",
+        "DefaultPromotionService",
+        "DefaultPublicationAuditService",
+        "DefaultPublicationRequestService",
+        "DefaultReturnInspectionService",
+        "DefaultReturnReceiptService",
+        "DefaultRouterConfigurationService",
+        "DefaultSalesChannelService",
+        "DefaultSchemaAccessPolicyService",
+        "DefaultSchemaConfigurationService",
+        "DefaultSearchService",
+        "DefaultShipmentService",
+        "DefaultShoppingListEntryService",
+        "DefaultShoppingListService",
+        "DefaultStoreService",
+        "DefaultTaxDecisionService",
+        "DefaultTaxPolicyService",
+        "DefaultTelcoAllowanceService",
+        "DefaultTelcoNumberIntentService",
+        "DefaultTelcoPlanOfferingService",
+        "DefaultTelcoServiceOrderService",
+        "DefaultTelcoSubscriptionService",
+        "DefaultTokenService",
+        "DefaultTrackingEventService",
+        "DefaultValidatorService",
+        "DefaultWarehouseService",
+        "DefaultWarehouseTaskService",
+        "DefaultWorkflow2SchemaService"
+      ],
+      "requiredServiceNames": [
+        "DefaultCommerceOrderService",
+        "DefaultProductService",
+        "DefaultPaymentTransactionService",
+        "DefaultCartService"
+      ],
+      "searchIndexes": [
+        {
+          "moduleName": "product",
+          "indexName": "productLocalized"
+        },
+        {
+          "moduleName": "product",
+          "indexName": "productSearchProjection"
+        },
+        {
+          "moduleName": "commerceSearchCore",
+          "indexName": "commerceSearchRuleProjection"
+        }
+      ]
+    },
+    {
+      "server": "commerceStagedServer",
+      "role": {
+        "code": "COMMERCE_STAGED",
+        "publication": "STAGED"
+      },
+      "names": [
+        "DefaultApparelFitProfileService",
+        "DefaultApparelSizeSystemService",
+        "DefaultApparelStyleService",
+        "DefaultApparelVariantProfileService",
+        "DefaultBiddingAuctionRoundService",
+        "DefaultCartCalculationService",
+        "DefaultCartDiagnosticService",
+        "DefaultCartEntryService",
+        "DefaultCartService",
+        "DefaultCatalogService",
+        "DefaultCategoryLocalizationService",
+        "DefaultCategoryService",
+        "DefaultCheckoutBidService",
+        "DefaultCheckoutCheckpointService",
+        "DefaultCheckoutSessionService",
+        "DefaultClassConfigurationService",
+        "DefaultCommerceCapacityEvidenceService",
+        "DefaultCommerceCompatibilityRecordService",
+        "DefaultCommerceMigrationRecordService",
+        "DefaultCommerceOrderEntryService",
+        "DefaultCommerceOrderService",
+        "DefaultCommerceRecoveryCheckpointService",
+        "DefaultCommerceSearchRuleProjectionService",
+        "DefaultCommerceSearchRuleService",
+        "DefaultCommerceSearchRuleVersionService",
+        "DefaultConfigurationActivationLogService",
+        "DefaultConfigurationActivationRequestService",
+        "DefaultConfigurationService",
+        "DefaultConsignmentService",
+        "DefaultDataInstallationService",
+        "DefaultDataReleaseExecutionRecordService",
+        "DefaultDigitalDeliveryService",
+        "DefaultDigitalEntitlementService",
+        "DefaultDigitalProductBindingService",
+        "DefaultDigitalReversalService",
+        "DefaultElectronicsCompatibilityProfileService",
+        "DefaultElectronicsDeviceIdentityPolicyService",
+        "DefaultElectronicsSpecificationProfileService",
+        "DefaultElectronicsWarrantyProfileService",
+        "DefaultEmsFailedMessagesService",
+        "DefaultEventListenerService",
+        "DefaultFulfillmentExceptionService",
+        "DefaultFulfillmentReturnService",
+        "DefaultImportDefinitionService",
+        "DefaultImportRunService",
+        "DefaultIndexService",
+        "DefaultIndexerLogService",
+        "DefaultIndexerService",
+        "DefaultInterceptorService",
+        "DefaultInventoryBalanceService",
+        "DefaultInventoryMovementService",
+        "DefaultInventoryOpeningReceiptRecordService",
+        "DefaultInventoryReservationService",
+        "DefaultOrderHistoryService",
+        "DefaultOrderLifecycleCheckpointService",
+        "DefaultOrderLifecycleRequestService",
+        "DefaultOrderLifecycleVersionService",
+        "DefaultOrderReversalCalculationService",
+        "DefaultPaymentInstrumentReferenceService",
+        "DefaultPaymentReconciliationService",
+        "DefaultPaymentTransactionEntryService",
+        "DefaultPaymentTransactionService",
+        "DefaultPipelineService",
+        "DefaultPointOfServiceService",
+        "DefaultPriceBookService",
+        "DefaultPriceDecisionService",
+        "DefaultPriceQuoteService",
+        "DefaultPriceRowService",
+        "DefaultProductLocalizationService",
+        "DefaultProductPublicationService",
+        "DefaultProductSearchProjectionService",
+        "DefaultProductService",
+        "DefaultProductVariantLocalizationService",
+        "DefaultProductVariantService",
+        "DefaultPromotionService",
+        "DefaultPublicationAuditService",
+        "DefaultPublicationRequestService",
+        "DefaultReturnInspectionService",
+        "DefaultReturnReceiptService",
+        "DefaultRouterConfigurationService",
+        "DefaultSalesChannelService",
+        "DefaultSchemaAccessPolicyService",
+        "DefaultSchemaConfigurationService",
+        "DefaultSearchService",
+        "DefaultShipmentService",
+        "DefaultShoppingListEntryService",
+        "DefaultShoppingListService",
+        "DefaultStoreService",
+        "DefaultTaxDecisionService",
+        "DefaultTaxPolicyService",
+        "DefaultTelcoAllowanceService",
+        "DefaultTelcoNumberIntentService",
+        "DefaultTelcoPlanOfferingService",
+        "DefaultTelcoServiceOrderService",
+        "DefaultTelcoSubscriptionService",
+        "DefaultTokenService",
+        "DefaultTrackingEventService",
+        "DefaultValidatorService",
+        "DefaultWarehouseService",
+        "DefaultWarehouseTaskService",
+        "DefaultWorkflow2SchemaService"
+      ],
+      "requiredServiceNames": [
+        "DefaultProductService",
+        "DefaultProductPublicationService"
+      ],
+      "searchIndexes": [
+        {
+          "moduleName": "product",
+          "indexName": "productLocalized"
+        },
+        {
+          "moduleName": "product",
+          "indexName": "productSearchProjection"
+        },
+        {
+          "moduleName": "commerceSearchCore",
+          "indexName": "commerceSearchRuleProjection"
+        }
+      ]
+    },
+    {
+      "server": "wasteServer",
+      "role": {
+        "code": "WASTE",
+        "publication": "OPERATIONAL"
+      },
+      "names": [
+        "DefaultCatalogService",
+        "DefaultClassConfigurationService",
+        "DefaultConfigurationActivationLogService",
+        "DefaultConfigurationActivationRequestService",
+        "DefaultConfigurationService",
+        "DefaultDataInstallationService",
+        "DefaultDataReleaseExecutionRecordService",
+        "DefaultEmsFailedMessagesService",
+        "DefaultEventListenerService",
+        "DefaultImportDefinitionService",
+        "DefaultImportRunService",
+        "DefaultIndexService",
+        "DefaultIndexerLogService",
+        "DefaultIndexerService",
+        "DefaultInterceptorService",
+        "DefaultPipelineService",
+        "DefaultPublicationAuditService",
+        "DefaultPublicationRequestService",
+        "DefaultRouterConfigurationService",
+        "DefaultSchemaAccessPolicyService",
+        "DefaultSchemaConfigurationService",
+        "DefaultSearchService",
+        "DefaultTokenService",
+        "DefaultValidatorService",
+        "DefaultWasteAssetCreationPolicyService",
+        "DefaultWasteAssetMarketplaceProjectionService",
+        "DefaultWasteAssetOwnershipEventService",
+        "DefaultWasteAssetService",
+        "DefaultWasteAssetTransferPolicyService",
+        "DefaultWasteAssetTypeService",
+        "DefaultWasteBatchService",
+        "DefaultWasteCarbonSettlementPolicyService",
+        "DefaultWasteCategoryService",
+        "DefaultWasteCollectionAcceptanceRuleService",
+        "DefaultWasteCollectionPointService",
+        "DefaultWasteCollectionPointTypeService",
+        "DefaultWasteCollectionPresetService",
+        "DefaultWasteComplianceEvidenceService",
+        "DefaultWasteComplianceProfileService",
+        "DefaultWasteConditionGradeService",
+        "DefaultWasteCouponRedemptionSettlementPolicyService",
+        "DefaultWasteEvidencePolicyService",
+        "DefaultWasteEvidenceService",
+        "DefaultWasteFamilyService",
+        "DefaultWasteImpactMetricService",
+        "DefaultWasteImpactProfileService",
+        "DefaultWasteImpactResultService",
+        "DefaultWasteImpactSelectionService",
+        "DefaultWasteItemTypeService",
+        "DefaultWasteLifecyclePolicyService",
+        "DefaultWasteMarketplaceEligibilityPolicyService",
+        "DefaultWasteMaterialTypeService",
+        "DefaultWasteMetadataSuggestionService",
+        "DefaultWasteMovementService",
+        "DefaultWasteReceiptPolicyService",
+        "DefaultWasteReceiptService",
+        "DefaultWasteRewardAssessmentService",
+        "DefaultWasteRewardSettlementPolicyService",
+        "DefaultWasteSubmissionService",
+        "DefaultWasteVerificationPolicyService",
+        "DefaultWasteVerificationService",
+        "DefaultWorkflow2SchemaService"
+      ],
+      "requiredServiceNames": [
+        "DefaultWasteSubmissionService",
+        "DefaultWasteAssetService",
+        "DefaultWasteImpactResultService",
+        "DefaultWasteRewardAssessmentService"
+      ],
+      "searchIndexes": [
+        {
+          "moduleName": "discoveryProjection",
+          "indexName": "discoveryDocumentProjection"
+        }
+      ]
+    },
+    {
+      "server": "wcmsStagedServer",
+      "role": {
+        "code": "WCMS_STAGED",
+        "publication": "STAGED"
+      },
+      "names": [
+        "DefaultCmsComponentDetailService",
+        "DefaultCmsComponentLocalizationService",
+        "DefaultCmsComponentMediaService",
+        "DefaultCmsComponentService",
+        "DefaultCmsComponentTypeGroupService",
+        "DefaultCmsDocumentationAccessPolicyService",
+        "DefaultCmsDocumentationDashboardService",
+        "DefaultCmsDocumentationNavigationService",
+        "DefaultCmsDocumentationNodeService",
+        "DefaultCmsDocumentationPageService",
+        "DefaultCmsDocumentationProductService",
+        "DefaultCmsDocumentationPublicationStateService",
+        "DefaultCmsDocumentationSearchMetadataService",
+        "DefaultCmsMigrationAuditService",
+        "DefaultCmsNavigationNodeService",
+        "DefaultCmsOnlinePublicationPointerService",
+        "DefaultCmsPageRouteService",
+        "DefaultCmsPageService",
+        "DefaultCmsPageTemplateService",
+        "DefaultCmsPublicationDeploymentReceiptService",
+        "DefaultCmsPublicationEventOutboxService",
+        "DefaultCmsPublicationManifestService",
+        "DefaultCmsRestrictionService",
+        "DefaultCmsRestrictionTypeService",
+        "DefaultCmsSiteService",
+        "DefaultCmsSlotDefinitionService",
+        "DefaultCmsTypeCode2RendererService",
+        "DefaultCmsTypeCodeService",
+        "DefaultConfigurationService",
+        "DefaultDataInstallationService",
+        "DefaultDataReleaseExecutionRecordService",
+        "DefaultEditorialArticleLocalizationService",
+        "DefaultEditorialArticleService",
+        "DefaultEditorialArticleTaxonomyService",
+        "DefaultEditorialAuthorService",
+        "DefaultEditorialContentTypeService",
+        "DefaultEditorialCorrectionService",
+        "DefaultEditorialOnlineArticleService",
+        "DefaultEditorialPublicationReceiptService",
+        "DefaultEditorialSeriesService",
+        "DefaultEditorialTaxonomyTermService",
+        "DefaultEmsFailedMessagesService",
+        "DefaultEventListenerService",
+        "DefaultImportDefinitionService",
+        "DefaultImportRunService",
+        "DefaultIndexService",
+        "DefaultIndexerLogService",
+        "DefaultIndexerService",
+        "DefaultInterceptorService",
+        "DefaultMediaFolderService",
+        "DefaultMediaFormatService",
+        "DefaultMediaReferenceService",
+        "DefaultMediaService",
+        "DefaultMediaSetEntryService",
+        "DefaultMediaSetService",
+        "DefaultPublicationAuditService",
+        "DefaultPublicationRequestService",
+        "DefaultSearchService",
+        "DefaultTokenService",
+        "DefaultValidatorService",
+        "DefaultWorkflow2SchemaService"
+      ],
+      "requiredServiceNames": [
+        "DefaultCmsDocumentationAccessPolicyService",
+        "DefaultCmsDocumentationDashboardService",
+        "DefaultCmsDocumentationNavigationService",
+        "DefaultCmsDocumentationNodeService",
+        "DefaultCmsDocumentationPageService",
+        "DefaultCmsDocumentationProductService",
+        "DefaultCmsDocumentationPublicationStateService",
+        "DefaultCmsDocumentationSearchMetadataService"
+      ],
+      "searchIndexes": [
+        {
+          "moduleName": "discoveryProjection",
+          "indexName": "discoveryDocumentProjection"
+        }
+      ]
+    },
+    {
+      "server": "wcmsOnlineServer",
+      "role": {
+        "code": "WCMS_ONLINE",
+        "publication": "ONLINE"
+      },
+      "names": [
+        "DefaultCmsComponentDetailService",
+        "DefaultCmsComponentLocalizationService",
+        "DefaultCmsComponentMediaService",
+        "DefaultCmsComponentService",
+        "DefaultCmsComponentTypeGroupService",
+        "DefaultCmsDocumentationAccessPolicyService",
+        "DefaultCmsDocumentationDashboardService",
+        "DefaultCmsDocumentationNavigationService",
+        "DefaultCmsDocumentationNodeService",
+        "DefaultCmsDocumentationPageService",
+        "DefaultCmsDocumentationProductService",
+        "DefaultCmsDocumentationPublicationStateService",
+        "DefaultCmsDocumentationSearchMetadataService",
+        "DefaultCmsMigrationAuditService",
+        "DefaultCmsNavigationNodeService",
+        "DefaultCmsOnlinePublicationPointerService",
+        "DefaultCmsPageRouteService",
+        "DefaultCmsPageService",
+        "DefaultCmsPageTemplateService",
+        "DefaultCmsPublicationDeploymentReceiptService",
+        "DefaultCmsPublicationEventOutboxService",
+        "DefaultCmsPublicationManifestService",
+        "DefaultCmsRestrictionService",
+        "DefaultCmsRestrictionTypeService",
+        "DefaultCmsSiteService",
+        "DefaultCmsSlotDefinitionService",
+        "DefaultCmsTypeCode2RendererService",
+        "DefaultCmsTypeCodeService",
+        "DefaultConfigurationService",
+        "DefaultDataInstallationService",
+        "DefaultDataReleaseExecutionRecordService",
+        "DefaultEditorialArticleLocalizationService",
+        "DefaultEditorialArticleService",
+        "DefaultEditorialArticleTaxonomyService",
+        "DefaultEditorialAuthorService",
+        "DefaultEditorialContentTypeService",
+        "DefaultEditorialCorrectionService",
+        "DefaultEditorialOnlineArticleService",
+        "DefaultEditorialPublicationReceiptService",
+        "DefaultEditorialSeriesService",
+        "DefaultEditorialTaxonomyTermService",
+        "DefaultEmsFailedMessagesService",
+        "DefaultEventListenerService",
+        "DefaultImportDefinitionService",
+        "DefaultImportRunService",
+        "DefaultIndexService",
+        "DefaultIndexerLogService",
+        "DefaultIndexerService",
+        "DefaultInterceptorService",
+        "DefaultMediaFolderService",
+        "DefaultMediaFormatService",
+        "DefaultMediaReferenceService",
+        "DefaultMediaService",
+        "DefaultMediaSetEntryService",
+        "DefaultMediaSetService",
+        "DefaultPublicationAuditService",
+        "DefaultPublicationRequestService",
+        "DefaultSearchService",
+        "DefaultTokenService",
+        "DefaultValidatorService",
+        "DefaultWorkflow2SchemaService"
+      ],
+      "requiredServiceNames": [
+        "DefaultCmsDocumentationAccessPolicyService",
+        "DefaultCmsDocumentationDashboardService",
+        "DefaultCmsDocumentationNavigationService",
+        "DefaultCmsDocumentationNodeService",
+        "DefaultCmsDocumentationPageService",
+        "DefaultCmsDocumentationProductService",
+        "DefaultCmsDocumentationPublicationStateService",
+        "DefaultCmsDocumentationSearchMetadataService"
+      ],
+      "searchIndexes": [
+        {
+          "moduleName": "discoveryProjection",
+          "indexName": "discoveryDocumentProjection"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "serviceOccurrences": 460,
+    "requiredAssertions": 26,
+    "searchIndexes": 10
+  },
+  "parkedRoles": [
+    "ENGAGEMENT",
+    "LOYALTY",
+    "LOCATION"
+  ],
+  "staleLegacyResidual": "DefaultLocationApprovalService has no exact current inventory; no replacement or alias is authorized.",
+  "promotionBoundary": "The five Operational-only Promotion models are excluded from COMMERCE_STAGED, preserving its independent removal guard."
+}

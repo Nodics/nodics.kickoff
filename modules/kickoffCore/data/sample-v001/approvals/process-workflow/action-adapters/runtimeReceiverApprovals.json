@@ -1,0 +1,38 @@
+{
+  "contractVersion": 2,
+  "tenants": [
+    "default",
+    "AXIS_SERIES_F_ACCEPTANCE",
+    "CIRCA_SAMPLE_ONBOARDING",
+    "CIRCA_SAMPLE_ACTIVATION",
+    "axis-operations-149"
+  ],
+  "receiver": {
+    "project": "nodics.kickoff",
+    "environment": "kickoffLocal",
+    "server": "processServer"
+  },
+  "policies": [
+    {
+      "moduleName": "workflow",
+      "scopeCode": "deployedActionAdapters",
+      "action": "ADOPT",
+      "digest": "0cf14762c7b22802ec3a06b818c55d233d0cf18d424ef127bd6ed5f2fec85ef7",
+      "entries": [
+        "nodics.process.noop",
+        "editorial.applyDecision",
+        "editorial.publishApproved",
+        "cms.applyPublicationDecision",
+        "rulesApi.applyDecision",
+        "product.applyPublicationDecision",
+        "pricing.applyPublicationDecision",
+        "promotion.applyPublicationDecision",
+        "inventory.applyPublicationDecision",
+        "tax.applyPublicationDecision",
+        "media.applyPublicationDecision",
+        "profile.applyEmployeeApplicationDecision",
+        "digitalCore.couponExpirySweep"
+      ]
+    }
+  ]
+}

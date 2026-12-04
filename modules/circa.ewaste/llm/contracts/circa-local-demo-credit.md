@@ -29,8 +29,9 @@ wallet guard below.
 | Expected live state | 0.00 available, 0.00 reserved, 7,763.00 earned, 7,763.00 spent, 0.00 expired, 82.00 reversed, revision 86 |
 | Posting | One atomic 7,645 POINTS EARN through the Loyalty owner |
 
-Only the `kickoffLocal` Loyalty server admits these exact releases, checksums,
-instructions and approval references. Fresh Circa setup selects the original
+The operational Loyalty Wallet receiver checks the selected deployment, signed
+tenant and Enterprise, release version and checksum, instruction and approval
+reference against the current Wallet approval record. Fresh Circa setup selects the original
 revision-0 credit. The successor remains an explicit continuation selection for
 the exact retained revision-86 state after the earlier E2E transactions. A
 counter or revision mismatch must refuse either instruction without writes.
@@ -39,14 +40,15 @@ Source preparation does not claim a live import.
 The original `circa.ewaste:loyalty` sample source and its installed receipt remain
 unchanged. Select the new contribution through normal Axis/nImport preparation;
 do not reimport the wallet snapshot or call reward-earnings as a manual top-up.
-Native `kickoffLocal` selects the exact reviewed source in the Commerce runtime that hosts Loyalty Wallet. Docker and all other deployments remain disabled. The signed
+Native `kickoffLocal` selects the source on Commerce, which hosts Loyalty Wallet.
+Another deployment requires its own exact owner approval before posting. The signed
 GREENPERKS_ONLINE human operator must independently hold `loyalty.sampleCredit.apply`.
 For fresh setup, select `loyaltyWallet:specialAccessGroups` before
 `loyaltyWallet:specialAccessRoles`, and `import:specialAccessGroups` before
 `import:specialAccessRoles`, through their PLATFORM Init releases. These existing
 implementing owners supply the reusable definitions and pinned prerequisites.
 Then explicitly select `circa.ewaste:circaLocalDemoCreditStaffAssignment`, sample
-0.0.1 under `sample-v001`, environment-portable and REFERENCE/RETAIN. Its sole
+0.0.2 under `sample-v001`, environment-portable and REFERENCE/RETAIN. Its sole
 instruction adds roles `LOYALTY_SAMPLE_CREDIT` and `IMPORT_SAMPLE_OPERATOR`, with
 groups `loyaltySampleCreditUserGroup` and `importSampleOperatorUserGroup`, to the
 original `circa-online-administrator` / `online.administrator@circa.local` /

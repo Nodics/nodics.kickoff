@@ -58,6 +58,8 @@ nodics.kickoff/
     kickoffCore/
     kickoffApi/
     kickoffInt/
+    agora.apparel/
+    circa.ewaste/
   envs/
     kickoffLocal/
       platformServer/
@@ -71,10 +73,10 @@ nodics.kickoff/
 
 Native Local has seven backend runtimes. Platform remains separate, as do WCMS
 Staged, WCMS Online and Commerce Staged. `commerceServer` hosts Commerce and
-Loyalty; `wasteServer` hosts Waste and Location; `processServer` hosts Process,
-Cron and Engagement/Communication. These are deployment selections, with existing
-module ownership and all eleven database names retained. Cron keeps its separate
-database. Docker topology and frontend applications retain their own deployments.
+Loyalty. `wasteServer` hosts Waste and Location. `processServer` hosts Process,
+Cron and Engagement/Communication. Existing module ownership and all eleven
+database names are retained. Cron keeps its separate database. Docker Local
+remains deferred and frontend applications deploy separately.
 Logical role membership does not replace authorization or financial controls.
 Effective runtime loading and service merging remain controlled by module
 indexes.
@@ -84,35 +86,32 @@ Kickoff may default to the sample layout where it sits parallel to
 their own workspace name and folder structure, so framework dependency
 resolution must also support explicit local framework-root configuration.
 
-Customer projects can customize framework capabilities through project modules,
-for example `nodics.kickoff.platform extends nodics.platform`. The functional module
-identity remains `nodics.platform` / `Platform`; the customer module is an
-implementation/customization layer, not a new BackOffice capability name.
+The reusable Agora accelerator lives in `nodics.accelerators/modules/agora`.
+Its children are `agoraCore`, `agoraCatalog` and `agoraWeb`. Kickoff's
+optional `agora.apparel` module supplies Sample data and reference composition.
+Start the shopper frontend from `nodics.exp/nodics.agora.apparel`.
 
 `modules/` and `envs/` use the standard Nodics module-group shape for
 consistent tooling and governance, but they are structural groups only. The
 loader traverses them to discover their runtime children and never activates
 the containers themselves.
 
-Run:
+From the Framework checkout install its dependencies with `npm ci`. Then run
+these commands from the Kickoff checkout using the installation's private
+bootstrap credentials and trusted local TLS.
 
-```text
+```sh
 npm ci
-npm test
-npm run start:platform
-npm run start:commerce
-npm run start:commerce:staged
-npm run start:process
-npm run start:wcms:staged
-npm run start:wcms:online
-npm run start:waste
-npm run test:waste-overlay
-npm run test:waste-runtime
-npm run acceptance:waste-management
+npm run configure:framework -- --environment=kickoffLocal
+npm run topology:preflight
 npm run topology:start
-npm run topology:status
-npm run topology:stop
 ```
+
+From a second terminal run `npm run topology:status` to check all seven
+receivers. Use `npm run topology:stop` to stop this checkout's supervised
+processes. The `start:platform`, `start:commerce`, `start:commerce:staged`,
+`start:process`, `start:wcms:staged`, `start:wcms:online` and `start:waste`
+aliases start individual servers for focused development.
 
 If the journey starts from an AI coding tool such as Codex, Claude Code, GitHub
 Copilot, or another repository-aware assistant, the user can provide the
@@ -126,24 +125,15 @@ runtimes from one terminal. `topology:start:all` is a backend-only alias. Start
 each frontend independently with `npm run dev` in its application repository. The supervisor refuses unknown busy ports and
 stops only processes whose generated PID ownership belongs to this checkout.
 
-Waste Management is proven as a separate local runtime at
-`http://localhost:4370`. It loads `nodics.waste`, the Waste accelerator
-umbrella, `eWaste`, and the Circa application module. The local Waste
-foundation installs `eWaste:core-reference` and then
-`circa.ewaste:waste-policy`, preserving the standard framework -> accelerator
--> application policy flow without a second project-only Waste module.
+The Native Waste API listens at `https://localhost:4371`. Its runtime loads the
+Waste framework and accelerator modules. The guided setup selects
+`wasteMaterial:core-v001` and `eWaste:core-reference` first. An administrator
+can then adopt the optional `circa.ewaste:waste-policy` Sample through the
+existing import workflow. [Native Local setup](envs/kickoffLocal/README.md)
 
-For an independently configured containerized production simulation, use
-`envs/kickoffDockerLocal`. It has separate ports, generated secrets,
-authenticated MongoDB and Redis infrastructure, databases, media volumes,
-Staged/Online runtimes, and Axis/Nexus containers. See
-[envs/kickoffDockerLocal/README.md](envs/kickoffDockerLocal/README.md).
-Its `docker-local:resilience` command qualifies checksum-backed recovery,
-measured local RPO/RTO, restored publication state, bounded load, Sentinel
-promotion, and application-transparent cache reconnection. Separate commands
-qualify deterministic publication interruption/reconciliation contracts and a
-30-minute mixed-read/publication soak while preserving explicit
-external-evidence limitations.
+Native Local is the reference deployment for this checkout. The separate
+Docker Local topology is deferred until its environment is restored and
+qualified.
 
 Kickoff does not install framework modules through project-local symlinks or
 project-owned `.env` files. Its package dependencies point at the available
@@ -164,17 +154,19 @@ implementation into customer projects.
 The canonical project identity is `package.json.name`. Do not create
 `nodics.project.json`; project command aliases are discovered from environment
 server metadata and conventional acceptance scripts. Human-readable project
-metadata lives in `package.json.nodics`; environment domain selections, topology,
-acceptance, and qualification profiles are owned by the selected environment, for example
-`envs/kickoffLocal/config/properties.js` and
-`envs/kickoffDockerLocal/config/properties.js`. Data packs are declared by
+metadata lives in `package.json.nodics`. nTooling builds the Native deployment
+from the environment and server packages. `kickoffCore` offers the selected
+Agora domain packs through module metadata. Acceptance commands read project
+fixtures from `test/fixtures/acceptance.json` and Native evidence from
+`test/fixtures/acceptance/kickoffLocal.json`. Data packs are declared by
 each module's `data/manifest.json`. Runtime startup facts are discovered from
 the selected environment server packages under
-`envs/<environment>/*Server`. `package.json` aliases should stay thin and call
-`nodics project:run <command>` rather than hardcoding project script
-paths. This keeps generated projects upgrade-safe: project facts stay in the
-project, while framework execution, validation, lifecycle, and upgrade behavior
-can evolve in `nodics.ai`.
+`envs/<environment>/*Server`. Each `package.json` forwarder calls a command
+available through the nTooling project registry. Use the Process, Waste and
+Commerce starts for their respective co-hosted Engagement, Location and Loyalty
+modules. WCMS Staged and Online have distinct starts. Generated projects keep
+their own deployment facts and inherit execution, validation and lifecycle
+behavior from `nodics.ai`.
 
 For Local verification, read the [Local acceptance checklist](data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js).
 It is available before setup and through Axis after documentation publication.
@@ -191,14 +183,14 @@ A local pass against uncommitted framework changes is not release evidence.
 Current cleanup decisions and remaining work are tracked in the
 [ownership audit and remediation record](test/evidence/final-ownership-audit.md).
 
-`test:qualification` includes the effective configuration inheritance regression.
+`test:qualification` covers Native deployment contracts, including effective configuration inheritance.
 `npm test` includes the customer Commerce suite and the Circa module suite through
 `test:agora-commerce` and `test:circa`. Framework release suites retain the generic
 owner contracts; customer checks do not replace them. Local development can run
 these focused aliases without starting servers or Docker. The broader root test
 also performs its existing runtime preparation step.
 
-When the stack is running, open Axis at <http://localhost:3100> and use the
+When the stack is running, open Axis at <https://localhost:3100> and use the
 Documentation group to read:
 
 - Framework documentation from `nodics.ai/nodics.docs`;
@@ -217,14 +209,14 @@ You can also run the automated local acceptance gates:
 ```text
 npm run acceptance:local
 npm run acceptance:guided-initialization
-npm run acceptance:local:fresh
 npm run acceptance:capability-registry
 ```
 
-`acceptance:local` verifies the current split Local stack through Nodics APIs
-without directly reading or changing a database. `acceptance:local:fresh` first
-uses the governed Platform Local reset API and then proves the clean bootstrap;
-it must not use a database shell as an acceptance shortcut.
+`acceptance:local` verifies the running split Local stack through Nodics APIs.
+Native Local uses Framework’s `project:local-reset-maintenance` for separately
+approved clean-slate work with the backends stopped. Normal startup and
+governed Init follow that maintenance phase. `acceptance:local:fresh` uses the
+live BackOffice coordinator in deployments that explicitly enable it.
 
 `acceptance:guided-initialization` exercises the developer-facing foundation
 profile through authenticated Nodics APIs. It resolves WCMS Staged and Online
@@ -277,8 +269,8 @@ Kickoff configuration follows the framework classification contract:
 - root `config/properties.js` must not redeclare project identity, descriptor
   versions, environment topology, or domain composition that belongs elsewhere;
 - local shared environment defaults belong in `envs/kickoffLocal/config/`;
-- server topology, ports, server database names, and active module lists belong
-  under each server config;
+- each server package declares its role, active modules and startup metadata.
+  Its properties file selects database names, listener ports and receiver-specific overrides;
 - reusable policy defaults such as `apiExposure`, import/export, media management,
   provider defaults, limits, discovery flags, and tooling gates belong in the
   implementing framework or reusable domain module; genuine customer modules
@@ -301,24 +293,38 @@ in through their own package metadata. Use an explicit frontend root, or select
 These choices describe intended reference wiring; generated starter checks do
 not replace Local/Docker deployment acceptance.
 
-The Local Process runtime offers an optional scheduled-review selection. Set
-`NODICS_LOCAL_REVIEW_CRON_ENABLED=true` and an exact existing
-`NODICS_LOCAL_REVIEW_TRIGGER_CODE` only for an operator-reviewed scenario. The
-selected Process trigger must reference a published workflow and the same Cron
-job; provision its inactive draft and review activation through the Cron owner.
-The selection allows one-minute timing on the Local `node0` and never creates a
-trigger, job or timer at startup. It changes neither Framework nor Docker defaults.
+The optional Native scheduled-review scenario uses explicit Cron owner data.
+On the Process runtime's `node0`, use the default Enterprise's authorized
+runtime configuration administrator to approve `localScheduledReview` through
+`POST /nodics/cronjob/v0/schedules/targets/approve`. Select the exact reviewed
+Process `triggerCode`, the label `Local scheduled review`, the expression
+`0 * * * * *` and context `{ "reviewPurpose": "Scheduled local review" }`.
+The trigger must reference a published workflow and the same Cron job for
+accepted execution. Set `NODICS_CRON_SCHEDULE_DRAFTS_ENABLED=true` when drafting
+the inactive job, and independently set
+`NODICS_CRON_SCHEDULE_ACTIVATION_ENABLED=true` for reviewed activation.
+Enrollment persists the choice only and requires no Kickoff property or
+server restart. It creates no trigger, job, or timer.
 For Cron's own execution command, also supply `NODICS_LOCAL_REVIEW_JOB_CODE` and
 `NODICS_LOCAL_REVIEW_APPROVAL_REFERENCE`; provide the runtime operator token only
 through `NODICS_CRONJOB_ACCEPTANCE_TOKEN`. Inspect persisted execution and downstream
 Process evidence, then explicitly deactivate the job. The reusable lifecycle and
 execution checks remain in Cron's [contract](../nodics.ai/nodics.process/modules/cronjob/llm/contracts/inactive-schedule-drafts.md).
 
-Local Axis employee-onboarding prerequisites select the Framework-owned inert `axisAccessDefinitions` and `axisContentAccessDefinitions` templates. Runtime startup profile selections remain explicit deployment choices. Keep reusable plan steps/copy at the Axis owner; CMS/Profile retain access definitions and assignments. This source placement change does not replay installed data or change existing rights.
+Native Platform inherits the Axis and Content group prerequisites from Axis's
+data manifest. nImport uses the deployed prerequisite graph and the declared
+Profile receiver. Axis and CMS own their release data, while Profile owns
+assignments and preserves existing group decisions.
 
-Classify a property using the complete indexed stack. On Platform, Profile applies
-a later Framework-disabled `moduleInternal` policy after System defaults; the
-Local `true` is an intentional deployment opt-in for runtime handoffs. Preserve
-that selection rather than removing it because it matches an earlier System
-literal. Reusable defaults and generic category contracts stay with their
-Framework owners. Confirm effective inheritance before moving any value.
+Platform selects Profile's employee session, customer session and private callback
+categories in `envs/kickoffLocal/platformServer/package.json`. Profile owns these
+receiver categories. nRouter applies the selection and any explicit denial.
+Profile checks the signed caller and the permissions for the requested operation.
+
+Canonical acceptance commands consume reference scenarios from
+`test/fixtures/acceptance.json` and Native evidence from
+`test/fixtures/acceptance/kickoffLocal.json`; neither file is startup configuration.
+The Product acceptance command derives each Store’s expected Product codes from
+the selected owner preparation. Agora supplies 61 Product roots. Circa supplies
+43 through its reviewed catalogue. Online verification requires independent
+approval receipts for each root. Circa retains its 48 original domain tuples.

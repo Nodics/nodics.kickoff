@@ -1,0 +1,283 @@
+{
+  "date": "2026-11-15",
+  "scope": "Source, contract and isolated Native verification; no deployment or Docker runtime qualification",
+  "runs": [
+    {
+      "id": "discovery-import",
+      "repository": "nodics.ai",
+      "scope": "Discovery dispatch and nImport Staged-source authority",
+      "status": "PASS",
+      "counts": {
+        "tests": 28,
+        "pass": 28,
+        "fail": 0
+      },
+      "log": "remediation-logs/discovery-import.log",
+      "sha256": "3b60c82ee4ebc2fa45501bddb69d9bbd540ef87cf30f1584701f0f59a396db3e"
+    },
+    {
+      "id": "retirement-http",
+      "repository": "nodics.ai",
+      "scope": "Six fixed owner APIs over isolated Native loopback HTTP; fixture authentication/provider",
+      "status": "PASS",
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0
+      },
+      "log": "remediation-logs/retirement-http.log",
+      "sha256": "f84e1ab29623c79f6647c2c98f314df2afd7dcd75d1e9f1fa3ee88cb0f0f406a"
+    },
+    {
+      "id": "builder",
+      "repository": "nodics.ai",
+      "scope": "Builder and reference ownership contracts",
+      "status": "PASS",
+      "counts": {
+        "tests": 32,
+        "pass": 32,
+        "fail": 0
+      },
+      "log": "remediation-logs/builder.log",
+      "sha256": "aaa3a53cde24ecb0ddc1421f7472c6742380af065c591a3abef346cb0865e93c"
+    },
+    {
+      "id": "configuration",
+      "repository": "nodics.kickoff",
+      "scope": "Four Kickoff configuration suites; Native and Docker source projections only",
+      "status": "PASS",
+      "counts": {
+        "tests": 75,
+        "pass": 75,
+        "fail": 0
+      },
+      "log": "remediation-logs/configuration.log",
+      "sha256": "0cca6e34d71c32ff4d3a66f4fde387f617110ecee9643041fb6dc625df38c33a"
+    },
+    {
+      "id": "kickoff-adoption",
+      "repository": "nodics.kickoff",
+      "scope": "Circa coordinator, active observation and monetary selection adoption",
+      "status": "PASS",
+      "counts": {
+        "tests": 52,
+        "pass": 52,
+        "fail": 0
+      },
+      "log": "remediation-logs/kickoff-adoption.log",
+      "sha256": "5be95f2990fd4daac247dc2e3da27291e1e3a96556aa651418f596b234af9797"
+    },
+    {
+      "id": "provider-privacy",
+      "repository": "nodics.ai",
+      "scope": "Profile public projection and provider-scalar privacy",
+      "status": "PASS",
+      "counts": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0
+      },
+      "log": "remediation-logs/provider-privacy.log",
+      "sha256": "53aefd4ac23f99ba100ada6e360a2e90dc373f0c9cf7bc64407c9e14a0bea61d"
+    },
+    {
+      "id": "source-boundaries",
+      "repository": "nodics.ai",
+      "scope": "Declarative source, structure, manifest admission and generated ID parity",
+      "status": "PASS",
+      "counts": {
+        "tests": 36,
+        "pass": 36,
+        "fail": 0
+      },
+      "log": "remediation-logs/source-boundaries.log",
+      "sha256": "8d20865239f19f532d65d09d2fa900f778293117ec4d29014bf142cc9d96a4c8"
+    },
+    {
+      "id": "neutral-acceptance",
+      "repository": "nodics.ai",
+      "scope": "Partner-neutral scenario, restart, Product and Digital acceptance owners",
+      "status": "PASS",
+      "counts": {
+        "tests": 70,
+        "pass": 70,
+        "fail": 0
+      },
+      "log": "remediation-logs/neutral-acceptance.log",
+      "sha256": "e28852dba52fa2596327dd8b6772b8e44345c44acfc0a6d6f28ac8c95e503f5c"
+    },
+    {
+      "id": "defaults-manifest",
+      "repository": "nodics.ai",
+      "scope": "BackOffice default/override and exact manifest payload source contracts",
+      "status": "PASS",
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0
+      },
+      "log": "remediation-logs/defaults-manifest.log",
+      "sha256": "0b554403af7239f641b88cc231b6a247ce18e1236ceb7c6d737cc4e31d09323b"
+    },
+    {
+      "id": "docs-review",
+      "repository": "nodics.ai",
+      "scope": "Immutable provenance and semantic source revalidation",
+      "status": "PASS",
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0
+      },
+      "log": "remediation-logs/docs-review.log",
+      "sha256": "3d93ffec2f0647eebcd117ee2078315fa7200e419cc2e73d52af72da2fafc420"
+    },
+    {
+      "id": "framework-context",
+      "repository": "nodics.ai",
+      "scope": "Canonical llm:generate then llm:validate, Framework",
+      "status": "PASS",
+      "counts": {},
+      "log": "remediation-logs/framework-context.log",
+      "sha256": "234485258fc2a938658cc1f377b1b7fede63aaba9d5ded141d8d61d910ea7636"
+    },
+    {
+      "id": "kickoff-context",
+      "repository": "nodics.kickoff",
+      "scope": "Canonical llm:generate then llm:validate, Kickoff",
+      "status": "PASS",
+      "counts": {},
+      "log": "remediation-logs/kickoff-context.log",
+      "sha256": "02ec312e246d5a4d885451c045d46336e727bb0925ed9adbeaed37168131e2d4"
+    },
+    {
+      "id": "framework-ownership",
+      "repository": "nodics.ai",
+      "scope": "Framework ownership-language gate",
+      "status": "PASS",
+      "counts": {},
+      "log": "remediation-logs/framework-ownership.log",
+      "sha256": "5b35649936f180fb5cbe1acf4404b832dacaf8ccc9e9894145174c76ce6b8a92"
+    },
+    {
+      "id": "kickoff-ownership",
+      "repository": "nodics.kickoff",
+      "scope": "Kickoff ownership-language gate",
+      "status": "PASS",
+      "counts": {},
+      "log": "remediation-logs/kickoff-ownership.log",
+      "sha256": "a0a0ee64f19a5f3ae2739500d5184adc1992075b525ca010b7ca979276fe922a"
+    },
+    {
+      "id": "module-metadata",
+      "repository": "nodics.ai",
+      "scope": "Framework module metadata gate",
+      "status": "PASS",
+      "counts": {},
+      "log": "remediation-logs/module-metadata.log",
+      "sha256": "2c5a809fec52033ffa9477f733765387f8f22798f36bce793bd04b178880d9f2"
+    },
+    {
+      "id": "release-integrity",
+      "repository": "both",
+      "scope": "Existing nImport and documentation owners over every selected section",
+      "status": "PASS",
+      "counts": {},
+      "log": "remediation-logs/release-integrity.log",
+      "sha256": "659658b271f1e09b9c66711256ac32f320ffdc4b5ac28bd079b4f9a4a14a2db0"
+    },
+    {
+      "id": "framework-full",
+      "repository": "nodics.ai",
+      "scope": "Existing complete Framework suite with seven affected owner tests newly reachable; source and isolated contracts only",
+      "command": "npm run test:full",
+      "counts": {},
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "remediation-logs/framework-full.log",
+      "sha256": "25d9ec4e74485e57c7ad3aa1b0559672df900679b6729e3d4d5bd19188f6bcea"
+    },
+    {
+      "id": "documentation-package",
+      "repository": "nodics.ai",
+      "scope": "Full documentation package: 55 tests, current source coverage, 179 documents and hardening",
+      "command": "npm --prefix nodics.docs test",
+      "counts": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "skipped": 0
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "remediation-logs/documentation-package.log",
+      "sha256": "c82235574b71745cf0d320a04313607cb7725a29e69e45a9e0230a239d4c9a91"
+    },
+    {
+      "id": "suite-adoption",
+      "repository": "nodics.ai",
+      "scope": "All seven affected owner test files reachable in the existing basic/full test graph",
+      "command": "node nodics.foundation/modules/nTooling/test/fullTestSuiteCoverageContract.test.js",
+      "counts": {},
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "remediation-logs/suite-adoption.log",
+      "sha256": "767c242a53856cd14db5b3055a67fb39562b083c7b91cd336c8c7bbaba2a8570"
+    }
+  ],
+  "fullFrameworkFinalGate": {
+    "command": "npm run test:full",
+    "status": "PASS",
+    "exitCode": 0,
+    "completedAt": "2026-11-14T21:02:11.167801+00:00",
+    "log": "remediation-logs/framework-full.log",
+    "sha256": "25d9ec4e74485e57c7ad3aa1b0559672df900679b6729e3d4d5bd19188f6bcea",
+    "suiteGraph": [
+      "full",
+      "enterprise-lifecycle",
+      "basic",
+      "config",
+      "tooling",
+      "composed",
+      "leaf",
+      "loop",
+      "governance",
+      "runtime-overrides",
+      "schema-access-policy",
+      "traceability",
+      "headers",
+      "route-contracts",
+      "generated",
+      "import",
+      "profile",
+      "business-access",
+      "backoffice",
+      "cache",
+      "cronjob",
+      "ems",
+      "search",
+      "dynamo"
+    ],
+    "optionalChecksNotExecuted": [
+      "Runtime bootstrap live acceptance NOT EXECUTED: use --require-live to start disposable MongoDB and Redis",
+      "﹣ real replica-set journal uses actual bound model, durable writes/readback and linked compensation (0.015792ms) # SKIP",
+      "﹣ isolated MongoDB: journal interruption rolls back exact data; subsequent full migration preserves payloads (0.472333ms) # SKIP",
+      "﹣ optional isolated MongoDB executes and restores exact BSON records and localized indexes (0.050334ms) # SKIP",
+      "﹣ optional isolated MongoDB acknowledges journaled-majority writes and reads exact primary-majority state (0.0435ms) # SKIP",
+      "﹣ isolated MongoDB: latest state and ownership filter cannot resurrect history; count and paging use logical records (0.038375ms) # SKIP",
+      "﹣ isolated MongoDB preserves startup-composed journal insertion, conditional completion and majority readback (0.036416ms) # SKIP",
+      "﹣ isolated MongoDB proves startup-composed managed save/update, no-op, stale token and atomic CAS miss (0.064083ms) # SKIP",
+      "﹣ actual Axis parser accepts Product owner discovery, capabilities and search envelopes (0.026875ms) # SKIP",
+      "﹣ Axis parser accepts the owner draft editor contract when the integration checkout is selected (0.018084ms) # SKIP",
+      "BackOffice Redis live contract NOT EXECUTED: set NODICS_CACHE_REDIS_URL and use --require-live",
+      "Redis cache live contract NOT EXECUTED: set NODICS_CACHE_REDIS_URL and use --require-live when live provider evidence is mandatory"
+    ]
+  },
+  "limitations": [
+    "Native HTTP authentication and physical owner are isolated fixtures; no shared retirement or erasure was invoked.",
+    "Generated controllers were verified through existing generator/parity checks; current shared runtime processes were not rebuilt or restarted.",
+    "Docker live testing, release, publication and browser acceptance are not claimed by this source-remediation record.",
+    "The ordinary full suite leaves opt-in live MongoDB/Redis and separately selected Axis parser integration checks unexecuted; these are explicit in the retained full log and are not counted as live acceptance."
+  ],
+  "completedAt": "2026-11-14T21:02:11.167801+00:00"
+}

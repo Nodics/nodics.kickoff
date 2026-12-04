@@ -6,6 +6,38 @@
   "main": "nodics.js",
   "description": "Reference customer full Commerce server.",
   "nodics": {
+    "activeModules": {
+      "groups": [
+        {
+          "$config": "composition",
+          "name": "agora",
+          "field": "frameworkGroups",
+          "spread": true
+        }
+      ],
+      "modules": [
+        "publish",
+        "vMongodb",
+        "ewaste",
+        "search",
+        "elastic",
+        "commerceSearch",
+        {
+          "$config": "composition",
+          "name": "agora",
+          "field": "sharedModules",
+          "spread": true
+        },
+        "kickoffCore",
+        "kickoffApi",
+        "kickoffInt",
+        "redisCache"
+      ]
+    },
+    "runtimeRole": {
+      "code": "COMMERCE",
+      "publication": "OPERATIONAL"
+    },
     "runtimeConfigurationContributions": [
       {
         "moduleName": "eWaste",
@@ -14,9 +46,9 @@
     ],
     "kind": "server",
     "extends": [
-      "nodics.commerce",
-      "nodics.accelerators",
-      "nodics.loyalty"
+      "commerce",
+      "accelerators",
+      "loyalty"
     ],
     "runtimeModule": true,
     "loadableByNodicsModuleLoader": true,
@@ -58,7 +90,9 @@
       "nodics.discovery",
       "nodics.commerce",
       "nodics.accelerators",
-      "nodics.loyalty"
+      "nodics.loyalty",
+      "nodics.process/modules/cronjob",
+      "nodics.process/modules/workflow"
     ]
   }
 }

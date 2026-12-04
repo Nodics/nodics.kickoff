@@ -1,0 +1,138 @@
+{
+  "activePlan": "config/setup-observation/circa-native-reviewed-revision-25.json",
+  "historicalOnly": true,
+  "files": [
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/circa-native-reviewed-l08-20261110.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-l08-20261110.json",
+      "sha256": "f800ff475030707f2b1d843bf643ed1eb99ad0ab5aa16cbaf87201d40014b359",
+      "bytes": 217191
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/circa-native-reviewed-revision-22.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-22.json",
+      "sha256": "425d9b7f4c644202326bb77018712b0f950567a4bf5e06a6ef3f5f4fde4f2ebc",
+      "bytes": 217191
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/circa-native-reviewed-revision-23.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-23.json",
+      "sha256": "e479a49cc360b3e353ad8f746b4d413625145c012750b19f0a71b20789b08b42",
+      "bytes": 220504
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/circa-native-reviewed-revision-24.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-24.json",
+      "sha256": "bc54e36bc40b01f07814c0bca734f94e8fb08be173c6d2a4a21de8876795ed03",
+      "bytes": 220504
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/circa-native-reviewed.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed.json",
+      "sha256": "64bf7c8082b44296d65a1f78b8b4b3a38e9f35aa6eb57b26a326988a7cc0b42e",
+      "bytes": 215833
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-10.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-10.json",
+      "sha256": "e626a4755e0a48b7392bf82818c4aa309f330d33ad4806a367db770464124ff2",
+      "bytes": 162932
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-11.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-11.json",
+      "sha256": "402ba94cd1f91be0c90cc5eaf00e28817e178815da8f9f0b804e0f74b899acc4",
+      "bytes": 168044
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-12.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-12.json",
+      "sha256": "193faaa31e0e20107767941f4e31013e347ce93f68faacd8fe7318d822fb85c5",
+      "bytes": 168846
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-13.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-13.json",
+      "sha256": "90f0d06f05aaa4df8daf7909fb0f869b4149abe519588acf5b0f679d88a4aa65",
+      "bytes": 168846
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-14.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-14.json",
+      "sha256": "9aefe3b6ab353a89d39d7f828d2fbbc20b345ba43c2ccf85f3e15c94d2b0488b",
+      "bytes": 174398
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-15.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-15.json",
+      "sha256": "cf57e840622b55cfd8aa84cd69b71616687c6a436d57c0df8c373b6c1257328e",
+      "bytes": 174398
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-17.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-17.json",
+      "sha256": "9340a939abfe68ce99ab635ec0ed01819c1052ebbbae4b5da7fc8fee82e43fe2",
+      "bytes": 185751
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-18.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-18.json",
+      "sha256": "482e39186b177e578f9382cb20aa7441f3bd6c95e83c21ef1751f4798723db45",
+      "bytes": 199203
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-19.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-19.json",
+      "sha256": "ff179514f306925eaed75abf54864257bf04b34f6b8b7c08a6910bcd7066a9dc",
+      "bytes": 215833
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-2.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-2.json",
+      "sha256": "2198ebad654eb1f954c582c9473bbc167f41555692934b289ee83f74a63e9367",
+      "bytes": 125434
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-3.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-3.json",
+      "sha256": "f6345604a9a360d15422812f399b443c86a5f59d7541cf2997eb965329448eaa",
+      "bytes": 154151
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-4.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-4.json",
+      "sha256": "8e0743a8655ef5e6b40a2ddd895d978e46817fc58276643d37a0f063765729a2",
+      "bytes": 154151
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-5.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-5.json",
+      "sha256": "b4f09c2877c086d7882fcfcc726f2fe2b9fb24d00898e89b69a2d04e8a460a82",
+      "bytes": 154412
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-6.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-6.json",
+      "sha256": "21a363b10d8c68bf8c19c7cab839a8d3dd8e98d1bf33f3deb659038ec0cfb353",
+      "bytes": 154412
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-7.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-7.json",
+      "sha256": "cc1ca9057758e32b526a26d43bdc4caca2ef01c430530bda602e01bc334973e9",
+      "bytes": 154412
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-8.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-8.json",
+      "sha256": "8d1fb86a471d6aaece77e0916562211c5b122680ef7826fda0a0028a235b29dc",
+      "bytes": 162130
+    },
+    {
+      "from": "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-9.json",
+      "to": "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-9.json",
+      "sha256": "2fb2cef263b6e03f7f768bfb45de6a980c4b15ba7d0ff5fb3485f2407375f6fd",
+      "bytes": 163778
+    }
+  ]
+}

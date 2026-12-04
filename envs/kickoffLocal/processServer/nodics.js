@@ -14,8 +14,8 @@
 /**
  * @module kickoffLocal/processServer/nodics
  * @description Declares the local Process server lifecycle hooks for the Kickoff reference environment.
- * @layer environment-server
- * @owner nodics.kickoff
+ * @layer module
+ * @owner processServer
  * @override Customer projects may extend nodics.process through their own server modules without changing framework source.
  */
 module.exports = {

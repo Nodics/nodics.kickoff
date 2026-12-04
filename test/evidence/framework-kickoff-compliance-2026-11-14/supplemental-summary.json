@@ -1,0 +1,28 @@
+{
+  "files": 10551,
+  "syntaxApplicable": 8716,
+  "syntaxFailures": [
+    {
+      "repo": "nodics.ai",
+      "path": "nodics.foundation/modules/nData/nImport/import/test/fixtures/multi-format/invalid-records.json",
+      "sourceRead": true,
+      "syntax": "fail",
+      "duplicateObjectKeys": 0,
+      "error": "Expected ',' or '}' after property value in JSON at position 21 (line 2 column 1)"
+    }
+  ],
+  "duplicateKeys": 6,
+  "productionDuplicateKeys": 3,
+  "configurationReadSites": 1917,
+  "frameworkLeaves": 8948,
+  "kickoffLeaves": 2132,
+  "kickoffStatuses": {
+    "declared-owner-path-value-differs": 880,
+    "no-exact-path-owner-found-not-proof-of-new-property": 1249,
+    "dynamic-unresolved": 2,
+    "equal-literal-candidate-needs-effective-layer-proof": 1
+  },
+  "dataManifests": 105,
+  "declaredDataFiles": 1727,
+  "dataIntegrityFailures": []
+}

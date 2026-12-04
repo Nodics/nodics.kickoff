@@ -1,0 +1,23 @@
+{
+  "contractVersion": 1,
+  "tenant": "axis-operations-149",
+  "receiver": {
+    "project": "nodics.kickoff",
+    "environment": "kickoffLocal",
+    "server": "commerceStagedServer"
+  },
+  "policies": [
+    {
+      "moduleName": "product",
+      "scopeCode": "directListingCatalogue",
+      "action": "ADOPT",
+      "digest": "365094512beb514d05dfe9b01158e0ec7dc44b0a3162a24d3268e7f9e9f8fe99",
+      "entries": [
+        {
+          "enterpriseCode": "axis-operations-149",
+          "catalogVersion": "circaStaged"
+        }
+      ]
+    }
+  ]
+}

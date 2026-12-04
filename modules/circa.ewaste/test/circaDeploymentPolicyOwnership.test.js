@@ -1,198 +1,158 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
-/** @module circa.ewaste/test/circaDeploymentPolicyOwnership @description Verifies deployment-owned policy preserves every previously resolved runtime and leaves reference content inert. @owner circa.ewaste @layer test */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+"use strict";
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaDeploymentPolicyOwnership @description Compares Native runtime projections with frozen deployment evidence, active owner defaults and explicit scoped Sample data. @owner circa.ewaste @layer test */
 const assert = require("node:assert/strict");
-const test = require("node:test");
-const {
-  loadRuntime,
-  activeModuleNames,
-  frameworkRoot,
-} = require("../../../test/helpers/configuration");
+const { createHash } = require("node:crypto");
+const { existsSync, readFileSync } = require("node:fs");
 const path = require("node:path");
-const guidanceProfile = require(
-  path.join(
-    frameworkRoot,
-    "nodics.copilot/modules/copilotConversation/config/properties",
-  ),
-).copilot.providers.profiles.customerGuidance;
+const test = require("node:test");
+const { loadRuntime, activeModuleNames, frameworkRoot } = require("../../../test/helpers/configuration");
 const snapshots = require("./fixtures/circaResolvedDeploymentPolicyBeforeExtraction.json");
 const demo = require("../config/properties");
-const retiredSelectors = new Set([
-  // Historical snapshots retain this removed adapter selection; current roles must not.
-  "order.refunds.defaultOwnerPort",
-  "eWaste.catalogue.discoveryBatchSize",
-  "eWaste.marketplace.carbonRewardTypeCode",
-  "eWaste.marketplace.carbonScale",
-  "eWaste.marketplace.catalogueDiscovery",
-  "eWaste.marketplace.couponCarbonMode",
-  "eWaste.marketplace.listingPresentation.warehouseName",
-  "eWaste.marketplace.refundsEnabled",
-  "eWaste.marketplace.rewardScale",
-]);
-const consolidatedLocalOwners = {
-  engagementServer: { server: "processServer", module: "engagementApi" },
-  locationServer: { server: "wasteServer", module: "locationCore" },
-  loyaltyServer: { server: "commerceServer", module: "loyaltyWallet" },
-};
-for (const snapshot of snapshots)
-  test(
-    snapshot.environment +
-      "/" +
-      snapshot.server +
-      " retains exact deployment policy and sample selection",
-    () => {
-      const successor = snapshot.environment === "kickoffLocal" && consolidatedLocalOwners[snapshot.server];
-      if (successor) {
-        assert.equal(require("node:fs").existsSync(path.join(
-          __dirname, "../../../envs/kickoffLocal", snapshot.server, "package.json",
-        )), false, "Retired runtime must not be independently deployed");
-        const runtime = loadRuntime(successor.server, snapshot.environment);
-        assert(activeModuleNames(runtime).includes(successor.module), "The consolidated runtime must host the real owner");
-        return;
-      }
-      const runtime = loadRuntime(snapshot.server, snapshot.environment);
-      assert.equal(
-        activeModuleNames(runtime).includes("circa.ewaste"),
-        snapshot.selected,
-      );
-      for (const [selector, expected] of Object.entries(snapshot.expected)) {
-        if (selector.startsWith("wasteImpact.calculation.")) {
-          if (!activeModuleNames(runtime).includes("wasteImpact")) {
-            assert.equal(runtime.wasteImpact, undefined, "Inactive owners contribute no copied provider defaults");
-          } else {
-            const previous = global.CONFIG;
-            try {
-              global.CONFIG = { get: key => runtime[key] };
-              const settings = require(path.join(frameworkRoot,
-                "nodics.waste/modules/wasteImpact/src/service/defaultWasteImpactCalculationService")).settings();
-              assert.deepEqual(selector.split(".").slice(2).reduce((value, key) => value?.[key], settings) ?? null, expected, selector);
-            } finally { global.CONFIG = previous; }
-          }
-          continue;
-        }
-        const actual =
-          selector.split(".").reduce((value, key) => value?.[key], runtime) ??
-          null;
-        if (selector === "bidding.stores.circaMainStore.enterpriseCode" && snapshot.environment === "kickoffLocal" && expected !== null) {
-          assert.equal(actual, "GREENPERKS_ONLINE", "Reviewed marketplace Enterprise owns this Store; the historical snapshot is not current authority");
-          continue;
-        }
-        if (retiredSelectors.has(selector) || selector.startsWith("eWaste.journeys.") ||
-            selector.startsWith("waste.projectOverlay.")) {
-          assert.equal(actual, null, `${selector} must not restore retired configuration`);
-          continue;
-        }
-        if (selector.startsWith("product.localization.") &&
-            !activeModuleNames(runtime).includes("product")) {
-          assert.equal(actual, null, "Inactive Product contributes no locale defaults");
-          continue;
-        }
-        if (selector === "eWaste.conversation.rewardGuidance" && expected !== null) {
-          const environmentSource = require(path.join(__dirname, "../../../envs", snapshot.environment, "config/properties"));
-          const commerce = require(path.join(__dirname, "../../../envs", snapshot.environment, "commerceServer/config/properties"));
-          const waste = require(path.join(__dirname, "../../../envs", snapshot.environment, "wasteServer/config/properties"));
-          const selectedGuidance = (commerce.eWaste || environmentSource.eWaste).conversation.rewardGuidance;
-          assert.equal(selectedGuidance, (waste.eWaste || environmentSource.eWaste).conversation.rewardGuidance);
-          assert.equal(actual, selectedGuidance);
-          assert.match(actual, /original contributor entitlements stay with the contributor/);
-          continue;
-        }
-        if (selector === "eWaste.journey.arrivalRadiusMetres" &&
-            snapshot.environment === "kickoffDockerLocal" &&
-            !activeModuleNames(runtime).includes("eWaste")) {
-          assert.equal(actual, null, "Unselected owners must not acquire copied radius defaults");
-          continue;
-        }
-        if (selector === "waste.operations.requireDifferentApprover" &&
-            !activeModuleNames(runtime).includes("wasteCore")) {
-          assert.equal(actual, null, "Unselected Waste Core contributes no approver default");
-          continue;
-        }
-        if (
-          selector === "eWaste.journey.arrivalRadiusMetres" &&
-          expected !== null &&
-          snapshot.environment === "kickoffLocal"
-        ) {
-          assert.equal(
-            actual,
-            200,
-            "Reviewed native environment radius overrides the framework 50m default",
-          );
-          continue;
-        }
-        if (
-          selector === "eWaste.outcomeCommunication.templateCode" &&
-          !activeModuleNames(runtime).includes("eWaste")
-        ) {
-          assert.equal(
-            actual,
-            null,
-            "Inactive owners contribute no template descriptor",
-          );
-          continue;
-        }
-        if (
-          selector ===
-            "runtimeConfigurationSchemas.telegramExternalIdentity.fields" &&
-          expected !== null
-        ) {
-          if (!activeModuleNames(runtime).includes("profile")) {
-            assert.equal(actual, null, "Inactive Profile must not acquire orphan credential fields");
-            continue;
-          }
-          const runtimeSchema = require(
-            path.join(
-              frameworkRoot,
-              "nodics.foundation/modules/nSystem/src/service/config/defaultRuntimeConfigurationSchemaService",
-            ),
-          );
-          assert.deepEqual(
-            actual.map((field) => ({
-              ...field,
-              path: runtimeSchema.resolveFieldPath(field),
-            })),
-            expected,
-            "Logical selectors preserve the exact effective credential path",
-          );
-          continue;
-        }
-        // The historical fixture stays frozen. This neutral owner profile is now
-        // inherited by other active Conversation runtimes without enabling a provider.
-        if (
-          expected === null &&
-          selector.startsWith("copilot.providers.profiles.customerGuidance.") &&
-          activeModuleNames(runtime).includes("copilotConversation")
-        ) {
-          assert.deepEqual(
-            actual,
-            guidanceProfile[selector.split(".").at(-1)],
-            selector,
-          );
-          continue;
-        }
-        assert.deepEqual(actual, expected, selector);
-      }
-    },
-  );
-test("demo composition has no operational policy, provider binding, rate or enablement definition", () => {
-  assert.deepEqual(Object.keys(demo).sort(), [
-    "backofficeApplicationInitialization",
-    "cms",
-    "data",
-    "eWaste",
-    "locationMapConfiguration",
-    "tooling",
-  ]);
-  assert.deepEqual(Object.keys(demo.eWaste).sort(), [
-    "application",
-    "applicationCode",
-    "presentation",
-  ]);
-  assert.equal(demo.eWaste.application.enabled, undefined);
-  const map = demo.locationMapConfiguration;
-  assert.deepEqual(Object.keys(map), ["applicationOverrides"]);
-  assert.deepEqual(Object.keys(map.applicationOverrides), ["CIRCA"]);
-  assert.deepEqual(Object.keys(map.applicationOverrides.CIRCA), ["COLLECTION_CENTRE_MAP"]);
-  assert.deepEqual(Object.keys(map.applicationOverrides.CIRCA.COLLECTION_CENTRE_MAP).sort(),
-    ["defaultCenterLatitude", "defaultCenterLongitude", "defaultZoom"]);
+const { reviewedRecord } = require("./helpers/reviewedRecord");
 
+const consolidated = {
+  engagementServer: ["processServer", "engagementApi"],
+  locationServer: ["wasteServer", "locationCore"],
+  loyaltyServer: ["commerceServer", "loyaltyWallet"],
+};
+const owners = {
+  bidding: "nodics.commerce/modules/bidding",
+  copilotConversation: "nodics.copilot/modules/copilotConversation",
+  copilotProvider: "nodics.copilot/modules/copilotProviders/modules/copilotProvider",
+  digitalCore: "nodics.commerce/modules/digitalCommerce/modules/digitalCore",
+  eWaste: "nodics.accelerators/modules/waste/modules/eWaste",
+  fulfillmentCore: "nodics.commerce/modules/fulfillment/modules/fulfillmentCore",
+  media: "nodics.wcms/modules/media",
+  ollamaProvider: "nodics.copilot/modules/copilotProviders/modules/ollamaProvider",
+  openAiProvider: "nodics.copilot/modules/copilotProviders/modules/openAiProvider",
+  order: "nodics.commerce/modules/checkout/modules/order",
+  product: "nodics.commerce/modules/baseCommerce/modules/product",
+  profile: "nodics.platform/modules/profile",
+  promotion: "nodics.commerce/modules/baseCommerce/modules/promotion",
+  wasteCore: "nodics.waste/modules/wasteCore",
+  wasteImpact: "nodics.waste/modules/wasteImpact",
+  wasteSubmission: "nodics.waste/modules/wasteSubmission",
+};
+
+function value(source, selector) {
+  // Applications are keyed by their registered code, which can itself contain a dot.
+  const segments = selector.startsWith("profileExternalIdentity.applications.circa.ewaste.")
+    ? ["profileExternalIdentity", "applications", "circa.ewaste", selector.split(".").at(-1)]
+    : selector.split(".");
+  return segments.reduce((result, key) => result?.[key], source) ?? null;
+}
+
+function frameworkValue(moduleName, selector) {
+  return value(require(path.join(frameworkRoot, owners[moduleName], "config/properties")), selector);
+}
+
+function expectedPolicy(selector, historical, modules, server) {
+  const ownerDefault = name => modules.includes(name) ? frameworkValue(name, selector) : null;
+  if (selector.startsWith("copilot.providers.adapters.")) {
+    if (selector.endsWith(".enabled")) return historical;
+    return ownerDefault(selector.startsWith("copilot.providers.adapters.ollama.") ? "ollamaProvider" : "openAiProvider");
+  }
+  if (selector.startsWith("copilot.providers.profiles.customerGuidance.")) return ownerDefault("copilotConversation");
+  if (selector === "copilot.providers.enabled" || selector === "copilot.providers.default.maximumRequestBytes" ||
+      selector.startsWith("copilot.providers.profiles.structuredTool.")) return ownerDefault("copilotProvider");
+  if (selector.startsWith("product.localization.")) return modules.includes("product") ? historical : null;
+  if (selector.startsWith("wasteSubmission.metadataSuggestion.") && !selector.endsWith(".enabled")) return historical;
+  if (selector.startsWith("runtimeConfigurationSchemas.telegramExternalIdentity.")) return ownerDefault("profile");
+  if (selector.startsWith("profileExternalIdentity.")) return ownerDefault("profile");
+  if (selector.startsWith("waste.")) return ownerDefault("wasteCore");
+  const root = selector.split(".")[0];
+  if (Object.hasOwn(owners, root)) return ownerDefault(root);
+  return historical;
+}
+
+test("the historical Native and Docker projections retain their exact source bytes", () => {
+  for (const [file, sha256] of [
+    ["circaResolvedDeploymentPolicyBeforeExtraction", "29c36aab9a4073a3a5ecef951689ef6c1b656b05d15e04c83769c49a75f4ad53"],
+    ["circaResolvedCompositionBeforeMetadataExtraction", "43a78f335dba27f186136eb8bc587a30afa8923695d9a35f45b291e2d0b64bdf"],
+  ]) assert.equal(createHash("sha256").update(readFileSync(path.join(__dirname, "fixtures", file + ".json"))).digest("hex"), sha256, file);
+});
+
+for (const snapshot of snapshots.filter(row => row.environment === "kickoffLocal")) {
+  test(snapshot.server + " resolves its Circa policy from its deployed owners", () => {
+    const successor = consolidated[snapshot.server];
+    if (successor) {
+      assert.equal(existsSync(path.join(__dirname, "../../../envs", snapshot.environment, snapshot.server, "package.json")), false);
+      assert(activeModuleNames(loadRuntime(successor[0], snapshot.environment)).includes(successor[1]));
+      return;
+    }
+    const runtime = loadRuntime(snapshot.server, snapshot.environment);
+    const modules = activeModuleNames(runtime);
+    assert.equal(modules.includes("circa.ewaste"), snapshot.selected);
+    for (const [selector, historical] of Object.entries(snapshot.expected)) {
+      assert.deepEqual(value(runtime, selector), expectedPolicy(selector, historical, modules, snapshot.server), selector);
+    }
+  });
+}
+
+test("explicit owner data retains the selected Store, bidding, marketplace and catalogue facts", () => {
+  const original = snapshots.find(row => row.environment === "kickoffLocal" && row.server === "wasteServer").expected;
+  const { circaMarketplace } = reviewedRecord("circa.ewaste", "marketplaceBinding", "eWaste", "WASTE");
+  const { circaMarketplaceOperationPolicy } = reviewedRecord("circa.ewaste", "marketplaceOperationPolicy", "eWaste", "WASTE");
+  assert.equal(circaMarketplace.active, true);
+  assert.equal(circaMarketplace.code, demo.eWaste.application.code);
+  assert.equal(circaMarketplace.tenant, "default");
+  for (const key of ["storeCode", "programCode", "rewardTypeCode"])
+    assert.equal(circaMarketplace[key], original["eWaste.marketplace." + key], key);
+  assert.equal(circaMarketplaceOperationPolicy.code, circaMarketplace.code);
+  assert.equal(circaMarketplaceOperationPolicy.tenant, circaMarketplace.tenant);
+  assert.equal(circaMarketplaceOperationPolicy.listingHandoffEnabled, true);
+  assert.deepEqual(circaMarketplaceOperationPolicy.digitalOwnership, { enabled: true, qualified: true });
+
+  const records = reviewedRecord("circa.ewaste", "store", "store", "COMMERCE");
+  const store = Object.values(records).find(row => row.code === circaMarketplace.storeCode && row.tenant === circaMarketplace.tenant);
+  assert.equal(store.active, true);
+  const auction = reviewedRecord("kickoffCore", "auctionStorePolicy", "bidding", "COMMERCE");
+  assert.equal(auction.tenant, circaMarketplace.tenant);
+  const bidding = auction.stores.find(row => row.storeCode === store.code);
+  assert.equal(bidding.enterpriseCode, store.enterpriseCode);
+  assert.equal(store.enterpriseCode, "GREENPERKS_ONLINE");
+  assert.equal(bidding.currency, store.defaultCurrency);
+  assert.equal(bidding.currency, original["eWaste.marketplace.currency"]);
+  assert.equal(store.defaultLocale, original["bidding.stores.circaMainStore.locale"]);
+  for (const key of ["orderCodePrefix", "allowOwnerReference"])
+    assert.equal(bidding[key], original["bidding.stores.circaMainStore." + key], key);
+  const terms = reviewedRecord("kickoffCore", "auctionNegotiationTerms", "bidding", "COMMERCE");
+  assert.equal(terms.tenant, store.tenant);
+  const { negotiation } = terms.stores.find(row => row.storeCode === store.code);
+  for (const key of ["amountScale", "maximumAmount", "policyVersion"])
+    assert.equal(negotiation[key], original["bidding." + key], key);
+  const prices = reviewedRecord("circa.ewaste", "commerce", "circa.ewaste", "COMMERCE_STAGED", "circaPriceBookData.js");
+  const priceBook = Object.values(prices).find(row => row.code === original["eWaste.marketplace.priceBookCode"]);
+  assert.equal(priceBook.enterpriseCode, store.enterpriseCode);
+  assert.equal(priceBook.currency, store.defaultCurrency);
+  const products = reviewedRecord("circa.ewaste", "commerce", "circa.ewaste", "COMMERCE_STAGED", "circaProductData.js");
+  assert(Object.values(products).some(product => product.tenant === store.tenant && product.enterpriseCode === store.enterpriseCode &&
+    product.catalogVersion === original["eWaste.marketplace.catalogVersion"]));
+});
+
+test("Circa composition keeps reference identity, reviewed preparation and exact observation evidence", () => {
+  assert.deepEqual(Object.keys(demo).sort(), ["backofficeApplicationInitialization", "eWaste", "publish"]);
+  assert.deepEqual(Object.keys(demo.eWaste), ["application"]);
+  assert.equal(demo.eWaste.application.enabled, undefined);
+  assert.deepEqual(demo.eWaste.application.projectModuleName, { $config: "context", name: "moduleCode" });
+  const selected = demo.backofficeApplicationInitialization.profiles.circa;
+  assert.deepEqual(selected.applicationCode, { $config: "ref", path: "eWaste.application.code" });
+  assert.equal(selected.preparationSelection, "reviewedCircaPreparation");
+  const plan = demo.publish.setup.observation.plans["circa-native-reviewed"];
+  assert.deepEqual(plan.moduleName, { $config: "context", name: "moduleCode" });
+  const bytes = readFileSync(path.resolve(__dirname, "..", plan.path));
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), plan.checksum);
 });

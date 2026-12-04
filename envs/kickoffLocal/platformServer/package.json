@@ -9,18 +9,250 @@
   ],
   "nodics": {
     "kind": "server",
+    "activeModules": {
+      "modules": [
+        "publish",
+        "redisCache",
+        "ewaste",
+        "agora.apparel",
+        "nexusCore",
+        "elastic",
+        "kickoffCore",
+        "kickoffApi",
+        "kickoffInt",
+        "ollamaProvider"
+      ]
+    },
+    "runtimeRole": {
+      "code": "PLATFORM",
+      "publication": "OPERATIONAL"
+    },
     "runtimeConfigurationContributions": [
       {
-        "moduleName": "nodics.loyalty",
+        "moduleName": "profile",
+        "namespace": "apiExposure",
+        "path": ["categories", "profileEmployeeBrowserSession"]
+      },
+      {
+        "moduleName": "profile",
+        "namespace": "apiExposure",
+        "path": ["categories", "profileCustomerBrowserSession"]
+      },
+      {
+        "moduleName": "profile",
+        "namespace": "apiExposure",
+        "path": ["categories", "profileInternal"]
+      },
+      {
+        "moduleName": "loyalty",
         "namespace": "data"
+      },
+      {
+        "moduleName": "media",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "media"
+        ]
+      },
+      {
+        "moduleName": "locationMap",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "locationMap"
+        ]
+      },
+      {
+        "moduleName": "wasteMaterial",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "wasteMaterial"
+        ]
+      },
+      {
+        "moduleName": "locationType",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "locationType"
+        ]
+      },
+      {
+        "moduleName": "wasteCollection",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "wasteCollection"
+        ]
+      },
+      {
+        "moduleName": "eWaste",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "eWaste"
+        ]
+      },
+      {
+        "moduleName": "digitalCore",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "digitalCore"
+        ]
+      },
+      {
+        "moduleName": "loyaltyWallet",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "loyaltyWallet"
+        ]
+      },
+      {
+        "moduleName": "wasteCarbon",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "wasteCarbon"
+        ]
+      },
+      {
+        "moduleName": "wasteReward",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "wasteReward"
+        ]
+      },
+      {
+        "moduleName": "cart",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "cart"
+        ]
+      },
+      {
+        "moduleName": "checkoutCore",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "checkoutCore"
+        ]
+      },
+      {
+        "moduleName": "order",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "order"
+        ]
+      },
+      {
+        "moduleName": "bidding",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "bidding"
+        ]
+      },
+      {
+        "moduleName": "cms",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "cms"
+        ]
+      },
+      {
+        "moduleName": "store",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "store"
+        ]
+      },
+      {
+        "moduleName": "product",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "product"
+        ]
+      },
+      {
+        "moduleName": "wasteCore",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "wasteCore"
+        ]
+      },
+      {
+        "moduleName": "promotion",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "promotion"
+        ]
+      },
+      {
+        "moduleName": "pricing",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "pricing"
+        ]
+      },
+      {
+        "moduleName": "tax",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "tax"
+        ]
+      },
+      {
+        "moduleName": "inventory",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationReleases",
+          "inventory"
+        ]
+      },
+      {
+        "moduleName": "domainCommerceCore",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "presentationDefaults",
+          "commerceStorefront"
+        ]
+      },
+      {
+        "moduleName": "domainCommerceCore",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "preparationTemplates"
+        ]
+      },
+      {
+        "moduleName": "eWaste",
+        "namespace": "backofficeApplicationInitialization",
+        "path": [
+          "presentationDefaults",
+          "electronicsCollection"
+        ]
       }
     ],
     "extends": [
-      "nodics.platform",
-      "nodics.localization",
-      "nodics.discovery",
-      "nodics.copilot",
-      "nodics.docs"
+      "platform",
+      "localization",
+      "discovery",
+      "copilot",
+      "docs"
     ],
     "runtimeModuleRoots": [
       "nodics.platform",
@@ -36,7 +268,9 @@
       "nodics.process",
       "nodics.wcms",
       "nodics.docs",
-      "nodics.accelerators/modules/nexus"
+      "nodics.accelerators/modules/nexus",
+      "nodics.accelerators/modules/waste",
+      "nodics.accelerators/modules/domainCommerceCore"
     ],
     "runtimeModule": true,
     "loadableByNodicsModuleLoader": true,
@@ -51,7 +285,6 @@
     },
     "displayName": "Platform Server",
     "runtimeAliases": [
-      "platform",
       "profile",
       "backoffice"
     ],

@@ -1,13 +1,44 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 'use strict';
-/** @module kickoff/test/localAuctionCheckoutContext @description Exact Local auction tax-context selection and Docker isolation. @layer test @owner nodics.kickoff */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module kickoff/test/localAuctionCheckoutContext @description Exact Native auction tax context shared by Commerce and Waste. @layer test @owner nodics.kickoff */
 const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path');
 const {loadRuntime,frameworkRoot}=require('./helpers/configuration');
-test('Local selects only approved Circa auction jurisdiction without changing shared defaults or Docker',()=>{
+test('Checkout and Waste read the approved owner terms without a deployment Cart jurisdiction',()=>{
  const defaults=require(path.join(frameworkRoot,'nodics.commerce/modules/checkout/modules/checkoutCore/config/properties')).checkoutCore.auction;
- const local=loadRuntime('commerceServer','kickoffLocal'),docker=loadRuntime('commerceServer','kickoffDockerLocal');
- assert.deepEqual(defaults.cartContexts,{});assert.deepEqual(docker.checkoutCore.auction.cartContexts,{});
- assert.deepEqual(local.checkoutCore.auction.cartContexts,{circaMainStore:{tenant:'default',enterpriseCode:'GREENPERKS_ONLINE',currency:'POINTS',jurisdiction:'CIRCA_SAMPLE'}});
+ const local=loadRuntime('commerceServer','kickoffLocal');
+ const waste=loadRuntime('wasteServer','kickoffLocal');
+ const staged=loadRuntime('commerceStagedServer','kickoffLocal');
+ assert.deepEqual(defaults.cartContexts,{});
+ assert.deepEqual(staged.checkoutCore?.auction?.cartContexts ?? {},{});
+ assert.equal(local.bidding.stores?.circaMainStore,undefined);
+ assert.equal(staged.bidding.stores?.circaMainStore,undefined);
+ const manifest=require('../modules/kickoffCore/data/manifest.json');
+ const release=manifest.sections.auctionPublicationStorePolicy;
+ const selection=require('../modules/kickoffCore/data/sample-v001/bidding/records/auctionPublicationStorePolicy.json');
+ assert.equal(release.selectionPolicy,'EXPLICIT');
+ assert.equal(release.destinationRole,'COMMERCE_STAGED');
+ assert.equal(selection.tenant,'default');
+ assert.deepEqual(selection.stores.map(store=>({storeCode:store.storeCode,enterpriseCode:store.enterpriseCode,currency:store.currency})),
+  [{storeCode:'circaMainStore',enterpriseCode:'GREENPERKS_ONLINE',currency:'POINTS'}]);
+ assert(selection.stores.every(store=>!Object.hasOwn(store,'allowOwnerReference')));
+ assert.deepEqual(local.checkoutCore.auction.cartContexts,{});
+ const authored= require('../envs/kickoffLocal/wasteServer/config/properties').eWaste?.marketplace;
+ assert.equal(authored?.jurisdiction,undefined);
+ assert.equal(authored?.currency,undefined);
+ assert.equal(waste.eWaste.marketplace.jurisdiction,null);
+ assert.equal(waste.eWaste.marketplace.currency,null);
  assert.equal(local.checkoutCore.auction.purchaseValiditySeconds,defaults.purchaseValiditySeconds);
  assert.notEqual(local.cart.customerApi.defaultJurisdiction,'CIRCA_SAMPLE');
 });

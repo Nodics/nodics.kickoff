@@ -1,13 +1,27 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaLocalDemoCreditPack @description Verifies the separate reviewed credit contribution without treating source selection as installed financial acceptance. @owner circa.ewaste @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaLocalDemoCreditPack @description Verifies the separate reviewed credit contribution without treating source selection as installed financial acceptance. @owner circa.ewaste @layer test */
 const test = require("node:test"),
   assert = require("node:assert/strict"),
+  fs = require("node:fs"),
   path = require("node:path"),
   crypto = require("node:crypto");
 const manifest = require("../data/manifest.json");
 const { historicalSection } = require("./helpers/releasePortability");
 const payload = require("../data/sample-v001/operations/loyalty-credit/records/loyaltyCredits.json");
+const approvals = require("../../kickoffCore/data/sample-v001/loyalty/records/sampleCreditApprovals.json");
 const {
   frameworkRoot,
   loadRuntime,
@@ -111,13 +125,14 @@ test("instruction preserves exact original buyer counters and excludes carbon or
 
 test("native Commerce hosts the Loyalty credit installer with its exact source and atomic provider", () => {
   const native = loadRuntime("commerceServer", "kickoffLocal");
-  assert.equal(native.loyalty.transactions.enabled, true);
-  assert.equal(native.loyalty.sampleCredits.enabled, true);
-  assert.deepEqual(native.loyalty.sampleCredits.allowedEnvironments, [
-    "kickoffLocal",
-  ]);
-  assert.equal(native.databaseTransactions.enabled, true);
-  assert.equal(native.databaseTransactions.failClosed, true);
+  assert.equal(native.loyalty.transactions.enabled, null);
+  assert.equal(native.loyalty.sampleCredits.enabled, undefined);
+  assert.equal(native.loyalty.sampleCredits.allowedEnvironments, undefined);
+  const approvalManifest = require("../../kickoffCore/data/manifest.json").sections.loyaltyCreditSourceApprovals;
+  assert.deepEqual(approvalManifest.environmentScope, [native.environment.class]);
+  assert.deepEqual(manifest.sections.circaLocalDemoCredit.environmentScope, ["ALL"]);
+  assert.equal(native.database.transactions.enabled, true);
+  assert.equal(native.database.transactions.failClosed, true);
   assert.equal(
     native.data.dataReleases.installers.LOYALTY_SAMPLE_CREDITS,
     "DefaultLoyaltySampleCreditContributionService",
@@ -135,35 +150,65 @@ test("native Commerce hosts the Loyalty credit installer with its exact source a
       "circaLocalDemoCredit",
       true,
     );
-    assert.equal(native.loyalty.sampleCredits.approvedSources.length, 2);
-    assert.deepEqual(native.loyalty.sampleCredits.approvedSources[0], {
+    assert.equal(native.loyalty.sampleCredits.approvedSources, undefined);
+    assert.equal(approvals.approvals.length, 2);
+    assert.deepEqual(approvals.approvals[0], {
       environmentCode: "kickoffLocal",
+      tenantCode: "default",
       enterpriseCode: "GREENPERKS_ONLINE",
       releaseCode: release.releaseCode,
       version: release.version,
       checksum: release.checksum,
+      installer: "LOYALTY_SAMPLE_CREDITS",
       instructionCode: payload.credits[0].code,
       approvalReference: payload.credits[0].approvalReference,
+      status: "APPROVED",
     });
   } finally {
     global.CONFIG = previous;
   }
-  for (const [server, environment] of [
-    ["loyaltyServer", "kickoffDockerLocal"],
-    ["commerceStagedServer", "kickoffLocal"],
-    ["wasteServer", "kickoffLocal"],
-    ["platformServer", "kickoffLocal"],
-  ]) {
-    const runtime = loadRuntime(server, environment);
+  for (const server of ["commerceStagedServer", "wasteServer", "platformServer"]) {
+    const runtime = loadRuntime(server, "kickoffLocal");
     assert.notEqual(
       runtime.loyalty?.sampleCredits?.enabled,
       true,
-      server + "/" + environment,
+      server,
     );
     assert.notEqual(
       runtime.loyalty?.transactions?.enabled,
       true,
-      server + "/" + environment,
+      server,
     );
   }
+});
+
+test("Retail test-wallet provisioning and funding approvals are independently selected on Native Commerce", () => {
+  const native = loadRuntime("commerceServer", "kickoffLocal");
+  const [provision, fund] = [
+    ["circaLocalRetailTestProvisioningApproval", "enterpriseTestProvisioning"],
+    ["circaLocalRetailTestFundingApproval", "enterpriseTestFunding"],
+  ].map(([code, scopeCode]) => {
+    const section = manifest.sections[code];
+    assert.equal(section.selectionPolicy, "EXPLICIT");
+    assert.equal(section.installer, "RUNTIME_RECEIVER_APPROVALS");
+    assert.equal(section.destinationRole, native.runtimeRole.code);
+    assert.deepEqual(section.environmentScope, [native.environment.class]);
+    const [[file, digest]] = Object.entries(section.files);
+    const bytes = fs.readFileSync(path.join(sourceRoot, file));
+    assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), digest);
+    const approval = JSON.parse(bytes);
+    assert.deepEqual(approval.receiver, { project: "nodics.kickoff", environment: "kickoffLocal", server: "commerceServer" });
+    assert.equal(approval.tenant, "default");
+    assert.equal(approval.policies.length, 1);
+    const [policy] = approval.policies;
+    assert.equal(policy.scopeCode, scopeCode);
+    assert.equal(policy.moduleName, "loyaltyWallet");
+    assert.equal(policy.action, "ADOPT");
+    assert.deepEqual(policy.entries, [{ enterpriseCode: "GREENPERKS_RETAIL", programCode: "circa", rewardTypeCode: "points" }]);
+    const receiver = require(path.join(frameworkRoot,
+      "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
+    assert.equal(receiver.digest(policy.entries), policy.digest);
+    return section;
+  });
+  assert.notDeepEqual(provision.files, fund.files);
 });

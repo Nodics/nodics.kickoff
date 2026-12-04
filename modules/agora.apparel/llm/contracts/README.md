@@ -2,12 +2,12 @@
 
 ## Reward checkout fixture
 
-This application owns only the declarative fixture at
-`config/properties.js` -> `tooling.acceptance.loyaltyRewardCheckout`.
+Kickoff holds the reviewed declarative fixture at
+`test/fixtures/acceptance.json` under `loyaltyRewardCheckout`.
 Commerce's `loyaltyRewardProvider` owns the protected acceptance suite and rules.
-The suite resolves the fixture through Platform's effective application graph;
-operational Commerce does not load this data pack. API operations still select
-their normal Platform, Commerce and Loyalty runtime roles.
+nTooling resolves that fixture in the selected Platform context. API operations
+use Platform, Commerce and the active Operational receiver that owns `loyaltyApi`.
+Native Local serves that API on Commerce.
 Known selections are the Style Pass 5 coupon/digital variant, Agora store, default
 points program and the deployed Loyalty reward provider. Product price is not
 authorization to spend; the maximum spend has no authored default.
@@ -21,20 +21,20 @@ grant permissions, or seed wallet/ledger rows to make acceptance pass.
 
 See the [invocation example](../examples/README.md) for every binding. Credentials
 are separate external inputs; never commit real identifiers, contact data or
-tokens. Preserve this application's other CMS and initialization configuration.
-Later deployment layers may select different fixture data without copying rules.
+tokens. This application's sealed Sample recipe supplies the CMS and
+initialization choices. Acceptance evidence may select different fixture data.
 
 Execution requires `--execute` and spends rewards/allocates a coupon. It does not
 start servers, register a customer, fund a wallet, or issue privileged credentials.
-The service token must already have legitimate Loyalty wallet-read authority;
+The service token must already have both `loyalty.wallet.read` and `commerce.payment.read`;
 Commerce must already have its normal reserve/capture grants. Denial is an error,
 not a request to mutate permissions. Review correlated cart/order evidence after
 failure before retrying, since the checkout might have completed.
 
-Evidence limits: API checks cover exact balance deltas, correlated reserve/capture
-ledger entries, checkout checkpoints, order payment identity and owned entitlement.
-They do not independently read reservation/redemption statuses, payment transaction
-entries or delivery rows, nor prove persisted-row request-context exclusion.
-Successful API evidence remains `fullAcceptance: false`, with explicit gaps and
-CLI exit 2. Do not treat that result as full live or production qualification.
-This fixture addition itself performs no live checkout or provisioning.
+The command checks the exact wallet balance deltas and ledger entries against
+the retained reservation and redemption. It also reads the Checkout checkpoint,
+Order, Payment authorization and capture, and Digital delivery for the owned
+entitlement. Agreement across those owner APIs returns `PASSED` with
+`fullAcceptance: true` and exit 0. A prerequisite, denial or evidence mismatch
+exits 1. Loyalty’s native persistence checks separately cover which fields may
+be retained in storage. Supplying the fixture alone performs no live operation.

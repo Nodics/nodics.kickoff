@@ -1,19 +1,41 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaLocalUnusedRefundException @description Verifies exact native-only original-purchase exception selection and immutable campaign sources. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaLocalUnusedRefundException @description Verifies governed Order approval inputs and immutable campaign sources. @layer test @owner circa.ewaste */
 const test = require("node:test"), assert = require("node:assert/strict");
 const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
 
-test("native Commerce selects only the original 50-POINTS unused purchase for explicit owner adjudication", () => {
+test("the original 50-POINTS unused purchase remains review input for governed Order approval", () => {
   const runtime = loadRuntime("commerceServer");
-  assert.equal(runtime.order.refunds.enabled, true);
-  assert.deepEqual(runtime.order.refunds.policyExceptions, {
-    enabled: true,
-    environmentNames: ["kickoffLocal"],
-    approvals: [{ tenant: "default", enterpriseCode: "GREENPERKS_ONLINE", ownerId: "customer@circa.local",
-      orderCode: "CIRCA_ORDER_261009:GP-A01-UNUSED-REFUND:order", caseCode: "ORDER_REVIEW_EBAABBBC41098AF799F44B680CDDD130",
-      amount: "50.00", currency: "POINTS", entitlementCode: "digitalEntitlement:5ea8973f942b650766948c9ef9b163fbe84a4a28",
-      couponCode: "CIRCA_COUPON_GP-A01_BATCH:1" }],
+  assert.equal(runtime.order.refunds.enabled, undefined);
+  const { decisions } = require("../../kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json");
+  assert(decisions.REFUND.orderCodePrefixes.includes("CIRCA_ORDER_"));
+  const input = require("./fixtures/orderRefundExceptionApprovalAdoption.json");
+  assert.deepEqual(input, {
+    contractVersion: 1,
+    selections: [{
+      environmentName: "kickoffLocal",
+      tenant: "default",
+      enterpriseCode: "GREENPERKS_ONLINE",
+      ownerId: "customer@circa.local",
+      orderCode: "CIRCA_ORDER_261009:GP-A01-UNUSED-REFUND:order",
+      caseCode: "ORDER_REVIEW_EBAABBBC41098AF799F44B680CDDD130",
+      amount: "50.00",
+      currency: "POINTS",
+      entitlementCode: "digitalEntitlement:5ea8973f942b650766948c9ef9b163fbe84a4a28",
+      couponCode: "CIRCA_COUPON_GP-A01_BATCH:1",
+    }],
   });
   assert.equal(runtime.enterpriseManagement?.accessAssignments?.roles, undefined);
   const role = Object.values(require(frameworkRoot + "/nodics.commerce/modules/checkout/modules/order/data/init-v001/records/identity/orderSpecialAccessRoleData"))
@@ -22,11 +44,10 @@ test("native Commerce selects only the original 50-POINTS unused purchase for ex
     "commerceRefundExceptionReviewerUserGroup");
 });
 
-test("sibling runtimes and Docker do not enable original unused-coupon exceptions", () => {
-  for (const [server, environment] of [["commerceServer", "kickoffDockerLocal"], ["platformServer", "kickoffLocal"],
-    ["commerceStagedServer", "kickoffLocal"], ["wasteServer", "kickoffLocal"]]) {
-    const selected = loadRuntime(server, environment).order?.refunds?.policyExceptions;
-    assert.notEqual(selected?.enabled, true, server + ":" + environment);
+test("Native Local runtimes declare no retired refund exception configuration", () => {
+  for (const server of ["commerceServer", "commerceStagedServer", "platformServer", "processServer",
+    "wasteServer", "wcmsOnlineServer", "wcmsStagedServer"]) {
+    assert.equal(loadRuntime(server, "kickoffLocal").order?.refunds?.policyExceptions, undefined, server);
   }
 });
 

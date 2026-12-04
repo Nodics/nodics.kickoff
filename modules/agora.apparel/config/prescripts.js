@@ -15,7 +15,7 @@
  * @module agora.apparel/config/prescripts
  * @description Defines generated config/prescripts startup extension declarations for agora.apparel.
  * @layer config
- * @owner generated
+ * @owner agora.apparel
  * @override Later active modules may override these declarations through configuration layering.
  */
 module.exports = {

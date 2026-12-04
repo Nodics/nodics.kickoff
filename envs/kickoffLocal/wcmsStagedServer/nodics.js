@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module wcmsStagedServer @description Composes the Local WCMS authoring and publication-source runtime. */
+/**
+ * @module wcmsStagedServer
+ * @description Composes the Local WCMS authoring and publication-source runtime.
+ * @layer module
+ * @owner wcmsStagedServer
+ * @override A project module can implement its own lifecycle hooks through nConfig.
+ */
 module.exports = {
     /**
      * Initializes this Kickoff lifecycle boundary.

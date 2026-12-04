@@ -1,14 +1,19 @@
 # Approved Fictional Local Outlet Packs
 
-The human approved the exact four goods in
-`test/fixtures/circaMonetaryOutletProposal.json` on 2026-10-09. Preserve that
-historical proposal and its original review fields. Adoption is recorded in
-`test/fixtures/circaMonetaryOutletSetupSelection.json`; source approval grants
-no runtime permission, consent, stock, payment or delivery evidence.
+The [setup selection](../../test/fixtures/circaMonetaryOutletSetupSelection.json)
+records the 2026-10-09 source approval for four fictional goods. Its
+`approval.proposalFile` and SHA-256 identify the
+[original proposal](../../test/fixtures/circaMonetaryOutletProposalApproved20261009.json).
+The [working proposal](../../test/fixtures/circaMonetaryOutletProposal.json)
+preserves the approved business terms and references the subsequently reviewed
+campaign bytes. Runtime permissions, consent, stock admission and delivery
+each require their own evidence.
 
-All new business source remains in `data/sample-v001/merchant-outlets`, semantic
-0.0.1, EXPLICIT and LOCAL only. Each issuer owns nine catalogue files, one
-governed publication plan and one Inventory opening-instruction payload.
+The nine sections in the [Circa data manifest](../../data/manifest.json) use
+version 0.0.1, `EXPLICIT` selection and `environmentScope: ["ALL"]`. The
+reviewed scenario applies to Native Local. Each issuer owns nine catalogue
+files, one governed publication plan and one Inventory opening-instruction
+payload under `data/sample-v001/merchant-outlets`.
 
 | Issuer | Outlet | Product | AED | Opening units |
 | --- | --- | --- | --- | --- |
@@ -19,16 +24,19 @@ governed publication plan and one Inventory opening-instruction payload.
 
 Product and variant localization covers en/ar. These are ordinary physical goods
 using the existing default path, without digital delivery fields or variant-level
-pricing. CIRCA_LOCAL_DEMO / LOCAL_DEMO_ZERO is explicitly fictional zero tax,
-not a UAE tax assertion. SHIP_TO_HOME warehouse policy does not prove delivery.
+pricing. The CIRCA_LOCAL_DEMO / LOCAL_DEMO_ZERO entries supply fictional zero tax.
+The historical warehouse rows label these goods SHIP_TO_HOME. Inventory
+publication retains the warehouse code and priority. The opening instruction
+binds the warehouse, Store and SKU. Actual shipping requires its own
+Fulfillment evidence.
 
-Record basenames and header prefixes include GreenPerks, RenewWorks or LoopCycle.
-nImport expands header prefixes across a source root; shared basenames would
-include sibling issuer files. Ordinary Commerce headers omit explicit placement
-options, matching the original Circa/apparel packs. Records retain exact tenant
-and enterpriseCode; Product/Pricing/Tax have no explicit placement validator.
-Do not add broad validators or bypass importer guards. Each canonical
-catalogue discovery must contain exactly its nine manifest files.
+Each issuer uses its own record names and header prefixes. When sections share
+a source root, nImport excludes files claimed exclusively by sibling sections
+before expanding the selected headers. A file explicitly claimed by both
+sections is eligible for either. Each catalogue resolves to its nine manifest
+files. Records carry the exact tenant and enterpriseCode. The ordinary
+Commerce headers omit explicit placement options because the selected Product,
+Pricing and Tax receivers do not register an import target validator for them.
 
 ## Native Setup And Axis
 
@@ -48,23 +56,21 @@ all four PriceRows, three TaxPolicies and four Warehouses. Original publication,
 budget and issuance stages remain required. All selected issuer publication
 roots must be CURRENT before that operator can select opening instructions.
 
-Axis uses the same Platform profile; the nine stages are not confined to a helper
-import script. Current observation revision 8 seals 57 required stages through the owner
-`configuredSteps`, `stepIdentity`, nImport release inspection and profile digest.
-The original revision-2, revision-3 and revision-4 bytes remain under
-`config/setup-observation/history/`. Historical revision 4 changed only the three
-never-installed goods catalogue source checksums. Revision 5 selects the current
-owner access contributions and explicit demo/content successors for this refactor;
-historical stage seals are not descriptions of that new selection.
-This is a forward source selection, not a rewritten runtime journal or receipt.
-An already admitted older setup still needs normal reviewed plan adoption;
-never mutate its sealed profile or use a reset to bypass installed history.
+Axis uses the Platform Circa profile. The
+[reviewed observation](../../test/evidence/setup-observation/circa-native-reviewed-revision-25.json)
+is revision 25 and covers 93 stages. The corresponding
+[catalogue](../../test/evidence/setup-observation/circa-native-reviewed-catalogue.json)
+contains the 46 reviewed publication items. BackOffice and nPublish verify
+the profile digest, preparation steps and owner release references.
+[Archived revisions](../../test/evidence/setup-observation/history/) retain the
+earlier inputs, including revision 8 with its 57 stages. An older installation
+requires normal reviewed plan adoption and retains its original history.
 
-The inert fixture also provides the exact Product activation scopes and
-Pricing/Tax/Inventory Store-to-root declarations. Native deployment has selected
-those four outlets. Preserve the marketplace, active Agora selections and
-independent authority/provider settings when maintaining that deployment.
-Declarations and flags are not retained activation or installed qualification.
+The setup fixture names the Product activation scopes and the Pricing, Tax
+and Inventory roots for each of the four outlets. nPublish reads the current
+owner decision for the exact Store. Each receiver enforces its qualification
+and signed scope, including revocation. The fixture records the intended
+selection for review.
 
 ## Main Operator Commands
 
@@ -139,7 +145,9 @@ node --test modules/circa.ewaste/test/circaMonetaryOutletPack.test.js modules/ci
 git diff --check
 ```
 
-The source handoff JSON under `test/evidence` lists every new payload hash, all
-nine section checksums, combined manifest hash, forward observation hash and
-remaining broader-suite gaps. Runtime imports, approvals, stock admission,
+The [original source handoff](../../test/evidence/circa-monetary-outlet-source-handoff-2026-10-09.json)
+records the original payload, manifest and observation hashes. The
+[placement correction](../../test/evidence/circa-monetary-outlet-placement-revision-4-handoff-2026-10-09.json)
+records the subsequent catalogue and observation hashes for revision 4. The
+reviewed revision 25 above identifies the current plan. Runtime imports, approvals, stock admission,
 signed-in Axis and monetary journeys require their own installed evidence.

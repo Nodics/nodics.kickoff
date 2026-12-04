@@ -1,19 +1,42 @@
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @module nodics.kickoff/test/locationRuntimeTopologyContract.test
+ * @description Verifies that Waste resolves Location through the declared runtime composition and its gated receiver.
+ * @layer test
+ * @owner nodics.kickoff
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
 "use strict";
 
 const assert = require("node:assert/strict");
 const path = require("node:path");
+const { activeModuleNames, frameworkRoot, loadEnvironment, loadRuntime } = require("./helpers/configuration");
 
 const projectRoot = path.resolve(__dirname, "..");
-const packageJson = require(path.join(projectRoot, "package.json"));
-const environment = require("./helpers/configuration").loadEnvironment();
-const runtime = require("./helpers/configuration").loadRuntime("wasteServer");
+const environment = loadEnvironment();
+const runtime = loadRuntime("wasteServer");
 const serverPackage = require(
   path.join(projectRoot, "envs/kickoffLocal/wasteServer/package.json"),
 );
-assert(serverPackage.nodics.extends.includes("nodics.location"));
+assert.deepEqual(serverPackage.nodics.extends, [{ functionalModule: "waste" }, "location"]);
+assert(!serverPackage.nodics.activeModules.modules.some(name => ["location", "nodics.location"].includes(name)));
+const loadedModules = activeModuleNames(runtime);
+for (const name of ["nodics.location", "nodics.waste", "waste"]) {
+  assert(loadedModules.includes(name), name);
+}
 assert.equal(runtime.runtimeRole.code, "WASTE");
 assert.equal(runtime.servers.default.endpoint.httpPort, 4370);
-for (const name of [
+const locationModules = [
   "locationCore",
   "locationType",
   "locationMap",
@@ -21,13 +44,9 @@ for (const name of [
   "locationDraft",
   "locationApproval",
   "locationProjection",
-]) {
-  assert(runtime.activeModules.modules.includes(name), name);
-  assert.equal(
-    runtime.database[name].mongodb.master.databaseName,
-    "kickoffLocalLocation",
-    name,
-  );
+];
+for (const name of locationModules) {
+  assert(activeModuleNames(runtime).includes(name), name);
 }
 assert.equal(
   runtime.database.default.mongodb.master.databaseName,
@@ -40,18 +59,53 @@ assert(
 );
 console.log("Local Waste and Location topology contract passed");
 
+const authoredGroupKeys = { commerceServer: ["loyalty"], processServer: ["communication", "engagement"], wasteServer: ["location"] };
+for (const [server, groups] of Object.entries(authoredGroupKeys)) {
+  const { database } = require(path.join(projectRoot, "envs", "kickoffLocal", server, "config/properties.js"));
+  for (const group of groups) {
+    assert.equal(database[group]?.inheritToMembers, true, `${server}/${group}`);
+    assert.equal(Object.hasOwn(database, "nodics." + group), false, `${server}/${group}`);
+  }
+}
+const { database: processDatabase } = require(path.join(projectRoot, "envs/kickoffLocal/processServer/config/properties.js"));
+for (const group of ["communication", "nexus"]) {
+  assert.deepEqual(processDatabase[group].mongodb.master.databaseName.path, ["database", "engagement", "mongodb", "master", "databaseName"]);
+}
+
 /** Verifies the customer-selected Local topology without starting runtimes. */
 async function verifyConsolidatedTopology() {
-  const { readSelection } = await import(
+  const projection = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const { ownershipEvidence } = await projection.resolve({
+    projectRoot, frameworkRoot, environment: "kickoffLocal", server: "wasteServer",
+  });
+  let locationClaimCount = 0;
+  for (const name of locationModules) {
+    const claims = ownershipEvidence.registrations.find(registration => registration.moduleName === name)?.authorityClaims;
+    assert.ok(claims?.length, name);
+    assert.ok(claims.every(claim => claim.authorityContext === "location.operational"), name);
+    locationClaimCount += claims.length;
+  }
+  const contextClaims = ownershipEvidence.registrations.flatMap(registration => registration.authorityClaims)
+    .filter(claim => claim.authorityContext === "location.operational");
+  assert.equal(contextClaims.length, locationClaimCount);
+  const waste = ownershipEvidence.registrations.find(registration => registration.moduleName === "wasteCore");
+  assert.ok(waste?.authorityClaims.some(claim => claim.authorityContext === "wasteCore.wasteAsset"));
+
+  const { consumeRuntime } = await import(
     path.join(
-      projectRoot,
-      "../nodics.ai/nodics.foundation/modules/nTooling/src/service/project/defaultProjectLocalResetMaintenanceService.mjs",
+      frameworkRoot,
+      "nodics.foundation/modules/nTooling/src/service/project/defaultProjectLocalResetMaintenanceService.mjs",
     )
   );
-  const selection = await readSelection(
-    { environment: "kickoffLocal", project: "nodics.kickoff" },
-    projectRoot,
-  );
+  const scopes = [];
+  for (const { server, env } of environment.topology.groups.backends) {
+    const snapshot = projection.read({
+      projectRoot, frameworkRoot, environment: "kickoffLocal", server, variables: env || {},
+    });
+    assert.equal(snapshot.properties.environment.class, "LOCAL");
+    scopes.push({ ...await consumeRuntime(snapshot), server });
+  }
   const expected = {
     platformServer: ["kickoffLocalPlatform"],
     wcmsStagedServer: ["kickoffLocalWcmsStaged"],
@@ -65,40 +119,43 @@ async function verifyConsolidatedTopology() {
       "kickoffLocalEngagement",
     ],
   };
-  assert.equal(selection.scopes.length, 7);
-  for (const scope of selection.scopes) {
+  assert.equal(scopes.length, 7);
+  for (const scope of scopes) {
     assert.deepEqual(
       [...new Set(scope.databases.map((item) => item.name))].sort(),
       expected[scope.server].slice().sort(),
       scope.server,
     );
   }
-  const processScope = selection.scopes.find(
+  const loyalty = require(path.join(frameworkRoot, "nodics.loyalty/package.json"));
+  const commerceScope = scopes.find(scope => scope.server === "commerceServer");
+  for (const moduleName of [loyalty.name, ...loyalty.requiredModules]) {
+    assert.equal(commerceScope.databases.find(item => item.moduleName === moduleName)?.name,
+      "kickoffLocalLoyalty", moduleName);
+  }
+  const wasteScope = scopes.find(scope => scope.server === "wasteServer");
+  for (const moduleName of locationModules) {
+    assert.equal(wasteScope.databases.find(item => item.moduleName === moduleName)?.name,
+      "kickoffLocalLocation", moduleName);
+  }
+  const processScope = scopes.find(
     (scope) => scope.server === "processServer",
   );
   assert.equal(
     processScope.databases.find((item) => item.moduleName === "cronjob").name,
     "kickoffLocalCron",
   );
+  const engagementModules = ["nodics.communication", "nodics.engagement"].flatMap(group => {
+    const { name, requiredModules } = require(path.join(frameworkRoot, group, "package.json"));
+    return [name, ...requiredModules];
+  });
+  for (const moduleName of [...engagementModules, "nexus", "nexus.web"]) {
+    assert.equal(processScope.databases.find(item => item.moduleName === moduleName)?.name,
+      "kickoffLocalEngagement", moduleName);
+  }
   console.log("Seven Local runtimes and eleven database mappings verified");
 }
 verifyConsolidatedTopology().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
-
-// Reset coordination selects each physical Local host exactly once.
-for (const [environment, count] of [
-  ["kickoffLocal", 7],
-  ["kickoffDockerLocal", 10],
-]) {
-  const providers = require("./helpers/configuration").loadRuntime(
-    "platformServer",
-    environment,
-  ).backofficeLocalReset.providers;
-  assert.equal(providers.length, count);
-  assert.equal(
-    new Set(providers.map((provider) => provider.targetAuthority.server)).size,
-    count,
-  );
-}

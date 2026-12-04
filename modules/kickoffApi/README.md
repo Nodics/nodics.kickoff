@@ -2,5 +2,6 @@
 
 `kickoffApi` owns project API customizations for `nodics.kickoff`.
 
-It is activated explicitly by `platformServer`; the containing `modules/`
-group participates only in structural discovery.
+Each Native Local server selects this extension module in its package metadata.
+The project module group supplies structural discovery. The selected module
+currently contributes empty configuration and standard lifecycle hooks.

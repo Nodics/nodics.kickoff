@@ -11,7 +11,7 @@ successors use the existing nTooling/nImport lifecycle. Historical forward-relea
 tests or notes do not override the authorized no-backwards-compatibility refactor
 or authorize installed-data changes.
 
-This reference extension consumes the apparel accelerator and owns demo
+This reference extension consumes the Agora accelerator and owns demo
 data/composition ONLY: reference identities, branding, media, sample records and
 explicit composition selections. Reusable behavior, defaults and access definitions
 belong to the existing implementing framework module or accelerator. Genuine
@@ -51,3 +51,12 @@ This module explicitly participates in Application Builder through
 customer project declares frontend, domain and preset choices. Preserve the
 module's existing import-manifest and content ownership rules; Builder metadata
 does not import, publish or validate this module's live data.
+
+Acceptance scenarios now use the existing project testing scope:
+`test/fixtures/acceptance.json` contains common reference inputs, and
+`test/fixtures/acceptance/kickoffLocal.json` contains Native deployment evidence
+and probes. Paths are relative to the project root. The unchanged canonical
+commands and named profiles use nTooling's existing projectRuntimeAcceptance API.
+Do not restore tooling.acceptance scenario data here. Keep actual runtime policy
+in its owning layer. Historical tuples remain historical; missing/current evidence
+must pass the existing owner APIs before any readiness claim.

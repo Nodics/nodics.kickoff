@@ -1,20 +1,10 @@
-# kickoffModules
+# Kickoff module group
 
-`kickoffModules` is the structural, non-runtime group for custom capability
-modules owned by the `nodics.kickoff` reference project.
+The module loader traverses this directory to discover customer packages. Each
+server selects the children it needs. The group itself stays outside the runtime.
 
-It contains:
-
-- `kickoffCore` for shared project behavior.
-- `kickoffApi` for project API customizations.
-- `kickoffInt` for project integration customizations.
-
-The group is never a runtime participant. The loader traverses it for child
-discovery, while a server composition explicitly activates the required child
-modules by their own identities.
-
-Child modules:
-
-- `kickoffCore`: project domain behavior;
-- `kickoffApi`: project API-facing behavior;
-- `kickoffInt`: project integration behavior.
+Shared project behavior belongs to `kickoffCore`, API customizations to
+`kickoffApi`, and integration customizations to `kickoffInt`. The reference
+applications keep their Sample data and application-specific selections in
+their own child packages. The standard configuration files at the group root
+are empty.

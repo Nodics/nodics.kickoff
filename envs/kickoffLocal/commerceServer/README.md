@@ -8,48 +8,60 @@ This server boundary owns the areas declared in `package.json.nodics.owns`. It m
 
 ## Extension
 
-Change this package only when the requested behavior belongs to this boundary. Prefer layered configuration, data, environment, server, or module overrides before changing framework source.
+Change this package only when the requested behavior belongs to this boundary. Use existing module metadata or governed owner records when they already supply the value. The implementing module owns technical defaults. Add a receiver override only when this receiver needs a deployment-specific difference.
 
 ## Verification
 
 After changes, run the nearest focused test or the Kickoff structure and documentation checks from the project root.
 
-This Local deployment declares a distinct runtime instance and an environment
-reference for its retained service proof. Profile must hold the corresponding
-service principal and approved deployment grant before startup. Missing proof
-fails closed; never replace it with the shared bootstrap or administrator key.
-Profile authority must hold the selected governed deployment assignment before
-this runtime starts. Optional demo data may provide first-install assignments;
-existing grants require authorized Profile updates. Startup does not reactivate
-revoked or disabled assignments or infer rights from server configuration.
+Native uses the installation service Employee and its retained API key. For a
+default-tenant runtime token, Profile verifies that credential, its permissions
+and the requested modules against the exact project, environment, server and
+instance. The runtime receives its own placement-bound token with no user groups.
+Human operators use their own credentials.
+Governed provisioning and dedicated-tenant operations also require the
+applicable current Profile approval for the tenant, Enterprise, deployment and
+action. Optional Sample data can prepare first-install assignments. Profile
+reviews later changes. Startup preserves revocations and disabled assignments.
 
 Reward checkout declares remote `loyaltyApi`; its governed Profile assignment
 requires the owner-defined `loyalty.rewards.reserve`, `capture`, `release` and
 `reverse` permissions plus wallet-read access. These rights belong in the
 implementing owners' Profile-managed packs, not this server's migration policy.
-These do not grant customers internal API access or activate Loyalty on Commerce.
+These grants preserve the existing scope and do not select hosting. The Native
+Commerce package separately selects Loyalty's local composition.
 Profile governs each exact deployment assignment separately. Coordinated runtime
 validation must inspect the retained Commerce grant and test a customer purchase;
 source configuration alone proves neither. Do not repair this through acceptance
 scripts, administrator runtime groups or direct database writes.
 
-Pricing's existing Online `sourceAuthority` binding explicitly selects only the
-original Local Staged publisher's signed deployment coordinates. This preserves
-the reviewed transport and enterprise selection while adopting the shared writer
-guard; Waste read callers receive no mapping. Verify with
+Pricing resolves its Staged peer from the deployment graph. The adopted
+`kickoffCore:commerceReceiverApprovals` record admits the original Local Staged
+publisher for the reviewed operations and Enterprise scope. Waste's separate
+read approval grants no publication writes. Verify with
 `node --test test/commerceOwnershipEvidenceAdoption.test.js`. Source configuration
 does not prove installed publication or authorize replay.
 
-The Local environment's COMMERCE API-exposure profile enables only the
-Store-owned `storePlacementRead` route. This server selects
-`store.placementRead` for the original Staged deployment. Its one exact placement
-is `circaMainStore` / `GREENPERKS_ONLINE`; the service retains signed tenant and
-enterprise claims, two fresh bounded generated reads and private admission.
+The standard Operational Commerce composition admits the Store-owned
+`storePlacementRead` route. Store requires the adopted placement approval for the
+original Staged deployment. Circa requests the exact `circaMainStore` /
+`GREENPERKS_ONLINE` placement.
+The service retains signed tenant and enterprise claims, two fresh bounded
+generated reads and private admission.
 No generic schema authority, Store write, import, staff or publication grant is
 contributed. This source selection is not native acceptance; rebuild/start and
 installed readback require separate coordinated clearance. Run
 `node --test test/commerceOwnershipEvidenceAdoption.test.js`.
 
+This runtime selects the offline Card simulator by setting only
+`commerce.payment.providerSelection.CARD` to `stripe-sandbox`. It inherits the
+Framework method defaults and provider bindings. The simulator checks Local
+deployment class and Operational publication before admitting new Card
+authorizations. The selection supplies offline conformance only.
+
 ## Local startup budget
 
-This four-tenant Local acceptance deployment selects a 180000ms topology readiness deadline in server `package.json` metadata. The Framework default remains 90000ms. Commerce must still satisfy the existing nSystem readiness predicate; the override permits bounded tenant preparation and does not qualify whole-application startup performance.
+The Local acceptance deployment selects a 300,000 ms topology readiness deadline
+in Commerce's `package.json`. The Framework default is 90,000 ms. The longer
+deadline allows bounded preparation of four dedicated tenants. Commerce still
+has to pass the existing nSystem readiness predicate.

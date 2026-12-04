@@ -25,7 +25,6 @@
         "loadableByNodicsModuleLoader": true,
         "owns": [
             "configuration",
-            "service",
             "test",
             "llm"
         ],

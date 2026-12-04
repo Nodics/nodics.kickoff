@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module kickoffLocal/commerceStagedServer @description Declares the governed local Commerce Staged runtime for Product catalog imports and publication evidence. @layer environment-server @owner nodics.kickoff */
+/**
+ * @module kickoffLocal/commerceStagedServer
+ * @description Declares the governed local Commerce Staged runtime for Product catalog imports and publication evidence.
+ * @layer module
+ * @owner commerceStagedServer
+ * @override A project module can implement its own lifecycle hooks through nConfig.
+ */
 module.exports = {
     /**
      * Initializes this Kickoff lifecycle boundary.

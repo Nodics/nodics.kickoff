@@ -13,9 +13,9 @@
 
 /**
  * @module nodics.kickoff/modules/kickoffInt/config/properties
- * @description Nodics Kickoff integration project-module configuration defaults.
+ * @description Empty project-module configuration for intentional integration overrides.
  * @layer config
  * @owner kickoffInt
- * @override Later active modules may override these defaults through configuration layering.
+ * @override Defaults and validation remain with the implementing Framework module.
  */
 module.exports = {};

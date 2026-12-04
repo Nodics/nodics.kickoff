@@ -1,12 +1,24 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaDemoDataset @description Checks unified demo data identity, relationships, catalogue terms, manifest integrity and setup selection. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaDemoDataset @description Checks unified demo data identity, relationships, catalogue terms, manifest integrity and setup selection. @layer test @owner circa.ewaste */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
+const { applicationProfile, frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
 const manifest = require("../data/manifest.json");
 const root = path.resolve(__dirname, "../data");
 
@@ -221,8 +233,7 @@ test("Local selected role dependencies are fresh and ordered while refund except
     "nodics.foundation/modules/nPublish/src/service/defaultPublicationSetupObservationService"));
   const importer = require(path.join(frameworkRoot,
     "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
-  const config = runtime.backofficeApplicationInitialization;
-  const profile = { ...config.profiles.circa, target: { ...config.target, ...config.profiles.circa.target } };
+  const profile = applicationProfile(runtime, "circa");
   const steps = initialization.preparationSteps(profile);
   const order = initialization.preparationGroups(profile, {}, steps.filter(step => step.phase === "BEFORE_PUBLICATION"))
     .flatMap(group => group.steps.map(step => step.code));
@@ -233,7 +244,11 @@ test("Local selected role dependencies are fresh and ordered while refund except
   const baseRoleFile = "init-v001/records/identity/wasteCoreUserGroupData.js";
   assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(wasteData, baseRoleFile))).digest("hex"),
     wasteManifest.sections.accessGroups.files[baseRoleFile], "Waste-owned base-role dependency must remain fresh");
-  const roleDefinitions = require("../../../config/circa-setup-data-packages.json").filter(pack => pack.order === 90).map(pack => pack.code);
+  // Keep the independently sealed 26-role scope even after source composition moves.
+  const roleDefinitions = plan.stages.slice(50, 76).map(stage => stage.code);
+  assert.equal(roleDefinitions.length, 26);
+  assert.deepEqual([roleDefinitions[0], roleDefinitions.at(-1)],
+    ["digitalCore:enterpriseParticipationAccess", "digitalCore:enterpriseRoles"]);
   const prerequisites = ["product:accessGroups", "publish:accessGroups",
     "promotion:accessGroups", "order:accessGroups",
     "circa.ewaste:profile", "circa.ewaste:operations", "circa.ewaste:circaCommerceStaffAssignments",
@@ -426,7 +441,7 @@ test("35 new offers retain 12 cafe, 12 bistro, 11 either-outlet terms and origin
 test("one Circa setup requires all demo sections and retains explicit operator-triggered import", () => {
   const config = require("../config/properties");
   const packages =
-    require("../../../config/circa-setup-data-packages.json");
+    require("../data/sample-v001/application-preparation/recipe.json").dataPackages;
   for (const section of [
     "profile",
     "operations",

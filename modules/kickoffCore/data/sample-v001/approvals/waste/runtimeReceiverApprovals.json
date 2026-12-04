@@ -1,0 +1,62 @@
+{
+  "contractVersion": 1,
+  "tenant": "default",
+  "receiver": {
+    "project": "nodics.kickoff",
+    "environment": "kickoffLocal",
+    "server": "wasteServer"
+  },
+  "policies": [
+    {
+      "moduleName": "eWaste",
+      "scopeCode": "digitalOwnership",
+      "action": "ADOPT",
+      "digest": "a8ceeed12d20de5651d882f650b28e9feac31a97786eee160818094513d8bf32",
+      "entries": [
+        {
+          "projectCode": "nodics.kickoff",
+          "environmentCode": "kickoffLocal",
+          "serverCode": "commerceServer",
+          "instanceCode": "kickoff-local-commerce-1",
+          "assignmentCode": "kickoff-local-commerce-runtime-deployment",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "serviceId": "apiAdmin",
+          "permissions": [
+            "waste.asset.marketplace.project",
+            "waste.asset.sale.transfer"
+          ]
+        },
+        {
+          "projectCode": "nodics.kickoff",
+          "environmentCode": "kickoffLocal",
+          "serverCode": "commerceStagedServer",
+          "instanceCode": "kickoff-local-commerce-staged-1",
+          "assignmentCode": "kickoff-local-commerce-staged-runtime-deployment",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "serviceId": "apiAdmin",
+          "permissions": [
+            "waste.asset.listing.intent.read"
+          ]
+        },
+        {
+          "projectCode": "nodics.kickoff",
+          "environmentCode": "kickoffLocal",
+          "serverCode": "commerceServer",
+          "instanceCode": "kickoff-local-commerce-1",
+          "assignmentCode": "kickoff-local-commerce-runtime-deployment",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "serviceId": "apiAdmin",
+          "permissions": [
+            "waste.asset.sale.transfer"
+          ]
+        }
+      ]
+    }
+  ]
+}

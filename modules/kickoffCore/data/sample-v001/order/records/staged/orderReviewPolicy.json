@@ -1,0 +1,16 @@
+{
+  "contractVersion": 1,
+  "tenant": "default",
+  "placement": {
+    "project": "nodics.kickoff",
+    "environment": "kickoffLocal",
+    "server": "commerceStagedServer",
+    "publication": "STAGED"
+  },
+  "decisions": {
+    "DISPUTE": {
+      "orderCodePrefixes": ["CIRCA_ORDER_"],
+      "stores": []
+    }
+  }
+}

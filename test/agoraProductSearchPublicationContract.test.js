@@ -12,6 +12,7 @@ const path = require("node:path");
 const test = require("node:test");
 
 /**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/agoraProductSearchPublicationContract
  * @description Verifies Agora Product seed data satisfies Product bilingual publication and nSearch projection boundaries.
  * @layer test

@@ -1,3 +1,21 @@
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
+/**
+ * @module circa.ewaste/test/circaCouponOfferMigrationReview.test
+ * @description Checks that all current localized coupon promises use the approved fixed expiry.
+ * @layer test
+ * @owner circa.ewaste
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');

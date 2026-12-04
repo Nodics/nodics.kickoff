@@ -1,12 +1,24 @@
-/* Nodics. Copyright (c) 2026. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module circa.ewaste/test/circaDigitalOwnershipPolicyPack @description Tests policy source and original snapshot refusal through canonical owners using isolated read ports, never installed or live evidence. @layer test @owner circa.ewaste */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module circa.ewaste/test/circaDigitalOwnershipPolicyPack @description Tests policy source and original snapshot refusal through canonical owners using isolated read ports, never installed or live evidence. @layer test @owner circa.ewaste */
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
 const fs = require("node:fs");
 const crypto = require("node:crypto");
-const framework = path.resolve(__dirname, "../../../../nodics.ai");
+const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const data = path.resolve(__dirname, "../data");
 const root = "sample-v001/operations/asset-policy/";
 const owner = require(path.join(framework, "nodics.waste/modules/wasteCore/src/service/defaultWasteDataContributionPolicyService"));

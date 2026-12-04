@@ -8,8 +8,7 @@ CMS content. The existing BackOffice application initialization profile selects
 the whole business setup, including the application's images. Framework
 documentation remains an independently selectable `docs-v001` pack. This Agora
 module owns branded sample choices; Inventory and Promotion own their operations.
-The Apparel accelerator remains the reusable domain extension, not a second
-copy of these branded records.
+The Agora accelerator supplies the reusable domain services for this pack.
 
 ## Ordered lifecycle
 
@@ -93,6 +92,8 @@ Corrected unreleased v001 bytes require governed fresh initialization when an
 older checksum is already installed; never rewrite its import receipt or widen
 same-version replacement policy.
 
+The corrected first-install Commerce catalogue 0.0.13 keeps the existing three original campaign identities. Each offer is created with its governed PAYMENT requirement and its original Pricing row. Pricing remains responsible for USD 5, 9 and 15. The offers retain their opening quantities of 100, 50 and 20, and each expires at its existing campaign end. No shopper cap is specified. Catalogue 0.0.12 and its earlier plan and opening receipts remain historical evidence. Promotion disallows attaching purchase terms to a previously created ordinary campaign. Existing installations must retain those records. A fresh Staged installation may select the corrected catalogue, then request human review of the three v002 publication requests from the original version-zero roots. Once the Online policies have the exact selected fingerprints, the signed operator may adopt the opening release 0.0.1. The source manifests do not prove that a policy was published or a batch issued.
+
 The initial policy pins use the existing `capturePolicy` and
 canonical fingerprint helper. It reserves issuance intents for Style Pass 5
 (100 coupons), Capsule Edit 10 (50), and Private Sale 20 (20). These quantities
@@ -132,32 +133,30 @@ owner-checked reveal journey must still run before a coupon can discount checkou
 | Activated Product, warehouse or campaign missing | Publish/activate the correct owning policy; do not use mutable fallback reads |
 | Transaction topology or unique indexes missing | Qualify the database through its owner; never set a success flag or import stock snapshots |
 | Existing stock or spend lacks original admission evidence | Use reviewed owner reconciliation; do not reset counters |
-| Token retention owner missing | Implement and qualify the existing private issuance/reveal boundary before enabling coupon-dependent acceptance |
+| Protected coupon issuance unavailable | Check Promotion's secure issuance prerequisites, including the purpose-bound key, private capture, indexes and transaction support, before retrying the same contribution |
 | A setup response is lost | Inspect retained receipts and owner evidence; never repeat quantities blindly |
 
 ## Reviewed reversal selection
 
-The selected environment contributes `order.runtimeRoleProfiles.COMMERCE`
-selectors for the exact Store `agoraApparelStore`, conditional on the Apparel
-composition. The demo module does not own operational enablement. Order resolves that identity from retained
+The reviewed Order Sample selects the exact Store `agoraApparelStore` on
+Operational Commerce while the Apparel module is active. Order resolves that identity from retained
 checkout evidence, never a caller's Store field. The selected physical owner is
 Fulfillment Core; digital purchases retain Digital Core ownership. This selection
 does not replace signed staff scope, the reviewed preview and original approval,
 shipment/receipt/inspection authority, Inventory transactions or Payment receipts.
-Circa's existing prefix and owner selection remain separate. Unselected Apparel,
-Electronics and Telco compositions gain no Apparel reversal scope.
+The Apparel Store decision requires the active Agora composition. The separate Circa
+order-prefix selector belongs to the reviewed Order reversal policy. Circa purchase
+history resolves the Store from checkout and entitlement evidence.
 
-Partners may intentionally disable the Store key in their later configuration.
+Partners may narrow the Store selection through the Order owner.
 They must not broaden the selection to a shared storefront prefix or enable a
 real financial/carrier provider using an offline qualification flag. Local tests
 with simulator receipts are explicitly no-money demonstrations, not real refunds.
 
-The selected environment also contributes
-`fulfillmentCore.runtimeRoleProfiles.COMMERCE.physicalOperations` with
-`enabled: true` only for the Apparel composition, inheriting
-`evidenceMode: MANUAL_ATTESTATION` from Fulfillment Core. Framework enablement
-defaults remain disabled. Normal staff scope, original retained Store, Order and consignment
-bindings still govern every command. The manual dispatch, return receipt and
+Fulfillment inherits `evidenceMode: MANUAL_ATTESTATION`. Manual dispatch requires
+the original Cart-bound Store's governed physical decision. Cancellation and
+returns require the original Order refund approval and physical plan.
+Current staff scope and consignment bindings govern every command. The manual dispatch, return receipt and
 inspection routes are owner records, not carrier telemetry. Local synthetic
 fixtures must be labelled as such; they never qualify physical handover or goods.
 

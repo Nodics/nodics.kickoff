@@ -1,20 +1,42 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
 // Frozen reviewed fixture, not deployed authority or configuration-derived access.
 const runtimePermissions = require("./fixtures/kickoffNativeRuntimePermissions.json");
 
-/** @module kickoff/test/commerceOwnershipEvidenceAdoption
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module kickoff/test/commerceOwnershipEvidenceAdoption
  * @description Verifies Local exact owner selections against resolved deployment/configuration sources, not installed qualification.
  * @owner nodics.kickoff @layer test
  */
 const test = require("node:test"),
   assert = require("node:assert/strict"),
   path = require("node:path");
+const { createHash } = require("node:crypto");
+const { readFileSync } = require("node:fs");
 const {
   loadRuntime,
   frameworkRoot,
   activeModuleNames,
+  reviewedReceiverApproval,
 } = require("./helpers/configuration");
+class FixtureNodicsError extends Error {
+  constructor(code, message = code) {
+    super(message);
+    this.code = code;
+  }
+}
+
 const bootstrap = require(
   path.join(
     frameworkRoot,
@@ -45,44 +67,115 @@ const digitalOwnershipDefaults = require(path.join(frameworkRoot,
   "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties"))
   .digitalCore.digitalOwnership;
 
-test("Local capability selections remain actual runtime deployment overrides", () => {
+test("Local capabilities keep reviewed deployment selection and inherit the Store destination", () => {
   const commerce = require("../envs/kickoffLocal/commerceServer/config/properties");
-  const staged = require("../envs/kickoffLocal/commerceStagedServer/config/properties");
-  assert.equal(commerce.apiExposure.categories.storePlacementRead.enabled, true);
-  assert.equal(staged.product.marketplaceAuthoring.storeSource.connectionName, "commerce");
-  assert.equal(staged.product.marketplaceAuthoring.intentSource.connectionName, "waste");
+  const staged = loadRuntime("commerceStagedServer", "kickoffLocal");
+  assert.equal(commerce.apiExposure?.categories?.storePlacementRead, undefined);
+  assert.equal(selected.commerce.apiExposure.categories.storePlacementRead.receiverSelected, true);
+  assert.equal(staged.product.marketplaceAuthoring.storeSource.connectionName, null);
+  assert.equal(staged.product.marketplaceAuthoring.intentSource.connectionName, null);
+  assert.equal(staged.product.marketplaceAuthoring.catalogVersion, null);
+});
+
+test("Store-less Product catalogue Samples select only their exact signed Enterprise", () => {
+  const { sections } = require("../modules/kickoffCore/data/manifest.json");
+  const approval = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
+  const samples = {
+    productDirectListingCatalogueDefault: "default",
+    productDirectListingCatalogueAxisSeriesF: "AXIS_SERIES_F_ACCEPTANCE",
+    productDirectListingCatalogueCircaOnboarding: "CIRCA_SAMPLE_ONBOARDING",
+    productDirectListingCatalogueCircaActivation: "CIRCA_SAMPLE_ACTIVATION",
+    productDirectListingCatalogueAxisOperations149: "axis-operations-149",
+  };
+  for (const [sectionCode, tenant] of Object.entries(samples)) {
+    const payload = reviewedReceiverApproval(sectionCode);
+    assert.equal(sections[sectionCode].destinationRole, "COMMERCE_STAGED");
+    assert.equal(payload.contractVersion, 1);
+    assert.equal(payload.tenant, tenant);
+    assert.deepEqual(payload.receiver, {
+      project: "nodics.kickoff", environment: "kickoffLocal", server: "commerceStagedServer",
+    });
+    const entries = [{ enterpriseCode: tenant, catalogVersion: "circaStaged" }];
+    assert.deepEqual(payload.policies, [{
+      moduleName: "product", scopeCode: "directListingCatalogue", action: "ADOPT",
+      digest: approval.digest(entries), entries,
+    }]);
+  }
+});
+
+test("governed receiver scopes retain the exact signed runtime identities without property mirrors", () => {
+  const scopePaths = {
+    "store.placementRead": "store.placementRead.callers",
+    "digitalCore.couponAcquisitionSource": "digitalCore.couponAcquisition.sourceProof.callers",
+    "digitalCore.sourceCallers": "digitalCore.couponReminders.sourceCallers",
+    "digitalCore.sweepCallers": "digitalCore.couponReminders.sweepCallers",
+    "digitalCore.dispatchCallers": "digitalCore.couponReminders.dispatchCallers",
+    "digitalCore.ownershipEvidence": "digitalCore.ownershipEvidence.callers",
+    "pricing.publicationSource": "pricing.publication.sourceAuthority.callers",
+    "pricing.merchantEvidence": "pricing.merchantEvidence.businessCallers.callers",
+    "pricing.publicationTarget": "pricing.publication.target.callers",
+    "promotion.acquisitionRefresh": "promotion.acquisitionReporting.refresh.callers",
+    "loyaltyWallet.reservationDecisions": "loyalty.reservationDecisions.callers",
+    "loyaltyWallet.readEvidence": "loyalty.api.readEvidence.callers",
+    "eWaste.digitalOwnership": "eWaste.marketplace.digitalOwnership.businessCallers",
+  };
+  const auth = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
+  let tuples = 0;
+  const seen = new Set();
+  for (const section of ["storePlacementReceiverApprovals", "commerceReceiverApprovals", "commerceStagedReceiverApprovals", "wasteReceiverApprovals"]) {
+    const { receiver, policies } = reviewedReceiverApproval(section);
+    const settings = require("../envs/kickoffLocal/" + receiver.server + "/config/properties");
+    for (const { moduleName, scopeCode, entries, digest } of policies) {
+      const key = moduleName + "." + scopeCode;
+      assert(scopePaths[key]);
+      assert.equal(scopePaths[key].split(".").reduce((value, name) => value?.[name], settings), undefined);
+      assert.equal(auth.digest(entries), digest);
+      assert(!seen.has(key));
+      seen.add(key);
+      for (const caller of entries) {
+        const identity = localRuntimeIdentity(caller.serverCode);
+        for (const field of ["projectCode", "environmentCode", "serverCode", "instanceCode"])
+          assert.equal(caller[field], identity[field]);
+        assert.equal(caller.assignmentCode, bootstrap.runtimeDeploymentGrantCode(identity.environmentCode, identity.serverCode));
+        tuples++;
+      }
+    }
+  }
+  assert.equal(seen.size, Object.keys(scopePaths).length);
+  assert.equal(tuples, 21);
+  const commerce = require("../envs/kickoffLocal/commerceServer/config/properties");
+  assert.equal(commerce.promotion?.acquisitionReporting, undefined,
+    "Promotion derives manual refresh admission from its adopted owner record");
 });
 
 test("Local Commerce selects reviewed sale admission separately from financial acceptance", () => {
   const p = selected.commerce,
     policy = p.digitalCore.ownershipEvidence;
   assert.equal(
-    p.apiExposure.categories.commerceOwnershipEvidence.enabled,
+    p.apiExposure.categories.commerceOwnershipEvidence.receiverSelected,
     true,
   );
-  assert.equal(policy.enabled, true);
+  assert.equal(policy.enabled, undefined);
   assert.equal(policy.runtimeRole, undefined);
   assert.deepEqual(p.digitalCore.digitalOwnership, {
     ...digitalOwnershipDefaults,
-    enabled: true,
-    qualified: true,
+    enabled: null,
+    qualified: null,
     owner: {
       ...digitalOwnershipDefaults.owner,
       moduleName: "eWaste",
-      connectionName: "waste",
       targetAuthority: { publication: "OPERATIONAL" },
       apiPrefix: "/internal/digital-sales",
     },
   });
-  assert.equal(
-    selected.waste.eWaste.marketplace.digitalOwnership.enabled,
-    true,
-  );
-  assert.equal(
-    selected.waste.eWaste.marketplace.digitalOwnership.qualified,
-    true,
-  );
-  assert.equal(policy.callers.length, 2);
+  assert.equal(selected.waste.eWaste.marketplace.digitalOwnership.enabled, null);
+  assert.equal(selected.waste.eWaste.marketplace.digitalOwnership.qualified, null);
+  assert.deepEqual(policy.callers, []);
+  const entries = reviewedReceiverApproval("commerceReceiverApprovals").policies
+    .find(item => item.scopeCode === "ownershipEvidence").entries;
+  assert.equal(entries.length, 2);
   const projectCode = startup.resolveProjectCode(path.resolve(__dirname, ".."));
   for (const [serverCode, runtime, kinds] of [
     [
@@ -92,7 +185,7 @@ test("Local Commerce selects reviewed sale admission separately from financial a
     ],
     ["commerceServer", p, ["ADMIT_BINDING"]],
   ]) {
-    const grant = policy.callers.find((item) => item.serverCode === serverCode);
+    const grant = entries.find((item) => item.serverCode === serverCode);
     assert.deepEqual(grant, {
       tenant: runtime.defaultTenant,
       principalEnterpriseCode: runtime.defaultEnterprise,
@@ -110,11 +203,8 @@ test("Local Commerce selects reviewed sale admission separately from financial a
     });
   }
   assert.deepEqual(policy.bindingAdmission, {
-    enabled: true,
     moduleName: "eWaste",
-    connectionName: "waste",
     targetAuthority: {
-      server: "wasteServer",
       publication: "OPERATIONAL",
     },
     apiName: "/internal/digital-listings/plan",
@@ -234,42 +324,35 @@ test("Local deployment grants retain original scope while adding only required r
   }
   assert.equal(
     require("../envs/kickoffLocal/commerceServer/config/properties").digitalCore
-      .ownershipEvidence.callers.$config,
-    "replace",
+      .ownershipEvidence,
+    undefined,
   );
 });
 
 test("evidence policy and permissions remain confined to native Local owner deployments", () => {
-  for (const [server, environment] of [
-    ["commerceStagedServer", "kickoffLocal"],
-    ["platformServer", "kickoffLocal"],
-    ["loyaltyServer", "kickoffDockerLocal"],
-    ["commerceServer", "kickoffDockerLocal"],
-    ["wasteServer", "kickoffDockerLocal"],
-  ]) {
-    const p = loadRuntime(server, environment);
+  for (const server of ["commerceStagedServer", "platformServer"]) {
+    const p = loadRuntime(server, "kickoffLocal");
     assert.notEqual(
-      p.apiExposure.categories.commerceOwnershipEvidence?.enabled,
+      p.apiExposure.categories.commerceOwnershipEvidence?.receiverSelected,
       true,
-      server + "/" + environment,
+      server,
     );
     assert.notEqual(
       p.digitalCore?.ownershipEvidence?.enabled,
       true,
-      server + "/" + environment,
+      server,
     );
     assert.notEqual(
       p.digitalCore?.digitalOwnership?.enabled,
       true,
-      server + "/" + environment,
+      server,
     );
     assert.notEqual(
       p.eWaste?.marketplace?.digitalOwnership?.enabled,
       true,
-      server + "/" + environment,
+      server,
     );
-    const permissions =
-      environment === "kickoffLocal" ? runtimePermissions[server] : [];
+    const permissions = runtimePermissions[server];
     assert.equal(permissions.includes("commerce.digital.own.read"), false);
     assert.equal(
       permissions.includes("waste.asset.marketplace.project"),
@@ -287,12 +370,12 @@ test("evidence policy and permissions remain confined to native Local owner depl
       assert.equal(
         permissions.includes(permission),
         false,
-        server + "/" + environment + ": " + permission,
+        server + ": " + permission,
       );
   }
 });
 
-test("native asset sale grants preserve signed deployment identities and are not qualification flags", () => {
+test("native asset sale grants preserve signed deployment identities with receiver-owned qualification", async t => {
   for (const [server, runtime, additions] of [
     ["commerceServer", selected.commerce, ["waste.asset.sale.transfer"]],
     [
@@ -317,11 +400,33 @@ test("native asset sale grants preserve signed deployment identities and are not
     runtimePermissions.wasteServer.includes("waste.asset.sale.transfer"),
     false,
   );
-  assert.equal(selected.commerce.digitalCore.digitalOwnership.qualified, true);
-  assert.equal(
-    selected.waste.eWaste.marketplace.digitalOwnership.qualified,
-    true,
-  );
+  assert.equal(require("../envs/kickoffLocal/commerceServer/config/properties").digitalCore.digitalOwnership, undefined);
+  assert.equal(selected.commerce.digitalCore.digitalOwnership.qualified, null);
+  assert.equal(selected.waste.eWaste.marketplace.digitalOwnership.qualified, null);
+
+  const previous = { NODICS: global.NODICS, CONFIG: global.CONFIG, _: global._,
+    SERVICE: global.SERVICE, CLASSES: global.CLASSES, UTILS: global.UTILS };
+  t.after(() => Object.assign(global, previous));
+  const nConfig = path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service");
+  const probe = require(path.join(nConfig, "defaultDeploymentConfigurationProjectionService"));
+  const adapter = require(path.join(frameworkRoot,
+    "nodics.commerce/modules/digitalCommerce/modules/digitalCore/src/service/defaultDigitalCommerceOwnershipService"));
+  await probe.resolve({ projectRoot: path.resolve(__dirname, ".."), frameworkRoot,
+    environment: "kickoffLocal", server: "commerceServer" });
+  const original = adapter.settings();
+  assert.equal(original.enabled, true);
+  assert.deepEqual(original.owner, {
+    moduleName: "eWaste", apiPrefix: "/internal/digital-sales", connectionName: "waste",
+    targetAuthority: { publication: "OPERATIONAL", server: "wasteServer", environment: "kickoffLocal" },
+  });
+  const effective = CONFIG.get("digitalCore").digitalOwnership;
+  const prefix = effective.owner.apiPrefix;
+  try {
+    effective.owner.apiPrefix = "/internal/unrelated";
+    assert.throws(() => adapter.settings(), /owner is not qualified/);
+  } finally {
+    effective.owner.apiPrefix = prefix;
+  }
 });
 
 test("Local Staged listing proof adds only selected intent, store and bundle publication authority", () => {
@@ -357,11 +462,11 @@ test("Local Staged listing proof adds only selected intent, store and bundle pub
     "kickoff-local-commerce-staged-1",
   );
   assert.deepEqual(
-    staged.profileTenantProvisioning.runtimeRemoteModuleExtensions,
-    ["eWaste"],
+    staged.profile.tenantProvisioning.runtimeRemoteModuleExtensions,
+    undefined,
   );
   const callers =
-    selected.waste.eWaste.marketplace.digitalOwnership.businessCallers;
+    reviewedReceiverApproval("wasteReceiverApprovals").policies[0].entries;
   assert.equal(callers.length, 3);
   assert.deepEqual(callers.filter(c => c.enterpriseCode === "GREENPERKS_RETAIL"), [{
     tenant: "default", principalEnterpriseCode: "default", enterpriseCode: "GREENPERKS_RETAIL",
@@ -391,23 +496,15 @@ test("Local Staged listing proof adds only selected intent, store and bundle pub
     callers.find((c) => c.serverCode === "commerceServer").permissions,
     ["waste.asset.marketplace.project", "waste.asset.sale.transfer"],
   );
-  for (const [server, environment] of [
-    ["commerceServer", "kickoffLocal"],
-    ["platformServer", "kickoffLocal"],
-    ["wasteServer", "kickoffLocal"],
-    ["commerceStagedServer", "kickoffDockerLocal"],
-  ]) {
-    const p = loadRuntime(server, environment);
+  for (const server of ["commerceServer", "platformServer", "wasteServer"]) {
+    const p = loadRuntime(server, "kickoffLocal");
     assert.equal(
-      (environment === "kickoffLocal"
-        ? runtimePermissions[server]
-        : []
-      ).includes("waste.asset.listing.intent.read"),
+      runtimePermissions[server].includes("waste.asset.listing.intent.read"),
       false,
     );
     assert.equal(
       (
-        p.profileTenantProvisioning?.runtimeRemoteModuleExtensions || []
+        p.profile?.tenantProvisioning?.runtimeRemoteModuleExtensions || []
       ).includes("eWaste"),
       false,
     );
@@ -418,11 +515,10 @@ test("Local Staged Product intent reads reuse Waste with the exact selected Stag
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal");
   assert.deepEqual(staged.product.marketplaceAuthoring.intentSource, {
     moduleName: "eWaste",
-    connectionName: "waste",
+    connectionName: null,
     connectionType: "abstract",
     targetAuthority: { publication: "OPERATIONAL" },
     timeoutMs: 15000,
-    allowInsecureLoopback: true,
   });
   assert.ok(
     staged.servers.waste,
@@ -434,8 +530,8 @@ test("Local Staged Product intent reads reuse Waste with the exact selected Stag
   );
   assert.equal(activeModuleNames(staged).includes("eWaste"), false);
   assert.deepEqual(
-    staged.profileTenantProvisioning.runtimeRemoteModuleExtensions,
-    ["eWaste"],
+    staged.profile.tenantProvisioning.runtimeRemoteModuleExtensions,
+    undefined,
   );
   const baseline = runtimePermissions.loyaltyServer;
   assert.deepEqual(
@@ -447,13 +543,8 @@ test("Local Staged Product intent reads reuse Waste with the exact selected Stag
       "commerce.digital.bundle.publish",
     ]),
   );
-  for (const [server, environment] of [
-    ["commerceServer", "kickoffLocal"],
-    ["platformServer", "kickoffLocal"],
-    ["wasteServer", "kickoffLocal"],
-    ["commerceStagedServer", "kickoffDockerLocal"],
-  ]) {
-    const runtime = loadRuntime(server, environment);
+  for (const server of ["commerceServer", "platformServer", "wasteServer"]) {
+    const runtime = loadRuntime(server, "kickoffLocal");
     // Owner descriptors may be visible without selecting this Local transport.
     assert.notEqual(
       runtime.product?.marketplaceAuthoring?.intentSource?.connectionName,
@@ -467,11 +558,10 @@ test("Local Staged and operational Commerce read only their approved Store place
     online = selected.commerce;
   assert.deepEqual(staged.product.marketplaceAuthoring.storeSource, {
     moduleName: "store",
-    connectionName: "commerce",
+    connectionName: null,
     connectionType: "abstract",
     targetAuthority: { publication: "OPERATIONAL" },
     timeoutMs: 15000,
-    allowInsecureLoopback: true,
   });
   assert.ok(staged.servers.commerce);
   assert.equal(
@@ -489,8 +579,8 @@ test("Local Staged and operational Commerce read only their approved Store place
     "Do not duplicate the existing module claim",
   );
   assert.deepEqual(
-    staged.profileTenantProvisioning.runtimeRemoteModuleExtensions,
-    ["eWaste"],
+    staged.profile.tenantProvisioning.runtimeRemoteModuleExtensions,
+    undefined,
   );
   const permissions = runtimePermissions.commerceStagedServer;
   assert.equal(
@@ -503,11 +593,10 @@ test("Local Staged and operational Commerce read only their approved Store place
     "commerce.store.write",
   ])
     assert.equal(permissions.includes(permission), false, permission);
-  assert.equal(online.apiExposure.categories.storePlacementRead.enabled, true);
+  assert.equal(online.apiExposure.categories.storePlacementRead.receiverSelected, true);
   assert.equal(online.runtimeRole.publication, "OPERATIONAL");
-  assert.deepEqual(online.store.placementRead, {
-    enabled: true,
-    callers: [
+  assert.deepEqual(online.store.placementRead, { callers: [] });
+  assert.deepEqual(reviewedReceiverApproval("storePlacementReceiverApprovals").policies[0].entries, [
       {
         tenant: staged.defaultTenant,
         principalEnterpriseCode: staged.defaultEnterprise,
@@ -542,35 +631,23 @@ test("Local Staged and operational Commerce read only their approved Store place
           { storeCode: "greenperks-cafe", enterpriseCode: "GREENPERKS_RETAIL" },
         ],
       },
-    ],
-  });
-  for (const [server, environment] of [
-    ["commerceServer", "kickoffDockerLocal"],
-    ["commerceStagedServer", "kickoffDockerLocal"],
-    ["wasteServer", "kickoffLocal"],
-    ["platformServer", "kickoffLocal"],
-    ["commerceStagedServer", "kickoffLocal"],
-  ]) {
-    const runtime = loadRuntime(server, environment);
+  ]);
+  for (const server of ["wasteServer", "platformServer", "commerceStagedServer"]) {
+    const runtime = loadRuntime(server, "kickoffLocal");
     assert.notEqual(
-      runtime.apiExposure.categories.storePlacementRead?.enabled,
+      runtime.apiExposure.categories.storePlacementRead?.receiverSelected,
       true,
-      server + "/" + environment,
+      server,
     );
     assert.notEqual(
       runtime.store?.placementRead?.enabled,
       true,
-      server + "/" + environment,
+      server,
     );
-    if (server !== "commerceStagedServer" || environment !== "kickoffLocal") {
-      const directCommerceOwner =
-        server === "commerceServer" && environment === "kickoffLocal";
+    if (server !== "commerceStagedServer") {
       assert.equal(
-        (environment === "kickoffLocal"
-          ? runtimePermissions[server]
-          : []
-        ).includes("commerce.store.read"),
-        directCommerceOwner,
+        runtimePermissions[server].includes("commerce.store.read"),
+        false,
       );
       assert.equal(
         runtime.product?.marketplaceAuthoring?.storeSource?.connectionName ??
@@ -596,7 +673,9 @@ test("the canonical Store owner enforces the exact Local placement binding befor
       "nodics.commerce/modules/baseCommerce/modules/store/src/service/defaultStorePlacementService",
     ),
   );
-  const pin = online.store.placementRead.callers.find(
+  const entries = reviewedReceiverApproval("storePlacementReceiverApprovals").policies[0].entries;
+  assert.deepEqual(online.store.placementRead.callers, []);
+  const pin = entries.find(
     caller => caller.serverCode === "commerceStagedServer",
   );
   const auth = {
@@ -624,13 +703,24 @@ test("the canonical Store owner enforces the exact Local placement binding befor
     httpRequest: { headers: {} },
   });
   const previous = Object.fromEntries(
-    ["CONFIG", "SERVICE"].map((key) => [key, global[key]]),
+    ["CONFIG", "SERVICE", "UTILS", "CLASSES"].map((key) => [key, global[key]]),
   );
   let reads = 0;
+  let readCode = "SUC_FIND_00000";
+  global.CLASSES = { NodicsError: FixtureNodicsError };
+  global.UTILS = require(path.join(frameworkRoot, "nodics.foundation/modules/nDatabase/database/src/utils/utils"));
   global.CONFIG = { get: (key) => online[key] };
   global.SERVICE = {
     DefaultModuleService: { isLocalModuleActive: (name) => name === "store" },
     DefaultServiceTokenService: { requireRuntimePrincipal: (r) => r.authData },
+    DefaultRuntimeReceiverApprovalService: {
+      open: async (_request, moduleName, scopeCode) => {
+        assert.equal(moduleName, "store");
+        assert.equal(scopeCode, "placementRead");
+        return { entries: structuredClone(entries) };
+      },
+      assertCurrent: async (proof) => assert.deepEqual(proof.entries, entries),
+    },
     DefaultLoggerService: { hasPrivateCaptureProtection: () => true },
     DefaultIdentityGovernanceService: {
       getSystemAuthData: () => ({ isSystem: true }),
@@ -641,7 +731,7 @@ test("the canonical Store owner enforces the exact Local placement binding befor
         reads++;
         // Explicit source fixture, not retained Store data or an installed qualification.
         return {
-          code: "SUC_DBS_00000",
+          code: readCode,
           count: 1,
           result: [
             {
@@ -687,114 +777,20 @@ test("the canonical Store owner enforces the exact Local placement binding befor
     ]) {
       const r = request();
       mutate(r);
-      await assert.rejects(owner.placement(r));
+      await assert.rejects(owner.placement(r), { code: "ERR_AUTH_00003" });
       assert.equal(
         reads,
         2,
         "Foreign caller/placement must reject before generated reads",
       );
     }
+    readCode = "SUC_DBS_00000";
+    await assert.rejects(owner.placement(request()), {
+      code: "ERR_AUTH_00003", message: "Exact active Store placement is unavailable",
+    });
     assert.deepEqual(
       staged.runtimeIdentity,
       localRuntimeIdentity("commerceStagedServer"),
-    );
-  } finally {
-    for (const [key, value] of Object.entries(previous))
-      if (value === undefined) delete global[key];
-      else global[key] = value;
-  }
-});
-
-test("Staged's adopted remote extension passes the canonical original ceiling guard without active growth or snapshot rewrite", () => {
-  const staged = loadRuntime("commerceStagedServer", "kickoffLocal");
-  const owner = require(
-    path.join(
-      frameworkRoot,
-      "nodics.platform/modules/profile/src/service/enterprise/defaultEnterpriseTenantProvisioningService",
-    ),
-  );
-  const projectCode = startup.resolveProjectCode(path.resolve(__dirname, ".."));
-  const modules = [
-    ...new Set([
-      ...activeModuleNames(staged),
-      ...staged.runtimeIdentity.remoteModules,
-    ]),
-  ];
-  const original = modules.filter((name) => name !== "eWaste"),
-    snapshot = [...original];
-  const scope = {
-    projectCode,
-    environmentCode: "kickoffLocal",
-    serverCode: "commerceStagedServer",
-    instanceCode: staged.runtimeIdentity.instanceCode,
-    modules,
-  };
-  let resolved = { properties: staged, modules: activeModuleNames(staged) };
-  const previous = Object.fromEntries(
-    ["SERVICE", "NODICS", "CLASSES"].map((key) => [key, global[key]]),
-  );
-  global.CLASSES = {
-    NodicsError: class extends Error {
-      constructor(code) {
-        super(code);
-        this.code = code;
-      }
-    },
-  };
-  global.NODICS = {
-    getEnvironmentName: () => projectCode,
-    getSelectedEnvironmentName: () => "kickoffLocal",
-  };
-  global.SERVICE = {
-    DefaultMandatoryIdentityBootstrapService: {
-      isRuntimeDeploymentBootstrapEnabled: () => true,
-      getProjectRoot: () => path.resolve(__dirname, ".."),
-      readResolvedRuntimeDeployment: (selection) => {
-        assert.equal(selection.serverCode, "commerceStagedServer");
-        return resolved;
-      },
-    },
-  };
-  try {
-    owner.assertRuntimeRemoteModuleExtensions(scope, original);
-    for (const invalid of [
-      {
-        properties: {
-          ...staged,
-          profileTenantProvisioning: { runtimeRemoteModuleExtensions: [] },
-        },
-        modules: resolved.modules,
-      },
-      { properties: staged, modules: [...resolved.modules, "eWaste"] },
-      {
-        properties: {
-          ...staged,
-          runtimeIdentity: { ...staged.runtimeIdentity, remoteModules: [] },
-        },
-        modules: resolved.modules,
-      },
-    ]) {
-      resolved = invalid;
-      assert.throws(
-        () => owner.assertRuntimeRemoteModuleExtensions(scope, original),
-        { code: "ERR_PROFILE_TENANT_PROVISIONING_HELD" },
-      );
-    }
-    resolved = { properties: staged, modules: activeModuleNames(staged) };
-    for (const invalid of [
-      { ...scope, instanceCode: "different-instance" },
-      { ...scope, modules: [...modules, "unapprovedModule"] },
-    ])
-      assert.throws(
-        () => owner.assertRuntimeRemoteModuleExtensions(invalid, original),
-        { code: "ERR_PROFILE_TENANT_PROVISIONING_HELD" },
-      );
-    assert.deepEqual(original, snapshot);
-    assert.equal(
-      runtimePermissions.commerceStagedServer.includes(
-        "waste.asset.marketplace.project",
-      ),
-      false,
     );
   } finally {
     for (const [key, value] of Object.entries(previous))
@@ -807,26 +803,25 @@ test("Local Waste and Commerce Product reads preserve business pins and grant no
   const waste = selected.waste;
   assert.equal(waste.runtimeIdentity.instanceCode, "kickoff-local-waste-1");
   assert.deepEqual(
-    waste.profileTenantProvisioning.runtimeRemoteModuleExtensions,
-    ["pricing"],
+    waste.profile.tenantProvisioning.runtimeRemoteModuleExtensions,
+    undefined,
   );
-  assert.equal(waste.eWaste.marketplace.storeCode, "circaMainStore");
-  assert.equal(waste.eWaste.marketplace.priceBookCode, "circaPointsPriceBook");
+  const authoredMarketplace = require("../envs/kickoffLocal/wasteServer/config/properties").eWaste?.marketplace ?? {};
+  for (const key of ["storeCode", "programCode", "rewardTypeCode"]) {
+    assert.equal(Object.hasOwn(authoredMarketplace, key), false);
+    assert.equal(waste.eWaste.marketplace[key], null);
+  }
+  const { circaMarketplace } = require("../modules/circa.ewaste/data/sample-v001/marketplace-binding/records/circaEWasteMarketplaceBindingData");
+  assert.deepEqual(circaMarketplace, { code: "CIRCA_EWASTE", tenant: "default", storeCode: "circaMainStore",
+    programCode: "circa", rewardTypeCode: "points", active: true });
+  for (const key of ["priceBookCode", "warehouseCode", "catalogVersion", "transferPolicyCode", "saleMode", "listingPresentation", "autoPublishListings"])
+    assert.equal(Object.hasOwn(waste.eWaste.marketplace, key), false, key);
   assert.deepEqual(
-    waste.publish.approvalWorkflow.runtimeEnterpriseScope.enterpriseCodes,
-    [
-      "GREENPERKS_ONLINE",
-      "GREENPERKS_RETAIL",
-      "RENEWWORKS_REPAIR_REUSE",
-      "LOOPCYCLE_RECYCLING",
-    ],
+    waste.publish.approvalWorkflow.runtimeEnterpriseScope,
+    { enterpriseCodes: [] },
   );
-  assert.equal(
-    require("../envs/kickoffLocal/wasteServer/config/properties").eWaste
-      .marketplace.listingHandoff.enabled,
-    true,
-    "The separately approved handoff workflow is an explicit owner selection, not inherited from read scope",
-  );
+  assert.equal(Object.hasOwn(authoredMarketplace, "listingHandoff"), false);
+  assert.equal(waste.eWaste.marketplace.listingHandoff.enabled, null);
   assert.equal(
     runtimePermissions.wasteServer.filter((p) => p === "commerce.product.read")
       .length,
@@ -838,133 +833,154 @@ test("Local Waste and Commerce Product reads preserve business pins and grant no
     1,
     "Digital listing composition has read-only Product Store placement authority",
   );
-  for (const [server, environment] of [
-    ["commerceStagedServer", "kickoffLocal"],
-    ["platformServer", "kickoffLocal"],
-    ["wasteServer", "kickoffDockerLocal"],
-  ]) {
-    const runtime = loadRuntime(server, environment);
-    assert.equal(
-      (environment === "kickoffLocal"
-        ? runtimePermissions[server]
-        : []
-      ).includes("commerce.product.read"),
-      false,
-    );
+  for (const server of ["commerceStagedServer", "platformServer"]) {
+    const runtime = loadRuntime(server, "kickoffLocal");
+    assert.equal(runtimePermissions[server].includes("commerce.product.read"), false);
     assert.equal(
       (
-        runtime.profileTenantProvisioning?.runtimeRemoteModuleExtensions || []
+        runtime.profile?.tenantProvisioning?.runtimeRemoteModuleExtensions || []
       ).includes("pricing"),
       false,
     );
   }
 });
 
-test("Local listing handoff is explicitly selected only on Waste without automatic command invocation", () => {
-  assert.equal(selected.waste.eWaste.marketplace.listingHandoff.enabled, true);
-  for (const [server, environment] of [
-    ["commerceServer", "kickoffLocal"],
-    ["commerceStagedServer", "kickoffLocal"],
-    ["platformServer", "kickoffLocal"],
-    ["wasteServer", "kickoffDockerLocal"],
-  ]) {
-    const runtime = loadRuntime(server, environment);
+test("Local listing handoff reads the exact adopted Waste Store without executing a command", async t => {
+  const data = path.resolve(__dirname, "../modules/circa.ewaste/data");
+  const release = require(path.join(data, "manifest.json")).sections.marketplaceOperationPolicy;
+  assert.equal(release.selectionPolicy, "EXPLICIT");
+  assert.equal(release.owningDomain, "eWaste");
+  assert.equal(release.destinationRole, "WASTE");
+  assert.deepEqual(release.environmentScope, ["LOCAL"]);
+  assert.equal(release.version, "0.0.1");
+  for (const [file, checksum] of Object.entries(release.files))
+    assert.equal(createHash("sha256").update(readFileSync(path.join(data, file))).digest("hex"), checksum, file);
+  const { circaMarketplace } = require(path.join(data,
+    "sample-v001/marketplace-binding/records/circaEWasteMarketplaceBindingData"));
+  const { circaMarketplaceOperationPolicy } = require(path.join(data,
+    "sample-v001/marketplace-operation-policy/records/circaEWasteMarketplaceOperationPolicyData"));
+  assert.equal(circaMarketplaceOperationPolicy.listingHandoffEnabled, true);
+  const owner = file => require(path.join(frameworkRoot,
+    "nodics.accelerators/modules/waste/modules/eWaste/src/service", file));
+  const listing = owner("defaultEWasteListingHandoffService");
+  const digital = owner("defaultEWasteDigitalSaleService");
+  const previous = { CONFIG: global.CONFIG, SERVICE: global.SERVICE };
+  t.after(() => Object.assign(global, previous));
+  global.CONFIG = { get: key => selected.waste[key] };
+  let binding = circaMarketplace;
+  global.SERVICE = {
+    DefaultEWasteExperienceService: owner("defaultEWasteExperienceService"),
+    DefaultEWasteMarketplaceService: owner("defaultEWasteMarketplaceService"),
+    DefaultWastePersistenceService: {
+      context: ({ tenant }) => ({ tenant }),
+      fail: require(path.join(frameworkRoot,
+        "nodics.waste/modules/wasteCore/src/service/defaultWastePersistenceService")).fail,
+    },
+    DefaultEWasteMarketplaceBindingService: {
+      get: async ({ tenant, query }) => {
+        assert.deepEqual(query, { code: "CIRCA_EWASTE", tenant });
+        const result = tenant === "default" ? [binding] : [];
+        return { code: "SUC_FIND_00000", count: result.length, result };
+      },
+    },
+  };
+  const denied = { code: "ERR_EWASTE_LISTING_OWNER_UNAVAILABLE" };
+  const authority = { tenant: "default", authData: { tenant: "default", enterpriseCode: "GREENPERKS_RETAIL" } };
+  const scope = await digital.saleIntegration(authority);
+  assert.deepEqual(scope, { storeCode: "circaMainStore", enabled: null, qualified: null });
+  await assert.rejects(listing.marketplaceStore({ tenant: "default" }), denied);
+  binding = { ...circaMarketplace, ...circaMarketplaceOperationPolicy };
+  assert.equal(await listing.marketplaceStore({ tenant: "default" }), "circaMainStore");
+  assert.deepEqual(await digital.saleIntegration(authority), {
+    storeCode: "circaMainStore", enabled: true, qualified: true,
+  });
+  await assert.rejects(listing.marketplaceStore({ tenant: "FOREIGN" }), denied);
+  assert.deepEqual(await digital.saleIntegration({ tenant: "FOREIGN" }), {
+    storeCode: null, enabled: null, qualified: null,
+  });
+  for (const server of ["commerceServer", "commerceStagedServer", "platformServer"]) {
+    const runtime = loadRuntime(server, "kickoffLocal");
     assert.notEqual(runtime.eWaste?.marketplace?.listingHandoff?.enabled, true);
   }
 });
 
-test("Waste's exact remote Pricing extension respects original namespace ceilings without rewriting snapshots", () => {
-  const waste = selected.waste;
-  const owner = require(
-    path.join(
-      frameworkRoot,
-      "nodics.platform/modules/profile/src/service/enterprise/defaultEnterpriseTenantProvisioningService",
-    ),
-  );
-  const modules = [
-    ...new Set([
-      ...activeModuleNames(waste),
-      ...waste.runtimeIdentity.remoteModules,
-    ]),
-  ];
-  const original = modules.filter((name) => name !== "pricing"),
-    snapshot = [...original];
-  const scope = {
-    projectCode: startup.resolveProjectCode(path.resolve(__dirname, "..")),
-    environmentCode: "kickoffLocal",
-    serverCode: "wasteServer",
-    instanceCode: waste.runtimeIdentity.instanceCode,
-    modules,
-  };
-  let resolved = { properties: waste, modules: activeModuleNames(waste) };
-  const previous = Object.fromEntries(
-    ["SERVICE", "NODICS", "CLASSES"].map((key) => [key, global[key]]),
-  );
-  global.CLASSES = {
-    NodicsError: class extends Error {
-      constructor(code) {
-        super(code);
-        this.code = code;
-      }
-    },
-  };
-  global.NODICS = {
-    getEnvironmentName: () => scope.projectCode,
-    getSelectedEnvironmentName: () => "kickoffLocal",
-  };
-  global.SERVICE = {
-    DefaultMandatoryIdentityBootstrapService: {
-      isRuntimeDeploymentBootstrapEnabled: () => true,
-      getProjectRoot: () => path.resolve(__dirname, ".."),
-      readResolvedRuntimeDeployment: (selection) => {
-        assert.equal(selection.serverCode, "wasteServer");
-        return resolved;
-      },
-    },
-  };
-  try {
-    owner.assertRuntimeRemoteModuleExtensions(scope, original);
-    for (const invalid of [
-      {
-        properties: {
-          ...waste,
-          profileTenantProvisioning: { runtimeRemoteModuleExtensions: [] },
-        },
-        modules: resolved.modules,
-      },
-      { properties: waste, modules: [...resolved.modules, "pricing"] },
-      {
-        properties: {
-          ...waste,
-          runtimeIdentity: { ...waste.runtimeIdentity, remoteModules: [] },
-        },
-        modules: resolved.modules,
-      },
-    ]) {
-      resolved = invalid;
-      assert.throws(
-        () => owner.assertRuntimeRemoteModuleExtensions(scope, original),
-        { code: "ERR_PROFILE_TENANT_PROVISIONING_HELD" },
-      );
-    }
-    resolved = { properties: waste, modules: activeModuleNames(waste) };
-    for (const invalid of [
-      { ...scope, instanceCode: "different-instance" },
-      { ...scope, modules: [...modules, "unapprovedModule"] },
-    ])
-      assert.throws(
-        () => owner.assertRuntimeRemoteModuleExtensions(invalid, original),
-        { code: "ERR_PROFILE_TENANT_PROVISIONING_HELD" },
-      );
-    assert.deepEqual(original, snapshot);
-  } finally {
-    for (const [key, value] of Object.entries(previous))
-      if (value === undefined) delete global[key];
-      else global[key] = value;
-  }
-});
+for (const [server, remoteModule] of [
+  ["platformServer", "commsApi"],
+  ["commerceStagedServer", "eWaste"],
+  ["wasteServer", "pricing"],
+]) {
+  test(`${server} retains approved remote scope and denies additions to frozen tenant scope`, () => {
+    const runtime = loadRuntime(server, "kickoffLocal");
+    const owner = require(
+      path.join(
+        frameworkRoot,
+        "nodics.platform/modules/profile/src/service/enterprise/defaultEnterpriseTenantProvisioningService",
+      ),
+    );
+    const identity = localRuntimeIdentity(server);
+    const activeModules = activeModuleNames(runtime);
+    assert.deepEqual(runtime.runtimeIdentity, identity);
+    assert.ok(identity.remoteModules.includes(remoteModule));
+    assert.equal(activeModules.includes(remoteModule), false);
+    assert.deepEqual(
+      runtime.profile.tenantProvisioning.runtimeRemoteModuleExtensions,
+      activeModules.includes("profile") ? [] : undefined,
+    );
+    const modules = [...new Set([...activeModules, ...identity.remoteModules])];
+    const original = Object.freeze([...modules]);
+    const older = Object.freeze(original.filter(name => name !== remoteModule));
+    const scope = Object.freeze({
+      projectCode: identity.projectCode,
+      environmentCode: identity.environmentCode,
+      serverCode: identity.serverCode,
+      instanceCode: identity.instanceCode,
+      modules: Object.freeze(modules),
+    });
 
-test("Local Pricing writer bindings retain exact qualified Staged/Online identities and deny Waste through the canonical guard", () => {
+    const previous = Object.fromEntries(
+      ["SERVICE", "NODICS", "CLASSES"].map(key => [key, global[key]]),
+    );
+    global.CLASSES = { NodicsError: FixtureNodicsError };
+    global.NODICS = {
+      getEnvironmentName: () => identity.projectCode,
+      getSelectedEnvironmentName: () => identity.environmentCode,
+    };
+    let deploymentReads = 0;
+    global.SERVICE = {
+      DefaultMandatoryIdentityBootstrapService: {
+        isRuntimeDeploymentBootstrapEnabled: () => true,
+        getProjectRoot: () => path.resolve(__dirname, ".."),
+        readResolvedRuntimeDeployment: selection => {
+          assert.equal(selection.serverCode, server);
+          deploymentReads++;
+          return { properties: runtime, modules: activeModules };
+        },
+      },
+    };
+    try {
+      owner.assertRuntimeRemoteModuleExtensions(scope, original);
+      assert.equal(deploymentReads, 0, "An unchanged ceiling needs no extension");
+      assert.throws(
+        () => owner.assertRuntimeRemoteModuleExtensions(scope, older),
+        { code: "ERR_PROFILE_TENANT_PROVISIONING_HELD" },
+      );
+      assert.throws(
+        () => owner.assertRuntimeRemoteModuleExtensions(
+          { ...scope, modules: [...modules, "unapprovedModule"] },
+          original,
+        ),
+        { code: "ERR_PROFILE_TENANT_PROVISIONING_HELD" },
+      );
+      assert.equal(deploymentReads, 2);
+    } finally {
+      for (const [key, value] of Object.entries(previous))
+        if (value === undefined) delete global[key];
+        else global[key] = value;
+    }
+  });
+}
+
+test("Local Pricing writer approvals retain exact qualified Staged/Online identities and deny Waste", async () => {
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal"),
     online = selected.commerce;
   const owner = require(
@@ -973,6 +989,10 @@ test("Local Pricing writer bindings retain exact qualified Staged/Online identit
       "nodics.commerce/modules/baseCommerce/modules/pricing/src/service/defaultPricingPublicationService",
     ),
   );
+  const sourceReadiness = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nPublish/src/service/defaultPublicationSourceReadinessService"));
+  const routerExposure = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nRouter/src/service/request/defaultRequestHandlerPipelineService"));
   const caller = (runtime, serverCode) => ({
     tenant: runtime.defaultTenant,
     principalEnterpriseCode: runtime.defaultEnterprise,
@@ -1020,21 +1040,41 @@ test("Local Pricing writer bindings retain exact qualified Staged/Online identit
     ]) {
       const expected = caller(admittedRuntime, admittedServer),
         binding = runtime.pricing.publication[bindingKey];
-      assert.deepEqual(binding, {
-        moduleName: "pricing",
-        connectionName,
-        connectionType: "abstract",
-        publication,
-        callers: [expected],
-      });
+      const section = bindingKey === "sourceAuthority" ? "commerceReceiverApprovals" : "commerceStagedReceiverApprovals";
+      const scope = bindingKey === "sourceAuthority" ? "publicationSource" : "publicationTarget";
+      const entries = reviewedReceiverApproval(section).policies.find(item => item.scopeCode === scope).entries;
+      assert.deepEqual(entries, [expected]);
+      assert.equal(binding.moduleName, "pricing");
+      assert.equal(binding.connectionName, null);
+      assert.equal(Object.hasOwn(binding, "connectionType"), false);
+      assert.equal(binding.nodeId, undefined);
+      assert.equal(binding.publication, publication);
+      assert.deepEqual(binding.callers, []);
       let settings = structuredClone(runtime);
+      let retained = entries;
       global.CONFIG = { get: (key) => settings[key] };
       global.SERVICE = {
+        DefaultPublicationSourceReadinessService: sourceReadiness,
+        DefaultRequestHandlerPipelineService: routerExposure,
+        DefaultModuleService: { isLocalModuleActive: moduleName => activeModuleNames(runtime).includes(moduleName) },
         DefaultServiceTokenService: {
           requireRuntimePrincipal: (request, moduleName) => {
             assert.equal(moduleName, "pricing");
             return request.authData;
           },
+        },
+        DefaultDeploymentModuleOwnershipService: {
+          staticModuleReceiver: (moduleName, selector) => moduleName === "pricing" && selector.publication === publication
+            ? { connectionName, projectCode: expected.projectCode, environment: expected.environmentCode, server: expected.serverCode }
+            : undefined,
+        },
+        DefaultRuntimeReceiverApprovalService: {
+          open: async (_request, moduleName, scopeCode) => {
+            assert.equal(moduleName, "pricing");
+            assert.equal(scopeCode, scope);
+            return { entries: structuredClone(retained) };
+          },
+          assertCurrent: async (proof) => assert.deepEqual(proof.entries, retained),
         },
       };
       const request = (pin) => ({
@@ -1057,44 +1097,19 @@ test("Local Pricing writer bindings retain exact qualified Staged/Online identit
         },
       });
       for (const operation of operations) {
-        const original = request(expected),
-          recheck = owner.requirePublicationCaller(original, operation);
-        assert.doesNotThrow(recheck);
-        assert.throws(() =>
-          owner.requirePublicationCaller(
-            request(caller(selected.waste, "wasteServer")),
-            operation,
-          ),
-        );
+        const check = await owner.requirePublicationCaller(request(expected), operation);
+        await check();
+        await assert.rejects(owner.requirePublicationCaller(request(caller(selected.waste, "wasteServer")), operation));
         for (const key of Object.keys(expected))
-          assert.throws(
-            () =>
-              owner.requirePublicationCaller(
-                request({ ...expected, [key]: "different" }),
-                operation,
-              ),
-            key,
-          );
+          await assert.rejects(owner.requirePublicationCaller(request({ ...expected, [key]: "different" }), operation), undefined, key);
         settings.pricing.publication[bindingKey].publication =
           publication === "STAGED" ? "OPERATIONAL" : "STAGED";
-        assert.throws(recheck, "Reversed publication authority must fail closed");
+        await assert.rejects(check(), "Reversed publication authority must fail closed");
         settings = structuredClone(runtime);
-        settings.pricing.publication[bindingKey].callers = [];
-        assert.throws(
-          recheck,
-          "Equivalent transport without its writer mapping must fail closed",
-        );
-        settings = structuredClone(runtime);
+        retained = [];
+        await assert.rejects(check(), "Equivalent transport without its governed writer approval must fail closed");
+        retained = entries;
       }
-      assert.equal(
-        binding.callers.some((c) => c.serverCode === "wasteServer"),
-        false,
-      );
-    }
-    for (const server of ["commerceServer", "commerceStagedServer"]) {
-      const docker = loadRuntime(server, "kickoffDockerLocal");
-      assert.deepEqual(docker.pricing.publication.sourceAuthority.callers, []);
-      assert.deepEqual(docker.pricing.publication.target.callers, []);
     }
   } finally {
     for (const [key, value] of Object.entries(previous))
@@ -1104,15 +1119,96 @@ test("Local Pricing writer bindings retain exact qualified Staged/Online identit
 });
 
 
-test("Local Bidding Circa merchant matches canonical Store without changing Docker or other stores", () => {
+test("Local Bidding Circa merchant and exact policy come from the Operational owner Sample", () => {
   const stores = require("../modules/circa.ewaste/data/sample-v001/store/records/circaStoreData");
   const store = Object.values(stores).find(row => row.code === "circaMainStore");
-  const local = selected.commerce.bidding.stores;
-  const docker = loadRuntime("commerceServer", "kickoffDockerLocal").bidding.stores;
-  assert.equal(store.enterpriseRef.code, "GREENPERKS_ONLINE");
-  assert.equal(local.circaMainStore.enterpriseCode, store.enterpriseRef.code);
-  assert.equal(docker.circaMainStore.enterpriseCode, "default");
-  assert.deepEqual(local.circaMainStore, { ...docker.circaMainStore, enterpriseCode: store.enterpriseRef.code });
-  const otherStores = values => Object.fromEntries(Object.entries(values).filter(([code]) => code !== "circaMainStore"));
-  assert.deepEqual(otherStores(local), otherStores(docker));
+  const { auctionStorePolicy: release } = require("../modules/kickoffCore/data/manifest.json").sections;
+  const selection = require("../modules/kickoffCore/data/sample-v001/bidding/records/auctionStorePolicy.json");
+  assert.equal(release.selectionPolicy, "EXPLICIT");
+  assert.equal(release.destinationRole, "COMMERCE");
+  assert.equal(selection.tenant, store.tenant);
+  assert.deepEqual(selection.stores, [{
+    storeCode: store.code,
+    enterpriseCode: store.enterpriseRef.code,
+    currency: "POINTS",
+    orderCodePrefix: "CIRCA_ORDER_BID_",
+    allowOwnerReference: true,
+    taxRootCode: "circaSamplePointsPolicy",
+  }]);
+  assert.equal(selected.commerce.bidding.stores?.[store.code], undefined);
+});
+
+test("Bidding negotiation Sample augments the exact approved Store without replacing its original", async t => {
+  const keys = ["NODICS", "CONFIG", "SERVICE", "CLASSES", "_", "UTILS"];
+  const before = Object.fromEntries(keys.map(key => [key, global[key]]));
+  t.after(() => {
+    for (const key of keys) {
+      if (before[key] === undefined) delete global[key];
+      else global[key] = before[key];
+    }
+  });
+  const projection = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  await projection.resolve({
+    projectRoot: path.resolve(__dirname, ".."), frameworkRoot, environment: "kickoffLocal", server: "commerceServer",
+  });
+  const importer = SERVICE.DefaultDataReleaseService;
+  const releases = importer.discoverReleases("sample");
+  const original = releases.find(release => release.releaseCode === "kickoffCore:auctionStorePolicy");
+  const addition = releases.find(release => release.releaseCode === "kickoffCore:auctionNegotiationTerms");
+  assert.equal(addition.destinationRole, "COMMERCE");
+  assert.equal(addition.selectionPolicy, "EXPLICIT");
+  const selection = await importer.readContributionPayload(original, original.installer, "auctionStorePolicy.json");
+  const source = Object.fromEntries(["moduleName", "releaseCode", "version", "checksum"].map(key => [key, original[key]]));
+  const base = { code: "auctionStores", tenant: selection.tenant, active: true, stores: selection.stores, source };
+  const owner = SERVICE.DefaultBiddingStorePolicyService, rows = new Map([[base.code, structuredClone(base)]]);
+  Object.assign(SERVICE, {
+    DefaultIdentityGovernanceService: { getSystemAuthData: () => ({ principalType: "service", isSystem: true }) },
+    DefaultSecuredRequestPipelineService: {
+      hasPlatformFullAccess: input => input.authData.loginId === "reviewer",
+      getGrantedPermissions: input => input.authData.permissions,
+      isPermissionGranted: (permission, granted) => granted.includes(permission),
+    },
+    DefaultStoreContextService: { resolveMerchantStore: async (input, enterpriseCode) => ({
+      code: input.storeCode, enterpriseCode, revision: 1,
+    }) },
+    DefaultBiddingAuctionStorePolicyService: {
+      get: async ({ tenant, query }) => {
+        const row = rows.get(query.code);
+        const result = row?.tenant === tenant ? [structuredClone(row)] : [];
+        return { code: "SUC_FIND_00000", result, count: result.length };
+      },
+      save: async input => {
+        owner.guardSave(input);
+        assert(!rows.has(input.model.code));
+        const stored = { ...structuredClone(input.model), _id: input.model.code };
+        rows.set(stored.code, stored);
+        return { code: "SUC_SAVE_00000", result: structuredClone(stored) };
+      },
+    },
+  });
+  const input = {
+    tenant: selection.tenant, contribution: addition,
+    authData: { tenant: selection.tenant, principalType: "human", tokenType: "access", loginId: "reviewer",
+      entCode: "default", permissions: ["import.sample.run", "commerce.bid.manage"] },
+  };
+  await assert.rejects(owner.preflightContribution({ ...input, tenant: "another" }));
+  await assert.rejects(owner.preflightContribution({ ...input, authData: { ...input.authData, permissions: ["import.sample.run"] } }));
+  const code = selection.stores[0].storeCode;
+  assert.equal((await owner.stores(input))[code].negotiation, undefined);
+  assert.equal((await owner.preflightContribution(input)).data.status, "READY");
+  assert.equal((await owner.installContribution(input)).data.status, "INSTALLED");
+  assert.equal((await owner.installContribution(input)).data.status, "CURRENT");
+  assert.deepEqual(rows.get(base.code), base);
+  const expected = await importer.readContributionPayload(addition, addition.installer, "auctionStorePolicy.json");
+  assert.equal(expected.baseChecksum, original.checksum);
+  assert.deepEqual((await owner.stores(input))[code].negotiation, expected.stores[0].negotiation);
+  const authored = require("../envs/kickoffLocal/commerceServer/config/properties").bidding || {};
+  const defaults = require(path.join(frameworkRoot, "nodics.commerce/modules/bidding/config/properties")).bidding;
+  for (const key of ["amountScale", "maximumAmount", "policyVersion"]) {
+    assert.equal(Object.hasOwn(authored, key), false);
+    assert.equal(selected.commerce.bidding[key], defaults[key]);
+  }
+  rows.get(base.code).source.checksum = "a".repeat(64);
+  await assert.rejects(owner.stores(input), /unavailable or changed/);
 });

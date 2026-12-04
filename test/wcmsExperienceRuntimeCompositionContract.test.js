@@ -10,8 +10,10 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const test = require('node:test');
+const configuration = require('./helpers/configuration');
 
 /**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/wcmsExperienceRuntimeCompositionContract
  * @description Verifies Local WCMS runtimes activate WCMS Experience with Discovery-backed delivery.
  * @layer test
@@ -47,36 +49,52 @@ const discoveryModules = [
 ];
 
 const loadPackage = server => require(path.join(projectRoot, 'envs/kickoffLocal', server, 'package.json'));
-const loadProperties = server => require('./helpers/configuration').loadRuntime(server);
+const loadProperties = server => configuration.loadRuntime(server);
+const projectConfiguration = require(path.join(configuration.frameworkRoot,
+    'nodics.foundation/modules/nTooling/src/service/project/defaultProjectConfigurationProbeService'));
 
 test('Local WCMS runtimes load WCMS Experience through WCMS plus Discovery module groups', () => {
     for (const definition of runtimeDefinitions) {
         const packageJson = loadPackage(definition.server);
         assert.equal(packageJson.nodics.kind, 'server');
         assert.deepEqual(packageJson.nodics.extends, [
-            'nodics.wcms', 'nodics.discovery',
-            ...(definition.role === 'WCMS_STAGED' ? ['nodics.docs'] : [])
+            { functionalModule: 'wcms' }, 'discovery',
+            ...(definition.role === 'WCMS_STAGED' ? ['docs'] : [])
         ]);
 
         const properties = loadProperties(definition.server);
         assert.equal(properties.runtimeRole.code, definition.role);
-        assert(properties.activeModules.modules.includes('wcmsExperience'));
-        assert(properties.activeModules.modules.includes('search'));
-        assert(properties.activeModules.modules.includes('elastic'));
-        assert.equal(require('./helpers/configuration').searchConfiguration(properties, 'discoveryProjection').options.engine, 'elastic');
+    const active = configuration.activeModuleNames(properties);
+    for (const moduleName of ['nodics.wcms', 'wcms', 'nodics.discovery', 'wcmsExperience', 'search', 'elastic', ...discoveryModules])
+      assert(active.includes(moduleName), moduleName);
+    for (const moduleName of ['search', 'elastic', ...discoveryModules])
+      assert(!properties.activeModules.modules.includes(moduleName), moduleName + ' inherits canonical dependencies');
+    assert.equal(configuration.searchConfiguration(properties, 'discoveryProjection').options.engine, 'elastic');
         assert.equal(properties.search.discoveryProjection.options.enabled, true);
-        assert.equal(require('./helpers/configuration').searchConfiguration(properties, 'wcmsExperience').options.engine, 'elastic');
+    assert.equal(configuration.searchConfiguration(properties, 'wcmsExperience').options.engine, 'elastic');
         assert.equal(properties.search.wcmsExperience.options.enabled, true);
     }
 });
 
-test('WCMS Experience and Discovery modules execute under the correct WCMS authority context', () => {
+test('WCMS owner metadata preserves the exact publication authority contexts', () => {
     for (const definition of runtimeDefinitions) {
-        const properties = loadProperties(definition.server);
-        assert.equal(require('./helpers/configuration').authorityContext(properties, 'wcmsExperience'), definition.authorityContext);
-        for (const moduleName of discoveryModules) {
-            assert.equal(require('./helpers/configuration').authorityContext(properties, moduleName), definition.authorityContext);
+        const authored = require(path.join(projectRoot, 'envs/kickoffLocal', definition.server, 'config/properties'));
+        assert.equal(authored.runtimeAuthorityContexts, undefined);
+        const { properties, ownershipEvidence } = projectConfiguration.read({
+            projectRoot, frameworkRoot: configuration.frameworkRoot, environment: 'kickoffLocal', server: definition.server,
+        });
+        assert.deepEqual(properties.runtimeAuthorityContexts, { default: null, modules: {}, schemas: {} });
+        const registrations = ownershipEvidence.registrations;
+        for (const moduleName of ['cms', 'media', 'editorial', 'wcmsExperience', 'publish', ...discoveryModules]) {
+            const claims = registrations.find(entry => entry.moduleName === moduleName)?.authorityClaims || [];
+            if (['discoveryQuery', 'discoveryRuntime'].includes(moduleName)) assert.deepEqual(claims, []);
+            else {
+                assert.ok(claims.length > 0, moduleName + ' supplies registry claims');
+                for (const claim of claims) assert.equal(claim.authorityContext, definition.authorityContext);
+            }
         }
+        for (const moduleName of ['discoveryQuery', 'discoveryRuntime'])
+            assert.notEqual(properties.servers[moduleName]?.remoteOnly, true, moduleName + ' stays co-located');
     }
 });
 
@@ -84,12 +102,12 @@ test('Staged WCMS keeps customer content packs local while Online remains delive
     const staged = loadProperties('wcmsStagedServer');
     const online = loadProperties('wcmsOnlineServer');
 
-    assert(staged.activeModules.modules.includes('agora.apparel'));
-    assert(staged.activeModules.modules.includes('nexus.web'));
+    assert(configuration.activeModuleNames(staged).includes('agora.apparel'));
+    assert(configuration.activeModuleNames(staged).includes('nexus.web'));
     assert.equal(staged.runtimeRole.publication, 'STAGED');
 
-    assert.equal(online.activeModules.modules.includes('agora.apparel'), false);
-    assert.equal(online.activeModules.modules.includes('nexus.web'), false);
+    assert.equal(configuration.activeModuleNames(online).includes('agora.apparel'), false);
+    assert.equal(configuration.activeModuleNames(online).includes('nexus.web'), false);
     assert.equal(online.runtimeRole.publication, 'ONLINE');
     assert.equal(Object.hasOwn(online.data.dataReleases, 'allowedDestinationRoles'), false,
         'Retired role-keyed import policy must not be restored; explicit owner admission applies');

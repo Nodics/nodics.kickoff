@@ -1,53 +1,160 @@
-/* Copyright (c) 2026 Nodics. Governed by the root LICENSE. */
+/*
+    Nodics - Enterprice Micro-Services Management Framework
+
+    Copyright (c) 2026 Nodics All rights reserved.
+
+    This software is governed by the Nodics Source-Available Commercial License.
+    You may use, copy, modify, deploy, or distribute it only as permitted by the
+    root LICENSE file or a separate written agreement with Nodics.
+
+ */
+
 "use strict";
-/** @module test/circaNativeObservationSelection @description Verifies only the reviewed native customer observation selection; framework tests own generic authorization behavior. @owner nodics.kickoff @layer test */
+/**
+ * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
+ * @module test/circaNativeObservationSelection @description Verifies only the reviewed native customer observation selection; framework tests own generic authorization behavior. @owner nodics.kickoff @layer test */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { loadRuntime, activeModuleNames, frameworkRoot } = require("./helpers/configuration");
+const { loadRuntime, applicationProfile, activeModuleNames, frameworkRoot } = require("./helpers/configuration");
 const observer = require(path.join(frameworkRoot, "nodics.foundation/modules/nPublish/src/service/defaultPublicationSetupObservationService"));
+const projection = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
 const root = path.resolve(__dirname, "..");
 const receivers = ["platformServer", "processServer", "commerceServer", "commerceStagedServer",
   "wcmsStagedServer", "wasteServer"];
 const planCode = "circa-native-reviewed";
-const selectedFile = "config/setup-observation/circa-native-reviewed-revision-25.json";
+const selectedFile = "test/evidence/setup-observation/circa-native-reviewed-revision-25.json";
 const bytes = fs.readFileSync(path.join(root, "modules/circa.ewaste", selectedFile));
 const plan = JSON.parse(bytes);
 const checksum = crypto.createHash("sha256").update(bytes).digest("hex");
-test("six native receivers adopt the same confined exact plan and unchanged deployment principal", () => {
+test("sealed revision 25 and the independent reviewed catalogue stay exact outside config", () => {
+  assert.equal(selectedFile, "test/evidence/setup-observation/circa-native-reviewed-revision-25.json");
+  assert.equal(checksum, "181cb76a194d553264c09cacb41c45d27c98541849db2afb3779e7d395ac95a0");
+  assert.equal(plan.revision, 25);
+  assert.equal(plan.stages.length, 93);
+  assert.equal(plan.profileDigest, "3b040154325c997dd8696a2710716729a1c9e2d4e6d0f05284f4b70d82c3a88c");
+  const catalogue = fs.readFileSync(path.join(root, "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-catalogue.json"));
+  assert.equal(crypto.createHash("sha256").update(catalogue).digest("hex"),
+    "58833871e8a8e922666a3f0b341a9efe6ba709450ea32ae0dcad24ee8242af80");
+  assert.equal(JSON.parse(catalogue).items.length, 46);
+  for (const name of ["circa-native-reviewed-revision-25.json", "circa-native-reviewed-catalogue.json"])
+    assert.equal(fs.existsSync(path.join(root, "modules/circa.ewaste/config/setup-observation", name)), false);
+});
+
+test("governed Commerce adoption is explicit and stays outside the sealed Circa plan", async () => {
+  const options = { projectRoot: root, frameworkRoot, environment: "kickoffLocal", server: "commerceServer" };
+  const { properties } = await projection.resolve(options);
+  const imports = SERVICE.DefaultDataReleaseService;
+  const source = path.join(root, "modules/kickoffCore/data");
+  const manifest = require(path.join(source, "manifest.json"));
+  let draftRelease;
+  for (const [sectionCode, installer, version] of [
+    ["loyaltyCreditSourceApprovals", "LOYALTY_SAMPLE_CREDIT_APPROVALS", "0.0.1"],
+    ["publicationDeliveryPolicyDrafts", "PUBLICATION_DELIVERY_POLICY_DRAFTS", "0.0.2"],
+  ]) {
+    const release = imports.discoverManifestRelease({ moduleName: "kickoffCore", sectionCode }, "sample");
+    assert.equal(release.version, version);
+    assert.equal(release.selectionPolicy, "EXPLICIT");
+    assert.equal(release.installer, installer);
+    assert.equal(imports.validateDestination(release), true);
+    if (sectionCode === "publicationDeliveryPolicyDrafts") draftRelease = release;
+    assert.equal(typeof properties.data.dataReleases.installers[installer], "string");
+    assert(!plan.stages.some(stage => stage.release?.moduleName === "kickoffCore" && stage.release?.sectionCode === sectionCode));
+    for (const [name, digest] of Object.entries(manifest.sections[sectionCode].files)) {
+      assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(source, name))).digest("hex"), digest);
+    }
+  }
+  const reads = [], policyStore = SERVICE.DefaultPublicationDeliveryPolicyService;
+  SERVICE.DefaultPublicationDeliveryPolicyService = {
+    get: async ({ tenant, query, options }) => {
+      assert.equal(tenant, "default");
+      assert.equal(query.tenant, tenant);
+      assert.equal(options.skipItemCache, true);
+      reads.push(query.ownerModule);
+      return { code: "SUC_FIND_00000", result: [], count: 0 };
+    },
+  };
+  try {
+    const [preflight] = await imports.preflightContributions({}, { tenant: "default", releases: [draftRelease] });
+    assert.equal(preflight.ready, true);
+    assert.deepEqual(reads, ["product", "pricing", "tax", "inventory", "promotion"]);
+  } finally {
+    if (policyStore) SERVICE.DefaultPublicationDeliveryPolicyService = policyStore;
+    else delete SERVICE.DefaultPublicationDeliveryPolicyService;
+  }
+  assert.equal(properties.order.refunds.policyExceptions, undefined);
+  assert.equal(properties.loyalty.sampleCredits.approvedSources, undefined);
+  const reviewedOrder = require("../modules/circa.ewaste/test/fixtures/orderRefundExceptionApprovalAdoption.json");
+  assert.equal(reviewedOrder.contractVersion, 1);
+  assert.equal(reviewedOrder.selections.length, 1);
+  assert.equal(reviewedOrder.selections[0].environmentName, "kickoffLocal");
+  assert.deepEqual(Object.keys(reviewedOrder.selections[0]).sort(), ["amount", "caseCode", "couponCode", "currency",
+    "enterpriseCode", "entitlementCode", "environmentName", "orderCode", "ownerId", "tenant"]);
+  await projection.resolve({ ...options, server: "platformServer" });
+  const platformImports = SERVICE.DefaultDataReleaseService;
+  const permission = platformImports.discoverManifestRelease(
+    { moduleName: "order", sectionCode: "refundExceptionApprovalPermission" }, "init");
+  assert.equal(permission.selectionPolicy, "EXPLICIT");
+  assert.equal(platformImports.validateDestination(permission), true);
+  assert(!plan.stages.some(stage => stage.release?.moduleName === "order" &&
+    stage.release?.sectionCode === "refundExceptionApprovalPermission"));
+});
+
+test("Native Store policy is authored only in explicit governed owner drafts", () => {
+  const { policies } = require("../modules/kickoffCore/data/sample-v001/publication/records/publicationDeliveryPolicies.json");
+  assert.deepEqual(policies.map(policy => policy.ownerModule), ["product", "pricing", "tax", "inventory", "promotion"]);
+  assert.deepEqual(policies.map(policy => policy.stores.length), [6, 6, 6, 6, 2]);
+  const authored = require("../envs/kickoffLocal/commerceServer/config/properties.js");
+  assert.equal(authored.product?.discovery?.activationScopes, undefined);
+  const properties = loadRuntime("commerceServer", "kickoffLocal");
+  assert.equal(properties.product.discovery.activationScopes, null);
+  for (const policy of policies) {
+    assert.equal(policy.status, "DRAFT");
+    assert.equal(policy.revision, 0);
+    assert.equal(policy.approval, undefined);
+    assert.equal(new Set(policy.stores.map(store => store.storeCode)).size, policy.stores.length);
+    if (policy.ownerModule === "product") continue;
+    for (const key of ["enabled", "rootCodes", "storeCodes", "rootCodesByStore"]) {
+      assert.equal(authored[policy.ownerModule]?.publication?.delivery?.[key], undefined);
+      assert.equal(properties[policy.ownerModule].publication?.delivery?.[key], undefined);
+    }
+  }
+});
+test("six native receivers inherit coordinator discovery and adopt the same confined exact plan", () => {
   for (const server of receivers) {
     const runtime = loadRuntime(server, "kickoffLocal");
     const policy = runtime.publish.setup.observation;
-    assert.equal(policy.enabled, true);
+    assert.equal(policy.enabled, null);
     assert(activeModuleNames(runtime).includes("publish"));
     assert.deepEqual(policy.plans[planCode], {
-      moduleName: "circa.ewaste", path: selectedFile, checksum, revision: plan.revision,
+      moduleName: "circa.ewaste", path: selectedFile, checksum,
     });
-    assert.deepEqual(policy.callers, { nativePlatform: {
-      tenant: "default", enterpriseCode: "default", serviceId: "apiAdmin", projectCode: "nodics.kickoff",
-      environmentCode: "kickoffLocal", serverCode: "platformServer", instanceCode: "kickoff-local-platform-1",
-      assignmentCode: "kickoff-local-platform-runtime-deployment", plans: [planCode],
-    } });
-    if (server !== "platformServer") assert.deepEqual(policy.profilePlans, {});
-    else assert.deepEqual(policy.profilePlans, { circa: planCode });
+    assert.equal(policy.callers, null);
     if (server !== "commerceServer") assert.deepEqual(policy.targetObservers, {});
   }
-  for (const server of ["wcmsOnlineServer"])
-    assert.equal(loadRuntime(server, "kickoffLocal").publish.setup.observation.enabled, false);
+  const online = loadRuntime("wcmsOnlineServer", "kickoffLocal");
+  assert.equal(online.publish.setup.observation.plans[planCode], undefined);
+  assert(!plan.stages.some(stage => stage.server === "wcmsOnlineServer" || stage.online?.server === "wcmsOnlineServer"));
 });
 
-test("Circa identity authority remains separate from observation", () => {
-  const runtime = loadRuntime("platformServer", "kickoffLocal");
-  const config = runtime.backofficeApplicationInitialization;
-  const profile = { ...config.profiles.circa, target: { ...config.target, ...config.profiles.circa.target } };
+test("Circa identity authority remains separate from observation and startup", async () => {
+  const selection = { projectRoot: root, frameworkRoot, environment: "kickoffLocal" };
+  const platform = await projection.resolve({ ...selection, server: "platformServer" });
+  const profile = SERVICE.DefaultBackofficeApplicationInitializationService.profile("circa");
   assert.equal(observer.digest(profile), plan.profileDigest);
   assert(!observer.configuredSteps(profile).some(step => step.code === "circa.ewaste:circaEnterpriseRoles"));
-  const releases = runtime.data.dataReleases;
-  const identity = require(path.join(frameworkRoot, "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService")).initializationProfiles.call({ configuration: () => releases }).circaIdentityAuthority;
-  assert.equal(runtime.data.dataReleases.initializationProfiles.circaIdentityAuthority.template, "circaIdentityAuthority");
-  assert.equal(identity.enabled, true);
+  const releases = platform.properties.data.dataReleases;
+  const imports = SERVICE.DefaultDataReleaseService;
+  const identity = imports.initializationProfiles().circaIdentityAuthority;
+  assert.equal(releases.initializationProfiles.circaIdentityAuthority, undefined);
+  assert.equal(releases.initializationProfileDefaults.circaIdentityAuthority, undefined);
+  assert.deepEqual(platform.initializationProfiles.find(item => item.code === "circaIdentityAuthority"),
+    { code: "circaIdentityAuthority", template: "eWasteIdentityDefinitions" });
+  assert.equal(identity.dataTemplate, "eWaste:eWasteIdentityDefinitions");
+  assert.equal(identity.enabled, undefined);
+  assert.equal(identity.startup, undefined);
   assert.match(identity.description, /Fresh Circa installations require.*before demo setup/);
   assert.deepEqual(identity.steps, [{ dataType: "init", releaseCodes: [
     "profile:enterpriseRoles", "cms:accessGroups", "cms:enterpriseRoles", "cms:businessAccessRoles",
@@ -55,17 +162,16 @@ test("Circa identity authority remains separate from observation", () => {
     "promotion:businessAccessRoles", "order:enterpriseRoles", "order:businessAccessRoles",
     "digitalCore:enterpriseRoles", "wasteCore:enterpriseRoles", "wasteCore:businessAccessRoles",
     "digitalCore:bundleParticipantPermissions", "digitalCore:participantAccessGroups", "loyaltyWallet:participantAccessGroups", "loyaltyWallet:specialAccessGroups", "loyaltyWallet:specialAccessRoles", "wasteCarbon:participantAccessGroups", "wasteReward:participantAccessGroups", "import:specialAccessGroups", "import:specialAccessRoles", "inventory:specialAccessGroups", "inventory:specialAccessRoles", "order:specialAccessGroups", "order:specialAccessRoles"] }]);
-  const waste = loadRuntime("wasteServer", "kickoffLocal");
-  assert.equal(waste.data.dataReleases.initializationProfiles.circaIdentityAuthority, undefined);
-  assert.equal(waste.publish.setup.observation.profilePlans.circa, undefined);
+  const waste = projection.read({ ...selection, server: "wasteServer" });
+  assert(!waste.initializationProfiles.some(item => item.code === "circaIdentityAuthority"));
 });
 
 test("the active plan pins the complete effective profile and preserves revision 18", () => {
   const platform = loadRuntime("platformServer", "kickoffLocal");
   const config = platform.backofficeApplicationInitialization, raw = config.profiles.circa;
-  const profile = { ...raw, target: { ...config.target, ...raw.target } };
+  const profile = applicationProfile(platform, "circa");
   const previous = fs.readFileSync(path.join(root,
-    "modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-18.json"));
+    "modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-18.json"));
   assert.equal(crypto.createHash("sha256").update(previous).digest("hex"),
     "482e39186b177e578f9382cb20aa7441f3bd6c95e83c21ef1751f4798723db45");
   assert.notEqual(JSON.parse(previous).profileDigest, observer.digest(profile));
@@ -79,8 +185,8 @@ test("the active plan pins the complete effective profile and preserves revision
 });
 
 test("revision 19 adds the nine Platform role releases to the reviewed stage list", () => {
-  const previous = require("../modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-18.json");
-  const successor = require("../modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-19.json");
+  const previous = require("../modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-18.json");
+  const successor = require("../modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-19.json");
   const retained = new Set(previous.stages.map(stage => stage.code));
   assert.equal(successor.revision, previous.revision + 1);
   assert.deepEqual(successor.stages.filter(stage => retained.has(stage.code)), previous.stages);
@@ -100,8 +206,8 @@ test("revision 19 adds the nine Platform role releases to the reviewed stage lis
 });
 
 test("revision 20 changes only two owner-confirmed participation release pins", () => {
-  const previous = require("../modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-19.json");
-  const retainedFile = path.join(root, "modules/circa.ewaste/config/setup-observation/circa-native-reviewed.json");
+  const previous = require("../modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-19.json");
+  const retainedFile = path.join(root, "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed.json");
   const retainedBytes = fs.readFileSync(retainedFile);
   assert.equal(crypto.createHash("sha256").update(retainedBytes).digest("hex"),
     "64bf7c8082b44296d65a1f78b8b4b3a38e9f35aa6eb57b26a326988a7cc0b42e");
@@ -130,11 +236,11 @@ test("revision 20 changes only two owner-confirmed participation release pins", 
 });
 
 test("Native revision 21 changes only its nine reviewed Promotion stages", () => {
-  const retainedFile = path.join(root, "modules/circa.ewaste/config/setup-observation/circa-native-reviewed-l08-20261110.json");
+  const retainedFile = path.join(root, "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-l08-20261110.json");
   const bytes = fs.readFileSync(retainedFile);
   const plan = JSON.parse(bytes);
   const checksum = crypto.createHash("sha256").update(bytes).digest("hex");
-  const retained = require("../modules/circa.ewaste/config/setup-observation/circa-native-reviewed.json");
+  const retained = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed.json");
   assert.equal(plan.revision, retained.revision + 1);
   assert.equal(checksum, "f800ff475030707f2b1d843bf643ed1eb99ad0ab5aa16cbaf87201d40014b359");
   assert.deepEqual(plan.baseline, retained.baseline);
@@ -154,8 +260,8 @@ test("Native revision 21 changes only its nine reviewed Promotion stages", () =>
 });
 
 test("Native revision 22 preserves reviewed stages while advancing release pins", () => {
-  const plan = require("../modules/circa.ewaste/config/setup-observation/circa-native-reviewed-revision-22.json");
-  const previous = require("../modules/circa.ewaste/config/setup-observation/circa-native-reviewed-l08-20261110.json");
+  const plan = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-22.json");
+  const previous = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-l08-20261110.json");
   assert.equal(plan.revision, previous.revision + 1);
   const { revision, baseline, stages, ...policy } = plan;
   const { revision: oldRevision, baseline: oldBaseline, stages: oldStages, ...oldPolicy } = previous;
@@ -180,8 +286,8 @@ test("Native revision 22 preserves reviewed stages while advancing release pins"
 });
 
 test("Native revision 23 records canonical selection metadata without changing actors, stages or release bytes", () => {
-  const plan = require("../modules/circa.ewaste/config/setup-observation/circa-native-reviewed-revision-23.json");
-  const previous = require("../modules/circa.ewaste/config/setup-observation/circa-native-reviewed-revision-22.json");
+  const plan = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-23.json");
+  const previous = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-22.json");
   assert.equal(plan.revision, previous.revision + 1);
   const { revision, baseline, stages, ...policy } = plan;
   const { revision: oldRevision, baseline: oldBaseline, stages: oldStages, ...oldPolicy } = previous;
@@ -210,8 +316,8 @@ test("Native revision 23 records canonical selection metadata without changing a
 });
 
 test("Native revision 24 restores the exact credential-preserving installed employee release without changing other observations", () => {
-  const plan = require("../modules/circa.ewaste/config/setup-observation/circa-native-reviewed-revision-24.json");
-  const previous = require("../modules/circa.ewaste/config/setup-observation/circa-native-reviewed-revision-23.json");
+  const plan = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-24.json");
+  const previous = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-23.json");
   assert.equal(plan.revision, previous.revision + 1);
   assert.deepEqual({ ...plan, revision: previous.revision, stages: previous.stages }, previous);
   const changed = [];
@@ -235,8 +341,8 @@ test("Native revision 24 restores the exact credential-preserving installed empl
 });
 
 test("revision 17 to 18 retains its reviewed checksum differences", () => {
-  const successor = require("../modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-18.json");
-  const previous = require("../modules/circa.ewaste/config/setup-observation/history/circa-native-reviewed-revision-17.json");
+  const successor = require("../modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-18.json");
+  const previous = require("../modules/circa.ewaste/test/evidence/setup-observation/history/circa-native-reviewed-revision-17.json");
   const fixture = require("../modules/circa.ewaste/test/fixtures/circaUnreleasedObservationSourceDifferences.json");
   const differences = {};
   for (const stage of successor.stages.filter(stage => stage.release)) {
@@ -250,11 +356,28 @@ test("revision 17 to 18 retains its reviewed checksum differences", () => {
 test("each native receiver admits its pinned source on the resolved deployment graph", async () => {
   const projection = require(path.join(frameworkRoot,
     "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const initializer = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
   for (const server of receivers) {
     await projection.resolve({ projectRoot: root, frameworkRoot, server, environment: "kickoffLocal" });
     const owner = SERVICE.DefaultPublicationSetupObservationService;
     const imports = SERVICE.DefaultDataReleaseService;
-    assert.equal(owner.resolvePlan(planCode).checksum, checksum);
+    const resolved = owner.resolvePlan(planCode);
+    assert.equal(resolved.checksum, checksum);
+    assert.equal(resolved.plan.revision, plan.revision);
+    const coordinatorPlacements = SERVICE.DefaultDeploymentModuleOwnershipService.runtimeTopology()
+      .filter(placement => placement.serverCode === "platformServer" &&
+        placement.runtimeRole.publication === "OPERATIONAL" && placement.modules.includes("backoffice") &&
+        !placement.remoteModules.includes("backoffice"));
+    assert.equal(coordinatorPlacements.length, 1);
+    const coordinator = coordinatorPlacements[0];
+    const owners = coordinator.modules.filter(module => !coordinator.remoteModules.includes(module));
+    const context = initializer.getPropertyBindingContext(path.join(root, "envs", "kickoffLocal", server, "config", "properties.js"));
+    const read = property => context.readRuntimeProperty(coordinator.serverCode, property, coordinator.nodeCode, resolved.reference.moduleName);
+    assert.equal(owner.selectedPlanCode(plan.profileCode, resolved.reference.moduleName, read, owners), planCode);
+    const withoutOwner = owners.filter(module => module !== resolved.reference.moduleName);
+    assert.equal(owner.selectedPlanCode(plan.profileCode, resolved.reference.moduleName, read, withoutOwner), undefined);
+    assert.deepEqual(read(["publish", "setup", "observation", "plans", planCode]), resolved.reference);
     if (server === "platformServer") {
       const setup = SERVICE.DefaultBackofficeApplicationInitializationService;
       assert.equal(setup.setupObservationPlan(setup.profile("circa"), { tenant: plan.tenant }).checksum, checksum);
@@ -282,10 +405,25 @@ test("each native receiver admits its pinned source on the resolved deployment g
 
 test("complete role setup is inherited once and keeps definitions before additive assignment", () => {
   const local = loadRuntime("platformServer", "kickoffLocal");
-  const profile = local.backofficeApplicationInitialization.profiles.circa;
-  const overlay = require("../envs/kickoffLocal/platformServer/config/properties")
+  const profile = applicationProfile(local, "circa");
+  const platform = require("../envs/kickoffLocal/platformServer/config/properties");
+  assert.equal(platform.backofficeApplicationInitialization?.profiles?.circa?.preparationSelection, undefined);
+  const sample = require("../modules/circa.ewaste/config/properties")
     .backofficeApplicationInitialization.profiles.circa;
-  assert.equal(overlay.dataPackages.$config, "replace");
+  assert.equal(sample.dataPackages, undefined);
+  const recipe = require("../modules/circa.ewaste/data/sample-v001/application-preparation/recipe.json");
+  const basePackages = recipe.dataPackages.filter(step => step.code.startsWith("circa.ewaste:"));
+  const reference = recipe.referencePreparation[sample.preparationSelection];
+  assert.equal(local.backofficeApplicationInitialization.referencePreparation?.[sample.preparationSelection]?.observationPlan, undefined);
+  assert.equal(reference.observationPlan, planCode);
+  assert.deepEqual(profile.presentation.visual, local.eWaste.application.visual);
+  assert.equal(Object.keys(reference.releaseSelections).length, 6);
+  for (const [original, replacement] of Object.entries(reference.releaseSelections)) {
+    const index = basePackages.findIndex(step => step.code === original);
+    assert(index >= 0);
+    assert.match(original, /(?:Budget|Issuance)$/);
+    assert.equal(profile.dataPackages.filter(step => step.code.startsWith("circa.ewaste:"))[index].code, replacement);
+  }
   const backoffice = require(path.join(frameworkRoot,
     "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
   const steps = backoffice.preparationSteps(profile);
@@ -293,7 +431,8 @@ test("complete role setup is inherited once and keeps definitions before additiv
   const identity = steps.find(step => step.code === "circa.ewaste:operations");
   const assignment = steps.find(step => step.code === "circa.ewaste:circaCommerceStaffAssignments");
   assert(identity.order < assignment.order);
-  const definitions = require("../config/circa-setup-data-packages.json").filter(pack => pack.order === 90);
+  const definitions = plan.stages.slice(50, 76);
+  assert.equal(definitions.length, 26);
   for (const definition of definitions) {
     const selected = steps.filter(step=>step.code===definition.code);
     assert.equal(selected.length,1);
@@ -304,7 +443,7 @@ test("complete role setup is inherited once and keeps definitions before additiv
   assert(!steps.some(step=>/circaRetailParticipant|circaRetailPromotionDraft/.test(step.code)));
 });
 test("Local catalogue publication selects its reviewed approved successors without additional setup stages", () => {
-  const profile = loadRuntime("platformServer", "kickoffLocal").backofficeApplicationInitialization.profiles.circa;
+  const profile = applicationProfile(loadRuntime("platformServer", "kickoffLocal"), "circa");
   const steps = observer.configuredSteps(profile);
   const catalogue = steps.filter(step => step.code === "circa.ewaste:circaCataloguePublicationPlan");
   assert.equal(catalogue.length, 1);
@@ -312,7 +451,7 @@ test("Local catalogue publication selects its reviewed approved successors witho
   assert.equal(catalogue[0].phase, "AFTER_PUBLICATION");
   assert.equal(catalogue[0].operatorEnterpriseCode, "GREENPERKS_ONLINE");
   assert.deepEqual(catalogue[0].publicationPlan,
-    require("../envs/kickoffLocal/config/circaReviewedCatalogue.json"));
+    require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-catalogue.json"));
   assert(steps.some(step => step.code === "circa.ewaste:commerce"));
   const removed = ["circaAssetClassification", "circaAssetClassificationPublicationPlan",
     "circaCatalogueCurrentPublicationPlan", "circaProductMediaReferences",
@@ -323,7 +462,7 @@ test("Local catalogue publication selects its reviewed approved successors witho
 });
 
 test("Native revision 25 changes only the 35 approved copy successors and pins their exact receipts", () => {
-  const previous = require("../modules/circa.ewaste/config/setup-observation/circa-native-reviewed-revision-24.json");
+  const previous = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-24.json");
   assert.equal(plan.revision, previous.revision + 1);
   assert.deepEqual(plan.baseline, previous.baseline);
   assert.equal(plan.stages.length, previous.stages.length);
@@ -344,14 +483,20 @@ test("Native revision 25 changes only the 35 approved copy successors and pins t
   }
 });
 
-test("native Platform import timeout is a deployment selection outside the sealed profile", () => {
-  const native = loadRuntime("platformServer", "kickoffLocal").backofficeApplicationInitialization;
-  assert.equal(native.dataReleaseTimeoutMs, 360000);
+test("native Platform inherits the BackOffice import timeout outside the sealed profile", () => {
+  const ownerDefaults = require(path.join(frameworkRoot, "nodics.platform/modules/backoffice/config/properties"))
+    .backofficeApplicationInitialization;
+  const authored = require("../envs/kickoffLocal/platformServer/config/properties").backofficeApplicationInitialization;
+  const runtime = loadRuntime("platformServer", "kickoffLocal");
+  const native = runtime.backofficeApplicationInitialization;
+  assert.equal(authored?.dataReleaseTimeoutMs, undefined);
+  assert.equal(native.dataReleaseTimeoutMs, ownerDefaults.dataReleaseTimeoutMs);
   assert.equal(native.profiles.circa.dataReleaseTimeoutMs, undefined);
-  const profile = { ...native.profiles.circa, target: { ...native.target, ...native.profiles.circa.target } };
+  const profile = applicationProfile(runtime, "circa");
   const digest = observer.digest(profile);
+  assert.equal(digest, plan.profileDigest);
   native.dataReleaseTimeoutMs = 120000;
-  assert.equal(observer.digest(profile), digest, "transport timeout cannot alter the profile digest");
+  assert.equal(observer.digest(applicationProfile(runtime, "circa")), digest, "transport timeout cannot alter the profile digest");
   assert.equal(loadRuntime("commerceServer", "kickoffLocal").backofficeApplicationInitialization.dataReleaseTimeoutMs, undefined);
 });
 

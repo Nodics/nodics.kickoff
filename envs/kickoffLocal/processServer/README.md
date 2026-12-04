@@ -10,25 +10,38 @@ The runtime inherits `nodics.process`. It discovers `nodics.wcms` only to consum
 the declared CMS publication-approval workflow data; CMS runtime modules remain
 inactive. `runtimeModuleRoots` declares availability separately from inheritance.
 
+Workflow reads the deployment's exact action keys from each tenant's adopted
+`deployedActionAdapters` approval. The reviewed `processWorkflowActionApprovals`
+Sample supplies detached Init candidates. Installing a candidate or executing
+an action still requires current owner approval and the original signed scope.
+
+Native Local defines the Engagement database once. The Communication and Nexus groups reference that value, and their active members inherit it through group metadata. Process and Cron keep separate
+databases. nDatabase resolves member overrides and verifies existing tenant
+bindings.
+
 ## Extension
 
-Change this package only when the requested behavior belongs to this boundary. Prefer layered configuration, data, environment, server, or module overrides before changing framework source.
+Change this package only when the requested behavior belongs to this boundary. Use existing module metadata or governed owner records when they already supply the value. The implementing module owns technical defaults. Add a receiver override only when this receiver needs a deployment-specific difference.
 
 ## Verification
 
-Local original-command receipt qualification explicitly selects the existing
-nDatabase master policy with `NODICS_LOCAL_COMMAND_RECEIPTS_ENABLED=true` and its
-Workflow owner with `NODICS_LOCAL_WORKFLOW_RECEIPTS_ENABLED=true`. Unset inputs
-preserve inherited policy; they add no permission or execution grant. Workflow's
-private capability API reports effective admission, and its native receipt query
-inspects original evidence without replay. This does not activate Cron timers.
+An operator can qualify original-command receipts with
+`NODICS_COMMAND_RECEIPTS_ENABLED=true` for nDatabase and
+`NODICS_WORKFLOW_RECEIPTS_ENABLED=true` for Workflow. Each owner declares its
+launch binding and its earlier `NODICS_LOCAL_…` alias. The configuration loader
+resolves those bindings. With no launch input, the owner defaults apply.
+Workflow's private capability API reports effective admission, and its native
+receipt query inspects the original evidence. Permissions, execution grants and
+Cron timer activation continue through their own admission paths.
 
 After changes, run the nearest focused test or the Kickoff structure and documentation checks from the project root.
 
 
 Local employee-mail recipients are selected through private runtime inputs
 `NODICS_EMPLOYEE_EMAIL_TEST_RECIPIENT` and optional `_2` through `_8`; unset
-inputs select nobody. The additional Local input slots preserve earlier approved
+inputs select nobody. The Framework SMTP provider binds the sender and
+credentials when Process selects the existing employee-mail composition. The
+additional Local input slots preserve earlier approved
 sample recipients alongside an onboarding scenario; they are exact private
 transport selections, not a domain wildcard or account definition.
 These transport selections do not define accounts. Reference business acceptance
@@ -43,3 +56,19 @@ connection on this Process server. It supplies this environment's endpoint
 placement only; protocol, transport limits, API policy, runtime grants and
 verification purpose remain with their Framework owners. An endpoint alias
 does not grant an internal caller authority or activate the business workspace.
+
+nImport derives eligible access and Process definition sections from the selected
+Init recipe, the source owners and the deployment topology. This receiver
+inherits that selection. A partner with a different receiver requirement can
+override only the affected source in `data.dataReleases.contributions`.
+Preserve the existing section replacement rules, EXPLICIT installation policy,
+Sample selections and permission checks.
+
+Acceptance scenarios now use the existing project testing scope:
+`test/fixtures/acceptance.json` contains common reference inputs, and
+`test/fixtures/acceptance/kickoffLocal.json` contains Native deployment evidence
+and probes. Paths are relative to the project root. The unchanged canonical
+commands and named profiles use nTooling's existing projectRuntimeAcceptance API.
+Do not restore tooling.acceptance scenario data here. Keep actual runtime policy
+in its owning layer. Historical tuples remain historical; missing/current evidence
+must pass the existing owner APIs before any readiness claim.

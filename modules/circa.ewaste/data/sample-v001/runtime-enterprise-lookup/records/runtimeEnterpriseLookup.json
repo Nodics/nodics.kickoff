@@ -1,0 +1,10 @@
+{
+  "callerModule": "order",
+  "principalCode": "apiAdmin",
+  "enterprises": [
+    "GREENPERKS_ONLINE",
+    "GREENPERKS_RETAIL",
+    "RENEWWORKS_REPAIR_REUSE",
+    "LOOPCYCLE_RECYCLING"
+  ]
+}
