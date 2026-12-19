@@ -103,16 +103,12 @@ assertOrigins(helpers.corsOrigins(apparelOnly), 'Commerce apparel only', [appare
 const alternateTelegram = 'https://circa-preview.example.test';
 const alternateCirca = 'http://localhost:3610';
 const override = { NODICS_AGORA_DOMAINS: 'none', VITE_CIRCA_PORT: '3610', VITE_CIRCA_TELEGRAM_ORIGIN: alternateTelegram };
-for (const [server, apps, nexusPolicy] of [
-    ['platformServer', [apparel, alternateCirca, alternateTelegram], 'allow'],
-    ['processServer', [apparel, alternateCirca, alternateTelegram], 'scoped'],
-    ['commerceServer', [alternateCirca, alternateTelegram]],
-    ['wcmsOnlineServer', [apparel, alternateCirca, alternateTelegram], 'allow'],
-    ['wasteServer', [alternateCirca, alternateTelegram]],
-    ['commerceStagedServer', []],
-]) {
+// Without an active Agora domain, a Sample pack on another receiver cannot admit Apparel.
+for (const [server, apps, nexusPolicy] of storefronts) {
     const properties = helpers.loadRuntime(server, 'kickoffLocal', override);
-    assertOrigins(helpers.corsOrigins(properties), server + ' browser address override', apps, nexusPolicy);
+    const expected = apps.filter(origin => origin !== apparel).map(origin =>
+        origin === circa ? alternateCirca : origin === telegram ? alternateTelegram : origin);
+    assertOrigins(helpers.corsOrigins(properties), server + ' browser address override', expected, nexusPolicy);
 }
 
 const receiverOverride = structuredClone(apparelOnly);
