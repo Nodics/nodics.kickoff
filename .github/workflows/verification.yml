@@ -70,6 +70,9 @@ jobs:
       - name: Install project dependencies
         working-directory: nodics.kickoff
         run: npm ci
+      - name: Audit production dependencies
+        working-directory: nodics.kickoff
+        run: npm audit --omit=dev
       - name: Run Native Local project verification
         if: env.NATIVE_LOCAL_RELEASE == 'true'
         working-directory: nodics.kickoff
@@ -78,3 +81,13 @@ jobs:
         if: env.NATIVE_LOCAL_RELEASE != 'true'
         working-directory: nodics.kickoff
         run: npm test
+
+  promotion:
+    name: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' && 'Nodics development verified' || 'Nodics verification summary' }}
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require successful verification on every Node version
+        run: test "${{ needs.verify.result }}" = success

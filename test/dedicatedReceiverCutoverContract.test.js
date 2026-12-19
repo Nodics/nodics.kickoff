@@ -57,7 +57,7 @@ async function checkSelection(policy, tenant, expected) {
       tenant, entCode: "fixtureEnterprise", enterprise: { code: "fixtureEnterprise", tenant: { code: tenant } },
       router: { secured: false, apiExposure: "engagementPublic", operation },
     } : request;
-    const capabilities = CONFIG.get("engagement").capabilities;
+    const capabilities = CONFIG.get("engagement")?.capabilities || {};
     assert.equal(Object.hasOwn(capabilities, moduleName), false);
     assert.equal(await SERVICE.DefaultEngagementCapabilityActivationService.enabled(
       scopedRequest, moduleName, operation, capabilities[moduleName]), expected === "APPROVED");

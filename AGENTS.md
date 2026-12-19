@@ -262,3 +262,17 @@ commands and named profiles use nTooling's existing projectRuntimeAcceptance API
 Do not restore tooling.acceptance scenario data here. Keep actual runtime policy
 in its owning layer. Historical tuples remain historical; missing/current evidence
 must pass the existing owner APIs before any readiness claim.
+
+## Change and promotion checks
+
+Apply the eight Nodics verification principles to human and AI changes.
+Trace owners and consumers first. Change affected code, configuration readers,
+fixtures, tests and docs together. Review dependency APIs, clean installation
+and production advisories. Use this repository's workflow commands locally.
+Install the nTooling pre-push check from a trusted Framework root with
+`npm run release:check -- --install-hook --repository=/absolute/path/to/checkout`.
+Fix failures at the owner. Never bypass a hook, suppress an audit, loosen a
+permission or weaken a test. Check scheduled dependency reports where applicable.
+Push development first. Only fast-forward master separately to the exact current
+remote development commit after its GitHub push matrix succeeds. Record scope,
+checks and gaps. Missing evidence blocks promotion.

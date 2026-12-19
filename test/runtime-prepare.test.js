@@ -188,8 +188,9 @@ const scenarios = Object.freeze([
         server: 'processServer',
         expectedModules: Object.freeze(['nodics.foundation', 'publish', 'commsSchema', 'commsCore', 'commsVerification', 'localCommsProvider', 'commsApi', 'nodics.communication', 'engagementCore', 'customerReview', 'customerFeedback', 'testimonial', 'contactSubmission', 'engagementComms', 'engagementApi', 'nodics.engagement', 'nodics.kickoff', 'kickoffCore', 'kickoffApi', 'kickoffInt', 'nexus.web', 'kickoffLocal', 'processServer']),
         verify: function (coreRoot) {
-            const capabilities = CONFIG.get('engagement').capabilities;
-            assert.equal(capabilities.contactSubmission, true);
+            const capabilities = CONFIG.get('engagement')?.capabilities || {};
+            assert.equal(capabilities.contactSubmission, undefined);
+            SERVICE.DefaultContactSubmissionOperationService.assertEnabled(CONFIG.get('defaultTenant'));
             assert.equal(capabilities.customerReview, undefined);
             assert.equal(capabilities.customerFeedback, undefined);
             assert.equal(NODICS.isModuleActive('testimonial'), true);
