@@ -174,12 +174,16 @@ It is available before setup and through Axis after documentation publication.
 
 ### CI Framework Selection
 
-Set the repository Actions variable `NODICS_FRAMEWORK_SHA` to the full 40-character
-commit of the compatible, published `Nodics/nodics.ai` revision. Verification
-fails before framework checkout when the selection is missing or malformed;
-there is no feature-branch fallback. Update the selection after the coordinated
-framework changes are available remotely, then retain that exact-commit CI result.
-A local pass against uncommitted framework changes is not release evidence.
+For Native Local, the [verification workflow](.github/workflows/verification.yml)
+reads the full 40-character Framework commit from
+[`.github/native-local-framework.sha`](.github/native-local-framework.sha).
+This applies on Native Local release branches and when the repository variable
+`NODICS_KICKOFF_DOCKER_LOCAL_PAUSED` is `true`. Other runs use the repository
+Actions variable `NODICS_FRAMEWORK_SHA`.
+
+Publish the compatible Framework commit first, then update the applicable
+selection. CI rejects missing or malformed revisions. Verify the resulting
+Kickoff run against that exact Framework commit before promotion.
 
 Current cleanup decisions and remaining work are tracked in the
 [ownership audit and remediation record](test/evidence/final-ownership-audit.md).
