@@ -90,7 +90,9 @@ The separate Staged listing-proof caller is pinned to the original Local Commerc
 Staged identity and `GREENPERKS_ONLINE`, with only
 `waste.asset.listing.intent.read`. The existing Online Commerce sale caller is unchanged.
 
-The adopted `kickoffCore:wasteReceiverApprovals` record admits
+In Axis, Marketplace access separates admitting a service identity from
+cross-Enterprise projection, sale transfer and listing intent. Review each
+against the selected deployment before confirming. The original decision admits
 `GREENPERKS_RETAIL` for the original `commerceServer` caller’s Enterprise
 certificate and bundle buy, sell and gift journeys. The exact
 tenant, principal enterprise, service, project, environment, instance and retained

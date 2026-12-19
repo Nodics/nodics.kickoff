@@ -52,7 +52,7 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
   const release = "commerceReceiverApprovals";
   const approval = reviewedReceiverApproval(release).policies.find(
     row => row.moduleName === "loyaltyWallet" && row.scopeCode === "readEvidence");
-  const section = require("../modules/kickoffCore/data/manifest.json").sections[release];
+  const { section } = require("./evidence/owner-sample-replay/retiredOperatorReleases.json")[release];
   const importer = require(path.join(foundation, "modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
   const adoptionSource = { moduleName: "kickoffCore", releaseCode: "kickoffCore:" + release, version: section.version,
     checksum: importer.releaseFileChecksum(section.files, []) };
@@ -62,6 +62,10 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
   const savedApproval = { code: approvalKey, tenant: "default", receiver, scopeCode: approval.scopeCode,
     active: true, status: "APPROVED", adoptedBy: "source-fixture", adoptionSource,
     digest: approval.digest, entries: approval.entries };
+  SERVICE.DefaultLoyaltyWalletDelegationControlService = { get: async input => {
+    approvalOwner.guardRead(input);
+    return { code: "SUC_FIND_00000", result: [], count: 0 };
+  } };
   SERVICE.DefaultLoyaltyWalletRuntimeReceiverApprovalService = {
     get: async request => {
       approvalOwner.guardRead(request);

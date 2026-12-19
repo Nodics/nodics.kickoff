@@ -35,12 +35,12 @@ Profile checks the current signed grant against the original tenant namespace
 ceiling. The retained listing-intent read requires that ceiling to include
 `eWaste`.
 
-Pricing resolves its Operational peer from the deployment graph. The adopted
-`kickoffCore:commerceStagedReceiverApprovals` record admits the original Local
-Commerce deployment for the authorization callback within its exact Enterprise
-scope. Waste's read permission grants no publication writes. Verify with
-`node --test test/commerceOwnershipEvidenceAdoption.test.js`; source tests do not
-prove installed publication or authorize replay.
+Pricing discovers its Operational peer from the deployment graph. In Axis,
+use Service access on this receiver to confirm publication for the serving receiver.
+A retained approval still applies until withdrawn or revoked. The reverse
+direction is reviewed on the other receiver. Waste reads and bundle inspection
+confer no publication rights. The ownerDelegations and commerceOwnershipEvidenceAdoption
+tests verify the source contract. Installed decisions require separate readback.
 
 The eWaste integration identifies the Operational listing-intent owner. Product
 resolves its `waste` connection from the deployment graph and reads the original

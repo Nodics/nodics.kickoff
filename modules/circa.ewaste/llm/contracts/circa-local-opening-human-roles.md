@@ -1,70 +1,30 @@
 # Circa Local Opening Human Roles
 
-The human approved one bounded Inventory responsibility for the original
-retail, repair and recycling administrators in fictional native Local testing.
-The customer module owns only exact demo employee assignment instructions.
-Inventory owns reusable group/role definitions, opening intake and its generated
-schema admission. Profile owns identities,
-group governance, CAS updates and session invalidation; nImport owns installed
-release history. Role installation does not create goods or stock.
+Select the [reference staff and opening example](../examples/circa-staff-and-opening.md#inventory-opening)
+only when demonstrating this inventory journey. Inventory supplies
+`specialAccessGroups` and `specialAccessRoles` and validates the opening
+receipts. Profile applies scoped additive assignments to existing employees.
+Never replace credentials, employee snapshots, groups or installed receipts.
 
-For fresh setup, select `inventory:specialAccessGroups` before
-`inventory:specialAccessRoles` through their PLATFORM Init releases and pinned
-prerequisites. Then explicitly select
-`circa.ewaste:circaLocalOpeningStaffAssignments`, sample 0.0.2 under `sample-v001`,
-environment-portable and REFERENCE/RETAIN. Resolve current owner versions and
-checksums from Inventory's manifest. The group has employee ancestry and only
-`commerce.inventory.operate`. Its exact additive instructions are:
+A staff assignment grants no stock. The receiving owner checks the active
+Product, warehouse, Store and Enterprise, import permission and transaction
+support. Replaying the original receipt cannot replenish consumed balances.
 
-| Human | Retained Enterprise |
-| --- | --- |
-| circa-retail-administrator | GREENPERKS_RETAIL |
-| circa-repair-administrator | RENEWWORKS_REPAIR_REUSE |
-| circa-recycling-administrator | LOOPCYCLE_RECYCLING |
+## Optional network employee
 
-Inventory's `COMMERCE_INVENTORY_OPENING` role references
-`commerceInventoryOpeningUserGroup`; both definitions are framework data, not
-Circa configuration. The demo staff records reference that exact role/group pair.
-Headers select `DefaultEmployeeService.addReferenceGroupsAll`, appending only
-missing reviewed groups and preserving original state through current-group and
-security-stamp CAS. Existing issuer roles already supply sample-import rights.
-Do not add this role to the marketplace administrator or outlet operators. Do not
-replay installed operations/employee snapshots, rewrite credentials or modify
-runtime bearers. Normal sign-in refresh follows a successful owner mutation.
+Keep `networkOperators` separately selected. A group alone cannot assign
+a collection point or outlet.
 
-The source-only framework `openingReceiptHuman` named schema policy admits that
-group at read/write access point 2 only on Inventory balance, movement and private
-opening receipt. Remove remains denied; reservations, warehouses and publication
-storage retain existing admission. Stock's generic HTTP create/update operations
-remain denied, the private receipt router remains disabled and schema API
-permissions remain independent. Reload the changed source through normal build
-and deployment before using the role; source tests do not prove the installed
-runtime has materialized this policy.
+## Pending image uses
 
-Only then select each original issuer's separately reviewed opening contribution
-through the existing COMMERCE nImport action using `INVENTORY_OPENING_RECEIPTS`.
-Activated Product/warehouse policy and Store bindings must pass, and Inventory
-must qualify installed atomic transactions and unique identities. Foreign issuer,
-missing permission or unqualified persistence blocks intake. Exact replay verifies
-the original receipt and never restores sold/consumed quantities.
+Use the [reference intake](../examples/circa-staff-and-opening.md#proposed-media-uses)
+only for the selected content. Media checks existing original or reusable
+rights before requiring exact permission for a different use. Preserve
+restricted uses, holds, previous decisions and reference history.
+An import cannot confer publication or production rights.
 
-For the four outlet goods, the opening receipt pairs the SKU and warehouse with
-the Store. The published Inventory rollout authorizes the warehouse root for the
-exact tenant, Enterprise and Store. Inventory captures its own warehouse fields,
-including priority. The sealed Sample rows also contain historical Store, shipping
-and pickup labels. Those labels confer no fulfillment or delivery authority. No quantities,
-goods, stock records or provider flags are authorized by these role sources.
+## Preparing the collection operator
 
-The source handoff at
-`test/evidence/circa-bounded-human-role-source-handoff-2026-10-09.json` retains
-historical descriptors, hashes and adoption order, including the retired Circa
-role pack. Do not rewrite that evidence or use it as current import instructions.
-Existing installed roles/receipts require separately reviewed Profile
-reconciliation, not replay of employee snapshots or completed opening intake.
-Platform prerequisites and the forward sealed observation stay with their
-designated deployment owner. Run `node --test
-modules/circa.ewaste/test/circaBoundedHumanRoles.test.js` for exact source and
-Profile adoption checks. Inventory's `inventoryOpeningHumanAdmission.test.js`
-and `inventoryOpeningReceipt.test.js` cover real generated admission plus owner
-atomicity/replay. Native import, installed state and business acceptance remain
-separate evidence.
+Use [Profile’s private handoff](../examples/circa-staff-and-opening.md#collection-operator)
+for the intended operator. Preserve first-use credentials and disabled
+accounts on retry. No generic application needs these demo identities.

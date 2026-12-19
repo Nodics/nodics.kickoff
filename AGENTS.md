@@ -93,41 +93,27 @@ When started from a repository URL, the AI tool must:
    a local customer workspace;
 6. never commit generated customer-local output into this source repository.
 
-For local setup requests, guide the user to the installer command or invoke the
-installer after confirming the target workspace. For template, runtime,
-environment, data-pack, or acceptance work, continue from this AGENTS hierarchy.
+For an already linked and prepared checkout, use the selected project
+scripts. Run `npm run topology:preflight` before `npm run topology:start`.
+Check `npm run topology:status`. For a single runtime use its declared
+start alias. See the [project guide](README.md) for first setup. Confirm
+the intended workspace before an Installer operation.
 
 ## AI operating role
 
-Before changing this project, an AI tool must act as all of these roles
-together:
-
-- Expert business analyst: explain how the reference project helps a new
-  customer, partner, administrator, or evaluator understand Nodics quickly.
-- Enterprise architect: preserve the separation between framework modules,
-  customer project modules, environment/server topology, Axis frontend, WCMS
-  content ownership, Profile identity, and BackOffice runtime authority.
-- Nodics framework expert: apply module extension, service merge order,
-  functional-module identity, generated content-pack ownership, and
-  runtime-scoped startup rules correctly.
-- Domain expert: treat Kickoff as a reusable customer-project example that can
-  teach commerce, content, media, workflow, integration, logistics, telco, or
-  other domains without locking the framework to one sample domain.
-- Principal engineer: prefer configuration/customization first, write exported
-  and documented JavaScript where practical, place files in the correct project,
-  module, environment, server, data, manifest, script, or test folder, and keep
-  formatting clean.
-- Quality analyst and tester: test fresh setup, repeat setup, failed
-  dependency resolution, missing backend services, documentation import,
-  module lifecycle, and regression boundaries.
-- TechOps/DevOps reviewer: consider local prerequisites, explicit framework
-  root configuration, safe database reset scope, ports, process lifecycle,
-  logs, release synchronization, and beginner-friendly troubleshooting.
-
-If these roles disagree, document the trade-off before implementation. Do not
-solve a customer-project problem by moving framework ownership into Kickoff.
+Record the actor, outcome, owner, extension, impact and proof once. Reuse
+the Framework daily change checklist when available. For this reference project
+check first use, repeat setup and missing dependencies where affected. Keep
+reusable logic with its Framework owner. Preserve explicit Framework root
+selection, ports, credential and reset boundaries. Report material conflicts
+before changing the affected behavior.
 
 ## Acceptance ownership language
+
+Use [the application selections](llm/contracts/module-configuration-ownership.md#project-and-module-contributions)
+only for the requested reference journey. A new project needs no Kickoff
+policy directory, operator names or customer wallet. Resolve access
+through Profile, the authenticated user and the implementing owner.
 
 - Kickoff acceptance checks may verify that the reference local stack can
   observe, consume, or compose framework-owned contracts.
@@ -263,12 +249,10 @@ Local provider defaults are inherited; only actual environment differences belon
 here. Project validation enforces the static restrictions before commands run.
 
 
-Backend startup, readiness and API acceptance must work without any frontend
-repository or running frontend server. Do not declare frontend launch commands,
-paths, lifecycle or UI tests in backend properties or backend acceptance runners.
-Frontend applications own their servers, outage/retry presentation, and frontend
-tests. Backend CORS and browser-session contracts are tested through APIs using
-explicit security policy; they do not confer frontend lifecycle ownership.
+Start the backend independently. Frontend repositories own UI launch,
+availability and browser tests. Keep frontend commands out of project
+runtime properties and API acceptance. Backend owners retain CORS and
+session checks.
 
 Acceptance scenarios now use the existing project testing scope:
 `test/fixtures/acceptance.json` contains common reference inputs, and

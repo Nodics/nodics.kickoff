@@ -1,0 +1,11 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "stores": [
+    {
+      "storeCode": "circaMainStore",
+      "enterpriseCode": "GREENPERKS_ONLINE",
+      "currency": "POINTS"
+    }
+  ]
+}

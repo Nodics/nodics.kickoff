@@ -31,6 +31,7 @@ test("imported customers satisfy Profile self-read ownership after authenticatio
   for (const customer of Object.values(customers)) {
     assert.equal(customer.ownerId, customer.loginId);
     assert.equal(customer.ownerType, "customer");
+    assert.equal(Object.hasOwn(customer, "password"), false);
     assert.equal(customer.principalType, "customer");
     assert.ok(customer.code);
   }
@@ -75,7 +76,7 @@ test("customer participation is a separate credential-free owner operation", () 
 });
 
 test("customer sample keeps generated Profile import semantics", () => {
-  assert.equal(current.profile.circaCustomerData.options.operation, "saveAll");
+  assert.equal(current.profile.circaCustomerData.options.operation, "ensurePrivateSampleActors");
   assert.deepEqual(current.profile.circaCustomerData.options.userGroups, [
     "adminGroup",
   ]);

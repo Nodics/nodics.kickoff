@@ -1,0 +1,38 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "wasteCarbon",
+      "scopeCode": "mockEvidenceProvider",
+      "action": "ADOPT",
+      "digest": "13309c567066f7663c0064477bdc986a265334e0bd15111d5c94ce09ae1e8351",
+      "entries": [
+        {
+          "providerService": "DefaultWasteCarbonMockProviderService",
+          "qualificationRef": {
+            "module": "wasteCarbon",
+            "schema": "wasteCarbonMockEvidence",
+            "code": "circa-e15-carbon-mock-v001"
+          }
+        }
+      ]
+    },
+    {
+      "moduleName": "wasteCarbon",
+      "scopeCode": "syntheticEvidence",
+      "action": "ADOPT",
+      "digest": "13309c567066f7663c0064477bdc986a265334e0bd15111d5c94ce09ae1e8351",
+      "entries": [
+        {
+          "providerService": "DefaultWasteCarbonMockProviderService",
+          "qualificationRef": {
+            "module": "wasteCarbon",
+            "schema": "wasteCarbonMockEvidence",
+            "code": "circa-e15-carbon-mock-v001"
+          }
+        }
+      ]
+    }
+  ]
+}

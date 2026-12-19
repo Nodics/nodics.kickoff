@@ -40,7 +40,7 @@ const scopedOwners = {
   "waste.operations": "wasteCore",
 };
 
-const { reviewedRecord } = require("./helpers/reviewedRecord");
+const { reviewedRecord, reviewedHistoricalDecision } = require("./helpers/reviewedRecord");
 
 for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffLocal"))
   test(
@@ -129,7 +129,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
           const { circaJourneyPolicy } = reviewedRecord("circa.ewaste", "journeyPolicy", "eWaste", "WASTE");
           const { circaJourneyChannelPolicy } = reviewedRecord("circa.ewaste", "journeyChannelPolicy", "eWaste", "WASTE");
           const row = { ...circaJourneyPolicy, ...circaJourneyChannelPolicy };
-          const { enterpriseCode } = require("../data/sample-v001/external-application-enrollment/records/externalApplicationEnrollment.json");
+          const { enterpriseCode } = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/sample-v001/external-application-enrollment/records/externalApplicationEnrollment.json");
           const request = { tenant: row.tenant, enterpriseCode };
           assert.equal(row.code, runtime.eWaste.application.code);
           assert.equal(row.tenant, request.tenant);
@@ -200,9 +200,9 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
           let invocation;
           global.SERVICE = { DefaultModuleService: { invokeModule: async options => {
             invocation = options;
-            return { principalCode: "auditor", scopes: [], deniedScopes: [] };
+            return { principalCode: "auditor", enterprise: { code: "fixture" }, scopes: [], deniedScopes: [] };
           } } };
-          const request = { tenant: "tenant-fixture", authorization: "Bearer synthetic-scope", authData: { loginId: "auditor", entCode: "fixture" } };
+          const request = { tenant: "tenant-fixture", authorization: "Bearer synthetic-scope", authData: { tenant: "tenant-fixture", principalType: "human", tokenType: "access", loginId: "auditor", entCode: "fixture" } };
           await scope.context(request);
           assert.equal(invocation.moduleName, "profile");
           assert.equal(invocation.connectionName, expected.profileTarget.connectionName);
@@ -219,15 +219,16 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
         }
         if (selector === "order.disputes" || selector === "order.refunds") {
           const operation = selector.endsWith(".disputes") ? "DISPUTE" : "REFUND";
-          const review = reviewedRecord("kickoffCore", "orderReviewPolicy", "order", "COMMERCE");
-          assert.deepEqual(review.decisions[operation].orderCodePrefixes, original.orderCodePrefixes);
+          const review = reviewedHistoricalDecision("kickoffCore", "orderReviewOriginPolicy", "order", "COMMERCE");
+          assert.equal(review.decisions[operation].orderCodePrefixes, undefined);
+          assert.deepEqual(review.decisions[operation].applicationStores, [{ applicationCode: "CIRCA_EWASTE", storeCode: "circaMainStore" }]);
           assert.deepEqual(review.decisions[operation].stores.map(store => store.storeCode), Object.keys(original.storeCodes));
           if (operation === "REFUND")
             assert.deepEqual(Object.fromEntries(review.decisions.REFUND.stores.map(store => [store.storeCode, store.ownerPort])), original.ownerByStore);
           expected = get(framework("nodics.commerce/modules/checkout/modules/order/config/properties"), selector);
         }
         if (selector === "fulfillmentCore.customerShipping" && modules.includes("fulfillmentCore")) {
-          const { catalogue } = reviewedRecord("kickoffCore", "customerFulfillmentMethods", "fulfillmentCore", "COMMERCE");
+          const { catalogue } = require("../../../test/evidence/owner-sample-replay/fulfillment-communication/kickoffCore/data/sample-v001/fulfillment/records/kickoffCustomerFulfillmentMethodsData");
           assert.equal(catalogue.active, true);
           assert.deepEqual(catalogue.methods, original.methods);
           assert.deepEqual(catalogue.returnMethods, original.returnMethods);
@@ -290,13 +291,14 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
 test("Profile enrollment selects the logical Telegram credential for the active Circa application", async t => {
   const platform = loadRuntime("platformServer");
   const manifest = require("../data/manifest.json");
-  const release = manifest.sections.circaTelegramExternalApplication;
+  assert.equal(manifest.sections.circaTelegramExternalApplication, undefined);
+  const release = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/manifest.json").sections.circaTelegramExternalApplication;
   assert.equal(release.selectionPolicy, "EXPLICIT");
   assert.equal(release.owningDomain, "profile");
   assert.equal(release.destinationRole, "PLATFORM");
   assert.equal(release.installer, "EXTERNAL_APPLICATION_ENROLLMENT");
   const [[file, checksum]] = Object.entries(release.files);
-  const input = readFileSync(path.join(__dirname, "../data", file));
+  const input = readFileSync(path.join(__dirname, "../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data", file));
   assert.equal(createHash("sha256").update(input).digest("hex"), checksum);
   const { enterpriseCode, credentialReference } = JSON.parse(input);
   const applicationCode = manifest.module;

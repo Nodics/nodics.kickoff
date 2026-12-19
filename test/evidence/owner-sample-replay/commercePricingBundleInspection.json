@@ -1,0 +1,21 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "pricing",
+      "scopeCode": "automaticBundleListing",
+      "action": "ADOPT",
+      "digest": "915097cd12bdb5968e71352ee59392849232cb0b5dd545803d5a8faf338af70b",
+      "entries": [
+        {
+          "tenant": "default",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "storeCode": "circaMainStore",
+          "priceBookCode": "circaPointsPriceBook",
+          "phase": "inspect"
+        }
+      ]
+    }
+  ]
+}

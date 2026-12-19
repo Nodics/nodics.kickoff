@@ -43,7 +43,8 @@ const circaPromotionRoots = ["greenperks", "renewworks", "loopcycle"].flatMap(
 );
 const outletProposal = require("../modules/circa.ewaste/test/fixtures/circaMonetaryOutletProposal.json");
 const outletStores = outletProposal.outletGoods.map((row) => row.storeCode);
-const { policies } = require("../modules/kickoffCore/data/sample-v001/publication/records/publicationDeliveryPolicies.json");
+// Compare the historical rollout with the retained demo inputs. Axis owns no implicit selection.
+const { policies, tenant: rolloutTenant } = require("./evidence/owner-sample-replay/publicationDeliveryPolicies-v2.json");
 const bindings = require(path.join(frameworkRoot,
   "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
 function outletRoots(domain) {
@@ -122,7 +123,7 @@ for (const [selection, apparelSelected] of [
 ]) {
   const variables = { NODICS_AGORA_DOMAINS: selection };
   const runtime = loadRuntime("commerceServer", "kickoffLocal", variables);
-  const storesFor = (domain) => policies.find(policy => policy.ownerModule === domain && policy.tenant === "default")
+  const storesFor = (domain) => policies.find(policy => policy.ownerModule === domain && rolloutTenant === "default")
     .stores.filter(({ composition }) => !composition ||
       bindings.resolveDomainComposition(runtime.activeModules.compositions[composition.name], "", variables)
         .domains.includes(composition.member));

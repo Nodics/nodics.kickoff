@@ -39,6 +39,10 @@ remain external. Every Store keeps its own admission scope.
 The explicit `agoraApparelStoreReference` sample installs `agoraApparelStore`,
 its `agoraApparelWeb` sales channel and `agoraApparelOnline` point of service on
 COMMERCE. The Staged catalogue selects the same store code for publication.
+The next explicit Sample, `agoraApparelDelivery`, selects the Store, delivery
+promise and return codes. Fulfillment resolves the current merchant and Store
+currency inside the import partition. An existing record is managed in Axis.
+Do not hardcode tenant placement or list unused currencies.
 Coupons, coupon batches
 and stock balances are not imported to Staged. Stock receiving/opening and coupon
 issuance must use their operational Online owners with independent evidence.
@@ -88,3 +92,30 @@ root. Application data and profiles remain customer-owned.
 Dashboard artwork remains customer-owned in the consumed application profile's
 `presentation.visual`. No unused top-level visual property is exported; Media
 identity and asset ownership checks read the actual profile contribution.
+
+### Product image intake
+
+Keep the English and Arabic Product images and gallery order aligned with the
+authored Product. Each primary and alternate use needs its own inactive Media
+reference through the existing shared Media reference header. Reuse an existing
+asset identity only as a proposal for that target. A second Product or a coupon
+cannot inherit image-use rights from the original Product or CMS component.
+Import creates intake records. Media retains review, approval, activation and
+publication. No Sample supplies a positive decision or changes reuse rights.
+
+Each CMS component and Media pair in the reference pack also needs its own
+inactive intake. A matching file or a reference on a different component
+cannot grant use. Verify the actual association, Media identity and physical
+file through the existing content manifest and data ownership gate.
+
+## Apparel coupon dates
+
+Keep fixed offer and entitlement dates together. Recompute the three owner policy fingerprints, publication intents and manifest hashes when the Sample terms change. No automatic extension of installed campaigns.
+
+## Product images in the Apparel Sample
+
+Author the primary and secondary selections on the Product once. The gallery
+and both translations reuse those choices from the same Commerce release.
+Media owns the files and permission to reuse them. An alternate on another
+Product still requires the exact permitted use. Keep its placement record.
+Changing source does not replay an installed release.

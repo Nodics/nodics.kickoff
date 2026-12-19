@@ -15,21 +15,11 @@ benefits. Original purchase terms remain immutable.
 | Original purchased coupon | `CIRCA_COUPON_GP-A01_BATCH:1` |
 | Maximum effect | Full original capture of 50 POINTS, once |
 
-## Fresh Setup And Historical Receipts
+## Historical receipts only
 
-Select `order:specialAccessGroups` before `order:specialAccessRoles` through their
-PLATFORM Init releases and pinned prerequisites. Order owns the reusable
-`COMMERCE_REFUND_EXCEPTION_REVIEW` role and
-`commerceRefundExceptionReviewerUserGroup`, whose special permission is
-`commerce.refund.exception.adjudicate`. Resolve owner versions and checksums from
-Order's manifest. Then explicitly select
-`circa.ewaste:circaLocalUnusedRefundExceptionStaffAssignment`, the environment-portable
-REFERENCE sample 0.0.2 under `sample-v001`. Revision 25 does not include this separate exception. It adds those exact role/group references
-to the original `circa-online-administrator` through Profile's additive
-reference-group owner. No Circa role pack or configuration vocabulary remains.
-Neither selection changes credentials, replaces prior groups, grants scopes,
-executes Payment or supplies a financial approval. Existing refund-review and
-execution permissions remain independently required.
+The original administrator assignment is archived with its exact role and group references
+in the test evidence. Do not install it for fresh setup. Order's adjudication permission
+remains separate from review, execution and Payment authority.
 
 The original Circa role selections, receipt pins and completed refund evidence
 remain historical records. Preserve their bytes without compatibility imports or

@@ -110,7 +110,13 @@ for (const application of ['apparel']) {
         ].find(file => fs.existsSync(file));
         for (const [code, section] of Object.entries(previous)) {
             const active = selected[code];
-            assert.deepEqual(Object.keys(active.files), Object.keys(section.files), code);
+            const expected = Object.keys(section.files);
+            if (code === prefix + 'ContentCatalog') {
+                const intake = active.sourceRoot + '/content/records/' + prefix + 'SharedMediaReferenceData001.js';
+                expected.push(intake);
+                assert.equal(createHash('sha256').update(fs.readFileSync(path.join(data, intake))).digest('hex'), active.files[intake]);
+            }
+            assert.deepEqual(Object.keys(active.files), expected, code);
             for (const [file, digest] of Object.entries(section.files)) {
                 assert.equal(createHash('sha256').update(exactFixtureSource(oldFile(file), digest)).digest('hex'), digest, file);
                 assert.equal(createHash('sha256').update(fs.readFileSync(path.join(data, file))).digest('hex'), active.files[file], file);

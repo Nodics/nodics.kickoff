@@ -60,3 +60,5 @@ commands and named profiles use nTooling's existing projectRuntimeAcceptance API
 Do not restore tooling.acceptance scenario data here. Keep actual runtime policy
 in its owning layer. Historical tuples remain historical; missing/current evidence
 must pass the existing owner APIs before any readiness claim.
+
+- [Apparel coupon dates](llm/contracts/data-ownership-contract.md#apparel-coupon-dates). Keep fixed offer and entitlement dates together.

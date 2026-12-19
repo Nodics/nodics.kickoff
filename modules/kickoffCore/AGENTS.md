@@ -10,61 +10,65 @@
 - Add project-owned domain behavior here only after checking reusable framework capabilities first.
 - Do not use this module to patch framework startup or module-loader behavior.
 
-The `customerFulfillmentMethods` Sample section carries this reference
-deployment's exact shipping and return terms. Fulfillment owns the schema and
-public projection. Adopt the Sample explicitly on Operational Commerce through
-nImport. It is separate from Circa's sealed plan and ordinary startup. On an existing installation, compare the adopted tenant record with both
-customer method responses. Keep the two shipping and three return choices in
-the reviewed Sample.
+This module owns configuration and selects documentation from the project root.
+Keep the data directory and manifest absent. Historical receipts use test evidence.
+Apparel owns its optional Store terms.
+Fulfillment owns method validation and Axis administration. Do not seed a
+tenant-wide catalogue or repeat commercial options in a storefront.
 
-The `promotionReportChannels` Sample carries the reviewed Local reporting
-choice `web` / “Website”. Promotion owns the tenant catalogue and workspace
-projection. Adopt it explicitly through nImport on Operational Commerce and
-verify the resulting tenant workspace output through Promotion. It sits outside Circa's sealed plan and ordinary startup.
+Promotion discovers reporting channels from acquisition evidence in the employee’s
+authorized report scope. The historical Local Website catalogue and its exact
+import pins live under `test/evidence/owner-sample-replay` for receipt replay.
 
-Keep `loyaltyCreditSourceApprovals` and `publicationDeliveryPolicyDrafts`
-separate from Circa's sealed setup. They contain exact reference selections.
-Loyalty authorizes the first Sample credit through the stored approval and
-original operator checks. nPublish imports only rollout drafts and requires
-a separate tenant-authorized decision to serve a Store. Keep native Product,
-Pricing, Tax, Inventory and Promotion Store rollout in those governed records.
-Never restore raw approval or Store rollout lists in runtime configuration.
+Business settings in Axis owns no data. Profile, Location, Order, Bidding
+and Loyalty validate each selection. Never seed access from a list of employees,
+Enterprises or Stores. A Loyalty decision grants no credit on its own. Keep the
+original instruction in the accelerator and the exact historical decisions
+under test/evidence/owner-sample-replay/axis-administration.
+Store rollout is managed in Axis through nPublish. Keep actual demo Stores and
+publication records in the corresponding accelerator Samples. Preserve retired
+draft inputs in test evidence. Customer properties and Sample import must never
+implicitly approve a Store or replace an existing rollout.
 
-The EXPLICIT `wasteReceiverApprovals` Sample carries the reviewed Native Local
-Waste digital ownership caller scope. Adopt it through nImport on its named
-receiver and verify the persisted tenant, caller, action and receiver scope
-through eWaste. It has no startup selection and sits outside the Circa sealed plan.
+Never add receiver approval files or manifest sections in Kickoff. In Axis each owner
+manages its own service access. The deployment graph supplies eligible placements.
+A signed administrator chooses each grant. Preserve exact revocations and keep
+the original release descriptors and bytes only in test/evidence/owner-sample-replay.
+nPublish keeps Store rollouts and employee publication independent of service access.
 
-The EXPLICIT `processWorkflowReceiverApprovals` Sample carries the existing
-owned-start definition and exact cross-Enterprise dispatch list for the default
-tenant on Native Local Process. Verify the persisted Workflow records and all
-affected tenant, source and receiver scopes through the Workflow owner.
+Manage service access for Pricing, Product, Digital, Promotion, Loyalty and
+eWaste through the owning Axis workspace. Keep bundle inspection separate
+from publication. Only the owning module resolves caller placement, Enterprise,
+Store, catalogue and price book. Never ship these decisions as Kickoff Samples.
+Keep the six historical releases in test evidence for exact replay.
 
-The separate EXPLICIT `processWorkflowOperatorDeadLetterRequeue` Sample
-selects the default tenant's original Native Local Process receiver for an
-operator requeue decision. Select it through the existing human-authorized
-nImport approval path after the installed Workflow reader recognizes the scope.
-Verify both the persisted approval and the denied operation after revocation.
-The paired `processWorkflowOperatorDeadLetterRequeueDedicatedTenants` Sample
-selects exactly the four existing dedicated Native Local Process placements.
-Each tenant's original signed adopter must select it separately. Existing
-operator permission, incident checks and historical recovery apply independently.
+Keep Workflow starts, Enterprise dispatch and the deployed action list out of
+shipping Samples. An authorized administrator uses Axis Workflow access for
+a published owner review or one active Enterprise on the current receiver.
+Action owners supply the callbacks and scheduled jobs. Retain earlier
+receiver decisions, suspensions and revocations. Never generate a replacement
+list from discovered modules or Enterprises.
+
+Use Workflow's administrator action in Axis to enroll or suspend new recovery
+cycles for each Process partition. Both requeue Samples are retired. Never
+generate tenant lists or require imports for requeue. Preserve historical
+decisions and revocations. Replay inputs live only in test/evidence/owner-sample-replay.
 The nPublish admission policy and exact Profile runtime assignments keep their
-separate authority. This Sample sits outside startup and the Circa setup seal.
+separate authority. Keep these decisions outside startup and the Circa setup seal.
 
-The EXPLICIT `storePlacementReceiverApprovals` Sample carries only Store's
-reviewed placement scope. Adopt it on Operational Commerce and require an
-exact `APPROVED` digest from signed nImport preflight before the first
-private Store placement on a fresh setup. The other Commerce operation
-scopes have a separate release identity. This adoption is outside startup and
-the Circa sealed plan.
-
-`processCommunicationApprovals` and `processCommunicationTemplates` are
-independent EXPLICIT Samples for Local Process and sit outside the Circa
-sealed plan. Verify both private receiver approval digests through their owning services.
-Compare both template parents and all three channel versions with the reviewed
-Communication records. Preserve existing rows and frozen delivery evidence.
-Template adoption leaves signed source, rollout and provider checks in force.
+Store manages exact placement approval in Axis for each caller, Store and
+verified Enterprise. Preserve earlier signed approvals and revocations.
+Keep these decisions outside Kickoff Samples, startup and the Circa plan.
+For Knowledge refresh choose the visible source and workflow version in Knowledge
+access and the declared action and exact receiver in Workflow access. Each side can
+withdraw separately. In Review and Feedback participation, manage signed and public
+operations independently. Keep router admission and domain permission checks.
+In Communication access, choose each permitted sender by purpose. Use Outbound
+delivery separately for Telegram or employee SMTP. Never put secrets in a selection.
+Notification templates are selected through Axis for each signed Process
+partition and channel. Communication discovers resources from deployed owners.
+Keep the earlier releases only in test evidence. A template grants no permission
+to send and does not modify existing frozen deliveries.
 
 ## Shared internal service identity
 
@@ -72,8 +76,9 @@ Profile authenticates the installation's shared service Employee. nConfig suppli
 the selected runtime identity and module graph. Keep caller and tenant pins with their owners.
 
 Commerce capability activation selects `pricing:administrativeAuthoringPermission`
-and the independent `pricing:administrativePublicationPermission` version `0.0.1`
-on Platform, with an exact inactive-owner contribution selector. Keep this out of
+and the independent `pricing:administrativePublicationPermission` on Platform
+with an exact inactive-owner contribution selector. Resolve each version and
+checksum from Pricing’s manifest through the release catalogue. Keep this out of
 the deployment-assignment startup profile. These are only Pricing-owned write/publish permission definitions:
 Profile native administrator evidence requires its persisted catalogue entry as
 well as the configured allowlist. It does not change employees, groups, grants or
@@ -119,9 +124,9 @@ enforces its role before baseline operations.
 Storefront Sample recipes select their immutable release. CMS and nImport
 qualify the site root from the selected Sample.
 
-Native Local Digital redemption for the default Enterprise uses the EXPLICIT
-`defaultEnterpriseMerchantRedemption` Sample on Operational Commerce. Its sole
-business decision selects `STORE_REQUIRED`. Profile supplies placement.
+Digital owns redemption enrollment in Axis on Operational Commerce.
+The original default Enterprise decision requires `STORE_REQUIRED`.
+Profile supplies placement. Preserve original approvals and revocations.
 The runtime inherits Digital's neutral redemption settings.
 
 ## Local reset scope

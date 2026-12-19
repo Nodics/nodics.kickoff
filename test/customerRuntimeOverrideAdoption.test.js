@@ -320,8 +320,11 @@ test("module-owned descriptors and guided selections resolve at their designated
         undefined);
       const imports = SERVICE.DefaultDataReleaseService;
       const editorialSources = imports.discoveryOwners("init").filter(entry => entry.moduleName === "editorial");
+      const ownerRecipe = require(path.join(frameworkRoot, "nodics.wcms/modules/editorial/config/properties"))
+        .data.dataReleases.contributionDefaults.editorial.processDefinitions.value;
+      assert(ownerRecipe.includes("editorialWorkflows"));
       assert.deepEqual(editorialSources, [{
-        moduleName: "editorial", sections: ["editorialWorkflows"], active: false, initOnly: true, processOnly: true,
+        moduleName: "editorial", sections: ownerRecipe, active: false, initOnly: true, processOnly: true,
         requiresActionApproval: true,
       }]);
       const manifest = require(path.join(frameworkRoot, "nodics.wcms/modules/editorial/data/manifest.json"));

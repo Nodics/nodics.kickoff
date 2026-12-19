@@ -2,7 +2,7 @@
 
 Local certificate-coupon acceptance uses Digital's governed acquisition source
 proof for the exact Waste deployment and GREENPERKS_ONLINE merchant. The
-approved receiver scope in `kickoffCore:commerceReceiverApprovals` selects
+Digital Service access decision in Axis selects
 the exact caller. Keep the separate API exposure and inherit Digital's role,
 validation and bounds. Keep original allocation and
 consideration evidence. Never substitute employee authority or broaden callers
@@ -49,31 +49,27 @@ approvals select the measured enterprises in each tenant. Source authorization
 and stored activation identity remain mandatory before target mutations.
 
 Pricing Online's existing `sourceAuthority` uses the exact original Local
-Commerce Staged caller adopted through `kickoffCore:commerceReceiverApprovals`.
+Commerce Staged caller authorized by Pricing in Axis or its original receipt.
 Preserve connection, role, namespace and business-enterprise selections. Waste's
 separate read scope must never enter this publication writer mapping.
 
 Store owns placement admission. The standard Operational Commerce composition
-admits its route. The Store receiver record owns the approved pairs after signed adoption
-of `kickoffCore:storePlacementReceiverApprovals`. Fresh setups adopt that
-Sample before using private placement. The Staged caller's approved scope is
+admits its route. Store retains signed pairs and revocations. Fresh setups
+use Store access in Axis to approve each exact pair before private placement.
+The original Staged caller's approved scope is
 `circaMainStore` / `GREENPERKS_ONLINE`. Preserve private capture,
 signed identity, exact generated read admission and double fresh read.
 
-Operational Bidding uses the private tenant `auctionStores` decision adopted
-through `kickoffCore:auctionStorePolicy`. Verify the exact Store, merchant,
-currency, seller fallback, negotiation prefix and published Tax root on fresh
-setup or restore. Adopt the independent `kickoffCore:auctionNegotiationTerms`
-Sample in the default tenant after its exact original Store policy. Confirm
-CURRENT and verify the append-only negotiation terms before using this Store.
-Checkout recovery requires the original Cart or the exact governed retained
-jurisdiction. Missing original evidence returns a hold.
+Use Axis Business settings to inspect Store disputes and refunds independently.
+Select the specific application for application-scoped orders. An operator must
+explicitly choose whole physical Store coverage. Staged cannot approve refunds.
+Review Operational Bidding with the verified Store, currency, Tax policy,
+owner-reference decision and negotiated terms. Preserve prior terms in recovery.
+An unknown checkout needs the original Cart or exact retained jurisdiction.
 
-Adopt the separate EXPLICIT `kickoffCore:loyaltyCreditSourceApprovals` Sample on
-Commerce under the original signed operator before preflighting a credited
-Sample. The Wallet approval pins the selected environment, tenant, Enterprise,
-release and instruction. Approval adoption creates no credit. Keep the approval
-outside startup and preserve the original credit and revocation history on restore.
+Use Sample wallet credits to inspect a specific imported wallet and instruction
+before allowing it. An approved instruction still requires a separate authorized
+credit import. Never reuse a withdrawn approval or post a balance from test evidence.
 
 - Follow the Nodics Kickoff project contract from the repository root `AGENTS.md`.
 - Follow every ancestor `AGENTS.md` before changing this server boundary.

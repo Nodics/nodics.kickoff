@@ -88,7 +88,7 @@ An authorised Profile operator reviews any missing or withdrawn approval.
 Native digital ownership evidence selects only Commerce, Loyalty and Platform
 target roles here, requests the `digitalCore` and `product` remote modules, and
 requires bounded `commerce.digital.own.read` in the governed Profile assignment.
-The governed Waste receiver scope adopted by `kickoffCore:wasteReceiverApprovals`
+The historical Waste scope (now managed in Axis under Marketplace access)
 admits the original Commerce deployment's `apiAdmin` runtime for
 GREENPERKS_ONLINE and the explicitly selected GREENPERKS_RETAIL
 certificate/bundle buy/sell/gift scope. Retail has only

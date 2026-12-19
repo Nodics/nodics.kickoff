@@ -1,7 +1,7 @@
 # Kickoff Local Agent Contract
 
 Keep Native Circa choices on their consuming runtimes. Waste reads its review queue and Store binding from adopted Circa data. The
-material-value and carbon demo releases carry their separate approvals for synthetic evidence. It reads currency and
+material-value and carbon demo releases supply the qualified inputs. Waste owns separate Axis decisions for simulation and synthetic evidence. It reads currency and
 jurisdiction from approved Bidding Store and Tax records through the existing
 signed integration. Product reads the catalogue from approved Store placement
 for Store-bounded authoring and from its adopted tenant scope for Store-less
@@ -10,8 +10,7 @@ Workflow and each nPublish receiver read their exact Enterprise scope from
 the signed owner approval in the original tenant. Order reads its first-use
 policy from the signed owner record for each tenant and placement. Keep feature
 enablement and qualification independent. Circa purchase history uses Store evidence from Order and Digital.
-Workflow requeue uses the reviewed receiver approval for each participating
-tenant. Circa outcome delivery uses the adopted eWaste journey policy for the
+Workflow requeue uses the owner’s suspension control and the signed operator’s permissions. Circa outcome delivery uses the adopted eWaste journey policy for the
 admitted tenant and application. A new tenant's journey needs its own reviewed
 outcome policy. Keep these decisions in the owning records.
 Use the Framework journey defaults. The illustrative weight valuation belongs
@@ -76,13 +75,14 @@ Native Circa uses the Framework verified ITEM evidence baseline. Select a simula
 # Local Communication selection
 
 Process selects the employee-mail composition and imports Digital’s
-Communication callback descriptor through its package metadata. Adopt
-`kickoffCore:processCommunicationApprovals` for the exact receiver and tenant.
+Communication callback descriptor through its package metadata. In Axis use
+Communication access on the exact Process receiver for each signed partition.
 Communication checks its current `intentSources` approval for the sender and
 resolves the active `CommsTemplate` and `CommsTemplateVersion` for the command.
-The Native reminder template is supplied by `kickoffCore:processCommunicationTemplates`
-for the default tenant. Dedicated tenants need their matching approval and template
-records. The coupon reminder admits only the in-app channel.
+Select the Digital in-app reminder and each required eWaste outcome channel
+independently in Axis under Business settings, Notification templates. Active
+source modules supply resources. Keep the signed sender, recipient checks and
+delivery admission separate.
 
 # Local Pricing row delivery
 

@@ -217,12 +217,76 @@ test("canonical scope matching gives integrated administrator all 21 fixtures wi
     const grant = scopes.find(scope => scope.principalCode === employee.loginId);
     assert.equal(grant.scopeType, "BUSINESS_UNIT");
     assert.equal(grant.scopeCode, "WCP_SAMPLE_COLLECTION_CENTRE_YOU_AND_CO");
-    assert.equal(access.matchesPoint(grant, { code: grant.scopeCode }, { tenant: "default" }), true);
+    assert.equal(access.matchesPoint(grant, { code: grant.scopeCode }, { tenant: "default" }), false);
+    const point = records("network-points", "sampleCollectionCentrePointData").find(item => item.code === grant.scopeCode);
+    assert.ok(point?.operatorEnterpriseRef?.code);
+    assert.equal(access.matchesPoint(grant, point, { tenant: "default" }), true);
     assert(points.every(point => !access.matchesPoint(grant, point, { tenant: "default" })));
   }
 });
 
-test("Local selected role dependencies are fresh and ordered while refund exception remains separately selected", t => {
+test("imported centre, staff and Store references resolve to active owner records across the selected packs", () => {
+  const index = (rows, field = "code") => {
+    const result = new Map();
+    for (const row of rows) {
+      assert(row[field] && !result.has(row[field]), row[field]);
+      assert.equal(row.active, true, row[field]);
+      result.set(row[field], row);
+    }
+    return result;
+  };
+  const enterprises = index([
+    ...records("operations", "circaEnterpriseData"),
+    ...records("network-enterprises", "circaNetworkEnterpriseData"),
+  ]);
+  const addresses = index([
+    ...records("profile", "circaAddressData"),
+    ...records("sunmarke-profile", "sunmarkeAddressData"),
+    ...records("operations", "circaOutletAddressData"),
+    ...records("network-addresses", "sampleCollectionCentreAddressData"),
+  ]);
+  const locations = index([
+    ...records("location", "circaLocationData"),
+    ...records("sunmarke-location", "sunmarkeLocationData"),
+    ...records("network-locations", "sampleCollectionCentreLocationData"),
+  ]);
+  const points = index([
+    ...records("waste", "circaWasteCollectionPointData"),
+    ...records("sunmarke-waste", "sunmarkeWasteCollectionPointData"),
+    ...records("network-points", "sampleCollectionCentrePointData"),
+  ]);
+  const staff = index(records("operations", "circaOperationalEmployeeData"), "loginId");
+  const scopes = index(records("operations", "circaOperationalScopeData"), "principalCode");
+  const stores = index(records("store", "circaStoreData"));
+  assert.deepEqual([enterprises.size, addresses.size, locations.size, points.size, staff.size, stores.size],
+    [9, 23, 23, 21, 21, 5]);
+  const known = code => code === "default" || enterprises.has(code);
+  for (const location of locations.values()) {
+    assert(addresses.has(location.addressRef.code), location.code);
+  }
+  for (const point of points.values()) {
+    assert(locations.has(point.locationRef.code), point.code);
+    assert(known(point.operatorEnterpriseRef.code), point.code);
+    if (point.assetOwnerEnterpriseRef) assert(known(point.assetOwnerEnterpriseRef.code), point.code);
+  }
+  for (const store of stores.values()) {
+    assert.equal(store.enterpriseRef.code, store.enterpriseCode);
+    assert(enterprises.has(store.enterpriseCode), store.code);
+  }
+  assert.deepEqual(new Set(scopes.keys()), new Set(staff.keys()));
+  for (const grant of scopes.values()) {
+    assert(known(grant.enterpriseCode), grant.code);
+    assert.equal(grant.effect, "ALLOW");
+    assert.equal(grant.status, "ACTIVE");
+    if (grant.scopeType === "BUSINESS_UNIT") assert(points.has(grant.scopeCode), grant.code);
+    else {
+      assert.equal(grant.scopeType, "ENTERPRISE");
+      assert.equal(grant.scopeCode, grant.enterpriseCode);
+    }
+  }
+});
+
+test("Local selected role dependencies are fresh and ordered and the historical refund exception is retired", t => {
   const previous = global.CONFIG;
   t.after(() => { global.CONFIG = previous; });
   const runtime = loadRuntime("platformServer", "kickoffLocal");
@@ -305,11 +369,7 @@ test("Local selected role dependencies are fresh and ordered while refund except
     const code = `circa.ewaste:${sectionCode}`;
     assert(!steps.some(step => step.code === code), `${code}: not automatically selected`);
     assert(!plan.stages.some(stage => stage.code === code), `${code}: not part of this sealed setup`);
-    const section = manifest.sections[sectionCode];
-    assert.equal(section.selectionPolicy, "EXPLICIT");
-    assert.equal(section.destinationRole, "PLATFORM");
-    assert.equal(section.lifecycle, "REFERENCE");
-    assert.deepEqual(section.environmentScope, ["ALL"]);
+    assert.equal(manifest.sections[sectionCode], undefined);
   }
 });
 
@@ -469,4 +529,62 @@ test("one Circa setup requires all demo sections and retains explicit operator-t
     "Demo configuration must not claim stock or coupon issuance qualification");
   assert.equal(config.profileCustomerEligibility, undefined);
   assert.equal(config.promotion?.sellerAuthorization, undefined);
+});
+
+test("submission, evidence and asset agree with the physical Sample artwork source", () => {
+  const submissions = records("waste", "circaWasteSubmissionData");
+  const evidence = records("waste", "circaWasteEvidenceData");
+  const assets = Object.values(require(path.join(root, Object.keys(manifest.sections["waste-opening-assets"].files)
+    .find(file=>file.endsWith("/circaWasteAssetData.json")))));
+  const media = records("content", "circaMediaData");
+  const declared = Object.keys(manifest.sections.content.files);
+  const selected = declared.find(file=>file.endsWith("/circaMediaData.js")).split("/content/")[0];
+  const artwork = new Set();
+  const one = (rows,code)=>{
+    const matching = rows.filter(row=>row.code===code);
+    assert.equal(matching.length,1,code);
+    return matching[0];
+  };
+  for(const submission of submissions) {
+    const photo=submission.metadata.photo;
+    const row=one(evidence,submission.evidenceRefs[0].code);
+    assert.deepEqual(row.ownerRef,submission.submitterRef);
+    assert.equal(row.metadata.submissionCode,submission.code);
+    assert.deepEqual(row.mediaRef,{module:"media",schema:"media",code:photo.code});
+    const image=one(media,photo.code);
+    const file=selected+"/"+image.asset.sourceFile;
+    assert(declared.includes(file),file);
+    assert.equal(image.folderCode,"cmsAssets");
+    assert.equal(image.ownerReference,submission.sourceContext.applicationCode);
+    assert.equal(photo.url,"/media/"+path.basename(file));
+    assert(fs.statSync(path.join(root,file)).size>0);
+    artwork.add(photo.code);
+  }
+  for(const asset of assets)assert.deepEqual(asset.metadata.photo,one(submissions,asset.sourceSubmissionCode).metadata.photo);
+  assert.deepEqual([submissions.length,evidence.length,artwork.size,assets.length],[21,21,10,11]);
+});
+
+test("each listed Sample certificate has a unique localized Product and a matching primary image", () => {
+  const sources = Object.keys(manifest.sections["waste-opening-assets"].files);
+  const assets = Object.values(require(path.join(root, sources.find(file=>file.endsWith("/circaWasteAssetData.json")))));
+  const selected = Object.keys(manifest.sections).find(section=>Object.keys(manifest.sections[section].files)
+    .some(file=>file.endsWith("/circaProductLocalizationData.js")));
+  const productRows=records(selected,"circaProductData");
+  const translations=records(selected,"circaProductLocalizationData");
+  const listed=assets.filter(asset=>asset.assetStatus==="LISTED");
+  assert.equal(listed.length,5);
+  for(const asset of listed) {
+    const links = translations.filter(row=>row.attributes?.kind==="ASSET" && row.attributes.assetCode===asset.code);
+    assert.deepEqual(new Set(links.map(row=>row.locale)),new Set(["en","ar"]));
+    const ids=new Set(links.map(row=>row.productCode));
+    assert.equal(ids.size,1);
+    const [code]=ids;
+    const products=productRows.filter(row=>row.code===code);
+    assert.equal(products.length,1);
+    for(const link of links) {
+      assert.equal(link.enterpriseCode,products[0].enterpriseCode);
+      assert.equal(products[0].media.primaryImage.mediaCode,asset.metadata.photo.code);
+      assert.equal(link.attributes.imageUrl,asset.metadata.photo.url);
+    }
+  }
 });

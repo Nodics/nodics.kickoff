@@ -1,0 +1,476 @@
+{
+  "baseline": {
+    "releaseCode": "circa.ewaste:content",
+    "releaseVersion": "0.0.0",
+    "sourceVersion": "0"
+  },
+  "presentationTemplate": "electronicsCollection",
+  "presentation": {
+    "title": "Circa eWaste",
+    "category": "application",
+    "order": 240,
+    "summary": "Circa customer demo with enterprises, collection centres, assets, rewards and partner offers."
+  },
+  "dataPackages": [
+    {
+      "code": "eWaste:foundation",
+      "useOwnerRelease": true
+    },
+    {
+      "code": "circa.ewaste:waste-policy",
+      "kind": "Circa collection policy",
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "waste"
+    },
+    {
+      "code": "eWaste:dropOffLocation",
+      "useOwnerRelease": true
+    },
+    {
+      "code": "circa.ewaste:network-enterprises",
+      "order": 80,
+      "kind": "Collection network enterprises",
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "platform"
+    },
+    {
+      "code": "circa.ewaste:network-addresses",
+      "order": 81,
+      "kind": "Collection network addresses",
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "platform"
+    },
+    {
+      "code": "eWaste:customerParticipation",
+      "useOwnerRelease": true
+    },
+    {
+      "code": "circa.ewaste:profile",
+      "kind": "Local sample customer profiles",
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "platform"
+    },
+    {
+      "code": "circa.ewaste:customerParticipationAssignments",
+      "kind": "Customer participation access assignments",
+      "required": true,
+      "trigger": "USER",
+      "phase": "BEFORE_PUBLICATION",
+      "runtimeTarget": "platform"
+    },
+    {
+      "code": "circa.ewaste:customerDigitalParticipationAssignments",
+      "kind": "Customer Digital bundle participation assignments",
+      "required": true,
+      "trigger": "USER",
+      "phase": "BEFORE_PUBLICATION",
+      "runtimeTarget": "platform"
+    },
+    {
+      "code": "circa.ewaste:operations",
+      "kind": "Local operator access",
+      "order": 95,
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "platform"
+    },
+    {
+      "code": "eWaste:businessAccess",
+      "useOwnerRelease": true
+    },
+    {
+      "code": "circa.ewaste:circaCommerceStaffAssignments",
+      "order": 100,
+      "batchBoundaryBefore": true,
+      "kind": "Enterprise administrator and delegated operator responsibilities",
+      "required": true,
+      "trigger": "USER",
+      "phase": "BEFORE_PUBLICATION",
+      "runtimeTarget": "platform"
+    },
+    {
+      "code": "circa.ewaste:network-locations",
+      "order": 82,
+      "kind": "Collection network locations",
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "location"
+    },
+    {
+      "code": "circa.ewaste:location",
+      "kind": "Collection centre locations",
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "location"
+    },
+    {
+      "code": "circa.ewaste:network-points",
+      "order": 83,
+      "kind": "Collection network points",
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "waste"
+    },
+    {
+      "code": "circa.ewaste:waste",
+      "order": 85,
+      "kind": "Install demo collection points and reviewed submissions",
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "waste"
+    },
+    {
+      "code": "circa.ewaste:loyalty",
+      "kind": "Local reward programme",
+      "required": true,
+      "trigger": "USER",
+      "runtimeTarget": "loyalty"
+    },
+    {
+      "code": "circa.ewaste:store",
+      "kind": "Store and redemption outlet references",
+      "required": true,
+      "trigger": "USER",
+      "targetServer": "commerce",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:commerce",
+      "order": 88,
+      "kind": "Circular catalogue source",
+      "required": true,
+      "trigger": "USER",
+      "targetServer": "commerceStaged",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:circaGreenPerksBudget",
+      "kind": "GreenPerks issuer opening budget",
+      "operatorEnterpriseCode": "GREENPERKS_RETAIL",
+      "required": true,
+      "trigger": "USER",
+      "phase": "AFTER_PUBLICATION",
+      "targetServer": "commerce",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:circaGreenPerksIssuance",
+      "kind": "GreenPerks protected coupon issuance after consent",
+      "operatorEnterpriseCode": "GREENPERKS_RETAIL",
+      "required": true,
+      "trigger": "USER",
+      "phase": "AFTER_PUBLICATION",
+      "targetServer": "commerce",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:circaRenewWorksBudget",
+      "kind": "RenewWorks issuer opening budget",
+      "operatorEnterpriseCode": "RENEWWORKS_REPAIR_REUSE",
+      "required": true,
+      "trigger": "USER",
+      "phase": "AFTER_PUBLICATION",
+      "targetServer": "commerce",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:circaRenewWorksIssuance",
+      "kind": "RenewWorks protected coupon issuance after consent",
+      "operatorEnterpriseCode": "RENEWWORKS_REPAIR_REUSE",
+      "required": true,
+      "trigger": "USER",
+      "phase": "AFTER_PUBLICATION",
+      "targetServer": "commerce",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:circaLoopCycleBudget",
+      "kind": "LoopCycle issuer opening budget",
+      "operatorEnterpriseCode": "LOOPCYCLE_RECYCLING",
+      "required": true,
+      "trigger": "USER",
+      "phase": "AFTER_PUBLICATION",
+      "targetServer": "commerce",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:circaLoopCycleIssuance",
+      "kind": "LoopCycle protected coupon issuance after consent",
+      "operatorEnterpriseCode": "LOOPCYCLE_RECYCLING",
+      "required": true,
+      "trigger": "USER",
+      "phase": "AFTER_PUBLICATION",
+      "targetServer": "commerce",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:content",
+      "kind": "Website content",
+      "required": true,
+      "trigger": "USER",
+      "targetServer": "wcmsStaged",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:customer-workspace",
+      "kind": "Customer item workspace content",
+      "required": true,
+      "trigger": "USER",
+      "targetServer": "wcmsStaged",
+      "runtimeTarget": true
+    },
+    {
+      "code": "circa.ewaste:media",
+      "type": "MEDIA_ASSET_MANIFEST",
+      "kind": "Website media",
+      "required": true,
+      "trigger": "USER",
+      "targetServer": "wcmsStaged",
+      "manifestModule": "circa.ewaste",
+      "manifestPath": "data/sample-v001/content/assets/circa-media/assetManifest.js",
+      "businessPurpose": "CIRCA_SAMPLE_CONTENT",
+      "runtimeTarget": true
+    }
+  ],
+  "referencePreparation": {
+    "reviewedCircaPreparation": {
+      "observationPlan": "circa-native-reviewed",
+      "releaseSelections": {
+        "circa.ewaste:circaGreenPerksBudget": "circa.ewaste:circaGreenPerksL08Budget",
+        "circa.ewaste:circaGreenPerksIssuance": "circa.ewaste:circaGreenPerksL08Issuance",
+        "circa.ewaste:circaRenewWorksBudget": "circa.ewaste:circaRenewWorksL08Budget",
+        "circa.ewaste:circaRenewWorksIssuance": "circa.ewaste:circaRenewWorksL08Issuance",
+        "circa.ewaste:circaLoopCycleBudget": "circa.ewaste:circaLoopCycleL08Budget",
+        "circa.ewaste:circaLoopCycleIssuance": "circa.ewaste:circaLoopCycleL08Issuance"
+      },
+      "prerequisites": [
+        {
+          "code": "circa.ewaste:waste-opening-impact",
+          "batchBoundaryBefore": true,
+          "order": 86,
+          "kind": "Install illustrative opening impact estimates",
+          "required": true,
+          "trigger": "USER",
+          "runtimeTarget": "waste"
+        },
+        {
+          "code": "circa.ewaste:waste-opening-assets",
+          "batchBoundaryBefore": true,
+          "order": 87,
+          "kind": "Install opening assets and their creation events",
+          "required": true,
+          "trigger": "USER",
+          "runtimeTarget": "waste"
+        },
+        {
+          "code": "eWaste:publicationPrerequisites",
+          "useOwnerRelease": true
+        },
+        {
+          "code": "circa.ewaste:circaMerchantOutletAccess",
+          "kind": "Existing demo merchant operators exact outlet scopes",
+          "required": true,
+          "trigger": "USER",
+          "runtimeTarget": "platform"
+        },
+        {
+          "code": "circa.ewaste:circaDigitalOwnershipPolicies",
+          "kind": "Original digital asset sale and refund policies",
+          "required": true,
+          "trigger": "USER",
+          "runtimeTarget": "waste"
+        },
+        {
+          "code": "circa.ewaste:circaCataloguePublicationPlan",
+          "type": "GOVERNED_PUBLICATIONS",
+          "kind": "Marketplace catalogue publication",
+          "operatorEnterpriseCode": "GREENPERKS_ONLINE",
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true,
+          "publicationSource": "circaReviewedCataloguePreparation"
+        },
+        {
+          "code": "circa.ewaste:circaGreenPerksL08PublicationPlan",
+          "type": "GOVERNED_PUBLICATIONS",
+          "kind": "GreenPerks issuer policy publication",
+          "operatorEnterpriseCode": "GREENPERKS_RETAIL",
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true,
+          "publicationSource": true
+        },
+        {
+          "code": "circa.ewaste:circaRenewWorksL08PublicationPlan",
+          "type": "GOVERNED_PUBLICATIONS",
+          "kind": "RenewWorks issuer policy publication",
+          "operatorEnterpriseCode": "RENEWWORKS_REPAIR_REUSE",
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true,
+          "publicationSource": true
+        },
+        {
+          "code": "circa.ewaste:circaLoopCycleL08PublicationPlan",
+          "type": "GOVERNED_PUBLICATIONS",
+          "kind": "LoopCycle issuer policy publication",
+          "operatorEnterpriseCode": "LOOPCYCLE_RECYCLING",
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true,
+          "publicationSource": true
+        },
+        {
+          "code": "eWaste:advancedOperatorAccess",
+          "useOwnerRelease": true
+        },
+        {
+          "code": "circa.ewaste:circaLocalDemoCreditStaffAssignment",
+          "kind": "Circa Local demo credit staff assignment",
+          "order": 121,
+          "required": true,
+          "trigger": "USER",
+          "phase": "BEFORE_PUBLICATION",
+          "runtimeTarget": "platform"
+        },
+        {
+          "code": "eWaste:openingInventoryAccess",
+          "useOwnerRelease": true
+        },
+        {
+          "code": "circa.ewaste:circaLocalOpeningStaffAssignments",
+          "kind": "Circa Local opening Inventory staff assignments",
+          "order": 123,
+          "required": true,
+          "trigger": "USER",
+          "phase": "BEFORE_PUBLICATION",
+          "runtimeTarget": "platform"
+        },
+        {
+          "code": "circa.ewaste:circaGreenPerksOutletCommerce",
+          "kind": "Fictional greenperks outlet goods catalogue",
+          "order": 130,
+          "required": true,
+          "trigger": "USER",
+          "phase": "BEFORE_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true
+        },
+        {
+          "code": "circa.ewaste:circaRenewWorksOutletCommerce",
+          "kind": "Fictional renewworks outlet goods catalogue",
+          "order": 131,
+          "required": true,
+          "trigger": "USER",
+          "phase": "BEFORE_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true
+        },
+        {
+          "code": "circa.ewaste:circaLoopCycleOutletCommerce",
+          "kind": "Fictional loopcycle outlet goods catalogue",
+          "order": 132,
+          "required": true,
+          "trigger": "USER",
+          "phase": "BEFORE_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true
+        },
+        {
+          "code": "circa.ewaste:circaLocalDemoCredit",
+          "kind": "Approved guarded kickoffLocal fresh-demo customer POINTS credit",
+          "order": 190,
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "operatorEnterpriseCode": "GREENPERKS_ONLINE",
+          "runtimeTarget": "loyalty"
+        },
+        {
+          "code": "circa.ewaste:circaGreenPerksOutletPublicationPlan",
+          "type": "GOVERNED_PUBLICATIONS",
+          "kind": "Fictional greenperks outlet governed publication",
+          "operatorEnterpriseCode": "GREENPERKS_RETAIL",
+          "order": 200,
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true,
+          "publicationSource": true
+        },
+        {
+          "code": "circa.ewaste:circaGreenPerksOutletOpening",
+          "kind": "Fictional greenperks Inventory first intake after outlet publication",
+          "operatorEnterpriseCode": "GREENPERKS_RETAIL",
+          "order": 201,
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerce",
+          "runtimeTarget": true
+        },
+        {
+          "code": "circa.ewaste:circaRenewWorksOutletPublicationPlan",
+          "type": "GOVERNED_PUBLICATIONS",
+          "kind": "Fictional renewworks outlet governed publication",
+          "operatorEnterpriseCode": "RENEWWORKS_REPAIR_REUSE",
+          "order": 202,
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true,
+          "publicationSource": true
+        },
+        {
+          "code": "circa.ewaste:circaRenewWorksOutletOpening",
+          "kind": "Fictional renewworks Inventory first intake after outlet publication",
+          "operatorEnterpriseCode": "RENEWWORKS_REPAIR_REUSE",
+          "order": 203,
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerce",
+          "runtimeTarget": true
+        },
+        {
+          "code": "circa.ewaste:circaLoopCycleOutletPublicationPlan",
+          "type": "GOVERNED_PUBLICATIONS",
+          "kind": "Fictional loopcycle outlet governed publication",
+          "operatorEnterpriseCode": "LOOPCYCLE_RECYCLING",
+          "order": 204,
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerceStaged",
+          "runtimeTarget": true,
+          "publicationSource": true
+        },
+        {
+          "code": "circa.ewaste:circaLoopCycleOutletOpening",
+          "kind": "Fictional loopcycle Inventory first intake after outlet publication",
+          "operatorEnterpriseCode": "LOOPCYCLE_RECYCLING",
+          "order": 205,
+          "required": true,
+          "trigger": "USER",
+          "phase": "AFTER_PUBLICATION",
+          "targetServer": "commerce",
+          "runtimeTarget": true
+        }
+      ]
+    }
+  }
+}

@@ -612,7 +612,6 @@ module.exports = {
       ],
       copyright: "© 2026 Nodics. All rights reserved.",
       brandLabel: "Nodics Agora",
-      legalLinks: ["Privacy", "Terms", "Cookies"],
     },
   },
   record40: {
@@ -639,7 +638,6 @@ module.exports = {
       showRefundPreview: true,
       showReconciliationRequired: true,
       replacementSelectionSupported: true,
-      appealSupportedByPolicy: true,
       customerMilestones: [
         {
           title: "Cancellation before fulfillment release",
@@ -1403,13 +1401,18 @@ module.exports = {
       ],
       newsletter: {
         title: "Newsletter",
-        text: "Sign up for curated releases and get 10% off your first purchase.",
-        placeholder: "Enter your e-mail...",
-        buttonLabel: "Subscribe",
+        text: "Find out how to manage email updates.",
+        buttonLabel: "Email preferences",
+        path: "#footer-preferences",
+        guidance: "Newsletter signup is unavailable here. For help stopping existing updates, contact customer care. Opening this section does not change your preferences.",
       },
       copyright: "© 2026 Nodics. All rights reserved.",
       brandLabel: "Nodics Agora",
-      legalLinks: ["Privacy", "Terms", "Cookies"],
+      legalLinks: [
+        { label: "Privacy", path: "#footer-privacy", guidance: "For a copy of the privacy notice or help with a privacy request, contact customer care. Do not include passwords or payment details." },
+        { label: "Terms", path: "#footer-terms", guidance: "Ask customer care for the terms that apply to your item and destination before ordering." },
+        { label: "Cookies", path: "#footer-cookies", guidance: "You can review or clear this store’s saved site data in your browser’s privacy settings. Clearing it may sign you out." },
+      ],
     },
   },
 };

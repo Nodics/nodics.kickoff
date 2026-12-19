@@ -26,14 +26,6 @@ const acceptanceNames = Object.freeze({
   communication: "circaCouponExpiryReminderCommunication",
 });
 
-const approvalRelease = sectionCode => ({
-  moduleName: "kickoffCore", sectionCode, dataType: "sample",
-  installer: "RUNTIME_RECEIVER_APPROVALS", payloadName: "runtimeReceiverApprovals.json",
-});
-const processApproval = approvalRelease("processCommunicationApprovals");
-const commerceApproval = approvalRelease("commerceReceiverApprovals");
-const templates = { moduleName: "kickoffCore", sectionCode: "processCommunicationTemplates", dataType: "sample" };
-
 /** Chooses exact Circa Sample sources and passes receiver-qualified source evidence to Digital. */
 export async function inspectCircaCouponReminderDeliveryPrerequisite({ projectRoot, frameworkRoot }) {
   const owner = await import(pathToFileURL(path.join(frameworkRoot,
@@ -47,16 +39,13 @@ export async function inspectCircaCouponReminderDeliveryPrerequisite({ projectRo
     inheritEnvironment: true, dataReleaseSources,
   });
   const platform = projectRole("PLATFORM");
-  const commerce = projectRole("COMMERCE", [commerceApproval]);
-  const process = projectRole("PROCESS", [...owner.reminderJobReleases, processApproval, templates]);
-  const selected = (runtime, choice) => runtime.dataReleaseSources.find(source =>
-    source.moduleName === choice.moduleName && source.sectionCode === choice.sectionCode && source.dataType === choice.dataType);
+  const commerce = projectRole("COMMERCE");
+  const process = projectRole("PROCESS", owner.reminderJobReleases);
   const readInputs = runtime => readProjectAcceptanceInputs(projectRoot, deployment,
     { server: runtime.ownershipEvidence.server }, runtime.properties.tooling?.acceptance || {}, runtime.properties);
   const commerceInputs = readInputs(commerce), processInputs = readInputs(process);
   const profiles = { [acceptanceNames.digital]: commerceInputs[acceptanceNames.digital],
     [acceptanceNames.cron]: processInputs[acceptanceNames.cron], [acceptanceNames.communication]: processInputs[acceptanceNames.communication] };
   return owner.inspectCouponReminderPrerequisite({ process, commerce, platform, profiles, acceptanceNames,
-    sources: { digital: selected(commerce, commerceApproval), communication: selected(process, processApproval),
-      templates: selected(process, templates) } });
+    sources: {} });
 }

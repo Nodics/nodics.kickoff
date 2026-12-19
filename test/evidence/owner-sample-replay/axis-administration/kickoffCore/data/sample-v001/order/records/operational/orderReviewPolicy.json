@@ -1,0 +1,36 @@
+{
+  "contractVersion": 3,
+  "previousReleaseCode": "kickoffCore:orderReviewPolicy",
+  "tenant": "default",
+  "decisions": {
+    "DISPUTE": {
+      "stores": [
+        {
+          "storeCode": "agoraApparelStore",
+          "moduleName": "agora"
+        }
+      ],
+      "applicationStores": [
+        {
+          "storeCode": "circaMainStore",
+          "applicationCode": "CIRCA_EWASTE"
+        }
+      ]
+    },
+    "REFUND": {
+      "stores": [
+        {
+          "storeCode": "agoraApparelStore",
+          "moduleName": "agora",
+          "ownerPort": "fulfillmentCore"
+        }
+      ],
+      "applicationStores": [
+        {
+          "storeCode": "circaMainStore",
+          "applicationCode": "CIRCA_EWASTE"
+        }
+      ]
+    }
+  }
+}

@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifests = [
   'data/manifest.json',
-  'modules/kickoffCore/data/manifest.json',
+  'modules/agora.apparel/data/manifest.json',
 ];
 const fields = ['owningDomain', 'lifecycle', 'destinationRole', 'environmentScope', 'sensitivity',
   'versioningPolicy', 'publicationPolicy', 'initialPublicationPolicy', 'removalPolicy'];

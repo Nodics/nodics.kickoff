@@ -24,7 +24,7 @@ module.exports = {
       options: {
         enabled: true,
         schemaName: "customer",
-        operation: "saveAll",
+        operation: "ensurePrivateSampleActors",
         dataFilePrefix: "circaCustomerData",
         userGroups: ["adminGroup"],
       },

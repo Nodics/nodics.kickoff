@@ -8,14 +8,11 @@ choices. The frontend is the separate nodics.circa.eWaste application.
 - [Customer application requirements](circa-application.md)
 - [Reviewed issuer-specific Promotion setup](circa-promotion-setup.md)
 - [Predefined additive Commerce staff releases](circa-predefined-commerce-staff.md)
-- [Pinned nonimportable ITEM acceptance selection](circa-coupon-acceptance-selection.md)
 - [Local original unused-coupon refund exception](circa-local-unused-refund-exception.md)
-- [Capability backlog](circa-reusable-backlog.md)
+- [Historical examples and fixture selections](../examples/README.md#historical-selections)
 
-These requirements describe desired capability; individual backlog entries do
-not certify implementation. The customer journey guide records acceptance and
-remaining production gates. Preserve framework ownership and configurable
-policy when implementing these requirements.
+Reference scenarios are optional. Use the owning module’s current contract
+for implementation and the selected release for deployment decisions.
 
 ## Owner-composed setup
 
@@ -43,12 +40,13 @@ catalogue. A later payload change requires governed review of the sealed profile
 
 ## Sealed setup evidence placement
 
-The selected revision-25 envelope and independent reviewed catalogue live under
-`test/evidence/setup-observation/` in this module:
-`circa-native-reviewed-revision-25.json` and `circa-native-reviewed-catalogue.json`.
-Keep the 93 ordered stages, revision 25 and exact file bytes immutable. The
-Circa module binds the plan's source module, evidence path and checksum.
-nPublish reads the revision from the verified envelope.
+Resolve the selected envelope from the Circa recipe and verify its checksum
+and ordered stages against the effective profile. See the
+[current selection and historical evidence](../../README.md#sealed-setup-evidence-placement).
+Keep the independent reviewed catalogue and every previous envelope immutable.
+Read each stage role from the deployment alias selected for its target.
+Bind the profile site to the selected CMS baseline root and reuse the
+application identity and visual in `eWaste.application`.
 The independent catalogue stays separate from the original importable sample
 publication plan and the existing selected runtime publication intent. Its
 presence is not a default, approval, current readiness, a new release or

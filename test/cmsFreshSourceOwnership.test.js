@@ -268,6 +268,7 @@ require("node:test").test(
       };
       global.SERVICE = {
         DefaultCmsDesignerAccessService: access,
+        DefaultCmsDesignerCompositionService: designer,
         DefaultCmsDesignerReadService: require(path.join(
           frameworkRoot,
           "nodics.wcms/modules/cms/src/service/designer/defaultCmsDesignerReadService",

@@ -18,12 +18,10 @@
   "dataPackages": [
     {
       "code": "agora.apparel:agoraApparelContentCatalog",
-      "targetServer": "wcmsStaged",
       "preparationTemplate": "storefrontContent"
     },
     {
       "code": "agora.apparel:agoraApparelMediaAssets",
-      "targetServer": "wcmsStaged",
       "manifestModule": "agora.apparel",
       "manifestPath": "data/sample-v001/content/assets/agora-cms-media/assetManifest.js",
       "businessPurpose": "AGORA_STOREFRONT_CONTENT",
@@ -31,28 +29,27 @@
     },
     {
       "code": "agora.apparel:agoraApparelStoreReference",
-      "targetServer": "commerce",
       "preparationTemplate": "storeMaster"
     },
     {
+      "code": "agora.apparel:agoraApparelDelivery",
+      "preparationTemplate": "customerDelivery"
+    },
+    {
       "code": "agora.apparel:agoraApparelCommerceCatalog",
-      "targetServer": "commerceStaged",
       "preparationTemplate": "commerceCatalog"
     },
     {
       "code": "agora.apparel:agoraApparelPublicationPlan",
-      "targetServer": "commerceStaged",
       "preparationTemplate": "commercePublication",
       "publicationSource": true
     },
     {
       "code": "agora.apparel:agoraApparelOpeningStock",
-      "targetServer": "commerce",
       "preparationTemplate": "openingStock"
     },
     {
       "code": "agora.apparel:agoraApparelPromotionSetup",
-      "targetServer": "commerce",
       "preparationTemplate": "promotionSetup"
     }
   ]

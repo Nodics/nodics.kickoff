@@ -63,10 +63,13 @@ async function selectedSmtpTransport(runtime) {
   global.CONFIG = { get: key => runtime[key] };
   global.NODICS = { getModule: name => name === "commsSchema" ? {} : undefined };
   global.SERVICE = {
-    DefaultRuntimeReceiverApprovalService: {
+    DefaultCommsSchemaOperationControlService: { get: async () => ({ code: "SUC_FIND_00000", count: 0, result: [] }) },
+      DefaultIdentityGovernanceService: { getSystemAuthData: () => ({}) },
+      DefaultRuntimeReceiverApprovalService: {
+      digest: () => 'absent',
       scope: (tenant, owner, operation) => {
         assert.deepEqual([tenant, owner, operation], ["default", "commsSchema", "employeeSmtpDelivery"]);
-        return { code: operation };
+        return { tenant, receiver: { moduleName: owner }, scopeCode: operation, code: operation };
       },
       read: async () => ({ status: "APPROVED", entries: decision.entries }),
     },

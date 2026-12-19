@@ -1,0 +1,920 @@
+{
+  "processWorkflowOperatorDeadLetterRequeue": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "808c9053eda7d4f9fc0bf6ef98fed1b663168f38ca38e184ffef6fe90e8d2722",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Native Local Workflow operator dead-letter requeue for the default tenant",
+      "owningDomain": "workflow",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-workflow/operator-dead-letter-requeue/runtimeReceiverApprovals.json": "7401c5840dcd6a34d4275390d319017df5056ca6a8235fbe6116b319e973bd46"
+      }
+    }
+  },
+  "processWorkflowOperatorDeadLetterRequeueDedicatedTenants": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "fc20661eba07c01340be3ada519a2582afdca519f6a3e2f41497d031892aa3e5",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Native Local Workflow operator dead-letter requeue for four existing dedicated tenants",
+      "owningDomain": "workflow",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-workflow/operator-dead-letter-requeue/dedicated-tenants/runtimeReceiverApprovals.json": "fdacc7b1c1faac29961a18befbe6ffd4b353aa2862c6e5ad62c818365dbc6bbc"
+      }
+    }
+  },
+  "wasteOpeningSampleApprovals": {
+    "moduleName": "circa.ewaste",
+    "releaseChecksum": "52ad58eb52d7138902ad53e9c322d42cfa597316032d97531fbbdc6a42a3e9a6",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Review the exact Local impact and asset opening releases for the default tenant and Enterprise.",
+      "owningDomain": "wasteCore",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/opening-approvals/runtimeReceiverApprovals.json": "f25934be98d2ca9633b63ad868aa52f97800cfbe05502340034e2057d5672483"
+      }
+    }
+  },
+  "processWorkflowReceiverApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "902fc46c0b84164935e954fb320b25177f3cd530bb65c5a228022369c68f608e",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Exact Native Local Workflow owned-start and remote business Enterprise scopes for the default tenant",
+      "owningDomain": "workflow",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-workflow/runtimeReceiverApprovals.json": "acb54670064d5505ff8ba7c824e245512203d46a76d05231ccb31043292ff055"
+      }
+    }
+  },
+  "dedicatedProcessWorkflowReceiverApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "fc753f93b0232722f52dfb6274b1edb08b84b9a0ea3f5f4bb7677ce495a8cc10",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Native Local workflow selection for the listed dedicated tenants",
+      "owningDomain": "workflow",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-workflow/dedicated-tenants/runtimeReceiverApprovals.json": "f4a3e050067efe97489c323b4625772e478f982517db6b352eada583ccf6e2bf"
+      }
+    }
+  },
+  "wcmsStagedDeliverySelections": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "23af528db271a5c4babff5dbb8a09bb6f85db0be92b7299cb4eab23af46cd106",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WCMS_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Exact default-tenant delivery selections for Native wcmsStagedServer",
+      "owningDomain": "wcms",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/wcmsStagedServer/delivery/runtimeReceiverApprovals.json": "6f930cfa5227c29777f83fb8d7e5ad24031c4b43923bea01d21cb15e6116805d"
+      }
+    }
+  },
+  "dedicatedWcmsOnlineDeliverySelections": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "7ce64b499f6373e29b92562886b7c435c816fab2ab3351a168428d7f41a699a5",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WCMS_ONLINE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Immutable CMS delivery and retained Media for the reviewed dedicated partitions of active Native Enterprises on WCMS Online",
+      "owningDomain": "wcms",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/wcmsOnlineServer/delivery/dedicated-tenants/runtimeReceiverApprovals.json": "affbc9f2fcb83529646974a5fa8189d24c5af417422871252ea1e771f8cd4b01"
+      }
+    }
+  },
+  "wcmsOnlineDeliverySelections": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "917e3e2446ce1e977765f84d4655a61368e08313ee5d6bacf58ce0d0d9128e74",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WCMS_ONLINE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Exact default-tenant delivery selections for Native wcmsOnlineServer",
+      "owningDomain": "wcms",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/wcmsOnlineServer/delivery/runtimeReceiverApprovals.json": "efd5d5ae9de757997197ce76bc3e2a8031dacb7b43e84ceb86248affb9f9056d"
+      }
+    }
+  },
+  "dedicatedWcmsStagedDeliverySelections": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "affe8bd90aa485909bd9c9adeeda27f3f2b2497ab39bbdb604fe5655d5108b67",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WCMS_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Immutable CMS, retained Media and separate customer intake selections for the reviewed dedicated Native WCMS Staged tenants",
+      "owningDomain": "wcms",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/wcmsStagedServer/delivery/dedicated-tenants/runtimeReceiverApprovals.json": "243ebc1d18d58bd7b8d7048feae1874f50af08d80fd55666815bc98c22cb8e55"
+      }
+    }
+  },
+  "storePlacementReceiverApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "512cabe75f3d0e7cff26fccd4fa5a621d6e00bfaff27ad31c3b6383117b159f8",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Native Local Store placement approval for the exact Operational Commerce receiver",
+      "owningDomain": "store",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/store-placement/runtimeReceiverApprovals.json": "836dedb8e8e028cb91d23e5a0f941fbcdf9a22f156652f3bbc739fc0a2fb851b"
+      }
+    }
+  },
+  "defaultEnterpriseMerchantRedemption": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "d65e3d94e2cc3eaf351ffc85e9301fa5d97cf822ccfe3ff70d173bac2c4972a4",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Native Local merchant redemption with a required Store for the default Enterprise on Operational Commerce",
+      "owningDomain": "digitalCore",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/merchant-redemption-default/runtimeReceiverApprovals.json": "a328a44bdb16016746b0e4f065db981f13f7c0370ea181d54a3de5890c280555"
+      }
+    }
+  },
+  "productDirectListingCatalogueDefault": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "e8cd79953447b343d67348737d0ae5c7681aadeb8182b80490ac9a8cae451cde",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Store-less Product listing catalogue in the default tenant",
+      "owningDomain": "product",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/product-direct-listing/default/runtimeReceiverApprovals.json": "bb4ad37ecafc15a86bc25e408367773b5d998a6381601a0e4da9727f54bb40a8"
+      }
+    }
+  },
+  "productDirectListingCatalogueAxisSeriesF": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "70adb51e5cd206abc20ac8f6cb408fa966a88baeee2b83b9ee15dea62d822aa0",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Store-less Product listing catalogue in the AXIS_SERIES_F_ACCEPTANCE tenant",
+      "owningDomain": "product",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/product-direct-listing/AXIS_SERIES_F_ACCEPTANCE/runtimeReceiverApprovals.json": "5a5856277c06275a8336b2e74fb9691c918d2323e09cdc32939bfe352201264d"
+      }
+    }
+  },
+  "productDirectListingCatalogueCircaOnboarding": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "f14ac3933e9da347104af9001bf54a688a131a858febf190a5c583f10e98336d",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Store-less Product listing catalogue in the CIRCA_SAMPLE_ONBOARDING tenant",
+      "owningDomain": "product",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/product-direct-listing/CIRCA_SAMPLE_ONBOARDING/runtimeReceiverApprovals.json": "626d9b9d6b5158a1bc3b3e0a2989087ced80a438dec322e4f52888ed43e9af07"
+      }
+    }
+  },
+  "productDirectListingCatalogueCircaActivation": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "15525fadc6665983875af352306be919727fb653b45cbac700268d1de3842756",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Store-less Product listing catalogue in the CIRCA_SAMPLE_ACTIVATION tenant",
+      "owningDomain": "product",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/product-direct-listing/CIRCA_SAMPLE_ACTIVATION/runtimeReceiverApprovals.json": "91aa6b07df6e370e5bf621cd72b483e9753d32563e534aa8b2a717037e70f57a"
+      }
+    }
+  },
+  "productDirectListingCatalogueAxisOperations149": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "fcbcd2dd61f91b072291d1c081a85852e51eee89fbae4ad31089835ea6de2bb5",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Store-less Product listing catalogue in the axis-operations-149 tenant",
+      "owningDomain": "product",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/product-direct-listing/axis-operations-149/runtimeReceiverApprovals.json": "582b385a1d7b037f1d9353ae9ae95bed5452474fdecdb9ca6a2a0fa0449135f7"
+      }
+    }
+  },
+  "circaLocalRetailTestProvisioningApproval": {
+    "moduleName": "circa.ewaste",
+    "releaseChecksum": "34942843a8d19031342ea8b4b243b1acd91f61431ef2b18be001cfc47f4c9b6d",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Exact reviewed Local Retail Enterprise test-wallet provisioning admission on Operational Commerce",
+      "owningDomain": "loyaltyWallet",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/enterprise-test/approvals/retail-test-wallet/runtimeReceiverApprovals.json": "13ba6db71ec85385485edf59e5a15fbc29f7efc4f79fe5bc0ee7fc0273529c11"
+      }
+    }
+  },
+  "circaLocalRetailTestFundingApproval": {
+    "moduleName": "circa.ewaste",
+    "releaseChecksum": "2a38d9a4bf18e6a8b1831d225d4a1b931ced70e96ae22b4b0fad791770a0546c",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Exact reviewed Local Retail Enterprise test-wallet funding admission on Operational Commerce",
+      "owningDomain": "loyaltyWallet",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/enterprise-test/approvals/retail-test-funding/runtimeReceiverApprovals.json": "2e0b6fb69ed4e14a76c6af8e42ccd180a94798672c6460d39f64d56e77f510f5"
+      }
+    }
+  },
+  "circaCarbonSimulationApproval": {
+    "moduleName": "circa.ewaste",
+    "releaseChecksum": "5c27f25a872f8fc177e343dd3d5d357afe7440e254f1d630cd8e338a4bfa3cb0",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Review the exact Local wasteCarbon mock provider and synthetic evidence permissions for the Circa simulation.",
+      "owningDomain": "wasteCarbon",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/carbon-mock/approval/runtimeReceiverApprovals.json": "2de24163e9c7773d3e4c66f35355ed215f1c1e25f609a383c8a7643e85a2636f"
+      }
+    }
+  },
+  "circaMaterialValueSimulationApproval": {
+    "moduleName": "circa.ewaste",
+    "releaseChecksum": "84058d55e112bc1e402a6715ac0f559487f9e93a7665aaf19553cd69cc682b46",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Review the exact Local wasteReward mock provider and synthetic evidence permissions for the Circa simulation.",
+      "owningDomain": "wasteReward",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "RESTRICTED",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/material-value-mock/approval/runtimeReceiverApprovals.json": "61573d8c365d5feb90fc20ea765bcbbfabbf408e606d9d35a9b64ec7ac8d1abe"
+      }
+    }
+  },
+  "commercePricingBundleInspection": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "960b8395a0f99884bed575c4433f67fea9479541077a23e450f7adf979c35924",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Approved inspection of retained Circa bundle prices on Native Commerce.",
+      "owningDomain": "pricing",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/commerce-bundle-pricing-inspection/runtimeReceiverApprovals.json": "bd8ef1529a18a7622c2c248dcf55bd049e9e547a64d49e90db5a212aba7a30c9"
+      }
+    }
+  },
+  "commerceStagedProductBundleInspection": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "e9b8bf14aa437cfa0c8f2b983165ee2644f6e5c399055cca6297f1185afb628a",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Approved inspection of retained Circa bundle Product publication on Native Commerce Staged.",
+      "owningDomain": "product",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/commerce-staged-bundle-product-inspection/runtimeReceiverApprovals.json": "0ee69824b8af551d4cc5860b6141e275ff5c4c6a9ef4ae81ea0cce264964afe6"
+      }
+    }
+  },
+  "commerceReceiverApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "22bcc72f7483058d7d9a940bbf7b6dc9b4977bd5d8bb6c1cd1e547391ca29982",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed signed receiver approvals for Native COMMERCE operations other than Store placement",
+      "owningDomain": "auth",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/commerce/runtimeReceiverApprovals.json": "80e2e6ca1c356319cfb3da1c4f7f7f7694b5c6460f74b8399c2fa7d2267618c1"
+      }
+    }
+  },
+  "commerceStagedReceiverApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "41dcb45d2a46e14345f811fb5cd0d3ff2eee5d9ef6f05dc31901c83dfc514b36",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed signed receiver approvals for Native COMMERCE_STAGED",
+      "owningDomain": "auth",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/commerce-staged/runtimeReceiverApprovals.json": "b355a1c595766e80eb63c2a0c07d482b2dd96f60ecb6e67fe51b074c322909dc"
+      }
+    }
+  },
+  "wasteDigitalOwnershipServicePrincipals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "5ecab1f6884e9ad55e88b402103465cbca1bf8f1befe07ac6b26aa226d8722fe",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Adopt the existing Native Waste service principal allowlist independently of delegated Enterprise grants.",
+      "owningDomain": "eWaste",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/waste-digital-ownership-services/runtimeReceiverApprovals.json": "9c5ceada934dbdf7dc750906968be4bde335aa032aad674483952e17c332df6c"
+      }
+    }
+  },
+  "wasteReceiverApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "fef5b40e0bf6992ab705f760bede5ffc66c7d8f7c39ecc3fa53d087a2f223740",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed signed business callers for the Native Waste digital ownership receiver",
+      "owningDomain": "eWaste",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/waste/runtimeReceiverApprovals.json": "60176b7c6f821073e803090cbd78c5af848fea0b0c674014d065d503d99158a8"
+      }
+    }
+  },
+  "processWasteKnowledgeRefreshApproval": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "9b1fbdc0d4fd92d163f6ce3e8cadb7e4899d01f45a0769ebc47991803fe3cd10",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Exact Process receiver approval for the Waste Knowledge refresh action",
+      "owningDomain": "workflow",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-waste-knowledge-refresh/runtimeReceiverApprovals.json": "da006628176673d31b4a0e684358a28e7dc7329aa1a7af26bf54f06d3d1456a0"
+      }
+    }
+  },
+  "wasteKnowledgeSourceRefreshApproval": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "a03511ddc844f4e1966d5689837d2b047a7ad7110bcfd86755536ec48d4a9712",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Exact Waste Knowledge source refresh approval for the Native Process instance",
+      "owningDomain": "copilotKnowledge",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WASTE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/waste-knowledge-source-refresh/runtimeReceiverApprovals.json": "d374d804f08fb70e5728fd8e58cbb340c1e88577927cd630c6a627963696c977"
+      }
+    }
+  },
+  "processEngagementActivationApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "19ae96384d77b7bb53d603015c18d881686b98ee9cf7911b3a7ad3837e99a5ce",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Default-tenant public and signed Review and Feedback activation on Native Process",
+      "owningDomain": "engagement",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-engagement/runtimeReceiverApprovals.json": "aa2ea07d8c692090220d003c0572513fc5bf956835ebfc1bd584f83624456139"
+      }
+    }
+  },
+  "processCommunicationApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "f8717c5f98d3bba322f0cfc41d8161b32e33d93b1c0576954df11a14cc16de8b",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Reviewed Native Local Communication ingress and stored-verification scopes",
+      "owningDomain": "communication",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-communication/runtimeReceiverApprovals.json": "182af9193129094e792651d1c5d08b3e14bcbf88ca5d4b006bf0878d8656775e"
+      }
+    }
+  },
+  "processCommunicationDeliverySelections": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "09c3ab1972c8379b1e76db0b7e0822d49decef199bd219dde0f083ada7d3755f",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Separate default-tenant Telegram outbound and employee SMTP delivery selections on Native Process",
+      "owningDomain": "communication",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-communication/delivery/runtimeReceiverApprovals.json": "cd40115529a185fd4d655953879522d700a0249e8cc6b74d77e5d83a75e6d734"
+      }
+    }
+  },
+  "dedicatedProcessCommunicationApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "da18cee7855e55bea7d74b7fb1cef5730597662186a333188b743ec4d909eb31",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Reviewed Native Local communication selection for the listed dedicated tenants",
+      "owningDomain": "communication",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-communication/dedicated-tenants/runtimeReceiverApprovals.json": "74b87b750850189a85c679d1ca0ff6fc196b348dfbaf3ebd0dfcc6eabb59f329"
+      }
+    }
+  },
+  "dedicatedProcessEngagementActivationApprovals": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "1ccd4445f821ed36ae0ec56179c6a807f9d42b74194bfad2974d41cd2f10b048",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Exact public and signed Review and Feedback activation for the reviewed dedicated Native Process tenants",
+      "owningDomain": "engagement",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-engagement/dedicated-tenants/runtimeReceiverApprovals.json": "b87cee36fc0acf4f47f3607b7025e15c0bb033741a1eaae6530c7022044a278e"
+      }
+    }
+  },
+  "dedicatedProcessCommunicationDeliverySelections": {
+    "moduleName": "kickoffCore",
+    "releaseChecksum": "71bfba02a596d41b0b1d92adb3a04b234d01783d283f49d1f96f850830d8e960",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Independent outbound Telegram and employee SMTP selection for the reviewed dedicated Native Process tenants",
+      "owningDomain": "communication",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/process-communication/delivery/dedicated-tenants/runtimeReceiverApprovals.json": "c01f47939e97c64cf0dc5ee3a283cae79a51150043867757da96036fc02819fe"
+      }
+    }
+  }
+}

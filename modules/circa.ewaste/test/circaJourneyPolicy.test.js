@@ -161,11 +161,17 @@ test("outside arrival radius returns nearest three and never opens photo", async
 test("Circa submission uses its adopted review queue and owner deposit copy", async () => {
   CONFIG.get = () => ({ journey: settings, applicationCode: circaJourneyPolicy.code });
   adoptJourneyPolicy();
+  SERVICE.DefaultWasteSubmissionOperationService = require(path.join(frameworkRoot,
+    "nodics.waste/modules/wasteSubmission/src/service/defaultWasteSubmissionOperationService"));
+  draft.submittedFacts.preferredCollectionPointCode = "previous-centre";
+  draft.metadata.estimate = { code: "previous-estimate" };
   await service.arrival({
     ...policyContext,
     expectedRevision: 1,
     payload: { position: position() },
   });
+  assert.equal(draft.submittedFacts.preferredCollectionPointCode, centres[0].code);
+  assert.equal(draft.metadata.estimate, null);
   const result = await service.confirm({
     ...policyContext,
     expectedRevision: draft.revision,

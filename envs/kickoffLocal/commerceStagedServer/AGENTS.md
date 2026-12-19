@@ -5,11 +5,10 @@ tenant-scoped nPublish receiver approval. Process claims and retained source
 authority bind each Enterprise to the signed deployment principal. Keep
 review and activation grants independent.
 
-The exact Staged Bidding Store read uses the private Bidding record adopted
-through `kickoffCore:auctionPublicationStorePolicy`. On fresh setup or restore,
-verify the same Store, merchant and currency and require explicit Product
-seller proof. Preserve the separate Operational auction policy and historical
-Checkout context. The Staged Store scope comes from its signed owner record.
+Use Axis Business settings on Staged for Bidding publication. Inspect the
+Store and currency and verify merchant and seller evidence. Operational terms
+and reference exceptions belong to the Operational decision. Order exposes
+application-specific dispute review only on Staged.
 
 The human approved only remote `eWaste` and `waste.asset.listing.intent.read`
 for this original Local deployment in `GREENPERKS_ONLINE`. Keep Waste's exact
@@ -19,8 +18,8 @@ Profile checks the original namespace ceiling, exact runtime identity and
 current grant authority for this remote read. Preserve the frozen scope.
 
 Pricing Staged's existing `target` uses the original Local Commerce Online
-authorization callback through the exact scope adopted by
-`kickoffCore:commerceStagedReceiverApprovals`. Preserve connection, role,
+authorization callback through Pricing’s separate Staged decision in Axis
+or its original receipt. Preserve connection, role,
 source qualification and enterprise selection. Waste's separate read scope
 must never enter this publication writer mapping.
 
@@ -40,9 +39,9 @@ Preserve the existing signed Store and remote eWaste module claims and
 deployment identity. Scope the Store read to the selected Store and enterprise.
 Store-bounded listings read the approved catalogue from Store placement
 version 2. Store-less Product listings use the existing signed Product
-receiver and an independently adopted `directListingCatalogue` record in
-the exact tenant. On restore, verify the Store's owner revision and adopt each
-reviewed Product Sample through nImport before authoring. Keep the catalogue
+receiver and the Product owner's direct catalogue assignment in Axis for the
+exact Enterprise. On restore, verify the Store's owner revision and each
+original assignment and revocation before authoring. Keep the catalogue
 out of the runtime properties.
 
 - Follow the Nodics Kickoff project contract from the repository root `AGENTS.md`.

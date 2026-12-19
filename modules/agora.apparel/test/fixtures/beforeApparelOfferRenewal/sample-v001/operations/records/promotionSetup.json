@@ -1,0 +1,45 @@
+{
+  "campaigns": [
+    {
+      "promotionCode": "agoraStylePass5PercentRule",
+      "commandReference": "opening-agoraStylePass5PercentRule",
+      "rootCode": "agoraStylePass5PercentRule",
+      "storeCode": "agoraApparelStore",
+      "policyFingerprint": "24ea736acadfddfbfb5bfc1923df14c7f2af4bd97e4c2bfb1fc35615e1926535"
+    },
+    {
+      "promotionCode": "agoraCapsuleEdit10PercentRule",
+      "commandReference": "opening-agoraCapsuleEdit10PercentRule",
+      "rootCode": "agoraCapsuleEdit10PercentRule",
+      "storeCode": "agoraApparelStore",
+      "policyFingerprint": "6695d6de47fcf8dd6a0088d192ed7617dd2b25fe02b3342db1f2812f4022ec4d"
+    },
+    {
+      "promotionCode": "agoraPrivateSale20PercentRule",
+      "commandReference": "opening-agoraPrivateSale20PercentRule",
+      "rootCode": "agoraPrivateSale20PercentRule",
+      "storeCode": "agoraApparelStore",
+      "policyFingerprint": "963139ba8106c4320f89ac2c0d94d71beb0e8fecd2c0f29c1eab8605bdfc6b0e"
+    }
+  ],
+  "couponBatches": [
+    {
+      "promotionCode": "agoraStylePass5PercentRule",
+      "batchCode": "agoraStylePass5Batch001",
+      "quantity": 100,
+      "commandReference": "issue-agoraStylePass5PercentRule"
+    },
+    {
+      "promotionCode": "agoraCapsuleEdit10PercentRule",
+      "batchCode": "agoraCapsuleEdit10Batch001",
+      "quantity": 50,
+      "commandReference": "issue-agoraCapsuleEdit10PercentRule"
+    },
+    {
+      "promotionCode": "agoraPrivateSale20PercentRule",
+      "batchCode": "agoraPrivateSale20Batch001",
+      "quantity": 20,
+      "commandReference": "issue-agoraPrivateSale20PercentRule"
+    }
+  ]
+}

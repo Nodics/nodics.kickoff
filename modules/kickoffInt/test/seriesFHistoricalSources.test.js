@@ -35,12 +35,13 @@ const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 test('original owner fixtures retain their exact bytes and Series F source identities', t => {
     for (const [name, entry] of Object.entries(members)) {
         const file = path.join(project, name);
-        assert.equal(hash(fs.readFileSync(file)), entry.documentedSha256, name);
+        const documented = exact(file, entry.documentedSha256);
+        assert.equal(hash(documented), entry.documentedSha256, name);
         assert.equal(hash(exact(file, entry.originalSha256)), entry.originalSha256, name);
         assert.throws(() => exact(file, '0'.repeat(64)), /Cannot recover/);
         if (entry.originalText !== undefined) {
             const restore = require(path.join(frameworkRoot, 'nodics.foundation/modules/nTooling/test/helpers/readFrozenFixtureSource'));
-            const source = fs.readFileSync(file);
+            const source = documented;
             assert.equal(restore(source, entry.originalSha256, { ...entry, originalText: entry.originalText + '\n' }), undefined);
             assert.equal(restore(source, entry.originalSha256, { ...entry, originalText: {} }), undefined);
         }

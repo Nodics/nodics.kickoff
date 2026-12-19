@@ -1,0 +1,20 @@
+{
+  "contractVersion": 4,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "pricing",
+      "scopeCode": "publicationTarget",
+      "action": "ADOPT",
+      "digest": "50590067112b64cb2a8d77f63296502c54825c1631b31cdad3c34d7eceefc9b8",
+      "entries": [
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin"
+        }
+      ]
+    }
+  ]
+}

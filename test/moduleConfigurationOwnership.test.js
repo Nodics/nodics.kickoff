@@ -24,7 +24,7 @@ const {
   frameworkRoot,
   loadRuntime,
   activeModuleNames,
-  reviewedReceiverApproval,
+  assertNoKickoffCoreData,
 } = require("./helpers/configuration");
 const binding = require(
   path.join(
@@ -122,22 +122,8 @@ test("Commerce inherits Product locales and Process inherits retry bounds withou
     if (environment === "kickoffLocal") {
       assert.equal(authoredRequeue?.enabled, undefined);
       assert.equal(process.process.runtime.deadLetterRequeue.enabled, null);
-      const defaultApproval = reviewedReceiverApproval("processWorkflowOperatorDeadLetterRequeue");
-      const dedicated = reviewedReceiverApproval("processWorkflowOperatorDeadLetterRequeueDedicatedTenants");
-      const receiver = { project: "nodics.kickoff", environment, server: "processServer" };
-      assert.deepEqual(defaultApproval.receiver, receiver);
-      assert.deepEqual(dedicated.receiver, receiver);
-      assert.equal(defaultApproval.tenant, "default");
-      assert.deepEqual(dedicated.tenants, [
-        "AXIS_SERIES_F_ACCEPTANCE", "CIRCA_SAMPLE_ONBOARDING", "CIRCA_SAMPLE_ACTIVATION", "axis-operations-149",
-      ]);
-      assert.deepEqual(dedicated.policies, defaultApproval.policies);
-      assert.equal(defaultApproval.policies.length, 1);
-      const [policy] = defaultApproval.policies;
-      assert.equal(policy.moduleName, "workflow");
-      assert.equal(policy.scopeCode, "operatorDeadLetterRequeue");
-      assert.equal(policy.action, "ADOPT");
-      assert.deepEqual(policy.entries, ["deadLetterRequeue"]);
+      assertNoKickoffCoreData();
+      assert.equal(activeModuleNames(process).includes("workflow"), true);
     } else assert.equal(process.process.runtime.deadLetterRequeue.enabled, false);
   }
 });
@@ -176,9 +162,9 @@ test("reference roles omit unconsumed locales and retired refund selections", ()
           assert.equal(authored?.refunds?.orderCodePrefixes, undefined);
           assert.equal(authored?.refunds?.storeCodes, undefined);
           assert.equal(authored?.refunds?.ownerByStore, undefined);
-          assert.deepEqual(runtime.order.disputes.orderCodePrefixes, []);
+          assert.equal(runtime.order.disputes.orderCodePrefixes, undefined);
           assert.deepEqual(runtime.order.disputes.storeCodes, {});
-          assert.deepEqual(runtime.order.refunds.orderCodePrefixes, []);
+          assert.equal(runtime.order.refunds.orderCodePrefixes, undefined);
           assert.deepEqual(runtime.order.refunds.storeCodes, {});
           assert.deepEqual(runtime.order.refunds.ownerByStore, {});
           assert.equal(runtime.order.disputes.enabled, undefined);
@@ -190,15 +176,16 @@ test("reference roles omit unconsumed locales and retired refund selections", ()
       }
     }
   }
-  const operational = require("../modules/kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json");
-  const staged = require("../modules/kickoffCore/data/sample-v001/order/records/staged/orderReviewPolicy.json");
-  assert.equal(operational.placement.server, "commerceServer");
-  assert.equal(staged.placement.server, "commerceStagedServer");
+  const operational = require("./evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json");
+  const staged = require("./evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/order/records/staged/orderReviewPolicy.json");
+  assert.equal(operational.placement, undefined);
+  assert.equal(staged.placement, undefined);
+  const applicationStores = [{ applicationCode: "CIRCA_EWASTE", storeCode: "circaMainStore" }];
   assert.deepEqual(operational.decisions, {
-    DISPUTE: { orderCodePrefixes: ["CIRCA_ORDER_"], stores: [{ storeCode: "agoraApparelStore", moduleName: "agora" }] },
-    REFUND: { orderCodePrefixes: ["CIRCA_ORDER_"], stores: [{ storeCode: "agoraApparelStore", moduleName: "agora", ownerPort: "fulfillmentCore" }] },
+    DISPUTE: { applicationStores, stores: [{ storeCode: "agoraApparelStore", moduleName: "agora" }] },
+    REFUND: { applicationStores, stores: [{ storeCode: "agoraApparelStore", moduleName: "agora", ownerPort: "fulfillmentCore" }] },
   });
-  assert.deepEqual(staged.decisions, { DISPUTE: { orderCodePrefixes: ["CIRCA_ORDER_"], stores: [] } });
+  assert.deepEqual(staged.decisions, { DISPUTE: { applicationStores, stores: [] } });
 });
 
 test("root config and empty extension hooks retain explicit project boundaries", () => {

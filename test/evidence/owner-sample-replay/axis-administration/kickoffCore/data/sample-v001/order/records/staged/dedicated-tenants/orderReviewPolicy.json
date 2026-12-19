@@ -1,0 +1,21 @@
+{
+  "contractVersion": 3,
+  "previousReleaseCode": "kickoffCore:dedicatedOrderStagedReviewPolicy",
+  "tenants": [
+    "AXIS_SERIES_F_ACCEPTANCE",
+    "CIRCA_SAMPLE_ONBOARDING",
+    "CIRCA_SAMPLE_ACTIVATION",
+    "axis-operations-149"
+  ],
+  "decisions": {
+    "DISPUTE": {
+      "stores": [],
+      "applicationStores": [
+        {
+          "storeCode": "circaMainStore",
+          "applicationCode": "CIRCA_EWASTE"
+        }
+      ]
+    }
+  }
+}

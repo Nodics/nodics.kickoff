@@ -6,22 +6,18 @@ original sample publication plan immutable. Update the Native observation revisi
 profile digest and exact approval/target/operation pins together; never follow an
 unreviewed latest pointer or replay sample data to make readiness green.
 
-Profile admits public enterprise placement through exact stored approval.
-The Commerce approvals are Profile data from the optional, explicitly reviewed Circa
-`circaRuntimeEnterpriseLookup` Sample release. Profile reads the target
-Enterprise's tenant and evaluates the live approval for the original runtime
-credential. Keep Waste customer evidence separate.
+Profile manages Order Enterprise lookup through Business settings in Axis.
+Select one current Enterprise. Profile checks the exact deployment and scope.
+Never generate grants by iterating active Enterprises or deployment metadata.
 
 Native Platform inherits BackOffice's 360000 ms
 `backofficeApplicationInitialization.dataReleaseTimeoutMs` default for peer
 imports. Keep this transport policy outside application profiles and sealed
 plan digests. Retain single-attempt transport, signed operator and owner gates.
 
-The separately reviewed `circaRuntimeCustomerEvidence` Sample release supplies Profile's
-exact Waste deployment approval for GREENPERKS_ONLINE. The original
-credential, same-tenant placement and private capture are checked on each
-request. Profile selects canonical deployment coordinates and verifies
-nAuth's assignment identifier.
+Review Waste customer reference access separately in Profile for the selected
+Enterprise. The original credential, same-tenant placement, private capture and
+nAuth assignment remain required. A service caller cannot grant itself access.
 
 - Local Platform enables the existing Runtime Governance capability so schema-owned
   provider secrets can use the nSystem encrypted configuration store. This does not

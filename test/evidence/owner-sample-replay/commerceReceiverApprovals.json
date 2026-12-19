@@ -1,0 +1,202 @@
+{
+  "contractVersion": 4,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "digitalCore",
+      "scopeCode": "couponAcquisitionSource",
+      "action": "ADOPT",
+      "digest": "77f4a65ee0bcd7db0db8477db01976a43c4300fc35c36988bae2adeaeaf385d6",
+      "entries": [
+        {
+          "callerRole": "WASTE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "phases": [
+            "reserve",
+            "consume",
+            "release"
+          ]
+        }
+      ]
+    },
+    {
+      "moduleName": "digitalCore",
+      "scopeCode": "ownershipEvidence",
+      "action": "ADOPT",
+      "digest": "ac513488240ddaaf2dff7e2084099902cf21c5fc39aa7a82c312eabf1d0f5b18",
+      "entries": [
+        {
+          "callerRole": "WASTE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "kinds": [
+            "LISTING",
+            "BINDING",
+            "PURCHASE",
+            "REFUND"
+          ]
+        },
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "kinds": [
+            "ADMIT_BINDING"
+          ]
+        }
+      ]
+    },
+    {
+      "moduleName": "digitalCore",
+      "scopeCode": "sourceCallers",
+      "action": "ADOPT",
+      "digest": "b5066c185286e8f960b055bfa879221a325296f23ea9c0e5b553e9f5af9beb06",
+      "entries": [
+        {
+          "callerRole": "PLATFORM",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_ONLINE"
+        }
+      ]
+    },
+    {
+      "moduleName": "digitalCore",
+      "scopeCode": "sweepCallers",
+      "action": "ADOPT",
+      "digest": "7e4ab165f631637169a82ddf2f2fb53c706754d560a2526cac400ee223f59ae0",
+      "entries": [
+        {
+          "callerRole": "PROCESS",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_ONLINE"
+        }
+      ]
+    },
+    {
+      "moduleName": "digitalCore",
+      "scopeCode": "dispatchCallers",
+      "action": "ADOPT",
+      "digest": "7e4ab165f631637169a82ddf2f2fb53c706754d560a2526cac400ee223f59ae0",
+      "entries": [
+        {
+          "callerRole": "PROCESS",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_ONLINE"
+        }
+      ]
+    },
+    {
+      "moduleName": "promotion",
+      "scopeCode": "acquisitionRefresh",
+      "action": "ADOPT",
+      "digest": "50590067112b64cb2a8d77f63296502c54825c1631b31cdad3c34d7eceefc9b8",
+      "entries": [
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin"
+        }
+      ]
+    },
+    {
+      "moduleName": "pricing",
+      "scopeCode": "merchantEvidence",
+      "action": "ADOPT",
+      "digest": "e1059c8d9181a883248e47f40f7259112eb3776a41400fb1f3af4b4fd6e0b7c9",
+      "entries": [
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_RETAIL"
+        },
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "RENEWWORKS_REPAIR_REUSE"
+        },
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "LOOPCYCLE_RECYCLING"
+        }
+      ]
+    },
+    {
+      "moduleName": "pricing",
+      "scopeCode": "publicationSource",
+      "action": "ADOPT",
+      "digest": "ba6d1bb5ea9937af4675a2842279d94df8abb8f43dae0c8131d81c07d4175c67",
+      "entries": [
+        {
+          "callerRole": "COMMERCE_STAGED",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin"
+        }
+      ]
+    },
+    {
+      "moduleName": "loyaltyWallet",
+      "scopeCode": "readEvidence",
+      "action": "ADOPT",
+      "digest": "2933785e36135ce5feb86599c69c363e75e10cb9cdc306e200d3709f1fd96889",
+      "entries": [
+        {
+          "callerRole": "WASTE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_ONLINE"
+        },
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_RETAIL"
+        },
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "enterpriseCode": "GREENPERKS_ONLINE"
+        }
+      ]
+    },
+    {
+      "moduleName": "loyaltyWallet",
+      "scopeCode": "reservationDecisions",
+      "action": "ADOPT",
+      "digest": "d33c21f4c63b6d63bfa1ebe34f755cee41c907272cdd13273d012cabf157ef8f",
+      "entries": [
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "serviceId": "apiAdmin",
+          "entCode": "default"
+        }
+      ]
+    }
+  ]
+}

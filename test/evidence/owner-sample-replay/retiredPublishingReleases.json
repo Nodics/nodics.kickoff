@@ -1,0 +1,170 @@
+{
+  "commercePublishRuntimeEnterprises": {
+    "file": "publishingEnterprises.json",
+    "previousMember": "sample-v001/approvals/publish-runtime-enterprises-commerce/runtimeReceiverApprovals.json",
+    "releaseChecksum": "bbc453d582901d0e39fc3441c23704a662affc814d5ccc32dafc3d6876d535af",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Exact Native Local publication business Enterprise approval for COMMERCE",
+      "owningDomain": "publish",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/publish-runtime-enterprises/runtimeReceiverApprovals.json": "74594e80414565845f74414754b041e72a12f5d0e83804952583c742092b1683"
+      }
+    }
+  },
+  "commerceStagedPublishRuntimeEnterprises": {
+    "file": "publishingEnterprises.json",
+    "previousMember": "sample-v001/approvals/publish-runtime-enterprises-commerce-staged/runtimeReceiverApprovals.json",
+    "releaseChecksum": "bbc453d582901d0e39fc3441c23704a662affc814d5ccc32dafc3d6876d535af",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Exact Native Local publication business Enterprise approval for COMMERCE_STAGED",
+      "owningDomain": "publish",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/publish-runtime-enterprises/runtimeReceiverApprovals.json": "74594e80414565845f74414754b041e72a12f5d0e83804952583c742092b1683"
+      }
+    }
+  },
+  "wcmsStagedPublishRuntimeEnterprises": {
+    "file": "publishingEnterprises.json",
+    "previousMember": "sample-v001/approvals/publish-runtime-enterprises-wcms-staged/runtimeReceiverApprovals.json",
+    "releaseChecksum": "bbc453d582901d0e39fc3441c23704a662affc814d5ccc32dafc3d6876d535af",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Exact Native Local publication business Enterprise approval for WCMS_STAGED",
+      "owningDomain": "publish",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WCMS_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/publish-runtime-enterprises/runtimeReceiverApprovals.json": "74594e80414565845f74414754b041e72a12f5d0e83804952583c742092b1683"
+      }
+    }
+  },
+  "dedicatedCommercePublishRuntimeEnterprises": {
+    "file": "dedicatedPublishingEnterprises.json",
+    "previousMember": "sample-v001/approvals/publish-runtime-enterprises-commerce/dedicated-tenants/runtimeReceiverApprovals.json",
+    "releaseChecksum": "5af0fdc6097257dad9443cd5259b62093fda563fece7468e4c63b86d6737f7f2",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Native Local publish selection for the listed dedicated tenants",
+      "owningDomain": "publish",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/publish-runtime-enterprises/dedicated-tenants/runtimeReceiverApprovals.json": "186bc59bc8057bbad2e1666a5e0ae974c11f4d43ecc47d6672be761b0e75b7c8"
+      }
+    }
+  },
+  "dedicatedCommerceStagedPublishRuntimeEnterprises": {
+    "file": "dedicatedPublishingEnterprises.json",
+    "previousMember": "sample-v001/approvals/publish-runtime-enterprises-commerce-staged/dedicated-tenants/runtimeReceiverApprovals.json",
+    "releaseChecksum": "5af0fdc6097257dad9443cd5259b62093fda563fece7468e4c63b86d6737f7f2",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Native Local publish selection for the listed dedicated tenants",
+      "owningDomain": "publish",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/publish-runtime-enterprises/dedicated-tenants/runtimeReceiverApprovals.json": "186bc59bc8057bbad2e1666a5e0ae974c11f4d43ecc47d6672be761b0e75b7c8"
+      }
+    }
+  },
+  "dedicatedWcmsStagedPublishRuntimeEnterprises": {
+    "file": "dedicatedPublishingEnterprises.json",
+    "previousMember": "sample-v001/approvals/publish-runtime-enterprises-wcms-staged/dedicated-tenants/runtimeReceiverApprovals.json",
+    "releaseChecksum": "5af0fdc6097257dad9443cd5259b62093fda563fece7468e4c63b86d6737f7f2",
+    "section": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Native Local publish selection for the listed dedicated tenants",
+      "owningDomain": "publish",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "WCMS_STAGED",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "installer": "RUNTIME_RECEIVER_APPROVALS",
+      "files": {
+        "sample-v001/approvals/publish-runtime-enterprises/dedicated-tenants/runtimeReceiverApprovals.json": "186bc59bc8057bbad2e1666a5e0ae974c11f4d43ecc47d6672be761b0e75b7c8"
+      }
+    }
+  }
+}

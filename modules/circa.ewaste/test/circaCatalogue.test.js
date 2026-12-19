@@ -42,7 +42,7 @@ test("Native Local selects Circa Store while inheriting Product browse policy an
   assert.equal(currency, null);
   assert.equal(jurisdiction, null);
   assert.equal(commerce.bidding.stores[storeCode], undefined);
-  const { tenant, stores } = require("../../kickoffCore/data/sample-v001/bidding/records/auctionStorePolicy.json");
+  const { tenant, stores } = require("../../../test/evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/bidding/records/auctionStorePolicy.json");
   const decision = stores.find(row => row.storeCode === storeCode);
   const policies = require("../data/sample-v001/commerce/records/circaTaxPolicyData");
   const tax = Object.values(policies).find(row => row.code === decision.taxRootCode);

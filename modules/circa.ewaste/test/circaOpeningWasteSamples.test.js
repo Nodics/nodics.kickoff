@@ -38,12 +38,12 @@ test("native Waste admits the real source and owner-specific opening installers 
   assert.equal(SERVICE.DefaultDatabaseConfigurationService.getDatabaseActiveModules().includes("eWaste"), false);
   const releases = SERVICE.DefaultDataReleaseService;
   const [base, impact, assets] = codes.map(code => releases.discoverReleases("sample").find(row => row.releaseCode === code));
-  const reviewRelease = releases.discoverReleases("sample").find(row => row.releaseCode === "circa.ewaste:wasteOpeningSampleApprovals");
+  assert.equal(releases.discoverReleases("sample").some(row =>
+    row.releaseCode === "circa.ewaste:wasteOpeningSampleApprovals"), false);
   const marketRelease = releases.discoverManifestRelease({ moduleName: "circa.ewaste", sectionCode: "marketplaceBinding" }, "sample");
-  const serviceRelease = releases.discoverManifestRelease({
-    moduleName: "kickoffCore", sectionCode: "wasteDigitalOwnershipServicePrincipals",
-  }, "sample");
-  for (const release of [reviewRelease, marketRelease, serviceRelease]) {
+  assert.equal(releases.discoverReleases("sample").some(row =>
+    row.releaseCode === "kickoffCore:wasteDigitalOwnershipServicePrincipals"), false);
+  for (const release of [marketRelease]) {
     assert.equal(releases.validateDestination(release), true);
     assert.equal(release.selectionPolicy, "EXPLICIT");
   }
@@ -75,6 +75,7 @@ test("native Waste admits the real source and owner-specific opening installers 
     },
   };
   const absent = new Set();
+  const controls = new Map();
   const reviews = new Map();
   const approvalOwner = SERVICE.DefaultRuntimeReceiverApprovalService;
   const approvalStore = {
@@ -97,6 +98,27 @@ test("native Waste admits the real source and owner-specific opening installers 
     DefaultModuleService: { ...originals.DefaultModuleService, isLocalModuleActive: name => !absent.has(name) && NODICS.getActiveModules().includes(name) },
     DefaultDatabaseModelHandlerService: { inspectIndexes: async () => ({ indexes: [{ unique: true, key: { code: 1 } }] }) },
     DefaultIdentityGovernanceService: { getSystemAuthData: () => ({ principalType: "service" }) },
+    DefaultWasteCoreOperationControlService: {
+      get(input) {
+        approvalOwner.guardRead(input);
+        const row = controls.get(input.query.code);
+        return { code: "SUC_FIND_00000", result: row ? [structuredClone(row)] : [], count: row ? 1 : 0 };
+      },
+      save(input) {
+        approvalOwner.guardSave(input);
+        assert.equal(input.options.insertOnly, true);
+        assert(!controls.has(input.model.code));
+        controls.set(input.model.code, structuredClone(input.model));
+        return { code: "SUC_SAVE_00000", result: structuredClone(input.model) };
+      },
+      update(input) {
+        approvalOwner.guardUpdate(input);
+        const row = controls.get(input.query.code);
+        assert.equal(input.query.revision, row.revision);
+        Object.assign(row, structuredClone(input.model.$set));
+        return { code: "SUC_UPD_00000", result: { acknowledged: true, matchedCount: 1, modifiedCount: 1 } };
+      },
+    },
     DefaultWasteCoreRuntimeReceiverApprovalService: approvalStore,
     DefaultEWasteRuntimeReceiverApprovalService: approvalStore,
     DefaultEWasteMarketplaceBindingService: {
@@ -108,33 +130,37 @@ test("native Waste admits the real source and owner-specific opening installers 
   };
   NODICS.getModels = owner => Object.fromEntries(Object.entries(NODICS.getModule(owner).rawSchema).map(([key, rawSchema]) =>
     [UTILS.createModelName(key), { primaryKey: "code", compareAndSetItem() {}, rawSchema }]));
-  const request = contribution => ({ contribution, tenant: "default", authData: { tokenType: "access", principalType: "human",
+  NODICS.getTenantForEnterprise = code => code === CONFIG.get("defaultEnterprise") ? "default" : undefined;
+  releases.confirmedContribution = input => input.releaseRequest.expectedChecksums[input.contribution.releaseCode] === input.contribution.checksum;
+  const request = contribution => ({ contribution, tenant: "default",
+    releaseRequest: { expectedChecksums: { [contribution.releaseCode]: contribution.checksum } }, authData: { tokenType: "access", principalType: "human",
     loginId: "reviewer", tenant: "default", entCode: "default", permissions: ["import.sample.run", "waste.review.approve"] } });
   const impactOwner = SERVICE.DefaultWasteOpeningImpactContributionService;
   const assetOwner = SERVICE.DefaultWasteOpeningAssetContributionService;
   assert.equal(CONFIG.get("wasteOpeningSamples")?.reviewed, undefined);
   assert.deepEqual(CONFIG.get("eWaste").marketplace.digitalOwnership.allowedServicePrincipals, []);
   for (const name of ["storeCode", "programCode", "rewardTypeCode"]) assert.equal(CONFIG.get("eWaste").marketplace[name], null);
-  await assert.rejects(assetOwner.preflightContribution(request(assets)), /reviewed Local/);
-  const selection = request(reviewRelease);
+  assert.equal((await assetOwner.preflightContribution(request(assets))).ready, true);
+  assert.equal((await impactOwner.preflightContribution(request(impact))).ready, true);
+  const selection = request(impact);
   selection.authData.userGroups = ["adminGroup"];
   selection.authData.permissions.push("profile.enterpriseAccess.assign");
-  assert.equal((await approvalOwner.preflightContribution(selection)).approvalStates[0].status, "ABSENT");
-  await approvalOwner.installContribution(selection);
-  assert.equal((await approvalOwner.preflightContribution(selection)).approvalStates[0].status, "APPROVED");
-  const serviceSelection = { ...selection, contribution: serviceRelease };
-  assert.equal((await approvalOwner.preflightContribution(serviceSelection)).approvalStates[0].status, "ABSENT");
-  await approvalOwner.installContribution(serviceSelection);
-  assert.equal((await approvalOwner.preflightContribution(serviceSelection)).approvalStates[0].status, "APPROVED");
+  assert.deepEqual((await approvalOwner.open(selection, "wasteCore", "openingSamples")).entries, []);
+  const control = SERVICE.DefaultWasteOpeningSampleContributionService;
+  const change = (enabled, expectedRevision) => control.openingControl({ ...selection, payload: {
+    releaseCode: impact.releaseCode, checksum: impact.checksum, enabled, expectedRevision, reason: "Maintenance",
+  } }, true);
+  assert.equal((await change(false, 0)).suspended, true);
+  await assert.rejects(impactOwner.preflightContribution(request(impact)), /suspended/);
+  assert.equal((await assetOwner.preflightContribution(request(assets))).ready, true);
+  await assert.rejects(change(true, 0));
+  assert.equal((await change(true, 1)).suspended, false);
   absent.add("wasteVerification");
   await assert.rejects(assetOwner.preflightContribution(request(assets)), /co-located.*wasteVerification/);
   absent.clear();
-  await assert.rejects(assetOwner.preflightContribution(request({ ...assets, checksum: "0".repeat(64) })), /reviewed Local/);
   const denied = request(assets);
   denied.authData.permissions.pop();
   await assert.rejects(assetOwner.preflightContribution(denied), /waste.review.approve/);
-  const principals = await approvalOwner.open(selection, "eWaste", "digitalOwnershipServicePrincipals", { requireAdopted: true });
-  assert.deepEqual(principals.entries, ["apiAdmin"]);
   const binding = await SERVICE.DefaultEWasteMarketplaceService.readBinding({ tenant: "default" });
   for (const name of ["storeCode", "programCode", "rewardTypeCode"]) assert.equal(binding[name], circaMarketplace[name]);
   const check = await impactOwner.preflightContribution(request(impact));
@@ -155,6 +181,19 @@ test("native Waste admits the real source and owner-specific opening installers 
   assert.equal(attempts, 34);
   await assetOwner.installContribution(request(assets));
   assert.equal(attempts, 34);
+  // Complete both opening releases without the historical adoption, then verify its original pins and stop.
+  const evidence = require("../../../test/evidence/owner-sample-replay/retiredOperatorReleases.json").wasteOpeningSampleApprovals;
+  const [previous] = require("../../../test/evidence/owner-sample-replay/wasteOpeningSampleApprovals.json").policies;
+  const { code, tenant, receiver, scopeCode } = approvalOwner.scope(selection.tenant, previous.moduleName, previous.scopeCode);
+  reviews.set(code, {
+    code, tenant, receiver, scopeCode, entries: previous.entries, digest: previous.digest,
+    status: "APPROVED", active: true, adoptedBy: selection.authData.loginId,
+    adoptionSource: { moduleName: evidence.moduleName, version: evidence.section.version,
+      releaseCode: "circa.ewaste:wasteOpeningSampleApprovals", checksum: evidence.releaseChecksum },
+  });
+  assert.equal((await assetOwner.preflightContribution(request(assets))).ready, true);
+  assert.equal((await impactOwner.preflightContribution(request(impact))).ready, true);
+  await assert.rejects(assetOwner.preflightContribution(request({ ...assets, checksum: "0".repeat(64) })), /reviewed Local/);
   ledger.get("wasteAsset/EWA-1042").assetStatus = "TRANSFERRED";
   await assert.rejects(assetOwner.installContribution(request(assets)), /conflicts.*EWA-1042/);
   assert.equal(attempts, 34);

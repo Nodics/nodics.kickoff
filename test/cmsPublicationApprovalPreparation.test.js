@@ -16,7 +16,7 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
-const { frameworkRoot, reviewedReceiverApproval } = require("./helpers/configuration");
+const { frameworkRoot } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
 const projection = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
 
@@ -26,13 +26,12 @@ test("Native Process discovers the CMS approval definition and creates one revie
   const installs = [];
   let version, instance, task, approved = false;
   const authority = SERVICE.DefaultRuntimeReceiverApprovalService;
-  const selected = reviewedReceiverApproval("processWorkflowActionApprovals").policies
+  const selected = require("./evidence/owner-sample-replay/workflowActionApprovals.json").policies
     .find(policy => policy.scopeCode === "deployedActionAdapters");
   const releaseCode = "kickoffCore:processWorkflowActionApprovals";
-  const release = SERVICE.DefaultDataReleaseService.discoverReleases("sample")
-    .find(item => item.releaseCode === releaseCode);
+  const pin = require("./evidence/owner-sample-replay/workflowActionApprovalRelease.json");
   const adoptionSource = {
-    moduleName: release.moduleName, releaseCode, version: release.version, checksum: release.checksum,
+    moduleName: pin.moduleName, releaseCode, version: pin.section.version, checksum: pin.releaseChecksum,
   };
   function find(row, { tenant, query }) {
     assert.equal(tenant, "default");

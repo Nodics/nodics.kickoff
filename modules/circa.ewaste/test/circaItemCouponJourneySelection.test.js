@@ -70,7 +70,7 @@ test("Historical Circa run codes preserve their reviewed prefix and command boun
     enabled: archive["order." + operation + ".enabled"], orderCodePrefixes: archive["order." + operation + ".orderCodePrefixes"],
   }));
   for (const current of [policy.disputes, policy.refunds]) {
-    assert.deepEqual(current.orderCodePrefixes, []);
+    assert.equal(current.orderCodePrefixes, undefined);
     assert.throws(() => dispute.configuredAdmission.call({ fail }, { code: options().runCode }, current),
       /outside the review policy/);
   }
@@ -81,7 +81,9 @@ test("Historical Circa run codes preserve their reviewed prefix and command boun
     for (const c of [...selection.itemCases, selection.refundCase]) {
       const identity = selection.runCode + ":" + c.caseCode;
       for (const historicalPolicy of archivedPolicies) {
-        assert.equal(dispute.configuredAdmission.call({ fail }, { code: identity + ":order" }, historicalPolicy).basis, "LEGACY_ORDER");
+        assert(historicalPolicy.orderCodePrefixes.some(prefix => identity.startsWith(prefix)));
+        assert.throws(() => dispute.configuredAdmission.call({ ...dispute, fail }, { code: identity + ":order" }, historicalPolicy),
+          /outside the review policy/);
       }
       for (const suffix of [":purchase", ":confirm", ":dispute", ":refund"]) {
         const key = identity + suffix;

@@ -30,6 +30,7 @@ const apparel = require('../modules/agora.apparel/package.json').name;
 const modules = [apparel];
 const environment = 'kickoffLocal';
 const operationalSamples = {
+  'agora.apparel:agoraApparelDelivery': '0.0.0',
   'agora.apparel:agoraApparelStoreReference': '0.0.0',
   'agora.apparel:agoraApparelOpeningStock': '0.0.0',
   'agora.apparel:agoraApparelPromotionSetup': '0.0.0',

@@ -1,0 +1,26 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "commsSchema",
+      "scopeCode": "intentSources",
+      "action": "ADOPT",
+      "digest": "b6f30bf3eadef2be1515d50b25105c0cc21f89a9d4e6c4fe97f01a453950b9d6",
+      "entries": [
+        "eWaste",
+        "profile",
+        "digitalCore"
+      ]
+    },
+    {
+      "moduleName": "commsSchema",
+      "scopeCode": "verificationSources",
+      "action": "ADOPT",
+      "digest": "b9eb77547cbbb3d860a2c342f7652cb0831162ca77250a84309b228510ccfcdc",
+      "entries": [
+        "profile"
+      ]
+    }
+  ]
+}

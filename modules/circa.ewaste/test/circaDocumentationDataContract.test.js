@@ -114,30 +114,11 @@ test("canonical Circa inventory separates outlet scopes, role adoption and live 
     } else {
       assert.equal(section.kind, "DATA_RELEASE", code);
       assert.equal(destination, section.destinationRole, code);
-      if (code === "circaLocalUnusedRefundExceptionStaffAssignment") {
-        assert.equal(section.publicationPolicy, "NONE", code);
-        assert.equal(publication.split(";")[0], "HISTORICAL ONLY", code);
-      } else {
-        assert.equal(publication.split(";")[0], section.publicationPolicy, code);
-      }
+      assert.equal(publication.split(";")[0], section.publicationPolicy, code);
     }
   }
-  for (const name of ["circaLocalUnusedRefundExceptionStaffAssignment"]) {
-    const section = manifest.sections[name];
-    assert.deepEqual(table.rows.find((row) => row[0] === name).slice(1, 4), [
-      section.sourceRoot,
-      section.version,
-      section.destinationRole,
-    ]);
-    for (const file of Object.keys(section.files)) {
-      assert(
-        inventory.sourceEvidence.some((evidence) =>
-          evidence.endsWith("/data/" + file),
-        ),
-        file,
-      );
-    }
-  }
+  assert.equal(manifest.sections.circaLocalUnusedRefundExceptionStaffAssignment, undefined);
+  assert(inventory.searchText.includes("circa.ewaste:circaLocalUnusedRefundExceptionStaffAssignment"));
   for (const boundary of [
     "commerce.refund.exception.adjudicate",
     "circa-online-administrator",

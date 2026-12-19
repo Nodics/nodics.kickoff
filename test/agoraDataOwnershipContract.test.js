@@ -162,8 +162,42 @@ test.describe("Agora Apparel Sample", () => {
       const components = Object.values(records("SharedComponentData"));
       const componentCodes = new Set(components.map((x) => x.code));
       const mediaCodes = new Set(assets.map((x) => x.mediaCode));
-      const references = Object.values(records("SharedMediaReferenceData"));
+      const header = require(path.join(contentRoot, "headers", prefix + "ContentHeader.js"));
+      const intake = header.media.sharedMediaReferences.options;
+      assert.equal(intake.schemaName, "mediaReference");
+      assert.equal(intake.operation, "saveAll");
+      const references = Object.keys(manifest.sections.agoraApparelContentCatalog.files)
+        .filter((file) => file.startsWith(sourceRoot + "/content/records/" + intake.dataFilePrefix))
+        .flatMap((file) => Object.values(require(path.join(dataRoot, file))));
       const referenceCodes = new Set(references.map((x) => x.code));
+      assert.equal(referenceCodes.size, references.length);
+      const products = Object.values(require(path.join(productRoot, prefix + "ProductData.js")));
+      const localized = Object.values(require(path.join(productRoot, prefix + "ProductLocalizationData.js")));
+      const productUses = references.filter((item) => item.ownerSchema === "product");
+      assert.equal(productUses.length, products.length * 2);
+      for (const product of products) {
+        const images = [product.media.primaryImage.mediaCode, product.media.secondaryImage.mediaCode];
+        const translations = localized.filter((item) => item.productCode === product.code);
+        assert.deepEqual(translations.map((item) => item.locale).sort(), ["ar", "en"]);
+        for (const item of [product, ...translations]) {
+          assert.deepEqual([item.media.primaryImage.mediaCode, item.media.secondaryImage.mediaCode], images);
+          assert.deepEqual(item.media.gallery.map((image) => image.mediaCode), images);
+        }
+        for (const [index, code] of images.entries()) {
+          const matches = productUses.filter((item) => item.ownerCode === product.code && item.mediaCode === code);
+          assert.equal(matches.length, 1, product.code + " / " + code);
+          const [use] = matches;
+          assert.equal(use.ownerModule, "product");
+          assert.equal(use.tenant, product.tenant);
+          assert.equal(use.relationType, index === 0 ? "PRIMARY_IMAGE" : "GALLERY");
+          assert.equal(use.status, "INACTIVE");
+          assert.equal(use.evidence.approvalStatus, "PENDING_ASSET_INTAKE");
+          assert.equal(use.evidence.rightsStatus, "REPLACEMENT_REQUIRED");
+          assert.equal(use.evidence.productionUseAllowed, false);
+          assert.equal(use.evidence.checksumRequired, true);
+          assert.equal(use.evidence.reviewerRequired, true);
+        }
+      }
       const bindings = Object.values(records("SharedComponentMediaData"));
 
       assert.equal(
@@ -201,7 +235,21 @@ test.describe("Agora Apparel Sample", () => {
           `Missing reference owner ${reference.ownerCode}`,
         );
       }
+      const componentUses = references.filter((item) => item.ownerSchema === "cmsComponent");
+      assert.equal(componentUses.length, bindings.length);
       for (const binding of bindings) {
+        const uses = componentUses.filter((item) => item.ownerModule === "cms" &&
+          item.ownerCode === binding.componentCode && item.mediaCode === binding.mediaCode);
+        assert.equal(uses.length, 1, binding.code);
+        const [use] = uses;
+        assert.equal(use.tenant, binding.tenant);
+        assert.equal(use.relationType, "COMPONENT_MEDIA");
+        assert.equal(use.status, "INACTIVE");
+        assert.equal(use.evidence.approvalStatus, "PENDING_ASSET_INTAKE");
+        assert.equal(use.evidence.rightsStatus, "REPLACEMENT_REQUIRED");
+        assert.equal(use.evidence.productionUseAllowed, false);
+        assert.equal(use.evidence.checksumRequired, true);
+        assert.equal(use.evidence.reviewerRequired, true);
         assert.ok(
           mediaCodes.has(binding.mediaCode),
           `Dangling component media ${binding.mediaCode}`,

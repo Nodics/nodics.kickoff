@@ -29,6 +29,7 @@ const {
   frameworkRoot,
   activeModuleNames,
   reviewedReceiverApproval,
+  assertNoKickoffCoreData,
 } = require("./helpers/configuration");
 class FixtureNodicsError extends Error {
   constructor(code, message = code) {
@@ -77,8 +78,17 @@ test("Local capabilities keep reviewed deployment selection and inherit the Stor
   assert.equal(staged.product.marketplaceAuthoring.catalogVersion, null);
 });
 
-test("Store-less Product catalogue Samples select only their exact signed Enterprise", () => {
-  const { sections } = require("../modules/kickoffCore/data/manifest.json");
+/** Read the original fully bound Store snapshot only from checksum-pinned replay evidence. */
+function historicalStore() {
+  const release = require("./evidence/owner-sample-replay/retiredOperatorReleases.json").storePlacementReceiverApprovals;
+  const [member] = Object.keys(release.section.files);
+  const pin = require("./evidence/owner-sample-replay/caller-placement-v3-checksums.json")[member];
+  const bytes = require("./helpers/exactFixtureSource")(path.resolve(__dirname, "../modules/kickoffCore/data", member), pin);
+  return JSON.parse(bytes);
+}
+
+test("retired direct catalogue assignments retain only their exact signed Enterprise", () => {
+  assertNoKickoffCoreData();
   const approval = require(path.join(frameworkRoot,
     "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
   const samples = {
@@ -89,13 +99,10 @@ test("Store-less Product catalogue Samples select only their exact signed Enterp
     productDirectListingCatalogueAxisOperations149: "axis-operations-149",
   };
   for (const [sectionCode, tenant] of Object.entries(samples)) {
-    const payload = reviewedReceiverApproval(sectionCode);
-    assert.equal(sections[sectionCode].destinationRole, "COMMERCE_STAGED");
-    assert.equal(payload.contractVersion, 1);
+    const release = require("./evidence/owner-sample-replay/retiredOperatorReleases.json")[sectionCode];
+    const payload = require("./evidence/owner-sample-replay/" + sectionCode + ".json");
+    assert.equal(release.section.destinationRole, "COMMERCE_STAGED");
     assert.equal(payload.tenant, tenant);
-    assert.deepEqual(payload.receiver, {
-      project: "nodics.kickoff", environment: "kickoffLocal", server: "commerceStagedServer",
-    });
     const entries = [{ enterpriseCode: tenant, catalogVersion: "circaStaged" }];
     assert.deepEqual(payload.policies, [{
       moduleName: "product", scopeCode: "directListingCatalogue", action: "ADOPT",
@@ -124,9 +131,11 @@ test("governed receiver scopes retain the exact signed runtime identities withou
     "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
   let tuples = 0;
   const seen = new Set();
-  for (const section of ["storePlacementReceiverApprovals", "commerceReceiverApprovals", "commerceStagedReceiverApprovals", "wasteReceiverApprovals"]) {
-    const { receiver, policies } = reviewedReceiverApproval(section);
-    const settings = require("../envs/kickoffLocal/" + receiver.server + "/config/properties");
+  for (const [section, server] of [["storePlacementReceiverApprovals", "commerceServer"], ["commerceReceiverApprovals", "commerceServer"],
+    ["commerceStagedReceiverApprovals", "commerceStagedServer"], ["wasteReceiverApprovals", "wasteServer"]]) {
+    const { policies } = section === "storePlacementReceiverApprovals" ? historicalStore() :
+      reviewedReceiverApproval(section, loadRuntime(server).runtimeRole.code);
+    const settings = require("../envs/kickoffLocal/" + server + "/config/properties");
     for (const { moduleName, scopeCode, entries, digest } of policies) {
       const key = moduleName + "." + scopeCode;
       assert(scopePaths[key]);
@@ -596,7 +605,7 @@ test("Local Staged and operational Commerce read only their approved Store place
   assert.equal(online.apiExposure.categories.storePlacementRead.receiverSelected, true);
   assert.equal(online.runtimeRole.publication, "OPERATIONAL");
   assert.deepEqual(online.store.placementRead, { callers: [] });
-  assert.deepEqual(reviewedReceiverApproval("storePlacementReceiverApprovals").policies[0].entries, [
+  assert.deepEqual(historicalStore().policies[0].entries, [
       {
         tenant: staged.defaultTenant,
         principalEnterpriseCode: staged.defaultEnterprise,
@@ -673,7 +682,7 @@ test("the canonical Store owner enforces the exact Local placement binding befor
       "nodics.commerce/modules/baseCommerce/modules/store/src/service/defaultStorePlacementService",
     ),
   );
-  const entries = reviewedReceiverApproval("storePlacementReceiverApprovals").policies[0].entries;
+  const entries = historicalStore().policies[0].entries;
   assert.deepEqual(online.store.placementRead.callers, []);
   const pin = entries.find(
     caller => caller.serverCode === "commerceStagedServer",
@@ -714,6 +723,11 @@ test("the canonical Store owner enforces the exact Local placement binding befor
     DefaultModuleService: { isLocalModuleActive: (name) => name === "store" },
     DefaultServiceTokenService: { requireRuntimePrincipal: (r) => r.authData },
     DefaultRuntimeReceiverApprovalService: {
+      /** Simulate the existing receiver decision before any individual change. */
+      selectionDecision: async function (...args) {
+        const proof = await this.open(...args);
+        return { current: {}, entries: proof.entries, adopted: true, verify: () => this.assertCurrent(proof) };
+      },
       open: async (_request, moduleName, scopeCode) => {
         assert.equal(moduleName, "store");
         assert.equal(scopeCode, "placementRead");
@@ -1119,11 +1133,11 @@ test("Local Pricing writer approvals retain exact qualified Staged/Online identi
 });
 
 
-test("Local Bidding Circa merchant and exact policy come from the Operational owner Sample", () => {
+test("Local Bidding Circa merchant and exact policy match the retained Operational receipt", () => {
   const stores = require("../modules/circa.ewaste/data/sample-v001/store/records/circaStoreData");
   const store = Object.values(stores).find(row => row.code === "circaMainStore");
-  const { auctionStorePolicy: release } = require("../modules/kickoffCore/data/manifest.json").sections;
-  const selection = require("../modules/kickoffCore/data/sample-v001/bidding/records/auctionStorePolicy.json");
+  const { auctionStorePolicy: release } = require("./evidence/owner-sample-replay/axis-administration/kickoffCore/data/manifest.json").sections;
+  const selection = require("./evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/bidding/records/auctionStorePolicy.json");
   assert.equal(release.selectionPolicy, "EXPLICIT");
   assert.equal(release.destinationRole, "COMMERCE");
   assert.equal(selection.tenant, store.tenant);
@@ -1153,7 +1167,16 @@ test("Bidding negotiation Sample augments the exact approved Store without repla
     projectRoot: path.resolve(__dirname, ".."), frameworkRoot, environment: "kickoffLocal", server: "commerceServer",
   });
   const importer = SERVICE.DefaultDataReleaseService;
-  const releases = importer.discoverReleases("sample");
+  const historicalKeys = ["auctionStorePolicy", "auctionNegotiationTerms"];
+  assert(!importer.discoverReleases("sample").some(item => item.moduleName === "kickoffCore" && historicalKeys.includes(item.sectionCode)));
+  const folder = path.resolve(__dirname, "evidence/owner-sample-replay/axis-administration/kickoffCore");
+  const file = path.join(folder, "data/manifest.json");
+  const sourceModule = NODICS.getRawModule("kickoffCore");
+  const releases = historicalKeys.map(key => importer.inspectManifest({ ...sourceModule, path: folder }, "sample",
+    file, require(file).sections[key], key, true));
+  const getRawModule = NODICS.getRawModule.bind(NODICS);
+  t.mock.method(NODICS, "getRawModule", name => name === "kickoffCore" ? { ...sourceModule, path: folder } : getRawModule(name));
+  t.mock.method(importer, "discoverReleases", () => releases);
   const original = releases.find(release => release.releaseCode === "kickoffCore:auctionStorePolicy");
   const addition = releases.find(release => release.releaseCode === "kickoffCore:auctionNegotiationTerms");
   assert.equal(addition.destinationRole, "COMMERCE");
@@ -1172,6 +1195,13 @@ test("Bidding negotiation Sample augments the exact approved Store without repla
     DefaultStoreContextService: { resolveMerchantStore: async (input, enterpriseCode) => ({
       code: input.storeCode, enterpriseCode, revision: 1,
     }) },
+    DefaultBiddingStoreSelectionService: {
+      get: async input => {
+        owner.selectionRead(input);
+        assert.equal(input.tenant, selection.tenant);
+        return { code: "SUC_FIND_00000", result: [], count: 0 };
+      },
+    },
     DefaultBiddingAuctionStorePolicyService: {
       get: async ({ tenant, query }) => {
         const row = rows.get(query.code);

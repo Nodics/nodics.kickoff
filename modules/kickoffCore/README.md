@@ -2,7 +2,8 @@
 
 `kickoffCore` owns shared project capability customizations for `nodics.kickoff`.
 
-The project selects `kickoffDocumentation` once in `kickoffCore`. BackOffice
+The module selects `kickoffDocumentation` from the [project manifest](../../data/manifest.json).
+It has no data directory or release manifest of its own. BackOffice
 uses this selection for the `kickoffdocs` profile. CMS reads the version and
 site root from the selected content pack. Only WCMS Staged can prepare the
 baseline for publication. The existing workflow approval controls Online
@@ -25,9 +26,10 @@ launch environment. See `llm/contracts/README.md` for the owner checks.
 Framework commsCore owns the complete employee-mail composition and Profile
 resource selection through nConfig. Its selection defaults to `none`; only the
 Local Process server selects `employee`. Process checks the signed tenant
-and its current `commsSchema` receiver approval for each request. The
-`processCommunicationApprovals` Sample supplies the reference source selections
-for explicit adoption. SMTP delivery requires its own approved selection,
+and the current Communication owner decision for every command. In Axis open
+**Service access → Communication access** to select a sender for ordinary messages
+or Profile for stored verification. Importing templates leaves both choices untouched.
+**Outbound delivery** separately controls Telegram and employee SMTP. SMTP requires a qualified
 sender and credentials. The Framework owns provider behavior and defaults.
 
 Default employee messages live in Profile, not this project's properties. Customize

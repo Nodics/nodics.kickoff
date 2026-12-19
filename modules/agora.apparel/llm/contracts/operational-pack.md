@@ -14,7 +14,9 @@ The Agora accelerator supplies the reusable domain services for this pack.
 
 ```mermaid
 flowchart TD
-  Select[Select Apparel application] --> Import[Validate and import catalog and CMS records]
+  Select[Select Apparel application] --> Store[Import Store master]
+  Store --> Methods[Import Store delivery and returns]
+  Methods --> Import[Validate and import catalog and CMS records]
   Import --> Assets[Upload owned assets through Media]
   Assets --> Approve[Existing CMS and Media approvals]
   Approve --> Submit[Submit all required Commerce roots through existing nPublish]
@@ -40,6 +42,7 @@ permission to reset consumed quantities or campaign budgets.
 | Manifest section | Source and role | Owner responsibility |
 | --- | --- | --- |
 | agoraApparelStoreReference | sample-v001/store; COMMERCE | Canonical Online `agoraApparelStore` master and Profile Enterprise ownership; no catalogue publication or operational balance |
+| agoraApparelDelivery | sample-v001/fulfillment on COMMERCE | First insert of the Store's delivery promise and return choices, verified by Fulfillment after the Store import |
 | agoraApparelCommerceCatalog | sample-v001/commerce; COMMERCE_STAGED | Publishable products, variants, prices, campaign policy, warehouse and search policy |
 | agoraApparelContentCatalog | sample-v001/content; WCMS_STAGED | CMS records and owned image files, coordinated with Media |
 | agoraApparelPublicationPlan | sample-v001/publication; COMMERCE_STAGED | Inert intents for 61 Products, Pricing, Inventory, Tax and three Promotions; no CRUD installer or approval authority |
@@ -92,7 +95,17 @@ Corrected unreleased v001 bytes require governed fresh initialization when an
 older checksum is already installed; never rewrite its import receipt or widen
 same-version replacement policy.
 
-The corrected first-install Commerce catalogue 0.0.13 keeps the existing three original campaign identities. Each offer is created with its governed PAYMENT requirement and its original Pricing row. Pricing remains responsible for USD 5, 9 and 15. The offers retain their opening quantities of 100, 50 and 20, and each expires at its existing campaign end. No shopper cap is specified. Catalogue 0.0.12 and its earlier plan and opening receipts remain historical evidence. Promotion disallows attaching purchase terms to a previously created ordinary campaign. Existing installations must retain those records. A fresh Staged installation may select the corrected catalogue, then request human review of the three v002 publication requests from the original version-zero roots. Once the Online policies have the exact selected fingerprints, the signed operator may adopt the opening release 0.0.1. The source manifests do not prove that a policy was published or a batch issued.
+In Axis Guided setup, select `agora.apparel:agoraApparelCommerceCatalog@0.0.0`
+on Commerce Staged. Match the preview to the [Apparel manifest](../../data/manifest.json).
+The three offers use the PAYMENT requirement and their original USD 5, 9 and 15
+Pricing rows. The opening quantities are 100, 50 and 20. Each offer expires at
+its campaign end. No shopper cap is specified.
+
+Submit the publication plan through the existing human review. After all three
+campaigns match the exact approved Online fingerprints, select
+`agora.apparel:agoraApparelPromotionSetup@0.0.0` on Commerce. Retain earlier
+receipts as history. If a campaign already exists without purchase terms,
+stop for Promotion review. Do not attach terms to it or repeat issuance.
 
 The initial policy pins use the existing `capturePolicy` and
 canonical fingerprint helper. It reserves issuance intents for Style Pass 5
@@ -101,8 +114,8 @@ are application sample choices, not minted codes or live counts. A different
 activated policy/version requires an explicitly reviewed matching pin; source
 checksums and intended versions cannot stand in for approved Online evidence.
 Every campaign root must be explicitly selected for this Store and activated.
-The native delivery selection explicitly contains all three campaign roots; each
-still requires normal approved activation before the full pack can execute.
+Use the approved Store rollout in nPublish to check coverage of all three
+campaign roots before running the full pack.
 No setup instruction expands
 those selections or approves its own policy.
 
@@ -138,20 +151,14 @@ owner-checked reveal journey must still run before a coupon can discount checkou
 
 ## Reviewed reversal selection
 
-The reviewed Order Sample selects the exact Store `agoraApparelStore` on
-Operational Commerce while the Apparel module is active. Order resolves that identity from retained
-checkout evidence, never a caller's Store field. The selected physical owner is
-Fulfillment Core; digital purchases retain Digital Core ownership. This selection
-does not replace signed staff scope, the reviewed preview and original approval,
-shipment/receipt/inspection authority, Inventory transactions or Payment receipts.
-The Apparel Store decision requires the active Agora composition. The separate Circa
-order-prefix selector belongs to the reviewed Order reversal policy. Circa purchase
-history resolves the Store from checkout and entitlement evidence.
-
-Partners may narrow the Store selection through the Order owner.
-They must not broaden the selection to a shared storefront prefix or enable a
-real financial/carrier provider using an offline qualification flag. Local tests
-with simulator receipts are explicitly no-money demonstrations, not real refunds.
+In Axis Business settings, review the exact `agoraApparelStore` decision on
+Commerce while Apparel is active. Order resolves the original Store from
+retained checkout evidence and verifies the application separately from the
+channel. A caller-supplied Store or order number prefix cannot establish scope.
+Fulfillment handles physical goods and Digital handles digital purchases.
+Keep the signed staff scope, reviewed preview, original decision and subsequent
+Inventory and Payment receipts. A withdrawn decision remains withdrawn.
+A simulated refund provides no evidence of a live carrier or money transfer.
 
 Fulfillment inherits `evidenceMode: MANUAL_ATTESTATION`. Manual dispatch requires
 the original Cart-bound Store's governed physical decision. Cancellation and

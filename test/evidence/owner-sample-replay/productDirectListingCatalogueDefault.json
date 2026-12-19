@@ -1,0 +1,18 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "product",
+      "scopeCode": "directListingCatalogue",
+      "action": "ADOPT",
+      "digest": "cf0e421436e96fb5b5e71bdba0443e8b083bbcd80ca5edf025d3ec925e048ff8",
+      "entries": [
+        {
+          "enterpriseCode": "default",
+          "catalogVersion": "circaStaged"
+        }
+      ]
+    }
+  ]
+}

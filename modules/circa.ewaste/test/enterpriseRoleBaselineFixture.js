@@ -63,7 +63,10 @@ function visit(owner, code) {
 }
 // Match the current release pins and independently preserve the original role-stage scope.
 const original = require("./evidence/setup-observation/circa-native-reviewed-revision-25.json").stages.slice(50, 76);
-const setup = require("./evidence/setup-observation/circa-native-reviewed-revision-28.json").stages.slice(50, 76);
+const selected = require("../config/properties").publish.setup.observation.plans["circa-native-reviewed"];
+const bytes = fs.readFileSync(path.join(roots["circa.ewaste"], selected.path));
+if (hash(bytes) !== selected.checksum) throw Error("Changed setup observation");
+const setup = JSON.parse(bytes).stages.slice(50, 76);
 const scope = ({ release, ...stage }) => ({ ...stage, releaseCode: release.releaseCode, owner: release.moduleName, section: release.sectionCode });
 require("node:assert/strict").deepEqual(setup.map(scope), original.map(scope));
 if (setup.length !== 26 || setup[0].code !== "digitalCore:enterpriseParticipationAccess" ||

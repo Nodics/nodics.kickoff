@@ -181,7 +181,7 @@
   },
   "editorialLive": {
     "siteCode": "nexusCorporateSite",
-    "contributionCode": "editorial:editorialWorkflows"
+    "contributionCode": "editorial:employeeArticleReview"
   },
   "applicationBootstrap": {
     "publicOriginKey": "nexus",

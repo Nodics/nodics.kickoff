@@ -135,7 +135,6 @@
       "kind": "Store and redemption outlet references",
       "required": true,
       "trigger": "USER",
-      "targetServer": "commerce",
       "runtimeTarget": true
     },
     {
@@ -144,7 +143,6 @@
       "kind": "Circular catalogue source",
       "required": true,
       "trigger": "USER",
-      "targetServer": "commerceStaged",
       "runtimeTarget": true
     },
     {
@@ -154,7 +152,6 @@
       "required": true,
       "trigger": "USER",
       "phase": "AFTER_PUBLICATION",
-      "targetServer": "commerce",
       "runtimeTarget": true
     },
     {
@@ -164,7 +161,6 @@
       "required": true,
       "trigger": "USER",
       "phase": "AFTER_PUBLICATION",
-      "targetServer": "commerce",
       "runtimeTarget": true
     },
     {
@@ -174,7 +170,6 @@
       "required": true,
       "trigger": "USER",
       "phase": "AFTER_PUBLICATION",
-      "targetServer": "commerce",
       "runtimeTarget": true
     },
     {
@@ -184,7 +179,6 @@
       "required": true,
       "trigger": "USER",
       "phase": "AFTER_PUBLICATION",
-      "targetServer": "commerce",
       "runtimeTarget": true
     },
     {
@@ -194,7 +188,6 @@
       "required": true,
       "trigger": "USER",
       "phase": "AFTER_PUBLICATION",
-      "targetServer": "commerce",
       "runtimeTarget": true
     },
     {
@@ -204,7 +197,6 @@
       "required": true,
       "trigger": "USER",
       "phase": "AFTER_PUBLICATION",
-      "targetServer": "commerce",
       "runtimeTarget": true
     },
     {
@@ -212,7 +204,6 @@
       "kind": "Website content",
       "required": true,
       "trigger": "USER",
-      "targetServer": "wcmsStaged",
       "runtimeTarget": true
     },
     {
@@ -220,7 +211,6 @@
       "kind": "Customer item workspace content",
       "required": true,
       "trigger": "USER",
-      "targetServer": "wcmsStaged",
       "runtimeTarget": true
     },
     {
@@ -229,7 +219,6 @@
       "kind": "Website media",
       "required": true,
       "trigger": "USER",
-      "targetServer": "wcmsStaged",
       "manifestModule": "circa.ewaste",
       "manifestPath": "data/sample-v001/content/assets/circa-media/assetManifest.js",
       "businessPurpose": "CIRCA_SAMPLE_CONTENT",
@@ -292,7 +281,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true,
           "publicationSource": "circaReviewedCataloguePreparation"
         },
@@ -304,7 +292,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true,
           "publicationSource": true
         },
@@ -316,7 +303,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true,
           "publicationSource": true
         },
@@ -328,7 +314,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true,
           "publicationSource": true
         },
@@ -365,7 +350,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "BEFORE_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true
         },
         {
@@ -375,7 +359,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "BEFORE_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true
         },
         {
@@ -385,7 +368,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "BEFORE_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true
         },
         {
@@ -407,7 +389,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true,
           "publicationSource": true
         },
@@ -419,7 +400,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerce",
           "runtimeTarget": true
         },
         {
@@ -431,7 +411,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true,
           "publicationSource": true
         },
@@ -443,7 +422,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerce",
           "runtimeTarget": true
         },
         {
@@ -455,7 +433,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerceStaged",
           "runtimeTarget": true,
           "publicationSource": true
         },
@@ -467,7 +444,6 @@
           "required": true,
           "trigger": "USER",
           "phase": "AFTER_PUBLICATION",
-          "targetServer": "commerce",
           "runtimeTarget": true
         }
       ]

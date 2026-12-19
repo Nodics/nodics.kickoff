@@ -1,0 +1,96 @@
+{
+  "moduleName": "kickoffCore",
+  "sectionCode": "publicationDeliveryPolicyDrafts",
+  "originalManifest": "modules/kickoffCore/data/manifest.json",
+  "releases": [
+    {
+      "evidenceFile": "publicationDeliveryPolicies-installed-0.0.1.json",
+      "releaseChecksum": "419b6bcb583d13518eed5e518ff42f0a922719ffab40e6c7489034a194711da3",
+      "section": {
+        "kind": "DATA_RELEASE",
+        "dataType": "sample",
+        "sourceRoot": "sample-v001",
+        "version": "0.0.1",
+        "displayName": "Published Store rollout drafts",
+        "description": "Stages five exact Store rollout drafts for separate owner approval before published delivery.",
+        "owningDomain": "publish",
+        "lifecycle": "OPERATIONAL_VERSIONED",
+        "destinationRole": "COMMERCE",
+        "environmentScope": [
+          "LOCAL"
+        ],
+        "sensitivity": "INTERNAL",
+        "versioningPolicy": "IMMUTABLE",
+        "publicationPolicy": "NONE",
+        "initialPublicationPolicy": "NONE",
+        "removalPolicy": "RETAIN",
+        "selectionPolicy": "EXPLICIT",
+        "installer": "PUBLICATION_DELIVERY_POLICY_DRAFTS",
+        "files": {
+          "sample-v001/publication/records/publicationDeliveryPolicies.json": "f9302f573d1d1a68470a3cce0250da210583a60aa03963b52221016b76f13d4d"
+        }
+      }
+    },
+    {
+      "evidenceFile": "publicationDeliveryPolicies-v1.json",
+      "releaseChecksum": "ba80dd4cbce262feab71b2610011d610e565b515e8697b9cc8b63273c09af400",
+      "section": {
+        "kind": "DATA_RELEASE",
+        "dataType": "sample",
+        "sourceRoot": "sample-v001",
+        "version": "0.0.0",
+        "displayName": "Published Store rollout drafts",
+        "description": "Stages five exact Store rollout drafts for separate owner approval before published delivery.",
+        "owningDomain": "publish",
+        "lifecycle": "OPERATIONAL_VERSIONED",
+        "destinationRole": "COMMERCE",
+        "environmentScope": [
+          "LOCAL"
+        ],
+        "sensitivity": "INTERNAL",
+        "versioningPolicy": "IMMUTABLE",
+        "publicationPolicy": "NONE",
+        "initialPublicationPolicy": "NONE",
+        "removalPolicy": "RETAIN",
+        "selectionPolicy": "EXPLICIT",
+        "installer": "PUBLICATION_DELIVERY_POLICY_DRAFTS",
+        "files": {
+          "sample-v001/publication/records/publicationDeliveryPolicies.json": "f47fc70683b773160fc18adc101e1ac2cd66a17a5c070b05f9abe8bf3d77d91c"
+        }
+      }
+    },
+    {
+      "evidenceFile": "publicationDeliveryPolicies-v2.json",
+      "releaseChecksum": "5b9b6f45b1ad6bdd54292cc5c89712338f0e2dbbc0b9bd9c8106ba24f8ca5222",
+      "section": {
+        "kind": "DATA_RELEASE",
+        "dataType": "sample",
+        "sourceRoot": "sample-v001",
+        "version": "0.0.0",
+        "displayName": "Published Store rollout drafts",
+        "description": "Stages five exact Store rollout drafts for separate owner approval before published delivery.",
+        "owningDomain": "publish",
+        "lifecycle": "OPERATIONAL_VERSIONED",
+        "destinationRole": "COMMERCE",
+        "environmentScope": [
+          "LOCAL"
+        ],
+        "sensitivity": "INTERNAL",
+        "versioningPolicy": "IMMUTABLE",
+        "publicationPolicy": "NONE",
+        "initialPublicationPolicy": "NONE",
+        "removalPolicy": "RETAIN",
+        "selectionPolicy": "EXPLICIT",
+        "installer": "PUBLICATION_DELIVERY_POLICY_DRAFTS",
+        "files": {
+          "sample-v001/publication/records/publicationDeliveryPolicies.json": "3c6ee650c262df1c65f8371b76605e3bf47713fb3b640c11222beca4f5618c49"
+        }
+      }
+    }
+  ],
+  "preConsolidationPin": {
+    "version": "0.0.2",
+    "checksum": "ba80dd4cbce262feab71b2610011d610e565b515e8697b9cc8b63273c09af400",
+    "evidenceFile": "publicationDeliveryPolicies-v1.json"
+  }
+}

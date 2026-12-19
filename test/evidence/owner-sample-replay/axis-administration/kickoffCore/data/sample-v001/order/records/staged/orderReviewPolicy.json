@@ -1,0 +1,16 @@
+{
+  "contractVersion": 3,
+  "previousReleaseCode": "kickoffCore:orderStagedReviewPolicy",
+  "tenant": "default",
+  "decisions": {
+    "DISPUTE": {
+      "stores": [],
+      "applicationStores": [
+        {
+          "storeCode": "circaMainStore",
+          "applicationCode": "CIRCA_EWASTE"
+        }
+      ]
+    }
+  }
+}

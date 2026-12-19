@@ -47,26 +47,22 @@ test('Fulfillment method reference is an explicit Operational owner release cont
     const projection = require(path.join(frameworkRoot, 'nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
     await projection.resolve({ projectRoot: path.resolve(__dirname, '..'), frameworkRoot,
         environment: 'kickoffLocal', server: 'commerceServer' });
-    const source = require('../modules/kickoffCore/data/manifest').sections.customerFulfillmentMethods;
+    const source = require('../modules/agora.apparel/data/manifest').sections.agoraApparelDelivery;
     const owner = SERVICE.DefaultDataReleaseService;
-    const release = owner.discoverManifestRelease({ moduleName: 'kickoffCore', sectionCode: 'customerFulfillmentMethods' }, 'sample');
+    const release = owner.discoverManifestRelease({ moduleName: 'agora.apparel', sectionCode: 'agoraApparelDelivery' }, 'sample');
     assert.equal(release.selectionPolicy, 'EXPLICIT');
     assert.equal(release.destinationRole, 'COMMERCE');
     assert.equal(release.version, '0.0.0');
     assert.equal(owner.validateDestination(release), true);
     for (const [file, hash] of Object.entries(source.files)) {
-        const bytes = fs.readFileSync(path.join(__dirname, '../modules/kickoffCore/data', file));
+        const bytes = fs.readFileSync(path.join(__dirname, '../modules/agora.apparel/data', file));
         assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
     }
-    const adopted = require('../modules/kickoffCore/data/sample-v001/fulfillment/records/kickoffCustomerFulfillmentMethodsData').catalogue;
-    assert.equal(adopted.tenant, 'default');
-    assert.equal(adopted.active, true);
-    assert.deepEqual(adopted.methods.map(({ code, currency, price }) => [code, currency, price]), [
-        ['STANDARD', 'USD', '0.00'], ['STANDARD_AED', 'AED', '0.00'],
-    ]);
-    assert.deepEqual(adopted.returnMethods.map(({ code, requiresAddress }) => [code, requiresAddress]), [
-        ['PICKUP', true], ['DROP_OFF', false], ['STORE_RETURN', false],
-    ]);
+    const adopted = require('../modules/agora.apparel/data/sample-v001/fulfillment/records/agoraApparelDeliveryData').catalogue;
+    assert.deepEqual(adopted, { storeCode: 'agoraApparelStore', promise: '3-5 business days',
+        returns: ['PICKUP', 'DROP_OFF', 'STORE_RETURN'] });
+    const role = CONFIG.get('runtimeRole');
+    assert.equal(role.code,'COMMERCE');
     const commerce = require('../envs/kickoffLocal/commerceServer/config/properties');
     assert.equal(commerce.fulfillmentCore?.customerShipping, undefined);
     const schema = require(path.join(frameworkRoot,

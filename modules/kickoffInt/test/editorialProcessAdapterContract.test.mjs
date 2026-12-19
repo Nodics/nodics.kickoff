@@ -11,7 +11,7 @@
 
 /**
  * @module kickoffInt/test/editorialProcessAdapterContract.test
- * @description Checks that native Process inherits transport and selects Editorial through Workflow owner approval.
+ * @description Checks that native Process inherits transport and discovers actions from their Framework owners.
  * @layer test
  * @owner kickoffInt
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
@@ -31,9 +31,8 @@ const {
   activeModuleNames,
   frameworkRoot,
   loadRuntime,
-  reviewedReceiverApproval,
 } = require("../../../test/helpers/configuration.js");
-test("Native Process inherits transport and selects Editorial through Workflow owner approval", () => {
+test("Native Process inherits transport and discovers actions from their Framework owners", () => {
   const config = loadRuntime("processServer", "kickoffLocal");
   assert.deepEqual(config.runtimeRole, { code: "PROCESS", publication: "OPERATIONAL" });
   assert.equal(config.activeModules.modules.includes("kickoffInt"), true);
@@ -42,21 +41,15 @@ test("Native Process inherits transport and selects Editorial through Workflow o
   assert.deepEqual(config.process.definitionContributions.ownershipTransitions, []);
   assert.deepEqual(config.process.actionAdapters.allowedActions, ["nodics.process.noop"]);
   assert.deepEqual(config.process.remoteActions.targets, {});
-  assert.equal(config.process.publicationDecisionCallback.target.moduleName, "cms");
-  assert.deepEqual(config.process.publicationDecisionCallback.target.targetAuthority, {
-    publication: "STAGED",
-  });
-  assert.equal(config.process.publicationDecisionCallback.target.connectionName, undefined);
   assert.equal(config.editorialProcessAdapter, undefined);
-  const approval = reviewedReceiverApproval("processWorkflowActionApprovals");
-  assert.deepEqual(approval.receiver, {
-    project: "nodics.kickoff", environment: "kickoffLocal", server: "processServer",
-  });
-  const policy = approval.policies.find(item => item.scopeCode === "deployedActionAdapters");
-  assert.equal(policy.moduleName, "workflow");
-  assert.deepEqual(policy.entries.filter(key => key.startsWith("editorial.")), [
-    "editorial.applyDecision", "editorial.publishApproved",
-  ]);
+  const cms = require(path.join(frameworkRoot, "nodics.wcms/modules/cms/config/properties"));
+  assert.equal(cms.process.actionAdapters.definitions["cms.applyPublicationDecision"].moduleName, "cms");
+  const editorial = require(path.join(frameworkRoot, "nodics.wcms/modules/editorial/config/properties"));
+  for (const operation of ["applyDecision", "publishApproved"]) {
+    const action = editorial.process.actionAdapters.definitions["editorial." + operation];
+    assert.equal(action.moduleName, "editorial");
+    assert.equal(action.operation, operation);
+  }
   assert.equal(fs.existsSync(new URL(
     "../src/service/defaultKickoffEditorialProcessAdapterService.js", import.meta.url,
   )), false);

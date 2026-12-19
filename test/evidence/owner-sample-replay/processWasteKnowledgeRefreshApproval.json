@@ -1,0 +1,22 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "workflow",
+      "scopeCode": "additionalActionAdapters",
+      "action": "ADOPT",
+      "digest": "e423392fb71e5a91a1e0ae37072da6c305e2756c4fbeffe682ffceb160b0dde8",
+      "entries": [
+        {
+          "actionKey": "copilotKnowledge.refreshKnowledge",
+          "targetAuthority": {
+            "publication": "OPERATIONAL",
+            "server": "wasteServer",
+            "environment": "kickoffLocal"
+          }
+        }
+      ]
+    }
+  ]
+}

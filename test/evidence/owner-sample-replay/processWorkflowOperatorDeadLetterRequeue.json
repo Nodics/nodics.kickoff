@@ -1,0 +1,15 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "workflow",
+      "scopeCode": "operatorDeadLetterRequeue",
+      "action": "ADOPT",
+      "digest": "08ffe6b6e67ba18b9ed7d0b3f3c304a6f1c20e7dff2e9c75f59543a9351e2861",
+      "entries": [
+        "deadLetterRequeue"
+      ]
+    }
+  ]
+}

@@ -35,12 +35,12 @@ validation must inspect the retained Commerce grant and test a customer purchase
 source configuration alone proves neither. Do not repair this through acceptance
 scripts, administrator runtime groups or direct database writes.
 
-Pricing resolves its Staged peer from the deployment graph. The adopted
-`kickoffCore:commerceReceiverApprovals` record admits the original Local Staged
-publisher for the reviewed operations and Enterprise scope. Waste's separate
-read approval grants no publication writes. Verify with
-`node --test test/commerceOwnershipEvidenceAdoption.test.js`. Source configuration
-does not prove installed publication or authorize replay.
+Pricing discovers its Staged peer from the deployment graph. In Axis,
+use Service access on this receiver to receive approved prices.
+A retained approval still applies until withdrawn or revoked. The reverse
+direction is reviewed on the other receiver. Waste reads and bundle inspection
+confer no publication rights. The ownerDelegations and commerceOwnershipEvidenceAdoption
+tests verify the source contract. Installed decisions require separate readback.
 
 The standard Operational Commerce composition admits the Store-owned
 `storePlacementRead` route. Store requires the adopted placement approval for the

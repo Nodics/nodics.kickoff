@@ -10,10 +10,19 @@ The runtime inherits `nodics.process`. It discovers `nodics.wcms` only to consum
 the declared CMS publication-approval workflow data; CMS runtime modules remain
 inactive. `runtimeModuleRoots` declares availability separately from inheritance.
 
-Workflow reads the deployment's exact action keys from each tenant's adopted
-`deployedActionAdapters` approval. The reviewed `processWorkflowActionApprovals`
-Sample supplies detached Init candidates. Installing a candidate or executing
-an action still requires current owner approval and the original signed scope.
+Workflow discovers available operations from the selected owners and receiver
+metadata. Process can show detached Init candidates before any action approval.
+An employee can explicitly select the owner's Init definition in Axis. nImport
+checks the original signed command, and Workflow checks the native rights
+needed to install and publish the selected definition. Product, Pricing,
+Promotion, Inventory and Tax each supply their own employee-review Init
+definition. Import the applicable releases on Process before first use.
+Workflow keeps the definition and receiver recorded for each existing review.
+
+For an unattended action, use the owning module's Init recipe, select the exact
+Process trigger and review the Cron target before activation. An imported
+inactive schedule does not run. Check the original occurrence and owner receipt
+when recovering a firing.
 
 Native Local defines the Engagement database once. The Communication and Nexus groups reference that value, and their active members inherit it through group metadata. Process and Cron keep separate
 databases. nDatabase resolves member overrides and verifies existing tenant

@@ -17,18 +17,16 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
-const { frameworkRoot, reviewedReceiverApproval } = require("./helpers/configuration");
+const { assertNoKickoffCoreData, frameworkRoot, reviewedReceiverApproval } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
 const projection = require(path.join(frameworkRoot,
   "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
 
 const selections = [
   ["processServer", "processEngagementActivationApprovals",
-    "dedicatedProcessEngagementActivationApprovals", "dedicatedProcessWorkflowReceiverApprovals"],
+    "dedicatedProcessEngagementActivationApprovals", "dedicatedProcessCommunicationApprovals"],
   ["processServer", "processCommunicationDeliverySelections",
     "dedicatedProcessCommunicationDeliverySelections", "dedicatedProcessCommunicationApprovals"],
-  ["wcmsStagedServer", "wcmsStagedDeliverySelections",
-    "dedicatedWcmsStagedDeliverySelections", "dedicatedWcmsStagedPublishRuntimeEnterprises"],
 ];
 
 function signedRequest(tenant, releaseCode, version = "0.0.0") {
@@ -76,23 +74,12 @@ async function checkSelection(policy, tenant, expected) {
         { type: entry.type, credentialReferences: [entry.credentialReference] } : entry;
       assert.deepEqual(await selection(), expected === "APPROVED" ? approved : undefined);
     }
-  } else if (scopeCode === "immutableDelivery" || scopeCode === "retainedPublication") {
-    const check = scopeCode === "immutableDelivery"
-      ? () => SERVICE.DefaultCmsDeliveryService.immutableDelivery(request)
-      : () => SERVICE.DefaultMediaRetainedPublicationService.isEnabled(request);
-    if (scopeCode === "immutableDelivery") assert.equal(CONFIG.get("cms").publication.enabled, null);
-    else assert.equal(CONFIG.get("media").publication.versionProviderEnabled, null);
-    if (expected === "REVOKED") await assert.rejects(check);
-    else assert.equal(await check(), expected === "APPROVED");
   } else {
-    const { enabled } = CONFIG.get("media").customerUploads;
-    assert.equal(enabled, null);
-    if (scopeCode === "delegatedCustomerUpload") authData.tokenType = "service";
-    assert.equal(await SERVICE.DefaultCustomerMediaService.uploadsEnabled(request, enabled), expected === "APPROVED");
+    assert.fail("Unexpected live receiver decision " + scopeCode);
   }
 }
 
-test("dedicated receiver Samples preserve first use, scoped revocation and tenancy after property removal", async () => {
+test("retired dedicated Samples are absent from fresh setup and preserve replay, scoped revocation and tenancy after property removal", async () => {
   let loadedServer;
   for (const [server, defaultCode, dedicatedCode, tenantSource] of selections) {
     if (loadedServer !== server) {
@@ -103,19 +90,36 @@ test("dedicated receiver Samples preserve first use, scoped revocation and tenan
     const baseline = reviewedReceiverApproval(defaultCode);
     const prior = reviewedReceiverApproval(tenantSource);
     assert.deepEqual(dedicated.tenants, prior.tenants);
-    assert.deepEqual(dedicated.receiver, baseline.receiver);
+    for (const source of [dedicated, baseline]) {
+      assert.equal(source.contractVersion, 3);
+      assert.equal(Object.hasOwn(source, "receiver"), false);
+    }
     assert.deepEqual(dedicated.policies, baseline.policies);
     assert(!dedicated.tenants.includes(baseline.tenant));
 
     const owner = SERVICE.DefaultRuntimeReceiverApprovalService;
     const nImport = { ...SERVICE.DefaultDataReleaseService, getInstallations: async () => [] };
     const releaseCode = "kickoffCore:" + dedicatedCode;
-    const plan = await nImport.preparePlan(signedRequest(dedicated.tenants[0], releaseCode));
-    assert.deepEqual(plan.releases.map(release => [release.releaseCode, release.selectionPolicy]), [[releaseCode, "EXPLICIT"]]);
+    await assert.rejects(nImport.preparePlan(signedRequest(dedicated.tenants[0], releaseCode)));
+    const pin = require("./evidence/owner-sample-replay/retiredOperatorReleases.json")[dedicatedCode];
+    const contribution = { ...pin.section, moduleName: pin.moduleName, releaseCode, checksum: pin.releaseChecksum };
+    // Supply the pinned historical input only to this detached replay of the original owner contract.
+    SERVICE.DefaultDataReleaseService = { ...nImport, readContributionPayload: async source => {
+      assert.deepEqual(source, contribution);
+      return structuredClone(dedicated);
+    } };
 
     const memory = new Map();
     for (const moduleName of new Set(dedicated.policies.map(policy => policy.moduleName))) {
       const serviceCode = "Default" + moduleName[0].toUpperCase() + moduleName.slice(1) + "RuntimeReceiverApprovalService";
+      const settingOwner = moduleName === "commsSchema" ? SERVICE.DefaultCommunicationRuntimeService :
+        SERVICE.DefaultEngagementCapabilityActivationService;
+      SERVICE[serviceCode.replace("RuntimeReceiverApproval", "OperationControl")] = {
+        get(input) {
+          settingOwner.guardSettingRead(input);
+          return { code: "SUC_FIND_00000", count: 0, result: [] };
+        }
+      };
       SERVICE[serviceCode] = {
         async get(input) {
           owner.guardRead(input);
@@ -138,7 +142,7 @@ test("dedicated receiver Samples preserve first use, scoped revocation and tenan
       };
     }
 
-    const contribution = plan.releases[0];
+
     for (const tenant of dedicated.tenants) {
       CONFIG.setProperties(structuredClone(CONFIG.getProperties()), tenant);
       const request = { ...signedRequest(tenant, releaseCode), contribution };
@@ -173,7 +177,7 @@ test("dedicated receiver Samples preserve first use, scoped revocation and tenan
   }
 });
 
-test("the Online owner Sample is qualified while HTTP and co-located import admission stay closed", async () => {
+test("Online Samples retire while HTTP and co-located import admission stay closed", async () => {
   await projection.resolve({ projectRoot, frameworkRoot, environment: "kickoffLocal", server: "wcmsOnlineServer" });
   const { dataReleases } = require(path.join(frameworkRoot,
     "nodics.foundation/modules/nData/nImport/import/src/router/routers")).import;
@@ -185,31 +189,7 @@ test("the Online owner Sample is qualified while HTTP and co-located import admi
 
   const nImport = { ...SERVICE.DefaultDataReleaseService, getInstallations: async () => [] };
   const releaseCode = "kickoffCore:wcmsOnlineDeliverySelections";
-  const [release] = (await nImport.preparePlan(signedRequest("default", releaseCode, "0.0.0"))).releases;
-  assert.equal(release.destinationRole, "WCMS_ONLINE");
-  assert.equal(release.selectionPolicy, "EXPLICIT");
-  const payload = await nImport.readContributionPayload(release, "RUNTIME_RECEIVER_APPROVALS", "runtimeReceiverApprovals.json");
-  assert.deepEqual(payload, reviewedReceiverApproval("wcmsOnlineDeliverySelections"));
-
-  const dedicatedCode = "kickoffCore:dedicatedWcmsOnlineDeliverySelections";
-  const dedicated = reviewedReceiverApproval("dedicatedWcmsOnlineDeliverySelections");
-  const activePartitions = reviewedReceiverApproval("dedicatedWcmsStagedDeliverySelections").tenants;
-  assert.deepEqual([...dedicated.tenants].sort(), [...activePartitions].sort());
-  assert.deepEqual(dedicated.receiver, payload.receiver);
-  assert.deepEqual(dedicated.policies, payload.policies);
-  assert(!dedicated.tenants.includes(payload.tenant));
-  for (const tenant of dedicated.tenants) {
-    const { releases } = await nImport.preparePlan(signedRequest(tenant, dedicatedCode, "0.0.0"));
-    assert.equal(releases.length, 1);
-    const [selection] = releases;
-    assert.equal(selection.destinationRole, "WCMS_ONLINE");
-    assert.equal(selection.selectionPolicy, "EXPLICIT");
-    assert.equal(selection.installer, "RUNTIME_RECEIVER_APPROVALS");
-    const member = await nImport.readContributionPayload(selection, selection.installer, "runtimeReceiverApprovals.json");
-    assert.deepEqual(member, dedicated);
-    assert.deepEqual(SERVICE.DefaultRuntimeReceiverApprovalService.sourcePolicies(member, tenant, payload.receiver, nImport), payload.policies);
-  }
-
+  assertNoKickoffCoreData();
 
   // Projection does not start the router. Supply its prepared route shape and
   // prove the real local dispatch consults the existing category before effects.

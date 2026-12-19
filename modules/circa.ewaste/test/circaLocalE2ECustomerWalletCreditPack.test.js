@@ -21,8 +21,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const manifest = require("../data/manifest.json");
-const payload = require("../data/sample-v001/operations/loyalty-e2e-credit/records/loyaltyCredits.json");
+const manifest = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/manifest.json");
+const payload = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/sample-v001/operations/loyalty-e2e-credit/records/loyaltyCredits.json");
 const { applicationProfile, frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
 const releases = require(path.join(
   frameworkRoot,
@@ -32,10 +32,11 @@ const loyaltyDefaults = require(path.join(
   frameworkRoot,
   "nodics.loyalty/modules/loyaltyWallet/config/properties",
 ));
-const sourceRoot = path.resolve(__dirname, "../data");
+const sourceRoot = path.resolve(__dirname, "../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data");
 const sectionCode = "circaLocalE2ECustomerWalletCredit";
 
 test("successor is an immutable explicit Loyalty sample release with exact source bytes", () => {
+  assert.equal(require("../data/manifest.json").sections[sectionCode], undefined);
   const section = manifest.sections[sectionCode];
   assert.equal(section.dataType, "sample");
   assert.equal(section.sourceRoot, "sample-v001");
@@ -82,7 +83,7 @@ test("successor guards the observed customer POINTS balance without replaying hi
   assert.notEqual(instruction.approvalReference, historical.credits[0].approvalReference);
 });
 
-test("kickoffLocal prepares both exact approval inputs and selects only the fresh-demo credit", () => {
+test("historical approval matches the archived instruction and fresh setup selects only the original demo credit", () => {
   const platform = loadRuntime("platformServer", "kickoffLocal");
   const packages = applicationProfile(platform, "circa").preparation.prerequisites;
   const credit = packages.find(row => row.code === "circa.ewaste:circaLocalDemoCredit");
@@ -100,7 +101,7 @@ test("kickoffLocal prepares both exact approval inputs and selects only the fres
       true,
     );
     assert.equal(release.checksum, "639d05972d3ae328f5b0a903d7ed51b953603eb8d9fbde1ecb5ec73071bc0b90");
-    const approvals = require("../../kickoffCore/data/sample-v001/loyalty/records/sampleCreditApprovals.json").approvals;
+    const approvals = require("../../../test/evidence/owner-sample-replay/owner-settings/kickoffCore/data/sample-v001/loyalty/records/sampleCreditApprovals.json").approvals;
     assert.equal(runtime.loyalty.sampleCredits.approvedSources, undefined);
     assert.deepEqual(approvals[1], {
       environmentCode: "kickoffLocal",

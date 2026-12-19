@@ -24,9 +24,9 @@ test('Checkout and Waste read the approved owner terms without a deployment Cart
  assert.deepEqual(staged.checkoutCore?.auction?.cartContexts ?? {},{});
  assert.equal(local.bidding.stores?.circaMainStore,undefined);
  assert.equal(staged.bidding.stores?.circaMainStore,undefined);
- const manifest=require('../modules/kickoffCore/data/manifest.json');
+ const manifest=require('./evidence/owner-sample-replay/axis-administration/kickoffCore/data/manifest.json');
  const release=manifest.sections.auctionPublicationStorePolicy;
- const selection=require('../modules/kickoffCore/data/sample-v001/bidding/records/auctionPublicationStorePolicy.json');
+ const selection=require('./evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/bidding/records/auctionPublicationStorePolicy.json');
  assert.equal(release.selectionPolicy,'EXPLICIT');
  assert.equal(release.destinationRole,'COMMERCE_STAGED');
  assert.equal(selection.tenant,'default');

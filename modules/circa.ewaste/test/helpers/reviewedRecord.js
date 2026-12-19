@@ -24,6 +24,19 @@ const path = require("node:path");
 
 function reviewedRecord(moduleName, section, owner, destinationRole, recordName) {
   const data = path.resolve(__dirname, "../../..", moduleName, "data");
+  return verify(data, section, owner, destinationRole, recordName);
+}
+
+/** Compare historical owner decisions without permitting discovery as shipping data. */
+function reviewedHistoricalDecision(moduleName, section, owner, destinationRole, recordName) {
+  if (moduleName === "kickoffCore") require("../../../../test/helpers/configuration").assertNoKickoffCoreData();
+  else assert.equal(require(path.resolve(__dirname, "../../..", moduleName, "data/manifest.json")).sections[section], undefined);
+  const data = path.resolve(__dirname, "../../../../test/evidence/owner-sample-replay/axis-administration/", moduleName, "data");
+  return verify(data, section, owner, destinationRole, recordName);
+}
+
+/** Require the exact bytes and receiver for both shipping and historical inputs. */
+function verify(data, section, owner, destinationRole, recordName) {
   const release = require(path.join(data, "manifest.json")).sections[section];
   assert.equal(release.selectionPolicy, "EXPLICIT", section);
   assert.equal(release.owningDomain, owner, section);
@@ -36,4 +49,4 @@ function reviewedRecord(moduleName, section, owner, destinationRole, recordName)
   assert.equal(records.length, 1, section);
   return require(path.join(data, records[0]));
 }
-module.exports = { reviewedRecord };
+module.exports = { reviewedRecord, reviewedHistoricalDecision };

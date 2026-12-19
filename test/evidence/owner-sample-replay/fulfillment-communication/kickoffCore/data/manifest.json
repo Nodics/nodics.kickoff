@@ -1,0 +1,80 @@
+{
+  "contractVersion": 2,
+  "module": "kickoffCore",
+  "sections": {
+    "customerFulfillmentMethods": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "description": "Reviewed Kickoff customer shipping and return methods",
+      "owningDomain": "fulfillmentCore",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "COMMERCE",
+      "environmentScope": [
+        "LOCAL",
+        "LOCAL_PRODUCTION_SIMULATION"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "files": {
+        "sample-v001/fulfillment/headers/kickoffCustomerFulfillmentMethodsHeader.js": "a9afe8e6d229c485b94660b2fc87cf3a0b1e6038e5ca5b8042d31313322f1735",
+        "sample-v001/fulfillment/records/kickoffCustomerFulfillmentMethodsData.js": "adc1491a7b588b2debd7f15e3d4f4e7b7cc67f19f52313ecc4b4b360253688f1"
+      }
+    },
+    "processCommunicationTemplates": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Reviewed Native Local Communication selections for Circa outcomes and Digital coupon reminders",
+      "owningDomain": "communication",
+      "files": {
+        "sample-v001/headers/communication/commsProcessTemplateHeader.js": "e56e63dcd967b988c92be5964b6296b9a5f4a9644ee32bead7871a90b550f60d",
+        "sample-v001/records/communication/commsProcessTemplateData.js": "f8a606d00b50d144981a7b3d1151f4acb47eedf97a8f0ee8cf5564a1700ab7c0",
+        "sample-v001/records/communication/commsProcessTemplateVersionData.js": "068da03d6c5f3a8809cd74ded577f74067bd996bcf602a0e798718c55be4a5fe"
+      }
+    },
+    "selectedProcessCommunicationTemplates": {
+      "kind": "DATA_RELEASE",
+      "dataType": "sample",
+      "sourceRoot": "sample-v001",
+      "version": "0.0.0",
+      "lifecycle": "REFERENCE",
+      "destinationRole": "PROCESS",
+      "environmentScope": [
+        "LOCAL"
+      ],
+      "sensitivity": "INTERNAL",
+      "versioningPolicy": "NONE",
+      "publicationPolicy": "NONE",
+      "initialPublicationPolicy": "NONE",
+      "removalPolicy": "RETAIN",
+      "selectionPolicy": "EXPLICIT",
+      "description": "Import the reference templates for the signed Enterprise in its existing partition",
+      "owningDomain": "communication",
+      "files": {
+        "sample-v001/records/communication/commsProcessTemplateData.js": "f8a606d00b50d144981a7b3d1151f4acb47eedf97a8f0ee8cf5564a1700ab7c0",
+        "sample-v001/records/communication/commsProcessTemplateVersionData.js": "068da03d6c5f3a8809cd74ded577f74067bd996bcf602a0e798718c55be4a5fe",
+        "sample-v001/records/communication/commsSelectedTemplateData.js": "02e7f4b3f8329ce17fab9c38f5a7024393f207fb57a7bde7e79db26e8e383dfc",
+        "sample-v001/records/communication/commsSelectedTemplateVersionData.js": "6537470ebde6371d104b8260a14588feae3b131a845b5444793956ed061f3481",
+        "sample-v001/headers/communication/commsSelectedTemplateHeader.js": "b21a54825758b0aa615bd5addbcc8c2a9a7a8c2c5bf485a853804273dd6b4dfb"
+      }
+    }
+  }
+}

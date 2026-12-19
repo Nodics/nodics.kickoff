@@ -21,7 +21,7 @@ const test = require("node:test");
 const { loadRuntime, activeModuleNames, frameworkRoot } = require("../../../test/helpers/configuration");
 const snapshots = require("./fixtures/circaResolvedDeploymentPolicyBeforeExtraction.json");
 const demo = require("../config/properties");
-const { reviewedRecord } = require("./helpers/reviewedRecord");
+const { reviewedRecord, reviewedHistoricalDecision } = require("./helpers/reviewedRecord");
 
 const consolidated = {
   engagementServer: ["processServer", "engagementApi"],
@@ -119,7 +119,7 @@ test("explicit owner data retains the selected Store, bidding, marketplace and c
   const records = reviewedRecord("circa.ewaste", "store", "store", "COMMERCE");
   const store = Object.values(records).find(row => row.code === circaMarketplace.storeCode && row.tenant === circaMarketplace.tenant);
   assert.equal(store.active, true);
-  const auction = reviewedRecord("kickoffCore", "auctionStorePolicy", "bidding", "COMMERCE");
+  const auction = reviewedHistoricalDecision("kickoffCore", "auctionStorePolicy", "bidding", "COMMERCE");
   assert.equal(auction.tenant, circaMarketplace.tenant);
   const bidding = auction.stores.find(row => row.storeCode === store.code);
   assert.equal(bidding.enterpriseCode, store.enterpriseCode);
@@ -129,7 +129,7 @@ test("explicit owner data retains the selected Store, bidding, marketplace and c
   assert.equal(store.defaultLocale, original["bidding.stores.circaMainStore.locale"]);
   for (const key of ["orderCodePrefix", "allowOwnerReference"])
     assert.equal(bidding[key], original["bidding.stores.circaMainStore." + key], key);
-  const terms = reviewedRecord("kickoffCore", "auctionNegotiationTerms", "bidding", "COMMERCE");
+  const terms = reviewedHistoricalDecision("kickoffCore", "auctionNegotiationTerms", "bidding", "COMMERCE");
   assert.equal(terms.tenant, store.tenant);
   const { negotiation } = terms.stores.find(row => row.storeCode === store.code);
   for (const key of ["amountScale", "maximumAmount", "policyVersion"])

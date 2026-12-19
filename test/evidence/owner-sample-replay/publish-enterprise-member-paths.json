@@ -1,0 +1,38 @@
+{
+  "commercePublishRuntimeEnterprises": {
+    "path": "sample-v001/approvals/publish-runtime-enterprises-commerce/runtimeReceiverApprovals.json",
+    "sha256": "74594e80414565845f74414754b041e72a12f5d0e83804952583c742092b1683",
+    "releaseChecksum": "dda23af2b8490fde200fad2181bc1ba05decaea8d69bb65da729f12af34a242d",
+    "destinationRole": "COMMERCE"
+  },
+  "commerceStagedPublishRuntimeEnterprises": {
+    "path": "sample-v001/approvals/publish-runtime-enterprises-commerce-staged/runtimeReceiverApprovals.json",
+    "sha256": "74594e80414565845f74414754b041e72a12f5d0e83804952583c742092b1683",
+    "releaseChecksum": "f4fa8092cf958ef0350c6e1ceb4657d4fe0f671fa215dadc16ccc0db25072b3a",
+    "destinationRole": "COMMERCE_STAGED"
+  },
+  "wcmsStagedPublishRuntimeEnterprises": {
+    "path": "sample-v001/approvals/publish-runtime-enterprises-wcms-staged/runtimeReceiverApprovals.json",
+    "sha256": "74594e80414565845f74414754b041e72a12f5d0e83804952583c742092b1683",
+    "releaseChecksum": "b6cfe2c97210c9f85b2da9759c994ffdd4f5ff6291dc13ea83dc99124e2ea2f8",
+    "destinationRole": "WCMS_STAGED"
+  },
+  "dedicatedCommercePublishRuntimeEnterprises": {
+    "path": "sample-v001/approvals/publish-runtime-enterprises-commerce/dedicated-tenants/runtimeReceiverApprovals.json",
+    "sha256": "186bc59bc8057bbad2e1666a5e0ae974c11f4d43ecc47d6672be761b0e75b7c8",
+    "releaseChecksum": "75266911681aef84ed5ee6706fadef110b427715f1c6254db8f92cacbc012fb0",
+    "destinationRole": "COMMERCE"
+  },
+  "dedicatedCommerceStagedPublishRuntimeEnterprises": {
+    "path": "sample-v001/approvals/publish-runtime-enterprises-commerce-staged/dedicated-tenants/runtimeReceiverApprovals.json",
+    "sha256": "186bc59bc8057bbad2e1666a5e0ae974c11f4d43ecc47d6672be761b0e75b7c8",
+    "releaseChecksum": "7895dafa1fc97f08efeee28731f93dfaa3e50f1dd513cc52d1ad5bcc7b97a7ac",
+    "destinationRole": "COMMERCE_STAGED"
+  },
+  "dedicatedWcmsStagedPublishRuntimeEnterprises": {
+    "path": "sample-v001/approvals/publish-runtime-enterprises-wcms-staged/dedicated-tenants/runtimeReceiverApprovals.json",
+    "sha256": "186bc59bc8057bbad2e1666a5e0ae974c11f4d43ecc47d6672be761b0e75b7c8",
+    "releaseChecksum": "933c0709c8aa7e56f1b2bfd1d30471b6f89fe2ac006fb12aaab732907b59b059",
+    "destinationRole": "WCMS_STAGED"
+  }
+}

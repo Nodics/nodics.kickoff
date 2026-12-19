@@ -1,0 +1,26 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "wasteCore",
+      "scopeCode": "openingSamples",
+      "action": "ADOPT",
+      "digest": "d87820b69467ededaf52cb4a22f0ad1d4c1853d3e8124da0ec3086a3433455bb",
+      "entries": [
+        {
+          "releaseCode": "circa.ewaste:waste-opening-impact",
+          "checksum": "7a73e70a1a98e07ef17c3c00315a5b1b529449bc77081fbc54ab1c814c9d1d15",
+          "tenant": "default",
+          "enterprise": "default"
+        },
+        {
+          "releaseCode": "circa.ewaste:waste-opening-assets",
+          "checksum": "94b21da84f05722d642979e1adaf690ecb6b3f98cf22732fc08ab1edf10ead63",
+          "tenant": "default",
+          "enterprise": "default"
+        }
+      ]
+    }
+  ]
+}

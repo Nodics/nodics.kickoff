@@ -19,8 +19,6 @@
  */
 module.exports = {
   "record0": {
-    "tenant": "default",
-    "enterpriseCode": "GREENPERKS_RETAIL",
     "revision": 1,
     "active": true,
     "code": "CIRCA_LOCAL_CAFE_GOODS_AED",
@@ -31,8 +29,6 @@ module.exports = {
     "minQuantity": "1"
   },
   "record1": {
-    "tenant": "default",
-    "enterpriseCode": "GREENPERKS_RETAIL",
     "revision": 1,
     "active": true,
     "code": "CIRCA_LOCAL_BISTRO_GOODS_AED",

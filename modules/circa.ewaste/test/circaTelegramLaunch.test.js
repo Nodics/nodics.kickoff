@@ -31,7 +31,7 @@ test("Local Circa channel and Profile enrollment reuse the same application meta
   assert.deepEqual(waste.eWaste.channelAuthentication.channels, {});
   const { circaJourneyPolicy } = require("../data/sample-v001/journey-policy/records/circaEWasteJourneyPolicyData");
   const { circaJourneyChannelPolicy } = require("../data/sample-v001/journey-channel-policy/records/circaEWasteJourneyChannelPolicyData");
-  const { enterpriseCode } = require("../data/sample-v001/external-application-enrollment/records/externalApplicationEnrollment.json");
+  const { enterpriseCode } = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/sample-v001/external-application-enrollment/records/externalApplicationEnrollment.json");
   const previous = { CONFIG: global.CONFIG, SERVICE: global.SERVICE };
   t.after(() => Object.assign(global, previous));
   global.CONFIG = { get: key => waste[key] };
@@ -50,8 +50,9 @@ test("Local Circa channel and Profile enrollment reuse the same application meta
   assert.equal(fs.existsSync(path.join(__dirname, "../src")), false);
 });
 
-test("Circa delivers an explicit Local Profile Sample and keeps the bot token outside the manifest", () => {
-  const release = manifest.sections.circaTelegramExternalApplication;
+test("Circa retires the explicit Local Profile Sample and keeps the bot token outside the manifest", () => {
+  assert.equal(manifest.sections.circaTelegramExternalApplication, undefined);
+  const release = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/manifest.json").sections.circaTelegramExternalApplication;
   assert.equal(release.sourceRoot, "sample-v001");
   assert.equal(release.version, "0.0.0");
   assert.equal(release.selectionPolicy, "EXPLICIT");
@@ -62,13 +63,14 @@ test("Circa delivers an explicit Local Profile Sample and keeps the bot token ou
   const files = Object.entries(release.files);
   assert.equal(files.length, 1);
   const [file, checksum] = files[0];
-  const input = fs.readFileSync(path.join(__dirname, "../data", file));
+  const input = fs.readFileSync(path.join(__dirname, "../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data", file));
   assert.equal(createHash("sha256").update(input).digest("hex"), checksum);
   assert.deepEqual(JSON.parse(input), { enterpriseCode: "default", credentialReference: "telegram.bot.circa" });
 });
 
 test("Circa browser signup is an independent approved Profile Sample using current deployment aliases", () => {
-  const release = manifest.sections.circaCustomerBrowserSignup;
+  assert.equal(manifest.sections.circaCustomerBrowserSignup, undefined);
+  const release = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/manifest.json").sections.circaCustomerBrowserSignup;
   assert.equal(release.version, "0.0.0");
   assert.equal(release.sourceRoot, "sample-v001");
   assert.equal(release.selectionPolicy, "EXPLICIT");
@@ -77,7 +79,7 @@ test("Circa browser signup is an independent approved Profile Sample using curre
   assert.equal(release.destinationRole, "PLATFORM");
   assert.equal(release.installer, "CUSTOMER_BROWSER_SIGNUP_ADMISSION");
   const [[file, checksum]] = Object.entries(release.files);
-  const input = fs.readFileSync(path.join(__dirname, "../data", file));
+  const input = fs.readFileSync(path.join(__dirname, "../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data", file));
   assert.equal(createHash("sha256").update(input).digest("hex"), checksum);
   const selection = JSON.parse(input);
   assert.deepEqual(selection, { enterpriseCode: "default", endpointCodes: ["circa", "circaTelegram"] });

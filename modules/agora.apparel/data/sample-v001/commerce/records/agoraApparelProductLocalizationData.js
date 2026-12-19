@@ -19,7 +19,9 @@
  * @destination COMMERCE_STAGED
  * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
-module.exports = Object.freeze({
+const products = Object.values(require("./agoraApparelProductData"));
+const byCode = new Map(products.map(product => [product.code, product]));
+const translations = {
   record0: {
     code: "agoraLinenWrapDress-en",
     tenant: "default",
@@ -36,57 +38,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Linen blend",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Linen Wrap Dress",
-        name: "Linen Wrap Dress primary image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLinenWrapDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-satin-midi-dress-primary",
-        altText: "Linen Wrap Dress alternate product view",
-        name: "Linen Wrap Dress hover image",
-        description:
-          "Satin Midi Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLinenWrapDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Linen Wrap Dress",
-          name: "Linen Wrap Dress primary image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLinenWrapDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-satin-midi-dress-primary",
-          altText: "Linen Wrap Dress alternate product view",
-          name: "Linen Wrap Dress hover image",
-          description:
-            "Satin Midi Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLinenWrapDress",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses", "agoraSale"],
@@ -111,57 +62,6 @@ module.exports = Object.freeze({
       material: "Linen blend",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Linen Wrap Dress",
-        name: "Linen Wrap Dress primary image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLinenWrapDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-satin-midi-dress-primary",
-        altText: "Linen Wrap Dress alternate product view",
-        name: "Linen Wrap Dress hover image",
-        description:
-          "Satin Midi Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLinenWrapDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Linen Wrap Dress",
-          name: "Linen Wrap Dress primary image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLinenWrapDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-satin-midi-dress-primary",
-          altText: "Linen Wrap Dress alternate product view",
-          name: "Linen Wrap Dress hover image",
-          description:
-            "Satin Midi Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLinenWrapDress",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses", "agoraSale"],
       domain: "apparel",
@@ -184,57 +84,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Satin weave",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-satin-midi-dress-primary",
-        altText: "Satin Midi Dress",
-        name: "Satin Midi Dress primary image",
-        description:
-          "Satin Midi Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSatinMidiDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Satin Midi Dress alternate product view",
-        name: "Satin Midi Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSatinMidiDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-satin-midi-dress-primary",
-          altText: "Satin Midi Dress",
-          name: "Satin Midi Dress primary image",
-          description:
-            "Satin Midi Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSatinMidiDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Satin Midi Dress alternate product view",
-          name: "Satin Midi Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSatinMidiDress",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses", "agoraSale"],
@@ -259,57 +108,6 @@ module.exports = Object.freeze({
       material: "Satin weave",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-satin-midi-dress-primary",
-        altText: "Satin Midi Dress",
-        name: "Satin Midi Dress primary image",
-        description:
-          "Satin Midi Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSatinMidiDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Satin Midi Dress alternate product view",
-        name: "Satin Midi Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSatinMidiDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-satin-midi-dress-primary",
-          altText: "Satin Midi Dress",
-          name: "Satin Midi Dress primary image",
-          description:
-            "Satin Midi Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSatinMidiDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Satin Midi Dress alternate product view",
-          name: "Satin Midi Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSatinMidiDress",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses", "agoraSale"],
       domain: "apparel",
@@ -332,57 +130,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Ribbed cotton blend",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-ribbed-knit-top-primary",
-        altText: "Ribbed Knit Top",
-        name: "Ribbed Knit Top primary image",
-        description:
-          "Ribbed Knit Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRibbedKnitTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Ribbed Knit Top alternate product view",
-        name: "Ribbed Knit Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRibbedKnitTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-ribbed-knit-top-primary",
-          altText: "Ribbed Knit Top",
-          name: "Ribbed Knit Top primary image",
-          description:
-            "Ribbed Knit Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRibbedKnitTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Ribbed Knit Top alternate product view",
-          name: "Ribbed Knit Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRibbedKnitTop",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops", "agoraSale"],
@@ -407,57 +154,6 @@ module.exports = Object.freeze({
       material: "Ribbed cotton blend",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-ribbed-knit-top-primary",
-        altText: "Ribbed Knit Top",
-        name: "Ribbed Knit Top primary image",
-        description:
-          "Ribbed Knit Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRibbedKnitTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Ribbed Knit Top alternate product view",
-        name: "Ribbed Knit Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRibbedKnitTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-ribbed-knit-top-primary",
-          altText: "Ribbed Knit Top",
-          name: "Ribbed Knit Top primary image",
-          description:
-            "Ribbed Knit Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRibbedKnitTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Ribbed Knit Top alternate product view",
-          name: "Ribbed Knit Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRibbedKnitTop",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops", "agoraSale"],
       domain: "apparel",
@@ -480,57 +176,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Cotton poplin",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-cotton-poplin-shirt-primary",
-        altText: "Cotton Poplin Shirt",
-        name: "Cotton Poplin Shirt primary image",
-        description:
-          "Cotton Poplin Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCottonPoplinShirtWomen",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Cotton Poplin Shirt alternate product view",
-        name: "Cotton Poplin Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCottonPoplinShirtWomen",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-cotton-poplin-shirt-primary",
-          altText: "Cotton Poplin Shirt",
-          name: "Cotton Poplin Shirt primary image",
-          description:
-            "Cotton Poplin Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCottonPoplinShirtWomen",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Cotton Poplin Shirt alternate product view",
-          name: "Cotton Poplin Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCottonPoplinShirtWomen",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops", "agoraSale"],
@@ -555,57 +200,6 @@ module.exports = Object.freeze({
       material: "Cotton poplin",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-cotton-poplin-shirt-primary",
-        altText: "Cotton Poplin Shirt",
-        name: "Cotton Poplin Shirt primary image",
-        description:
-          "Cotton Poplin Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCottonPoplinShirtWomen",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Cotton Poplin Shirt alternate product view",
-        name: "Cotton Poplin Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCottonPoplinShirtWomen",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-cotton-poplin-shirt-primary",
-          altText: "Cotton Poplin Shirt",
-          name: "Cotton Poplin Shirt primary image",
-          description:
-            "Cotton Poplin Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCottonPoplinShirtWomen",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Cotton Poplin Shirt alternate product view",
-          name: "Cotton Poplin Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCottonPoplinShirtWomen",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops", "agoraSale"],
       domain: "apparel",
@@ -628,57 +222,6 @@ module.exports = Object.freeze({
       colorFamily: "blue",
       material: "Leather",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-soft-leather-tote-primary",
-        altText: "Soft Leather Tote",
-        name: "Soft Leather Tote primary image",
-        description:
-          "Soft Leather Tote primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLeatherTote",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Soft Leather Tote alternate product view",
-        name: "Soft Leather Tote hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLeatherTote",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-soft-leather-tote-primary",
-          altText: "Soft Leather Tote",
-          name: "Soft Leather Tote primary image",
-          description:
-            "Soft Leather Tote primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLeatherTote",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Soft Leather Tote alternate product view",
-          name: "Soft Leather Tote hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLeatherTote",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags", "agoraSale"],
@@ -703,57 +246,6 @@ module.exports = Object.freeze({
       material: "Leather",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-soft-leather-tote-primary",
-        altText: "Soft Leather Tote",
-        name: "Soft Leather Tote primary image",
-        description:
-          "Soft Leather Tote primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLeatherTote",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Soft Leather Tote alternate product view",
-        name: "Soft Leather Tote hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLeatherTote",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-soft-leather-tote-primary",
-          altText: "Soft Leather Tote",
-          name: "Soft Leather Tote primary image",
-          description:
-            "Soft Leather Tote primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLeatherTote",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Soft Leather Tote alternate product view",
-          name: "Soft Leather Tote hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLeatherTote",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags", "agoraSale"],
       domain: "apparel",
@@ -776,57 +268,6 @@ module.exports = Object.freeze({
       colorFamily: "pink",
       material: "Silk twill",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-printed-silk-scarf-primary",
-        altText: "Printed Silk Scarf",
-        name: "Printed Silk Scarf primary image",
-        description:
-          "Printed Silk Scarf primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSilkScarf",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Printed Silk Scarf alternate product view",
-        name: "Printed Silk Scarf hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSilkScarf",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-printed-silk-scarf-primary",
-          altText: "Printed Silk Scarf",
-          name: "Printed Silk Scarf primary image",
-          description:
-            "Printed Silk Scarf primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSilkScarf",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Printed Silk Scarf alternate product view",
-          name: "Printed Silk Scarf hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSilkScarf",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories", "agoraSale"],
@@ -851,57 +292,6 @@ module.exports = Object.freeze({
       material: "Silk twill",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-printed-silk-scarf-primary",
-        altText: "Printed Silk Scarf",
-        name: "Printed Silk Scarf primary image",
-        description:
-          "Printed Silk Scarf primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSilkScarf",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Printed Silk Scarf alternate product view",
-        name: "Printed Silk Scarf hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSilkScarf",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-printed-silk-scarf-primary",
-          altText: "Printed Silk Scarf",
-          name: "Printed Silk Scarf primary image",
-          description:
-            "Printed Silk Scarf primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSilkScarf",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Printed Silk Scarf alternate product view",
-          name: "Printed Silk Scarf hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSilkScarf",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories", "agoraSale"],
       domain: "apparel",
@@ -924,57 +314,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Oxford cotton",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-oxford-shirt-primary",
-        altText: "Oxford Shirt",
-        name: "Oxford Shirt primary image",
-        description:
-          "Oxford Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOxfordShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Oxford Shirt alternate product view",
-        name: "Oxford Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOxfordShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-oxford-shirt-primary",
-          altText: "Oxford Shirt",
-          name: "Oxford Shirt primary image",
-          description:
-            "Oxford Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOxfordShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Oxford Shirt alternate product view",
-          name: "Oxford Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOxfordShirt",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
@@ -999,57 +338,6 @@ module.exports = Object.freeze({
       material: "Oxford cotton",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-oxford-shirt-primary",
-        altText: "Oxford Shirt",
-        name: "Oxford Shirt primary image",
-        description:
-          "Oxford Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOxfordShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Oxford Shirt alternate product view",
-        name: "Oxford Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOxfordShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-oxford-shirt-primary",
-          altText: "Oxford Shirt",
-          name: "Oxford Shirt primary image",
-          description:
-            "Oxford Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOxfordShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Oxford Shirt alternate product view",
-          name: "Oxford Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOxfordShirt",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
       domain: "apparel",
@@ -1072,57 +360,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Washed linen",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-linen-camp-shirt-primary",
-        altText: "Linen Camp Shirt",
-        name: "Linen Camp Shirt primary image",
-        description:
-          "Linen Camp Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLinenCampShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Linen Camp Shirt alternate product view",
-        name: "Linen Camp Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLinenCampShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-linen-camp-shirt-primary",
-          altText: "Linen Camp Shirt",
-          name: "Linen Camp Shirt primary image",
-          description:
-            "Linen Camp Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLinenCampShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Linen Camp Shirt alternate product view",
-          name: "Linen Camp Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLinenCampShirt",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
@@ -1147,57 +384,6 @@ module.exports = Object.freeze({
       material: "Washed linen",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-linen-camp-shirt-primary",
-        altText: "Linen Camp Shirt",
-        name: "Linen Camp Shirt primary image",
-        description:
-          "Linen Camp Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLinenCampShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Linen Camp Shirt alternate product view",
-        name: "Linen Camp Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLinenCampShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-linen-camp-shirt-primary",
-          altText: "Linen Camp Shirt",
-          name: "Linen Camp Shirt primary image",
-          description:
-            "Linen Camp Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLinenCampShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Linen Camp Shirt alternate product view",
-          name: "Linen Camp Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLinenCampShirt",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
       domain: "apparel",
@@ -1220,57 +406,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Cotton twill",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-tailored-chino-primary",
-        altText: "Tailored Chino",
-        name: "Tailored Chino primary image",
-        description:
-          "Tailored Chino primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTailoredChino",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Tailored Chino alternate product view",
-        name: "Tailored Chino hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTailoredChino",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-tailored-chino-primary",
-          altText: "Tailored Chino",
-          name: "Tailored Chino primary image",
-          description:
-            "Tailored Chino primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTailoredChino",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Tailored Chino alternate product view",
-          name: "Tailored Chino hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTailoredChino",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenTrousers"],
@@ -1295,57 +430,6 @@ module.exports = Object.freeze({
       material: "Cotton twill",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-tailored-chino-primary",
-        altText: "Tailored Chino",
-        name: "Tailored Chino primary image",
-        description:
-          "Tailored Chino primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTailoredChino",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Tailored Chino alternate product view",
-        name: "Tailored Chino hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTailoredChino",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-tailored-chino-primary",
-          altText: "Tailored Chino",
-          name: "Tailored Chino primary image",
-          description:
-            "Tailored Chino primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTailoredChino",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Tailored Chino alternate product view",
-          name: "Tailored Chino hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTailoredChino",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenTrousers"],
       domain: "apparel",
@@ -1368,57 +452,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Soft twill",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-relaxed-trouser-primary",
-        altText: "Relaxed Trouser",
-        name: "Relaxed Trouser primary image",
-        description:
-          "Relaxed Trouser primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedTrouser",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Relaxed Trouser alternate product view",
-        name: "Relaxed Trouser hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedTrouser",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-relaxed-trouser-primary",
-          altText: "Relaxed Trouser",
-          name: "Relaxed Trouser primary image",
-          description:
-            "Relaxed Trouser primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedTrouser",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Relaxed Trouser alternate product view",
-          name: "Relaxed Trouser hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedTrouser",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenTrousers"],
@@ -1443,57 +476,6 @@ module.exports = Object.freeze({
       material: "Soft twill",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-relaxed-trouser-primary",
-        altText: "Relaxed Trouser",
-        name: "Relaxed Trouser primary image",
-        description:
-          "Relaxed Trouser primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedTrouser",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Relaxed Trouser alternate product view",
-        name: "Relaxed Trouser hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedTrouser",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-relaxed-trouser-primary",
-          altText: "Relaxed Trouser",
-          name: "Relaxed Trouser primary image",
-          description:
-            "Relaxed Trouser primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedTrouser",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Relaxed Trouser alternate product view",
-          name: "Relaxed Trouser hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedTrouser",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenTrousers"],
       domain: "apparel",
@@ -1516,57 +498,6 @@ module.exports = Object.freeze({
       colorFamily: "blue",
       material: "Canvas",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-canvas-utility-belt-primary",
-        altText: "Canvas Utility Belt",
-        name: "Canvas Utility Belt primary image",
-        description:
-          "Canvas Utility Belt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCanvasBelt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Canvas Utility Belt alternate product view",
-        name: "Canvas Utility Belt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCanvasBelt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-canvas-utility-belt-primary",
-          altText: "Canvas Utility Belt",
-          name: "Canvas Utility Belt primary image",
-          description:
-            "Canvas Utility Belt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCanvasBelt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Canvas Utility Belt alternate product view",
-          name: "Canvas Utility Belt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCanvasBelt",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenAccessories"],
@@ -1591,57 +522,6 @@ module.exports = Object.freeze({
       material: "Canvas",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-canvas-utility-belt-primary",
-        altText: "Canvas Utility Belt",
-        name: "Canvas Utility Belt primary image",
-        description:
-          "Canvas Utility Belt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCanvasBelt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Canvas Utility Belt alternate product view",
-        name: "Canvas Utility Belt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCanvasBelt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-canvas-utility-belt-primary",
-          altText: "Canvas Utility Belt",
-          name: "Canvas Utility Belt primary image",
-          description:
-            "Canvas Utility Belt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCanvasBelt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Canvas Utility Belt alternate product view",
-          name: "Canvas Utility Belt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCanvasBelt",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenAccessories"],
       domain: "apparel",
@@ -1664,57 +544,6 @@ module.exports = Object.freeze({
       colorFamily: "pink",
       material: "Wool blend",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-fine-wool-cap-primary",
-        altText: "Fine Wool Cap",
-        name: "Fine Wool Cap primary image",
-        description:
-          "Fine Wool Cap primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWoolCap",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Fine Wool Cap alternate product view",
-        name: "Fine Wool Cap hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWoolCap",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-fine-wool-cap-primary",
-          altText: "Fine Wool Cap",
-          name: "Fine Wool Cap primary image",
-          description:
-            "Fine Wool Cap primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWoolCap",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Fine Wool Cap alternate product view",
-          name: "Fine Wool Cap hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWoolCap",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenAccessories"],
@@ -1739,57 +568,6 @@ module.exports = Object.freeze({
       material: "Wool blend",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-fine-wool-cap-primary",
-        altText: "Fine Wool Cap",
-        name: "Fine Wool Cap primary image",
-        description:
-          "Fine Wool Cap primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWoolCap",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Fine Wool Cap alternate product view",
-        name: "Fine Wool Cap hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWoolCap",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-fine-wool-cap-primary",
-          altText: "Fine Wool Cap",
-          name: "Fine Wool Cap primary image",
-          description:
-            "Fine Wool Cap primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWoolCap",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Fine Wool Cap alternate product view",
-          name: "Fine Wool Cap hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWoolCap",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenAccessories"],
       domain: "apparel",
@@ -1812,57 +590,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Stretch jersey",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-stretch-strap-top-primary",
-        altText: "Stretch Strap Top",
-        name: "Stretch Strap Top primary image",
-        description:
-          "Stretch Strap Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStretchStrapTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Stretch Strap Top alternate product view",
-        name: "Stretch Strap Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStretchStrapTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-stretch-strap-top-primary",
-          altText: "Stretch Strap Top",
-          name: "Stretch Strap Top primary image",
-          description:
-            "Stretch Strap Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStretchStrapTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Stretch Strap Top alternate product view",
-          name: "Stretch Strap Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStretchStrapTop",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -1887,57 +614,6 @@ module.exports = Object.freeze({
       material: "Stretch jersey",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-stretch-strap-top-primary",
-        altText: "Stretch Strap Top",
-        name: "Stretch Strap Top primary image",
-        description:
-          "Stretch Strap Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStretchStrapTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Stretch Strap Top alternate product view",
-        name: "Stretch Strap Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStretchStrapTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-stretch-strap-top-primary",
-          altText: "Stretch Strap Top",
-          name: "Stretch Strap Top primary image",
-          description:
-            "Stretch Strap Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStretchStrapTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Stretch Strap Top alternate product view",
-          name: "Stretch Strap Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStretchStrapTop",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -1960,57 +636,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Ramie",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-ramie-shirt-with-pockets-primary",
-        altText: "Ramie Shirt With Pockets",
-        name: "Ramie Shirt With Pockets primary image",
-        description:
-          "Ramie Shirt With Pockets primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRamiePocketShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Ramie Shirt With Pockets alternate product view",
-        name: "Ramie Shirt With Pockets hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRamiePocketShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-ramie-shirt-with-pockets-primary",
-          altText: "Ramie Shirt With Pockets",
-          name: "Ramie Shirt With Pockets primary image",
-          description:
-            "Ramie Shirt With Pockets primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRamiePocketShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Ramie Shirt With Pockets alternate product view",
-          name: "Ramie Shirt With Pockets hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRamiePocketShirt",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -2035,57 +660,6 @@ module.exports = Object.freeze({
       material: "Ramie",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-ramie-shirt-with-pockets-primary",
-        altText: "Ramie Shirt With Pockets",
-        name: "Ramie Shirt With Pockets primary image",
-        description:
-          "Ramie Shirt With Pockets primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRamiePocketShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Ramie Shirt With Pockets alternate product view",
-        name: "Ramie Shirt With Pockets hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRamiePocketShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-ramie-shirt-with-pockets-primary",
-          altText: "Ramie Shirt With Pockets",
-          name: "Ramie Shirt With Pockets primary image",
-          description:
-            "Ramie Shirt With Pockets primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRamiePocketShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Ramie Shirt With Pockets alternate product view",
-          name: "Ramie Shirt With Pockets hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRamiePocketShirt",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -2108,57 +682,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Rattan",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-rattan-bag-with-handle-primary",
-        altText: "Rattan Bag With Handle",
-        name: "Rattan Bag With Handle primary image",
-        description:
-          "Rattan Bag With Handle primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRattanHandleBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Rattan Bag With Handle alternate product view",
-        name: "Rattan Bag With Handle hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRattanHandleBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-rattan-bag-with-handle-primary",
-          altText: "Rattan Bag With Handle",
-          name: "Rattan Bag With Handle primary image",
-          description:
-            "Rattan Bag With Handle primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRattanHandleBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Rattan Bag With Handle alternate product view",
-          name: "Rattan Bag With Handle hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRattanHandleBag",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
@@ -2183,57 +706,6 @@ module.exports = Object.freeze({
       material: "Rattan",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-rattan-bag-with-handle-primary",
-        altText: "Rattan Bag With Handle",
-        name: "Rattan Bag With Handle primary image",
-        description:
-          "Rattan Bag With Handle primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRattanHandleBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Rattan Bag With Handle alternate product view",
-        name: "Rattan Bag With Handle hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRattanHandleBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-rattan-bag-with-handle-primary",
-          altText: "Rattan Bag With Handle",
-          name: "Rattan Bag With Handle primary image",
-          description:
-            "Rattan Bag With Handle primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRattanHandleBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Rattan Bag With Handle alternate product view",
-          name: "Rattan Bag With Handle hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRattanHandleBag",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
       domain: "apparel",
@@ -2256,57 +728,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Knit viscose",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-striped-knit-dress-primary",
-        altText: "Striped Knit Dress",
-        name: "Striped Knit Dress primary image",
-        description:
-          "Striped Knit Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStripedKnitDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Striped Knit Dress alternate product view",
-        name: "Striped Knit Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStripedKnitDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-striped-knit-dress-primary",
-          altText: "Striped Knit Dress",
-          name: "Striped Knit Dress primary image",
-          description:
-            "Striped Knit Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStripedKnitDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Striped Knit Dress alternate product view",
-          name: "Striped Knit Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStripedKnitDress",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
@@ -2331,57 +752,6 @@ module.exports = Object.freeze({
       material: "Knit viscose",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-striped-knit-dress-primary",
-        altText: "Striped Knit Dress",
-        name: "Striped Knit Dress primary image",
-        description:
-          "Striped Knit Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStripedKnitDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Striped Knit Dress alternate product view",
-        name: "Striped Knit Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStripedKnitDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-striped-knit-dress-primary",
-          altText: "Striped Knit Dress",
-          name: "Striped Knit Dress primary image",
-          description:
-            "Striped Knit Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStripedKnitDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Striped Knit Dress alternate product view",
-          name: "Striped Knit Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStripedKnitDress",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
       domain: "apparel",
@@ -2404,57 +774,6 @@ module.exports = Object.freeze({
       colorFamily: "blue",
       material: "Cotton blend",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-belt-wrap-dress-primary",
-        altText: "Belt Wrap Dress",
-        name: "Belt Wrap Dress primary image",
-        description:
-          "Belt Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraBeltWrapDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Belt Wrap Dress alternate product view",
-        name: "Belt Wrap Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraBeltWrapDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-belt-wrap-dress-primary",
-          altText: "Belt Wrap Dress",
-          name: "Belt Wrap Dress primary image",
-          description:
-            "Belt Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraBeltWrapDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Belt Wrap Dress alternate product view",
-          name: "Belt Wrap Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraBeltWrapDress",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
@@ -2479,57 +798,6 @@ module.exports = Object.freeze({
       material: "Cotton blend",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-belt-wrap-dress-primary",
-        altText: "Belt Wrap Dress",
-        name: "Belt Wrap Dress primary image",
-        description:
-          "Belt Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraBeltWrapDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Belt Wrap Dress alternate product view",
-        name: "Belt Wrap Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraBeltWrapDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-belt-wrap-dress-primary",
-          altText: "Belt Wrap Dress",
-          name: "Belt Wrap Dress primary image",
-          description:
-            "Belt Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraBeltWrapDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Belt Wrap Dress alternate product view",
-          name: "Belt Wrap Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraBeltWrapDress",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
       domain: "apparel",
@@ -2552,57 +820,6 @@ module.exports = Object.freeze({
       colorFamily: "pink",
       material: "Cotton gabardine",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-double-button-trench-coat-primary",
-        altText: "Double-button Trench Coat",
-        name: "Double-button Trench Coat primary image",
-        description:
-          "Double-button Trench Coat primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraDoubleButtonTrench",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Double-button Trench Coat alternate product view",
-        name: "Double-button Trench Coat hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraDoubleButtonTrench",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-double-button-trench-coat-primary",
-          altText: "Double-button Trench Coat",
-          name: "Double-button Trench Coat primary image",
-          description:
-            "Double-button Trench Coat primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraDoubleButtonTrench",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Double-button Trench Coat alternate product view",
-          name: "Double-button Trench Coat hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraDoubleButtonTrench",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
@@ -2627,57 +844,6 @@ module.exports = Object.freeze({
       material: "Cotton gabardine",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-double-button-trench-coat-primary",
-        altText: "Double-button Trench Coat",
-        name: "Double-button Trench Coat primary image",
-        description:
-          "Double-button Trench Coat primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraDoubleButtonTrench",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Double-button Trench Coat alternate product view",
-        name: "Double-button Trench Coat hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraDoubleButtonTrench",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-double-button-trench-coat-primary",
-          altText: "Double-button Trench Coat",
-          name: "Double-button Trench Coat primary image",
-          description:
-            "Double-button Trench Coat primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraDoubleButtonTrench",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Double-button Trench Coat alternate product view",
-          name: "Double-button Trench Coat hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraDoubleButtonTrench",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
       domain: "apparel",
@@ -2700,57 +866,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Cotton",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-buttoned-cotton-shirt-primary",
-        altText: "Buttoned Cotton Shirt",
-        name: "Buttoned Cotton Shirt primary image",
-        description:
-          "Buttoned Cotton Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraButtonedCottonShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Buttoned Cotton Shirt alternate product view",
-        name: "Buttoned Cotton Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraButtonedCottonShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-buttoned-cotton-shirt-primary",
-          altText: "Buttoned Cotton Shirt",
-          name: "Buttoned Cotton Shirt primary image",
-          description:
-            "Buttoned Cotton Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraButtonedCottonShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Buttoned Cotton Shirt alternate product view",
-          name: "Buttoned Cotton Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraButtonedCottonShirt",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -2775,57 +890,6 @@ module.exports = Object.freeze({
       material: "Cotton",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-buttoned-cotton-shirt-primary",
-        altText: "Buttoned Cotton Shirt",
-        name: "Buttoned Cotton Shirt primary image",
-        description:
-          "Buttoned Cotton Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraButtonedCottonShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Buttoned Cotton Shirt alternate product view",
-        name: "Buttoned Cotton Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraButtonedCottonShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-buttoned-cotton-shirt-primary",
-          altText: "Buttoned Cotton Shirt",
-          name: "Buttoned Cotton Shirt primary image",
-          description:
-            "Buttoned Cotton Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraButtonedCottonShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Buttoned Cotton Shirt alternate product view",
-          name: "Buttoned Cotton Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraButtonedCottonShirt",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -2848,57 +912,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Ribbed cotton",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-layered-tank-top-primary",
-        altText: "Layered Tank Top",
-        name: "Layered Tank Top primary image",
-        description:
-          "Layered Tank Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLayeredTankTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Layered Tank Top alternate product view",
-        name: "Layered Tank Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLayeredTankTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-layered-tank-top-primary",
-          altText: "Layered Tank Top",
-          name: "Layered Tank Top primary image",
-          description:
-            "Layered Tank Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLayeredTankTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Layered Tank Top alternate product view",
-          name: "Layered Tank Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLayeredTankTop",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -2923,57 +936,6 @@ module.exports = Object.freeze({
       material: "Ribbed cotton",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-layered-tank-top-primary",
-        altText: "Layered Tank Top",
-        name: "Layered Tank Top primary image",
-        description:
-          "Layered Tank Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLayeredTankTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Layered Tank Top alternate product view",
-        name: "Layered Tank Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLayeredTankTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-layered-tank-top-primary",
-          altText: "Layered Tank Top",
-          name: "Layered Tank Top primary image",
-          description:
-            "Layered Tank Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLayeredTankTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Layered Tank Top alternate product view",
-          name: "Layered Tank Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLayeredTankTop",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -2996,57 +958,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Pleated knit",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-pleated-knit-dress-primary",
-        altText: "Pleated Knit Dress",
-        name: "Pleated Knit Dress primary image",
-        description:
-          "Pleated Knit Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPleatedKnitDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Pleated Knit Dress alternate product view",
-        name: "Pleated Knit Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPleatedKnitDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-pleated-knit-dress-primary",
-          altText: "Pleated Knit Dress",
-          name: "Pleated Knit Dress primary image",
-          description:
-            "Pleated Knit Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPleatedKnitDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Pleated Knit Dress alternate product view",
-          name: "Pleated Knit Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPleatedKnitDress",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
@@ -3071,57 +982,6 @@ module.exports = Object.freeze({
       material: "Pleated knit",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-pleated-knit-dress-primary",
-        altText: "Pleated Knit Dress",
-        name: "Pleated Knit Dress primary image",
-        description:
-          "Pleated Knit Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPleatedKnitDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Pleated Knit Dress alternate product view",
-        name: "Pleated Knit Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPleatedKnitDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-pleated-knit-dress-primary",
-          altText: "Pleated Knit Dress",
-          name: "Pleated Knit Dress primary image",
-          description:
-            "Pleated Knit Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPleatedKnitDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Pleated Knit Dress alternate product view",
-          name: "Pleated Knit Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPleatedKnitDress",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
       domain: "apparel",
@@ -3144,57 +1004,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Satin crepe",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-minimal-slip-dress-primary",
-        altText: "Minimal Slip Dress",
-        name: "Minimal Slip Dress primary image",
-        description:
-          "Minimal Slip Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraMinimalSlipDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Minimal Slip Dress alternate product view",
-        name: "Minimal Slip Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraMinimalSlipDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-minimal-slip-dress-primary",
-          altText: "Minimal Slip Dress",
-          name: "Minimal Slip Dress primary image",
-          description:
-            "Minimal Slip Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraMinimalSlipDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Minimal Slip Dress alternate product view",
-          name: "Minimal Slip Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraMinimalSlipDress",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
@@ -3219,57 +1028,6 @@ module.exports = Object.freeze({
       material: "Satin crepe",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-minimal-slip-dress-primary",
-        altText: "Minimal Slip Dress",
-        name: "Minimal Slip Dress primary image",
-        description:
-          "Minimal Slip Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraMinimalSlipDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Minimal Slip Dress alternate product view",
-        name: "Minimal Slip Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraMinimalSlipDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-minimal-slip-dress-primary",
-          altText: "Minimal Slip Dress",
-          name: "Minimal Slip Dress primary image",
-          description:
-            "Minimal Slip Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraMinimalSlipDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Minimal Slip Dress alternate product view",
-          name: "Minimal Slip Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraMinimalSlipDress",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
       domain: "apparel",
@@ -3292,57 +1050,6 @@ module.exports = Object.freeze({
       colorFamily: "blue",
       material: "Cotton knit",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-collar-knit-cardigan-primary",
-        altText: "Collar Knit Cardigan",
-        name: "Collar Knit Cardigan primary image",
-        description:
-          "Collar Knit Cardigan primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCollarKnitCardigan",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Collar Knit Cardigan alternate product view",
-        name: "Collar Knit Cardigan hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCollarKnitCardigan",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-collar-knit-cardigan-primary",
-          altText: "Collar Knit Cardigan",
-          name: "Collar Knit Cardigan primary image",
-          description:
-            "Collar Knit Cardigan primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCollarKnitCardigan",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Collar Knit Cardigan alternate product view",
-          name: "Collar Knit Cardigan hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCollarKnitCardigan",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -3367,57 +1074,6 @@ module.exports = Object.freeze({
       material: "Cotton knit",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-collar-knit-cardigan-primary",
-        altText: "Collar Knit Cardigan",
-        name: "Collar Knit Cardigan primary image",
-        description:
-          "Collar Knit Cardigan primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCollarKnitCardigan",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Collar Knit Cardigan alternate product view",
-        name: "Collar Knit Cardigan hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCollarKnitCardigan",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-collar-knit-cardigan-primary",
-          altText: "Collar Knit Cardigan",
-          name: "Collar Knit Cardigan primary image",
-          description:
-            "Collar Knit Cardigan primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCollarKnitCardigan",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Collar Knit Cardigan alternate product view",
-          name: "Collar Knit Cardigan hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCollarKnitCardigan",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -3440,57 +1096,6 @@ module.exports = Object.freeze({
       colorFamily: "pink",
       material: "Leather",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-soft-shoulder-bag-primary",
-        altText: "Soft Shoulder Bag",
-        name: "Soft Shoulder Bag primary image",
-        description:
-          "Soft Shoulder Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftShoulderBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Soft Shoulder Bag alternate product view",
-        name: "Soft Shoulder Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftShoulderBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-soft-shoulder-bag-primary",
-          altText: "Soft Shoulder Bag",
-          name: "Soft Shoulder Bag primary image",
-          description:
-            "Soft Shoulder Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftShoulderBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Soft Shoulder Bag alternate product view",
-          name: "Soft Shoulder Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftShoulderBag",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
@@ -3515,57 +1120,6 @@ module.exports = Object.freeze({
       material: "Leather",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-soft-shoulder-bag-primary",
-        altText: "Soft Shoulder Bag",
-        name: "Soft Shoulder Bag primary image",
-        description:
-          "Soft Shoulder Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftShoulderBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Soft Shoulder Bag alternate product view",
-        name: "Soft Shoulder Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftShoulderBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-soft-shoulder-bag-primary",
-          altText: "Soft Shoulder Bag",
-          name: "Soft Shoulder Bag primary image",
-          description:
-            "Soft Shoulder Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftShoulderBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Soft Shoulder Bag alternate product view",
-          name: "Soft Shoulder Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftShoulderBag",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
       domain: "apparel",
@@ -3588,57 +1142,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Open knit cotton",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-summer-knit-vest-primary",
-        altText: "Summer Knit Vest",
-        name: "Summer Knit Vest primary image",
-        description:
-          "Summer Knit Vest primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSummerKnitVest",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Summer Knit Vest alternate product view",
-        name: "Summer Knit Vest hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSummerKnitVest",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-summer-knit-vest-primary",
-          altText: "Summer Knit Vest",
-          name: "Summer Knit Vest primary image",
-          description:
-            "Summer Knit Vest primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSummerKnitVest",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Summer Knit Vest alternate product view",
-          name: "Summer Knit Vest hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSummerKnitVest",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -3663,57 +1166,6 @@ module.exports = Object.freeze({
       material: "Open knit cotton",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-summer-knit-vest-primary",
-        altText: "Summer Knit Vest",
-        name: "Summer Knit Vest primary image",
-        description:
-          "Summer Knit Vest primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSummerKnitVest",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Summer Knit Vest alternate product view",
-        name: "Summer Knit Vest hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSummerKnitVest",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-summer-knit-vest-primary",
-          altText: "Summer Knit Vest",
-          name: "Summer Knit Vest primary image",
-          description:
-            "Summer Knit Vest primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSummerKnitVest",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Summer Knit Vest alternate product view",
-          name: "Summer Knit Vest hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSummerKnitVest",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -3736,57 +1188,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Viscose blend",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-tailored-sleeveless-top-primary",
-        altText: "Tailored Sleeveless Top",
-        name: "Tailored Sleeveless Top primary image",
-        description:
-          "Tailored Sleeveless Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTailoredSleevelessTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Tailored Sleeveless Top alternate product view",
-        name: "Tailored Sleeveless Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTailoredSleevelessTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-tailored-sleeveless-top-primary",
-          altText: "Tailored Sleeveless Top",
-          name: "Tailored Sleeveless Top primary image",
-          description:
-            "Tailored Sleeveless Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTailoredSleevelessTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Tailored Sleeveless Top alternate product view",
-          name: "Tailored Sleeveless Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTailoredSleevelessTop",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -3811,57 +1212,6 @@ module.exports = Object.freeze({
       material: "Viscose blend",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-tailored-sleeveless-top-primary",
-        altText: "Tailored Sleeveless Top",
-        name: "Tailored Sleeveless Top primary image",
-        description:
-          "Tailored Sleeveless Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTailoredSleevelessTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Tailored Sleeveless Top alternate product view",
-        name: "Tailored Sleeveless Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTailoredSleevelessTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-tailored-sleeveless-top-primary",
-          altText: "Tailored Sleeveless Top",
-          name: "Tailored Sleeveless Top primary image",
-          description:
-            "Tailored Sleeveless Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTailoredSleevelessTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Tailored Sleeveless Top alternate product view",
-          name: "Tailored Sleeveless Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTailoredSleevelessTop",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -3884,57 +1234,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Linen",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-wide-leg-linen-pant-primary",
-        altText: "Wide-leg Linen Pant",
-        name: "Wide-leg Linen Pant primary image",
-        description:
-          "Wide-leg Linen Pant primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWideLegLinenPant",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Wide-leg Linen Pant alternate product view",
-        name: "Wide-leg Linen Pant hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWideLegLinenPant",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-wide-leg-linen-pant-primary",
-          altText: "Wide-leg Linen Pant",
-          name: "Wide-leg Linen Pant primary image",
-          description:
-            "Wide-leg Linen Pant primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWideLegLinenPant",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Wide-leg Linen Pant alternate product view",
-          name: "Wide-leg Linen Pant hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWideLegLinenPant",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
@@ -3959,57 +1258,6 @@ module.exports = Object.freeze({
       material: "Linen",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-wide-leg-linen-pant-primary",
-        altText: "Wide-leg Linen Pant",
-        name: "Wide-leg Linen Pant primary image",
-        description:
-          "Wide-leg Linen Pant primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWideLegLinenPant",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Wide-leg Linen Pant alternate product view",
-        name: "Wide-leg Linen Pant hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWideLegLinenPant",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-wide-leg-linen-pant-primary",
-          altText: "Wide-leg Linen Pant",
-          name: "Wide-leg Linen Pant primary image",
-          description:
-            "Wide-leg Linen Pant primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWideLegLinenPant",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Wide-leg Linen Pant alternate product view",
-          name: "Wide-leg Linen Pant hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWideLegLinenPant",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
       domain: "apparel",
@@ -4032,57 +1280,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Woven leather",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-textured-crossbody-bag-primary",
-        altText: "Textured Crossbody Bag",
-        name: "Textured Crossbody Bag primary image",
-        description:
-          "Textured Crossbody Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTexturedCrossbodyBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Textured Crossbody Bag alternate product view",
-        name: "Textured Crossbody Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTexturedCrossbodyBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-textured-crossbody-bag-primary",
-          altText: "Textured Crossbody Bag",
-          name: "Textured Crossbody Bag primary image",
-          description:
-            "Textured Crossbody Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTexturedCrossbodyBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Textured Crossbody Bag alternate product view",
-          name: "Textured Crossbody Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTexturedCrossbodyBag",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
@@ -4107,57 +1304,6 @@ module.exports = Object.freeze({
       material: "Woven leather",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-textured-crossbody-bag-primary",
-        altText: "Textured Crossbody Bag",
-        name: "Textured Crossbody Bag primary image",
-        description:
-          "Textured Crossbody Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTexturedCrossbodyBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Textured Crossbody Bag alternate product view",
-        name: "Textured Crossbody Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTexturedCrossbodyBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-textured-crossbody-bag-primary",
-          altText: "Textured Crossbody Bag",
-          name: "Textured Crossbody Bag primary image",
-          description:
-            "Textured Crossbody Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTexturedCrossbodyBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Textured Crossbody Bag alternate product view",
-          name: "Textured Crossbody Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTexturedCrossbodyBag",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
       domain: "apparel",
@@ -4180,57 +1326,6 @@ module.exports = Object.freeze({
       colorFamily: "blue",
       material: "Leather",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-minimal-ballet-flat-primary",
-        altText: "Minimal Ballet Flat",
-        name: "Minimal Ballet Flat primary image",
-        description:
-          "Minimal Ballet Flat primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraMinimalBalletFlat",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Minimal Ballet Flat alternate product view",
-        name: "Minimal Ballet Flat hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraMinimalBalletFlat",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-minimal-ballet-flat-primary",
-          altText: "Minimal Ballet Flat",
-          name: "Minimal Ballet Flat primary image",
-          description:
-            "Minimal Ballet Flat primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraMinimalBalletFlat",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Minimal Ballet Flat alternate product view",
-          name: "Minimal Ballet Flat hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraMinimalBalletFlat",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories"],
@@ -4255,57 +1350,6 @@ module.exports = Object.freeze({
       material: "Leather",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-minimal-ballet-flat-primary",
-        altText: "Minimal Ballet Flat",
-        name: "Minimal Ballet Flat primary image",
-        description:
-          "Minimal Ballet Flat primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraMinimalBalletFlat",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Minimal Ballet Flat alternate product view",
-        name: "Minimal Ballet Flat hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraMinimalBalletFlat",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-minimal-ballet-flat-primary",
-          altText: "Minimal Ballet Flat",
-          name: "Minimal Ballet Flat primary image",
-          description:
-            "Minimal Ballet Flat primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraMinimalBalletFlat",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Minimal Ballet Flat alternate product view",
-          name: "Minimal Ballet Flat hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraMinimalBalletFlat",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories"],
       domain: "apparel",
@@ -4328,57 +1372,6 @@ module.exports = Object.freeze({
       colorFamily: "pink",
       material: "Open weave knit",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-open-weave-cardigan-primary",
-        altText: "Open Weave Cardigan",
-        name: "Open Weave Cardigan primary image",
-        description:
-          "Open Weave Cardigan primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOpenWeaveCardigan",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Open Weave Cardigan alternate product view",
-        name: "Open Weave Cardigan hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOpenWeaveCardigan",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-open-weave-cardigan-primary",
-          altText: "Open Weave Cardigan",
-          name: "Open Weave Cardigan primary image",
-          description:
-            "Open Weave Cardigan primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOpenWeaveCardigan",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Open Weave Cardigan alternate product view",
-          name: "Open Weave Cardigan hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOpenWeaveCardigan",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -4403,57 +1396,6 @@ module.exports = Object.freeze({
       material: "Open weave knit",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-open-weave-cardigan-primary",
-        altText: "Open Weave Cardigan",
-        name: "Open Weave Cardigan primary image",
-        description:
-          "Open Weave Cardigan primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOpenWeaveCardigan",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Open Weave Cardigan alternate product view",
-        name: "Open Weave Cardigan hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOpenWeaveCardigan",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-open-weave-cardigan-primary",
-          altText: "Open Weave Cardigan",
-          name: "Open Weave Cardigan primary image",
-          description:
-            "Open Weave Cardigan primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOpenWeaveCardigan",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Open Weave Cardigan alternate product view",
-          name: "Open Weave Cardigan hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOpenWeaveCardigan",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -4476,57 +1418,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Cotton viscose",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-refined-short-sleeve-dress-primary",
-        altText: "Refined Short-sleeve Dress",
-        name: "Refined Short-sleeve Dress primary image",
-        description:
-          "Refined Short-sleeve Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRefinedShortSleeveDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Refined Short-sleeve Dress alternate product view",
-        name: "Refined Short-sleeve Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRefinedShortSleeveDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-refined-short-sleeve-dress-primary",
-          altText: "Refined Short-sleeve Dress",
-          name: "Refined Short-sleeve Dress primary image",
-          description:
-            "Refined Short-sleeve Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRefinedShortSleeveDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Refined Short-sleeve Dress alternate product view",
-          name: "Refined Short-sleeve Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRefinedShortSleeveDress",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
@@ -4551,57 +1442,6 @@ module.exports = Object.freeze({
       material: "Cotton viscose",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-refined-short-sleeve-dress-primary",
-        altText: "Refined Short-sleeve Dress",
-        name: "Refined Short-sleeve Dress primary image",
-        description:
-          "Refined Short-sleeve Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRefinedShortSleeveDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Refined Short-sleeve Dress alternate product view",
-        name: "Refined Short-sleeve Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRefinedShortSleeveDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-refined-short-sleeve-dress-primary",
-          altText: "Refined Short-sleeve Dress",
-          name: "Refined Short-sleeve Dress primary image",
-          description:
-            "Refined Short-sleeve Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRefinedShortSleeveDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Refined Short-sleeve Dress alternate product view",
-          name: "Refined Short-sleeve Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRefinedShortSleeveDress",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
       domain: "apparel",
@@ -4624,57 +1464,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Acetate and metal",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-gold-frame-sunglasses-primary",
-        altText: "Gold Frame Sunglasses",
-        name: "Gold Frame Sunglasses primary image",
-        description:
-          "Gold Frame Sunglasses primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraGoldFrameSunglasses",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Gold Frame Sunglasses alternate product view",
-        name: "Gold Frame Sunglasses hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraGoldFrameSunglasses",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-gold-frame-sunglasses-primary",
-          altText: "Gold Frame Sunglasses",
-          name: "Gold Frame Sunglasses primary image",
-          description:
-            "Gold Frame Sunglasses primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraGoldFrameSunglasses",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Gold Frame Sunglasses alternate product view",
-          name: "Gold Frame Sunglasses hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraGoldFrameSunglasses",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories"],
@@ -4699,57 +1488,6 @@ module.exports = Object.freeze({
       material: "Acetate and metal",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-gold-frame-sunglasses-primary",
-        altText: "Gold Frame Sunglasses",
-        name: "Gold Frame Sunglasses primary image",
-        description:
-          "Gold Frame Sunglasses primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraGoldFrameSunglasses",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Gold Frame Sunglasses alternate product view",
-        name: "Gold Frame Sunglasses hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraGoldFrameSunglasses",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-gold-frame-sunglasses-primary",
-          altText: "Gold Frame Sunglasses",
-          name: "Gold Frame Sunglasses primary image",
-          description:
-            "Gold Frame Sunglasses primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraGoldFrameSunglasses",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Gold Frame Sunglasses alternate product view",
-          name: "Gold Frame Sunglasses hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraGoldFrameSunglasses",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories"],
       domain: "apparel",
@@ -4772,57 +1510,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Ribbed knit",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-soft-ribbed-dress-primary",
-        altText: "Soft Ribbed Dress",
-        name: "Soft Ribbed Dress primary image",
-        description:
-          "Soft Ribbed Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftRibbedDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Soft Ribbed Dress alternate product view",
-        name: "Soft Ribbed Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftRibbedDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-soft-ribbed-dress-primary",
-          altText: "Soft Ribbed Dress",
-          name: "Soft Ribbed Dress primary image",
-          description:
-            "Soft Ribbed Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftRibbedDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Soft Ribbed Dress alternate product view",
-          name: "Soft Ribbed Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftRibbedDress",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
@@ -4847,57 +1534,6 @@ module.exports = Object.freeze({
       material: "Ribbed knit",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-soft-ribbed-dress-primary",
-        altText: "Soft Ribbed Dress",
-        name: "Soft Ribbed Dress primary image",
-        description:
-          "Soft Ribbed Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftRibbedDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Soft Ribbed Dress alternate product view",
-        name: "Soft Ribbed Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftRibbedDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-soft-ribbed-dress-primary",
-          altText: "Soft Ribbed Dress",
-          name: "Soft Ribbed Dress primary image",
-          description:
-            "Soft Ribbed Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftRibbedDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Soft Ribbed Dress alternate product view",
-          name: "Soft Ribbed Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftRibbedDress",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
       domain: "apparel",
@@ -4920,57 +1556,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Organic cotton",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-relaxed-cotton-tee-primary",
-        altText: "Relaxed Cotton Tee",
-        name: "Relaxed Cotton Tee primary image",
-        description:
-          "Relaxed Cotton Tee primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedCottonTee",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Relaxed Cotton Tee alternate product view",
-        name: "Relaxed Cotton Tee hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedCottonTee",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-relaxed-cotton-tee-primary",
-          altText: "Relaxed Cotton Tee",
-          name: "Relaxed Cotton Tee primary image",
-          description:
-            "Relaxed Cotton Tee primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedCottonTee",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Relaxed Cotton Tee alternate product view",
-          name: "Relaxed Cotton Tee hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedCottonTee",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -4995,57 +1580,6 @@ module.exports = Object.freeze({
       material: "Organic cotton",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-relaxed-cotton-tee-primary",
-        altText: "Relaxed Cotton Tee",
-        name: "Relaxed Cotton Tee primary image",
-        description:
-          "Relaxed Cotton Tee primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedCottonTee",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Relaxed Cotton Tee alternate product view",
-        name: "Relaxed Cotton Tee hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedCottonTee",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-relaxed-cotton-tee-primary",
-          altText: "Relaxed Cotton Tee",
-          name: "Relaxed Cotton Tee primary image",
-          description:
-            "Relaxed Cotton Tee primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedCottonTee",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Relaxed Cotton Tee alternate product view",
-          name: "Relaxed Cotton Tee hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedCottonTee",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -5068,57 +1602,6 @@ module.exports = Object.freeze({
       colorFamily: "blue",
       material: "Pebbled leather",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-compact-crossbody-bag-primary",
-        altText: "Compact Crossbody Bag",
-        name: "Compact Crossbody Bag primary image",
-        description:
-          "Compact Crossbody Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCompactCrossbody",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Compact Crossbody Bag alternate product view",
-        name: "Compact Crossbody Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCompactCrossbody",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-compact-crossbody-bag-primary",
-          altText: "Compact Crossbody Bag",
-          name: "Compact Crossbody Bag primary image",
-          description:
-            "Compact Crossbody Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCompactCrossbody",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Compact Crossbody Bag alternate product view",
-          name: "Compact Crossbody Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCompactCrossbody",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
@@ -5143,57 +1626,6 @@ module.exports = Object.freeze({
       material: "Pebbled leather",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-compact-crossbody-bag-primary",
-        altText: "Compact Crossbody Bag",
-        name: "Compact Crossbody Bag primary image",
-        description:
-          "Compact Crossbody Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCompactCrossbody",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Compact Crossbody Bag alternate product view",
-        name: "Compact Crossbody Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCompactCrossbody",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-compact-crossbody-bag-primary",
-          altText: "Compact Crossbody Bag",
-          name: "Compact Crossbody Bag primary image",
-          description:
-            "Compact Crossbody Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCompactCrossbody",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Compact Crossbody Bag alternate product view",
-          name: "Compact Crossbody Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCompactCrossbody",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
       domain: "apparel",
@@ -5216,57 +1648,6 @@ module.exports = Object.freeze({
       colorFamily: "pink",
       material: "Polished metal",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-sculpted-hoop-earrings-primary",
-        altText: "Sculpted Hoop Earrings",
-        name: "Sculpted Hoop Earrings primary image",
-        description:
-          "Sculpted Hoop Earrings primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSculptedHoopEarrings",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Sculpted Hoop Earrings alternate product view",
-        name: "Sculpted Hoop Earrings hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSculptedHoopEarrings",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-sculpted-hoop-earrings-primary",
-          altText: "Sculpted Hoop Earrings",
-          name: "Sculpted Hoop Earrings primary image",
-          description:
-            "Sculpted Hoop Earrings primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSculptedHoopEarrings",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Sculpted Hoop Earrings alternate product view",
-          name: "Sculpted Hoop Earrings hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSculptedHoopEarrings",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories"],
@@ -5291,57 +1672,6 @@ module.exports = Object.freeze({
       material: "Polished metal",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-sculpted-hoop-earrings-primary",
-        altText: "Sculpted Hoop Earrings",
-        name: "Sculpted Hoop Earrings primary image",
-        description:
-          "Sculpted Hoop Earrings primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSculptedHoopEarrings",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Sculpted Hoop Earrings alternate product view",
-        name: "Sculpted Hoop Earrings hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSculptedHoopEarrings",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-sculpted-hoop-earrings-primary",
-          altText: "Sculpted Hoop Earrings",
-          name: "Sculpted Hoop Earrings primary image",
-          description:
-            "Sculpted Hoop Earrings primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSculptedHoopEarrings",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Sculpted Hoop Earrings alternate product view",
-          name: "Sculpted Hoop Earrings hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSculptedHoopEarrings",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories"],
       domain: "apparel",
@@ -5364,57 +1694,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Stretch cotton",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-everyday-column-dress-primary",
-        altText: "Everyday Column Dress",
-        name: "Everyday Column Dress primary image",
-        description:
-          "Everyday Column Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraEverydayColumnDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Everyday Column Dress alternate product view",
-        name: "Everyday Column Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraEverydayColumnDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-everyday-column-dress-primary",
-          altText: "Everyday Column Dress",
-          name: "Everyday Column Dress primary image",
-          description:
-            "Everyday Column Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraEverydayColumnDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Everyday Column Dress alternate product view",
-          name: "Everyday Column Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraEverydayColumnDress",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
@@ -5439,57 +1718,6 @@ module.exports = Object.freeze({
       material: "Stretch cotton",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-everyday-column-dress-primary",
-        altText: "Everyday Column Dress",
-        name: "Everyday Column Dress primary image",
-        description:
-          "Everyday Column Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraEverydayColumnDress",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Everyday Column Dress alternate product view",
-        name: "Everyday Column Dress hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraEverydayColumnDress",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-everyday-column-dress-primary",
-          altText: "Everyday Column Dress",
-          name: "Everyday Column Dress primary image",
-          description:
-            "Everyday Column Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraEverydayColumnDress",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Everyday Column Dress alternate product view",
-          name: "Everyday Column Dress hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraEverydayColumnDress",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenDresses"],
       domain: "apparel",
@@ -5512,57 +1740,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Ramie",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-sheer-ramie-shirt-primary",
-        altText: "Sheer Ramie Shirt",
-        name: "Sheer Ramie Shirt primary image",
-        description:
-          "Sheer Ramie Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSheerRamieShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Sheer Ramie Shirt alternate product view",
-        name: "Sheer Ramie Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSheerRamieShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-sheer-ramie-shirt-primary",
-          altText: "Sheer Ramie Shirt",
-          name: "Sheer Ramie Shirt primary image",
-          description:
-            "Sheer Ramie Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSheerRamieShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Sheer Ramie Shirt alternate product view",
-          name: "Sheer Ramie Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSheerRamieShirt",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -5587,57 +1764,6 @@ module.exports = Object.freeze({
       material: "Ramie",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-sheer-ramie-shirt-primary",
-        altText: "Sheer Ramie Shirt",
-        name: "Sheer Ramie Shirt primary image",
-        description:
-          "Sheer Ramie Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSheerRamieShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Sheer Ramie Shirt alternate product view",
-        name: "Sheer Ramie Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSheerRamieShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-sheer-ramie-shirt-primary",
-          altText: "Sheer Ramie Shirt",
-          name: "Sheer Ramie Shirt primary image",
-          description:
-            "Sheer Ramie Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSheerRamieShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Sheer Ramie Shirt alternate product view",
-          name: "Sheer Ramie Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSheerRamieShirt",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -5660,57 +1786,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Fine knit cotton",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-fine-knit-polo-primary",
-        altText: "Fine Knit Polo",
-        name: "Fine Knit Polo primary image",
-        description:
-          "Fine Knit Polo primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraFineKnitPolo",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Fine Knit Polo alternate product view",
-        name: "Fine Knit Polo hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraFineKnitPolo",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-fine-knit-polo-primary",
-          altText: "Fine Knit Polo",
-          name: "Fine Knit Polo primary image",
-          description:
-            "Fine Knit Polo primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraFineKnitPolo",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Fine Knit Polo alternate product view",
-          name: "Fine Knit Polo hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraFineKnitPolo",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -5735,57 +1810,6 @@ module.exports = Object.freeze({
       material: "Fine knit cotton",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-fine-knit-polo-primary",
-        altText: "Fine Knit Polo",
-        name: "Fine Knit Polo primary image",
-        description:
-          "Fine Knit Polo primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraFineKnitPolo",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Fine Knit Polo alternate product view",
-        name: "Fine Knit Polo hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraFineKnitPolo",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-fine-knit-polo-primary",
-          altText: "Fine Knit Polo",
-          name: "Fine Knit Polo primary image",
-          description:
-            "Fine Knit Polo primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraFineKnitPolo",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Fine Knit Polo alternate product view",
-          name: "Fine Knit Polo hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraFineKnitPolo",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -5808,57 +1832,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Canvas",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-natural-canvas-tote-primary",
-        altText: "Natural Canvas Tote",
-        name: "Natural Canvas Tote primary image",
-        description:
-          "Natural Canvas Tote primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraNaturalCanvasTote",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Natural Canvas Tote alternate product view",
-        name: "Natural Canvas Tote hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraNaturalCanvasTote",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-natural-canvas-tote-primary",
-          altText: "Natural Canvas Tote",
-          name: "Natural Canvas Tote primary image",
-          description:
-            "Natural Canvas Tote primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraNaturalCanvasTote",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Natural Canvas Tote alternate product view",
-          name: "Natural Canvas Tote hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraNaturalCanvasTote",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
@@ -5883,57 +1856,6 @@ module.exports = Object.freeze({
       material: "Canvas",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-natural-canvas-tote-primary",
-        altText: "Natural Canvas Tote",
-        name: "Natural Canvas Tote primary image",
-        description:
-          "Natural Canvas Tote primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraNaturalCanvasTote",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Natural Canvas Tote alternate product view",
-        name: "Natural Canvas Tote hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraNaturalCanvasTote",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-natural-canvas-tote-primary",
-          altText: "Natural Canvas Tote",
-          name: "Natural Canvas Tote primary image",
-          description:
-            "Natural Canvas Tote primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraNaturalCanvasTote",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Natural Canvas Tote alternate product view",
-          name: "Natural Canvas Tote hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraNaturalCanvasTote",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
       domain: "apparel",
@@ -5956,57 +1878,6 @@ module.exports = Object.freeze({
       colorFamily: "blue",
       material: "Viscose satin",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-luxe-wrap-top-primary",
-        altText: "Luxe Wrap Top",
-        name: "Luxe Wrap Top primary image",
-        description:
-          "Luxe Wrap Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLuxeWrapTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Luxe Wrap Top alternate product view",
-        name: "Luxe Wrap Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLuxeWrapTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-luxe-wrap-top-primary",
-          altText: "Luxe Wrap Top",
-          name: "Luxe Wrap Top primary image",
-          description:
-            "Luxe Wrap Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLuxeWrapTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Luxe Wrap Top alternate product view",
-          name: "Luxe Wrap Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLuxeWrapTop",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -6031,57 +1902,6 @@ module.exports = Object.freeze({
       material: "Viscose satin",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-luxe-wrap-top-primary",
-        altText: "Luxe Wrap Top",
-        name: "Luxe Wrap Top primary image",
-        description:
-          "Luxe Wrap Top primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLuxeWrapTop",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Luxe Wrap Top alternate product view",
-        name: "Luxe Wrap Top hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLuxeWrapTop",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-luxe-wrap-top-primary",
-          altText: "Luxe Wrap Top",
-          name: "Luxe Wrap Top primary image",
-          description:
-            "Luxe Wrap Top primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLuxeWrapTop",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Luxe Wrap Top alternate product view",
-          name: "Luxe Wrap Top hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLuxeWrapTop",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -6104,57 +1924,6 @@ module.exports = Object.freeze({
       colorFamily: "pink",
       material: "Knit cotton",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-pearl-trim-cardigan-primary",
-        altText: "Pearl Trim Cardigan",
-        name: "Pearl Trim Cardigan primary image",
-        description:
-          "Pearl Trim Cardigan primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPearlTrimCardigan",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Pearl Trim Cardigan alternate product view",
-        name: "Pearl Trim Cardigan hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPearlTrimCardigan",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-pearl-trim-cardigan-primary",
-          altText: "Pearl Trim Cardigan",
-          name: "Pearl Trim Cardigan primary image",
-          description:
-            "Pearl Trim Cardigan primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPearlTrimCardigan",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Pearl Trim Cardigan alternate product view",
-          name: "Pearl Trim Cardigan hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPearlTrimCardigan",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -6179,57 +1948,6 @@ module.exports = Object.freeze({
       material: "Knit cotton",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-pearl-trim-cardigan-primary",
-        altText: "Pearl Trim Cardigan",
-        name: "Pearl Trim Cardigan primary image",
-        description:
-          "Pearl Trim Cardigan primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPearlTrimCardigan",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Pearl Trim Cardigan alternate product view",
-        name: "Pearl Trim Cardigan hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPearlTrimCardigan",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-pearl-trim-cardigan-primary",
-          altText: "Pearl Trim Cardigan",
-          name: "Pearl Trim Cardigan primary image",
-          description:
-            "Pearl Trim Cardigan primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPearlTrimCardigan",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Pearl Trim Cardigan alternate product view",
-          name: "Pearl Trim Cardigan hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPearlTrimCardigan",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -6252,57 +1970,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Satin crepe",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-bias-cut-midi-skirt-primary",
-        altText: "Bias-cut Midi Skirt",
-        name: "Bias-cut Midi Skirt primary image",
-        description:
-          "Bias-cut Midi Skirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraBiasCutMidiSkirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Bias-cut Midi Skirt alternate product view",
-        name: "Bias-cut Midi Skirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraBiasCutMidiSkirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-bias-cut-midi-skirt-primary",
-          altText: "Bias-cut Midi Skirt",
-          name: "Bias-cut Midi Skirt primary image",
-          description:
-            "Bias-cut Midi Skirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraBiasCutMidiSkirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Bias-cut Midi Skirt alternate product view",
-          name: "Bias-cut Midi Skirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraBiasCutMidiSkirt",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
@@ -6327,57 +1994,6 @@ module.exports = Object.freeze({
       material: "Satin crepe",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-bias-cut-midi-skirt-primary",
-        altText: "Bias-cut Midi Skirt",
-        name: "Bias-cut Midi Skirt primary image",
-        description:
-          "Bias-cut Midi Skirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraBiasCutMidiSkirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Bias-cut Midi Skirt alternate product view",
-        name: "Bias-cut Midi Skirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraBiasCutMidiSkirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-bias-cut-midi-skirt-primary",
-          altText: "Bias-cut Midi Skirt",
-          name: "Bias-cut Midi Skirt primary image",
-          description:
-            "Bias-cut Midi Skirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraBiasCutMidiSkirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Bias-cut Midi Skirt alternate product view",
-          name: "Bias-cut Midi Skirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraBiasCutMidiSkirt",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
       domain: "apparel",
@@ -6400,57 +2016,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Cotton wool",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-textured-knit-pullover-primary",
-        altText: "Textured Knit Pullover",
-        name: "Textured Knit Pullover primary image",
-        description:
-          "Textured Knit Pullover primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTexturedKnitPullover",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Textured Knit Pullover alternate product view",
-        name: "Textured Knit Pullover hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTexturedKnitPullover",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-textured-knit-pullover-primary",
-          altText: "Textured Knit Pullover",
-          name: "Textured Knit Pullover primary image",
-          description:
-            "Textured Knit Pullover primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTexturedKnitPullover",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Textured Knit Pullover alternate product view",
-          name: "Textured Knit Pullover hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTexturedKnitPullover",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
@@ -6475,57 +2040,6 @@ module.exports = Object.freeze({
       material: "Cotton wool",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-textured-knit-pullover-primary",
-        altText: "Textured Knit Pullover",
-        name: "Textured Knit Pullover primary image",
-        description:
-          "Textured Knit Pullover primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTexturedKnitPullover",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Textured Knit Pullover alternate product view",
-        name: "Textured Knit Pullover hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraTexturedKnitPullover",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-textured-knit-pullover-primary",
-          altText: "Textured Knit Pullover",
-          name: "Textured Knit Pullover primary image",
-          description:
-            "Textured Knit Pullover primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTexturedKnitPullover",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Textured Knit Pullover alternate product view",
-          name: "Textured Knit Pullover hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraTexturedKnitPullover",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenTops"],
       domain: "apparel",
@@ -6548,57 +2062,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Leather",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-polished-mini-bag-primary",
-        altText: "Polished Mini Bag",
-        name: "Polished Mini Bag primary image",
-        description:
-          "Polished Mini Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPolishedMiniBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Polished Mini Bag alternate product view",
-        name: "Polished Mini Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPolishedMiniBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-polished-mini-bag-primary",
-          altText: "Polished Mini Bag",
-          name: "Polished Mini Bag primary image",
-          description:
-            "Polished Mini Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPolishedMiniBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Polished Mini Bag alternate product view",
-          name: "Polished Mini Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPolishedMiniBag",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
@@ -6623,57 +2086,6 @@ module.exports = Object.freeze({
       material: "Leather",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-polished-mini-bag-primary",
-        altText: "Polished Mini Bag",
-        name: "Polished Mini Bag primary image",
-        description:
-          "Polished Mini Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPolishedMiniBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Polished Mini Bag alternate product view",
-        name: "Polished Mini Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPolishedMiniBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-polished-mini-bag-primary",
-          altText: "Polished Mini Bag",
-          name: "Polished Mini Bag primary image",
-          description:
-            "Polished Mini Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPolishedMiniBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Polished Mini Bag alternate product view",
-          name: "Polished Mini Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPolishedMiniBag",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
       domain: "apparel",
@@ -6696,57 +2108,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Wool blend",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-clean-line-blazer-primary",
-        altText: "Clean-line Blazer",
-        name: "Clean-line Blazer primary image",
-        description:
-          "Clean-line Blazer primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCleanLineBlazer",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Clean-line Blazer alternate product view",
-        name: "Clean-line Blazer hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCleanLineBlazer",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-clean-line-blazer-primary",
-          altText: "Clean-line Blazer",
-          name: "Clean-line Blazer primary image",
-          description:
-            "Clean-line Blazer primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCleanLineBlazer",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Clean-line Blazer alternate product view",
-          name: "Clean-line Blazer hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCleanLineBlazer",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
@@ -6771,57 +2132,6 @@ module.exports = Object.freeze({
       material: "Wool blend",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-clean-line-blazer-primary",
-        altText: "Clean-line Blazer",
-        name: "Clean-line Blazer primary image",
-        description:
-          "Clean-line Blazer primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCleanLineBlazer",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Clean-line Blazer alternate product view",
-        name: "Clean-line Blazer hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCleanLineBlazer",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-clean-line-blazer-primary",
-          altText: "Clean-line Blazer",
-          name: "Clean-line Blazer primary image",
-          description:
-            "Clean-line Blazer primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCleanLineBlazer",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Clean-line Blazer alternate product view",
-          name: "Clean-line Blazer hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCleanLineBlazer",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
       domain: "apparel",
@@ -6844,57 +2154,6 @@ module.exports = Object.freeze({
       colorFamily: "blue",
       material: "Linen",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-soft-linen-short-primary",
-        altText: "Soft Linen Short",
-        name: "Soft Linen Short primary image",
-        description:
-          "Soft Linen Short primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftLinenShort",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Soft Linen Short alternate product view",
-        name: "Soft Linen Short hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftLinenShort",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-soft-linen-short-primary",
-          altText: "Soft Linen Short",
-          name: "Soft Linen Short primary image",
-          description:
-            "Soft Linen Short primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftLinenShort",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Soft Linen Short alternate product view",
-          name: "Soft Linen Short hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftLinenShort",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
@@ -6919,57 +2178,6 @@ module.exports = Object.freeze({
       material: "Linen",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-soft-linen-short-primary",
-        altText: "Soft Linen Short",
-        name: "Soft Linen Short primary image",
-        description:
-          "Soft Linen Short primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftLinenShort",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Soft Linen Short alternate product view",
-        name: "Soft Linen Short hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSoftLinenShort",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-soft-linen-short-primary",
-          altText: "Soft Linen Short",
-          name: "Soft Linen Short primary image",
-          description:
-            "Soft Linen Short primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftLinenShort",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Soft Linen Short alternate product view",
-          name: "Soft Linen Short hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSoftLinenShort",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
       domain: "apparel",
@@ -6992,57 +2200,6 @@ module.exports = Object.freeze({
       colorFamily: "pink",
       material: "Denim cotton",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-classic-denim-shirt-primary",
-        altText: "Classic Denim Shirt",
-        name: "Classic Denim Shirt primary image",
-        description:
-          "Classic Denim Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraClassicDenimShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Classic Denim Shirt alternate product view",
-        name: "Classic Denim Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraClassicDenimShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-classic-denim-shirt-primary",
-          altText: "Classic Denim Shirt",
-          name: "Classic Denim Shirt primary image",
-          description:
-            "Classic Denim Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraClassicDenimShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Classic Denim Shirt alternate product view",
-          name: "Classic Denim Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraClassicDenimShirt",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
@@ -7067,57 +2224,6 @@ module.exports = Object.freeze({
       material: "Denim cotton",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-classic-denim-shirt-primary",
-        altText: "Classic Denim Shirt",
-        name: "Classic Denim Shirt primary image",
-        description:
-          "Classic Denim Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraClassicDenimShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Classic Denim Shirt alternate product view",
-        name: "Classic Denim Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraClassicDenimShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-classic-denim-shirt-primary",
-          altText: "Classic Denim Shirt",
-          name: "Classic Denim Shirt primary image",
-          description:
-            "Classic Denim Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraClassicDenimShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Classic Denim Shirt alternate product view",
-          name: "Classic Denim Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraClassicDenimShirt",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
       domain: "apparel",
@@ -7140,57 +2246,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Cotton twill",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-overshirt-jacket-primary",
-        altText: "Overshirt Jacket",
-        name: "Overshirt Jacket primary image",
-        description:
-          "Overshirt Jacket primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOvershirtJacket",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Overshirt Jacket alternate product view",
-        name: "Overshirt Jacket hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOvershirtJacket",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-overshirt-jacket-primary",
-          altText: "Overshirt Jacket",
-          name: "Overshirt Jacket primary image",
-          description:
-            "Overshirt Jacket primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOvershirtJacket",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Overshirt Jacket alternate product view",
-          name: "Overshirt Jacket hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOvershirtJacket",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
@@ -7215,57 +2270,6 @@ module.exports = Object.freeze({
       material: "Cotton twill",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-overshirt-jacket-primary",
-        altText: "Overshirt Jacket",
-        name: "Overshirt Jacket primary image",
-        description:
-          "Overshirt Jacket primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOvershirtJacket",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Overshirt Jacket alternate product view",
-        name: "Overshirt Jacket hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraOvershirtJacket",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-overshirt-jacket-primary",
-          altText: "Overshirt Jacket",
-          name: "Overshirt Jacket primary image",
-          description:
-            "Overshirt Jacket primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOvershirtJacket",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Overshirt Jacket alternate product view",
-          name: "Overshirt Jacket hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraOvershirtJacket",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
       domain: "apparel",
@@ -7288,57 +2292,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Cotton twill",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-slim-cotton-trouser-primary",
-        altText: "Slim Cotton Trouser",
-        name: "Slim Cotton Trouser primary image",
-        description:
-          "Slim Cotton Trouser primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSlimCottonTrouser",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Slim Cotton Trouser alternate product view",
-        name: "Slim Cotton Trouser hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSlimCottonTrouser",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-slim-cotton-trouser-primary",
-          altText: "Slim Cotton Trouser",
-          name: "Slim Cotton Trouser primary image",
-          description:
-            "Slim Cotton Trouser primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSlimCottonTrouser",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Slim Cotton Trouser alternate product view",
-          name: "Slim Cotton Trouser hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSlimCottonTrouser",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenTrousers"],
@@ -7363,57 +2316,6 @@ module.exports = Object.freeze({
       material: "Cotton twill",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-slim-cotton-trouser-primary",
-        altText: "Slim Cotton Trouser",
-        name: "Slim Cotton Trouser primary image",
-        description:
-          "Slim Cotton Trouser primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSlimCottonTrouser",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Slim Cotton Trouser alternate product view",
-        name: "Slim Cotton Trouser hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSlimCottonTrouser",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-slim-cotton-trouser-primary",
-          altText: "Slim Cotton Trouser",
-          name: "Slim Cotton Trouser primary image",
-          description:
-            "Slim Cotton Trouser primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSlimCottonTrouser",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Slim Cotton Trouser alternate product view",
-          name: "Slim Cotton Trouser hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSlimCottonTrouser",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenTrousers"],
       domain: "apparel",
@@ -7436,57 +2338,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Pique cotton",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-relaxed-polo-shirt-primary",
-        altText: "Relaxed Polo Shirt",
-        name: "Relaxed Polo Shirt primary image",
-        description:
-          "Relaxed Polo Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedPoloShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Relaxed Polo Shirt alternate product view",
-        name: "Relaxed Polo Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedPoloShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-relaxed-polo-shirt-primary",
-          altText: "Relaxed Polo Shirt",
-          name: "Relaxed Polo Shirt primary image",
-          description:
-            "Relaxed Polo Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedPoloShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Relaxed Polo Shirt alternate product view",
-          name: "Relaxed Polo Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedPoloShirt",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
@@ -7511,57 +2362,6 @@ module.exports = Object.freeze({
       material: "Pique cotton",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-relaxed-polo-shirt-primary",
-        altText: "Relaxed Polo Shirt",
-        name: "Relaxed Polo Shirt primary image",
-        description:
-          "Relaxed Polo Shirt primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedPoloShirt",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Relaxed Polo Shirt alternate product view",
-        name: "Relaxed Polo Shirt hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraRelaxedPoloShirt",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-relaxed-polo-shirt-primary",
-          altText: "Relaxed Polo Shirt",
-          name: "Relaxed Polo Shirt primary image",
-          description:
-            "Relaxed Polo Shirt primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedPoloShirt",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Relaxed Polo Shirt alternate product view",
-          name: "Relaxed Polo Shirt hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraRelaxedPoloShirt",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
       domain: "apparel",
@@ -7584,57 +2384,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Washed cotton",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-washed-chore-jacket-primary",
-        altText: "Washed Chore Jacket",
-        name: "Washed Chore Jacket primary image",
-        description:
-          "Washed Chore Jacket primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWashedChoreJacket",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Washed Chore Jacket alternate product view",
-        name: "Washed Chore Jacket hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWashedChoreJacket",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-washed-chore-jacket-primary",
-          altText: "Washed Chore Jacket",
-          name: "Washed Chore Jacket primary image",
-          description:
-            "Washed Chore Jacket primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWashedChoreJacket",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Washed Chore Jacket alternate product view",
-          name: "Washed Chore Jacket hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWashedChoreJacket",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
@@ -7659,57 +2408,6 @@ module.exports = Object.freeze({
       material: "Washed cotton",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-washed-chore-jacket-primary",
-        altText: "Washed Chore Jacket",
-        name: "Washed Chore Jacket primary image",
-        description:
-          "Washed Chore Jacket primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWashedChoreJacket",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Washed Chore Jacket alternate product view",
-        name: "Washed Chore Jacket hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraWashedChoreJacket",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-washed-chore-jacket-primary",
-          altText: "Washed Chore Jacket",
-          name: "Washed Chore Jacket primary image",
-          description:
-            "Washed Chore Jacket primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWashedChoreJacket",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Washed Chore Jacket alternate product view",
-          name: "Washed Chore Jacket hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraWashedChoreJacket",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
       domain: "apparel",
@@ -7732,57 +2430,6 @@ module.exports = Object.freeze({
       colorFamily: "blue",
       material: "Cotton jersey",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-everyday-crew-neck-primary",
-        altText: "Everyday Crew Neck",
-        name: "Everyday Crew Neck primary image",
-        description:
-          "Everyday Crew Neck primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraEverydayCrewNeck",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Everyday Crew Neck alternate product view",
-        name: "Everyday Crew Neck hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraEverydayCrewNeck",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-everyday-crew-neck-primary",
-          altText: "Everyday Crew Neck",
-          name: "Everyday Crew Neck primary image",
-          description:
-            "Everyday Crew Neck primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraEverydayCrewNeck",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Everyday Crew Neck alternate product view",
-          name: "Everyday Crew Neck hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraEverydayCrewNeck",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
@@ -7807,57 +2454,6 @@ module.exports = Object.freeze({
       material: "Cotton jersey",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-everyday-crew-neck-primary",
-        altText: "Everyday Crew Neck",
-        name: "Everyday Crew Neck primary image",
-        description:
-          "Everyday Crew Neck primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraEverydayCrewNeck",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Everyday Crew Neck alternate product view",
-        name: "Everyday Crew Neck hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraEverydayCrewNeck",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-everyday-crew-neck-primary",
-          altText: "Everyday Crew Neck",
-          name: "Everyday Crew Neck primary image",
-          description:
-            "Everyday Crew Neck primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraEverydayCrewNeck",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Everyday Crew Neck alternate product view",
-          name: "Everyday Crew Neck hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraEverydayCrewNeck",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenShirts"],
       domain: "apparel",
@@ -7880,57 +2476,6 @@ module.exports = Object.freeze({
       colorFamily: "pink",
       material: "Ripstop cotton",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-utility-cargo-trouser-primary",
-        altText: "Utility Cargo Trouser",
-        name: "Utility Cargo Trouser primary image",
-        description:
-          "Utility Cargo Trouser primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraUtilityCargoTrouser",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Utility Cargo Trouser alternate product view",
-        name: "Utility Cargo Trouser hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraUtilityCargoTrouser",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-utility-cargo-trouser-primary",
-          altText: "Utility Cargo Trouser",
-          name: "Utility Cargo Trouser primary image",
-          description:
-            "Utility Cargo Trouser primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraUtilityCargoTrouser",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Utility Cargo Trouser alternate product view",
-          name: "Utility Cargo Trouser hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraUtilityCargoTrouser",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenTrousers"],
@@ -7955,57 +2500,6 @@ module.exports = Object.freeze({
       material: "Ripstop cotton",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-utility-cargo-trouser-primary",
-        altText: "Utility Cargo Trouser",
-        name: "Utility Cargo Trouser primary image",
-        description:
-          "Utility Cargo Trouser primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraUtilityCargoTrouser",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Utility Cargo Trouser alternate product view",
-        name: "Utility Cargo Trouser hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraUtilityCargoTrouser",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-utility-cargo-trouser-primary",
-          altText: "Utility Cargo Trouser",
-          name: "Utility Cargo Trouser primary image",
-          description:
-            "Utility Cargo Trouser primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraUtilityCargoTrouser",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Utility Cargo Trouser alternate product view",
-          name: "Utility Cargo Trouser hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraUtilityCargoTrouser",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenTrousers"],
       domain: "apparel",
@@ -8028,57 +2522,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Leather",
       audience: "men",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-leather-card-holder-primary",
-        altText: "Leather Card Holder",
-        name: "Leather Card Holder primary image",
-        description:
-          "Leather Card Holder primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLeatherCardHolder",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Leather Card Holder alternate product view",
-        name: "Leather Card Holder hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLeatherCardHolder",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-leather-card-holder-primary",
-          altText: "Leather Card Holder",
-          name: "Leather Card Holder primary image",
-          description:
-            "Leather Card Holder primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLeatherCardHolder",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Leather Card Holder alternate product view",
-          name: "Leather Card Holder hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLeatherCardHolder",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenAccessories"],
@@ -8103,57 +2546,6 @@ module.exports = Object.freeze({
       material: "Leather",
       audience: "men",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-leather-card-holder-primary",
-        altText: "Leather Card Holder",
-        name: "Leather Card Holder primary image",
-        description:
-          "Leather Card Holder primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLeatherCardHolder",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Leather Card Holder alternate product view",
-        name: "Leather Card Holder hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraLeatherCardHolder",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-leather-card-holder-primary",
-          altText: "Leather Card Holder",
-          name: "Leather Card Holder primary image",
-          description:
-            "Leather Card Holder primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLeatherCardHolder",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Leather Card Holder alternate product view",
-          name: "Leather Card Holder hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraLeatherCardHolder",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraMen", "agoraMenAccessories"],
       domain: "apparel",
@@ -8176,57 +2568,6 @@ module.exports = Object.freeze({
       colorFamily: "neutral",
       material: "Acetate",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-signature-sunglasses-primary",
-        altText: "Signature Sunglasses",
-        name: "Signature Sunglasses primary image",
-        description:
-          "Signature Sunglasses primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSignatureSunglasses",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Signature Sunglasses alternate product view",
-        name: "Signature Sunglasses hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSignatureSunglasses",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-signature-sunglasses-primary",
-          altText: "Signature Sunglasses",
-          name: "Signature Sunglasses primary image",
-          description:
-            "Signature Sunglasses primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSignatureSunglasses",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Signature Sunglasses alternate product view",
-          name: "Signature Sunglasses hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSignatureSunglasses",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories"],
@@ -8251,57 +2592,6 @@ module.exports = Object.freeze({
       material: "Acetate",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-signature-sunglasses-primary",
-        altText: "Signature Sunglasses",
-        name: "Signature Sunglasses primary image",
-        description:
-          "Signature Sunglasses primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSignatureSunglasses",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Signature Sunglasses alternate product view",
-        name: "Signature Sunglasses hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraSignatureSunglasses",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-signature-sunglasses-primary",
-          altText: "Signature Sunglasses",
-          name: "Signature Sunglasses primary image",
-          description:
-            "Signature Sunglasses primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSignatureSunglasses",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Signature Sunglasses alternate product view",
-          name: "Signature Sunglasses hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraSignatureSunglasses",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenAccessories"],
       domain: "apparel",
@@ -8324,57 +2614,6 @@ module.exports = Object.freeze({
       colorFamily: "green",
       material: "Leather",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-neutral-shoulder-bag-primary",
-        altText: "Neutral Shoulder Bag",
-        name: "Neutral Shoulder Bag primary image",
-        description:
-          "Neutral Shoulder Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraNeutralShoulderBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Neutral Shoulder Bag alternate product view",
-        name: "Neutral Shoulder Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraNeutralShoulderBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-neutral-shoulder-bag-primary",
-          altText: "Neutral Shoulder Bag",
-          name: "Neutral Shoulder Bag primary image",
-          description:
-            "Neutral Shoulder Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraNeutralShoulderBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Neutral Shoulder Bag alternate product view",
-          name: "Neutral Shoulder Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraNeutralShoulderBag",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
@@ -8399,57 +2638,6 @@ module.exports = Object.freeze({
       material: "Leather",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-neutral-shoulder-bag-primary",
-        altText: "Neutral Shoulder Bag",
-        name: "Neutral Shoulder Bag primary image",
-        description:
-          "Neutral Shoulder Bag primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraNeutralShoulderBag",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Neutral Shoulder Bag alternate product view",
-        name: "Neutral Shoulder Bag hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraNeutralShoulderBag",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-neutral-shoulder-bag-primary",
-          altText: "Neutral Shoulder Bag",
-          name: "Neutral Shoulder Bag primary image",
-          description:
-            "Neutral Shoulder Bag primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraNeutralShoulderBag",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Neutral Shoulder Bag alternate product view",
-          name: "Neutral Shoulder Bag hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraNeutralShoulderBag",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraWomenBags"],
       domain: "apparel",
@@ -8473,57 +2661,6 @@ module.exports = Object.freeze({
       material: "Cotton knit",
       audience: "women",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-modern-knit-set-primary",
-        altText: "Modern Knit Set",
-        name: "Modern Knit Set primary image",
-        description:
-          "Modern Knit Set primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraModernKnitSet",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Modern Knit Set alternate product view",
-        name: "Modern Knit Set hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraModernKnitSet",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-modern-knit-set-primary",
-          altText: "Modern Knit Set",
-          name: "Modern Knit Set primary image",
-          description:
-            "Modern Knit Set primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraModernKnitSet",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Modern Knit Set alternate product view",
-          name: "Modern Knit Set hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraModernKnitSet",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
       domain: "apparel",
@@ -8546,57 +2683,6 @@ module.exports = Object.freeze({
       colorFamily: "yellow",
       material: "Cotton knit",
       audience: "women",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-product-modern-knit-set-primary",
-        altText: "Modern Knit Set",
-        name: "Modern Knit Set primary image",
-        description:
-          "Modern Knit Set primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraModernKnitSet",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Modern Knit Set alternate product view",
-        name: "Modern Knit Set hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraModernKnitSet",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-product-modern-knit-set-primary",
-          altText: "Modern Knit Set",
-          name: "Modern Knit Set primary image",
-          description:
-            "Modern Knit Set primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraModernKnitSet",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Modern Knit Set alternate product view",
-          name: "Modern Knit Set hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraModernKnitSet",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraWomen", "agoraNewArrivals"],
@@ -8624,57 +2710,6 @@ module.exports = Object.freeze({
       digitalDeliveryType: "COUPON_CODE",
       inventoryStrategy: "COUPON_CODE_POOL",
       couponBenefit: "5 percent discount",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-collection-promotion",
-        altText: "Agora Style Pass 5 Percent Coupon",
-        name: "Agora Style Pass 5 Percent Coupon primary image",
-        description:
-          "Digital coupon product image for Agora coupon marketplace testing",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStylePass5Coupon",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Agora Style Pass 5 Percent Coupon alternate product view",
-        name: "Agora Style Pass 5 Percent Coupon hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStylePass5Coupon",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-collection-promotion",
-          altText: "Agora Style Pass 5 Percent Coupon",
-          name: "Agora Style Pass 5 Percent Coupon primary image",
-          description:
-            "Digital coupon product image for Agora coupon marketplace testing",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStylePass5Coupon",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Agora Style Pass 5 Percent Coupon alternate product view",
-          name: "Agora Style Pass 5 Percent Coupon hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStylePass5Coupon",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraSale", "agoraDigitalCoupons"],
@@ -8706,57 +2741,6 @@ module.exports = Object.freeze({
       inventoryStrategy: "COUPON_CODE_POOL",
       couponBenefit: "5 percent discount",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-collection-promotion",
-        altText: "Agora Style Pass 5 Percent Coupon",
-        name: "Agora Style Pass 5 Percent Coupon primary image",
-        description:
-          "Digital coupon product image for Agora coupon marketplace testing",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStylePass5Coupon",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Agora Style Pass 5 Percent Coupon alternate product view",
-        name: "Agora Style Pass 5 Percent Coupon hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraStylePass5Coupon",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-collection-promotion",
-          altText: "Agora Style Pass 5 Percent Coupon",
-          name: "Agora Style Pass 5 Percent Coupon primary image",
-          description:
-            "Digital coupon product image for Agora coupon marketplace testing",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStylePass5Coupon",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText: "Agora Style Pass 5 Percent Coupon alternate product view",
-          name: "Agora Style Pass 5 Percent Coupon hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraStylePass5Coupon",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraSale", "agoraDigitalCoupons"],
       domain: "apparel",
@@ -8786,58 +2770,6 @@ module.exports = Object.freeze({
       digitalDeliveryType: "COUPON_CODE",
       inventoryStrategy: "COUPON_CODE_POOL",
       couponBenefit: "10 percent discount",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-promo-capsule",
-        altText: "Agora Capsule Edit 10 Percent Coupon",
-        name: "Agora Capsule Edit 10 Percent Coupon primary image",
-        description:
-          "Digital coupon product image for Agora coupon marketplace testing",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCapsuleEdit10Coupon",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Agora Capsule Edit 10 Percent Coupon alternate product view",
-        name: "Agora Capsule Edit 10 Percent Coupon hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCapsuleEdit10Coupon",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-promo-capsule",
-          altText: "Agora Capsule Edit 10 Percent Coupon",
-          name: "Agora Capsule Edit 10 Percent Coupon primary image",
-          description:
-            "Digital coupon product image for Agora coupon marketplace testing",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCapsuleEdit10Coupon",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText:
-            "Agora Capsule Edit 10 Percent Coupon alternate product view",
-          name: "Agora Capsule Edit 10 Percent Coupon hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCapsuleEdit10Coupon",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraSale", "agoraDigitalCoupons"],
@@ -8869,58 +2801,6 @@ module.exports = Object.freeze({
       inventoryStrategy: "COUPON_CODE_POOL",
       couponBenefit: "10 percent discount",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-promo-capsule",
-        altText: "Agora Capsule Edit 10 Percent Coupon",
-        name: "Agora Capsule Edit 10 Percent Coupon primary image",
-        description:
-          "Digital coupon product image for Agora coupon marketplace testing",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCapsuleEdit10Coupon",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Agora Capsule Edit 10 Percent Coupon alternate product view",
-        name: "Agora Capsule Edit 10 Percent Coupon hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraCapsuleEdit10Coupon",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-promo-capsule",
-          altText: "Agora Capsule Edit 10 Percent Coupon",
-          name: "Agora Capsule Edit 10 Percent Coupon primary image",
-          description:
-            "Digital coupon product image for Agora coupon marketplace testing",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCapsuleEdit10Coupon",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText:
-            "Agora Capsule Edit 10 Percent Coupon alternate product view",
-          name: "Agora Capsule Edit 10 Percent Coupon hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraCapsuleEdit10Coupon",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraSale", "agoraDigitalCoupons"],
       domain: "apparel",
@@ -8950,58 +2830,6 @@ module.exports = Object.freeze({
       digitalDeliveryType: "COUPON_CODE",
       inventoryStrategy: "COUPON_CODE_POOL",
       couponBenefit: "20 percent discount",
-    },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-promo-texture-edit",
-        altText: "Agora Private Sale 20 Percent Coupon",
-        name: "Agora Private Sale 20 Percent Coupon primary image",
-        description:
-          "Digital coupon product image for Agora coupon marketplace testing",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPrivateSale20Coupon",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Agora Private Sale 20 Percent Coupon alternate product view",
-        name: "Agora Private Sale 20 Percent Coupon hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPrivateSale20Coupon",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-promo-texture-edit",
-          altText: "Agora Private Sale 20 Percent Coupon",
-          name: "Agora Private Sale 20 Percent Coupon primary image",
-          description:
-            "Digital coupon product image for Agora coupon marketplace testing",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPrivateSale20Coupon",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText:
-            "Agora Private Sale 20 Percent Coupon alternate product view",
-          name: "Agora Private Sale 20 Percent Coupon hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPrivateSale20Coupon",
-          role: "secondary",
-        },
-      ],
     },
     classificationValues: {
       categoryCodes: ["agoraSale", "agoraDigitalCoupons"],
@@ -9033,58 +2861,6 @@ module.exports = Object.freeze({
       inventoryStrategy: "COUPON_CODE_POOL",
       couponBenefit: "20 percent discount",
     },
-    media: {
-      primaryImage: {
-        mediaCode: "agora-owned-promo-texture-edit",
-        altText: "Agora Private Sale 20 Percent Coupon",
-        name: "Agora Private Sale 20 Percent Coupon primary image",
-        description:
-          "Digital coupon product image for Agora coupon marketplace testing",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPrivateSale20Coupon",
-      },
-      secondaryImage: {
-        mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-        altText: "Agora Private Sale 20 Percent Coupon alternate product view",
-        name: "Agora Private Sale 20 Percent Coupon hover image",
-        description:
-          "Linen Wrap Dress primary image for Agora product discovery delivery",
-        formatCode: "original",
-        businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-        ownerType: "PRODUCT",
-        ownerReference: "agoraPrivateSale20Coupon",
-        role: "secondary",
-      },
-      gallery: [
-        {
-          mediaCode: "agora-owned-promo-texture-edit",
-          altText: "Agora Private Sale 20 Percent Coupon",
-          name: "Agora Private Sale 20 Percent Coupon primary image",
-          description:
-            "Digital coupon product image for Agora coupon marketplace testing",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_PRIMARY_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPrivateSale20Coupon",
-          role: "primary",
-        },
-        {
-          mediaCode: "agora-owned-product-linen-wrap-dress-primary",
-          altText:
-            "Agora Private Sale 20 Percent Coupon alternate product view",
-          name: "Agora Private Sale 20 Percent Coupon hover image",
-          description:
-            "Linen Wrap Dress primary image for Agora product discovery delivery",
-          formatCode: "original",
-          businessPurpose: "AGORA_PRODUCT_HOVER_IMAGE",
-          ownerType: "PRODUCT",
-          ownerReference: "agoraPrivateSale20Coupon",
-          role: "secondary",
-        },
-      ],
-    },
     classificationValues: {
       categoryCodes: ["agoraSale", "agoraDigitalCoupons"],
       domain: "apparel",
@@ -9094,4 +2870,15 @@ module.exports = Object.freeze({
     },
     enterpriseCode: "default",
   },
-});
+};
+
+// Both languages use the same Product selection. Keep each import row independent.
+module.exports = Object.freeze(Object.fromEntries(
+  Object.entries(translations).map(([key, row]) => {
+    const product = byCode.get(row.productCode);
+    const { classificationValues, enterpriseCode, ...text } = row;
+    if (!product || product.tenant !== row.tenant || product.enterpriseCode !== enterpriseCode)
+      throw new Error("Apparel translation requires its own Product");
+    return [key, { ...text, media: structuredClone(product.media), classificationValues, enterpriseCode }];
+  }),
+));

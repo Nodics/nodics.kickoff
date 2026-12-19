@@ -19,8 +19,6 @@
  */
 module.exports = {
   "record0": {
-    "tenant": "default",
-    "enterpriseCode": "RENEWWORKS_REPAIR_REUSE",
     "revision": 1,
     "active": true,
     "code": "CIRCA_LOCAL_DEVICE_CARE_GOODS_AED",

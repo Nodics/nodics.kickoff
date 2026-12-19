@@ -18,7 +18,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { applicationProfile, frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
+const { applicationProfile, frameworkRoot, loadRuntime, importedPriceRows } = require("../../../test/helpers/configuration");
 const proposal = require("./fixtures/circaMonetaryOutletProposal.json");
 const selection = require("./fixtures/circaMonetaryOutletSetupSelection.json");
 const manifest = require("../data/manifest.json");
@@ -108,7 +108,7 @@ test("ordinary goods pass real placement preflight without adding missing Produc
   }
 });
 
-test("owner-bound headers import only four ordinary goods with exact prices, bilingual text and warehouse policy", () => {
+test("owner-bound headers import only four ordinary goods with exact prices, bilingual text and warehouse policy", async () => {
   const names = { product: ["Product", "ProductVariant", "ProductLocalization", "ProductVariantLocalization"],
     pricing: ["PriceBook", "PriceRow"], tax: ["TaxPolicy"], inventory: ["Warehouse"] };
   for (const pack of proposal.issuerPacks) {
@@ -122,7 +122,9 @@ test("owner-bound headers import only four ordinary goods with exact prices, bil
         const prefix = `circaLocal${issuerTitle(pack)}Outlet${family}Data`;
         assert.deepEqual(header[domain][prefix], { options: { enabled: true,
           schemaName: family[0].toLowerCase() + family.slice(1), operation: "saveAll", dataFilePrefix: prefix }, query: { code: "$code" } });
-        for (const row of rows(pack, family)) {
+        const authored = rows(pack, family);
+        const imported = family === "PriceRow" ? await importedPriceRows(rows(pack, "PriceBook"), authored, "default") : authored;
+        for (const row of imported) {
           assert.equal(row.tenant, "default");
           assert.equal(row.enterpriseCode, pack.issuerEnterpriseCode);
           assert.equal(row.revision, 1);
@@ -205,6 +207,8 @@ test("14 new governed roots have exact issuer-bound Product inputs and owner-cap
       const publication = owner(item.domain, `default${title}PublicationService`);
       const sources = Object.fromEntries(item.input.references.map(ref => [ref.schema,
         rows(pack, ref.schema[0].toUpperCase() + ref.schema.slice(1))]));
+      if (item.domain === "pricing")
+        sources.priceRow = await importedPriceRows(sources.priceBook, sources.priceRow, "default");
       global.NODICS = { getModels: () => Object.fromEntries(Object.keys(sources).map(schema =>
         [schema, { versioned: true, rawSchema: { versionedReadMode: "CURRENT" } }])) };
       global.SERVICE = {};
@@ -278,7 +282,7 @@ test("opening packs carry only four canonical first-intake instructions with no 
   assert.equal(identities.size, 4);
 });
 
-test("all nine monetary cases price the actual new source goods through the exact-money owners", t => {
+test("all nine monetary cases price the actual new source goods through the exact-money owners", async t => {
   const previous = { SERVICE: global.SERVICE, CLASSES: global.CLASSES };
   t.after(() => Object.assign(global, previous));
   const exact = owner("pricing", "defaultExactAmountService");
@@ -293,7 +297,8 @@ test("all nine monetary cases price the actual new source goods through the exac
     const pack = proposal.issuerPacks.find(p => p.issuerEnterpriseCode === good.issuerEnterpriseCode);
     const request = { tenant: "default", enterpriseCode: pack.issuerEnterpriseCode, storeCode: good.storeCode,
       productCode: good.productCode, currency: "AED", quantity: "1", now: "2026-10-09T00:00:00.000Z" };
-    const selected = prices.select(request, rows(pack, "PriceBook"), rows(pack, "PriceRow"), exact);
+    const priceRows = await importedPriceRows(rows(pack, "PriceBook"), rows(pack, "PriceRow"), request.tenant);
+    const selected = prices.select(request, rows(pack, "PriceBook"), priceRows, exact);
     assert.deepEqual(selected.conflicts, []);
     const priced = decision.decide(request, selected.selected, exact);
     const discount = benefit.calculate(priced.totalAmount, { percent: scenario.discountType === "PERCENT",
@@ -303,8 +308,8 @@ test("all nine monetary cases price the actual new source goods through the exac
     assert.deepEqual([priced.totalAmount, discount, net], [scenario.expectedSubtotal, scenario.expectedDiscount, scenario.expectedNet]);
     assert.equal(tax.calculate({ ...request, jurisdiction: "CIRCA_LOCAL_DEMO", taxableAmount: net },
       rows(pack, "TaxPolicy")[0], exact).taxAmount, "0");
-    assert.equal(prices.select({ ...request, enterpriseCode: "GREENPERKS_ONLINE" }, rows(pack, "PriceBook"), rows(pack, "PriceRow"), exact).selected, undefined);
-    assert.equal(prices.select({ ...request, currency: "POINTS" }, rows(pack, "PriceBook"), rows(pack, "PriceRow"), exact).selected, undefined);
+    assert.equal(prices.select({ ...request, enterpriseCode: "GREENPERKS_ONLINE" }, rows(pack, "PriceBook"), priceRows, exact).selected, undefined);
+    assert.equal(prices.select({ ...request, currency: "POINTS" }, rows(pack, "PriceBook"), priceRows, exact).selected, undefined);
   }
 });
 
@@ -348,7 +353,7 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
   const plan = JSON.parse(fs.readFileSync(path.resolve(__dirname, "..", selectedPlan.path), "utf8"));
   assert.equal(predecessor.revision, 3);
   assert.equal(previousObservation.revision, 7);
-  assert.equal(plan.revision, 28);
+  assert.equal(plan.revision, 30);
   assert(plan.revision > previousObservation.revision);
   const retained = require("./evidence/setup-observation/history/circa-native-reviewed-revision-4.json");
   const historical = require("./evidence/setup-observation/history/circa-native-reviewed-revision-18.json");
@@ -419,8 +424,11 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
     assert.equal(opening.operatorEnterpriseCode, pack.issuerEnterpriseCode);
     assert(publication.order < opening.order);
   }
-  const { policies } = require("../../kickoffCore/data/sample-v001/publication/records/publicationDeliveryPolicies.json");
-  const outletEntry = (domain, storeCode) => policies.find(policy => policy.ownerModule === domain && policy.tenant === "default")
+});
+
+test("historical outlet Store memberships match the reviewed Circa goods and issuer records", () => {
+  const { policies, tenant: rolloutTenant } = require("../../../test/evidence/owner-sample-replay/publicationDeliveryPolicies-v2.json");
+  const outletEntry = (domain, storeCode) => policies.find(policy => policy.ownerModule === domain && rolloutTenant === "default")
     .stores.find(store => store.storeCode === storeCode);
   for (const good of proposal.outletGoods) {
     const pack = proposal.issuerPacks.find(p => p.issuerEnterpriseCode === good.issuerEnterpriseCode);

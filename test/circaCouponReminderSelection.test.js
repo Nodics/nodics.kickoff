@@ -83,7 +83,9 @@ test("Local reminder uses selected runtimes and IN_APP-only owner selection", ()
   for (const [owner, name, sections] of definitions) {
     assert.equal((process.data.dataReleases.contributions || []).some(entry => entry.moduleName === name), false);
     const defaults = require(path.join(frameworkRoot, owner, "config/properties"));
-    assert.deepEqual(defaults.data.dataReleases.contributionDefaults[name].processDefinitions.value, sections);
+    const recipe = defaults.data.dataReleases.contributionDefaults[name].processDefinitions.value;
+    for (const section of sections) assert(recipe.includes(section));
+    if (name === "digitalCore") assert.deepEqual(recipe, sections);
   }
   assert(["workflow", "cronjob"].every(moduleName => activeModuleNames(process).includes(moduleName)));
   assert.equal(activeModuleNames(process).includes("digitalCore"), false);
@@ -97,16 +99,8 @@ test("Local reminder uses selected runtimes and IN_APP-only owner selection", ()
       apiName: "/internal/coupons/reminder-dispatch-eligibility",
     },
   );
-  const workflowApproval = reviewedReceiverApproval("processWorkflowActionApprovals");
-  assert.equal(workflowApproval.receiver.server, "processServer");
-  assert.deepEqual(workflowApproval.tenants, [
-    reviewedReceiverApproval("processWorkflowReceiverApprovals").tenant,
-    ...reviewedReceiverApproval("dedicatedProcessWorkflowReceiverApprovals").tenants,
-  ]);
-  assert.deepEqual(workflowApproval.policies.map(policy => [policy.moduleName, policy.scopeCode, policy.action]),
-    [["workflow", "deployedActionAdapters", "ADOPT"]]);
-  const [approved] = workflowApproval.policies;
-  assert(approved.entries.includes("digitalCore.couponExpirySweep"));
+  const digital = require(path.join(frameworkRoot, "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties"));
+  assert.equal(digital.process.actionAdapters.definitions["digitalCore.couponExpirySweep"].operation, "couponExpirySweep");
   const workflowDefaults = require(path.join(frameworkRoot, "nodics.process/modules/workflow/config/properties"));
   assert.deepEqual(process.process.actionAdapters.allowedActions, workflowDefaults.process.actionAdapters.allowedActions);
   assert.equal(require("../envs/kickoffLocal/processServer/config/properties").process?.actionAdapters, undefined);
@@ -208,7 +202,7 @@ test("Local reminders inherit owner discovery while Process and Engagement alias
   );
 });
 
-test("reviewed Workflow source preserves detached Init visibility and requires live admission", async () => {
+test("Workflow metadata supplies detached Init recipes without reading an approval Sample and adoption still gates installation", async t => {
   const fromFramework = module => require(path.join(frameworkRoot, module));
   const probe = fromFramework("nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService");
   const releases = fromFramework("nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService");
@@ -216,11 +210,12 @@ test("reviewed Workflow source preserves detached Init visibility and requires l
   const runtime = await probe.resolve({
     projectRoot: path.resolve(__dirname, ".."), frameworkRoot, server: "processServer", environment: "kickoffLocal",
   });
-  const approval = reviewedReceiverApproval("processWorkflowActionApprovals").policies[0];
+  const approval = require("./evidence/owner-sample-replay/workflowActionApprovals.json").policies[0];
   let current = [];
   Object.assign(SERVICE, {
     DefaultProcessActionAdapterRegistryService: registry,
     DefaultRuntimeReceiverApprovalService: {
+      ...SERVICE.DefaultRuntimeReceiverApprovalService,
       open: async () => ({ entries: current }),
       assertCurrent: async () => {},
     },
@@ -234,12 +229,22 @@ test("reviewed Workflow source preserves detached Init visibility and requires l
   const summary = selected => selected.map(({ releaseCode, version, checksum, selectionPolicy, destinationRole }) =>
     ({ releaseCode, version, checksum, selectionPolicy, destinationRole }));
   const baseline = summary(discover());
-  assert.equal(baseline.length, 11);
+  assert.deepEqual(new Set(baseline.map(row => row.releaseCode)), new Set(codes));
+  for (const owner of ["product", "pricing", "tax", "promotion", "inventory"]) {
+    assert(codes.includes(owner + ":" + owner + "PublicationWorkflow"));
+    assert(codes.includes(owner + ":" + owner + "EmployeePublicationWorkflow"));
+  }
   assert(codes.includes("cms:cmsPublicationApproval"));
   assert(codes.includes("digitalCore:couponReminderSchedule"));
   const properties = structuredClone(runtime.properties);
   properties.data.dataReleases.types.sample.enabled = false;
   CONFIG.setProperties(properties);
+  const originalRead = releases.readContributionSourcePayload;
+  t.after(() => { releases.readContributionSourcePayload = originalRead; });
+  releases.readContributionSourcePayload = function (release, installer, ...args) {
+    assert.notEqual(installer, "RUNTIME_RECEIVER_APPROVALS", "Recipe discovery read a receiver approval Sample");
+    return originalRead.call(this, release, installer, ...args);
+  };
   const candidates = discover();
   assert.deepEqual(summary(candidates), baseline);
   await assert.rejects(releases.assertDeployedProcessReleases({}, candidates), /outside the approved action scope/);

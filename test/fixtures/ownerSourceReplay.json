@@ -406,5 +406,11 @@
     "offset": 587,
     "length": 1,
     "originalText": "-header\n"
+  },
+  "modules/agora.apparel/test/fixtures/beforePricedCouponOffers/sample-v001/commerce/records/agoraApparelPromotionData.js": {
+    "originalSha256": "4f932e773b0c0a80a1b3b5c92055ded4c60b4c0cca28b41525750229acd23c5b",
+    "documentedSha256": "c7f4afbf196418629445f41e6fe0d0d283e2dbc2299fc59046092a4010e2afa7",
+    "offset": 616,
+    "length": 142
   }
 }

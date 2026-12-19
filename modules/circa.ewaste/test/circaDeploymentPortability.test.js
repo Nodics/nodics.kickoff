@@ -31,7 +31,7 @@ test("current sources form one v001 baseline with exact checksums and no retaine
     "circaGreenPerksL08Budget", "circaGreenPerksL08Issuance",
     "circaRenewWorksL08Budget", "circaRenewWorksL08Issuance",
     "circaLoopCycleL08Budget", "circaLoopCycleL08Issuance",
-    "circaCarbonMock", "circaMaterialValueMock", "circaCarbonSimulationApproval", "circaMaterialValueSimulationApproval",
+    "circaCarbonMock", "circaMaterialValueMock",
     "circaE07Budget", "circaE07Issuance",
     "circaRenewWorksRemainingFixedExpiryBudget", "circaRenewWorksRemainingFixedExpiryIssuance",
     "circaRenewWorksRemainingFixedExpiryPublicationPlan", "circaLoopCycleRemainingFixedExpiryBudget",

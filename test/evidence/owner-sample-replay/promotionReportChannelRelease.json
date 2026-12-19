@@ -1,0 +1,29 @@
+{
+  "moduleName": "kickoffCore",
+  "sectionCode": "promotionReportChannels",
+  "installedVersion": "0.0.1",
+  "releaseChecksum": "0530649d69c610d324e21c40c549877b9e3291440a8915a77b5f312390906aff",
+  "section": {
+    "kind": "DATA_RELEASE",
+    "dataType": "sample",
+    "sourceRoot": "sample-v001",
+    "version": "0.0.0",
+    "description": "Reviewed Local sample Promotion reporting channel choices",
+    "owningDomain": "promotion",
+    "lifecycle": "REFERENCE",
+    "destinationRole": "COMMERCE",
+    "environmentScope": [
+      "LOCAL"
+    ],
+    "sensitivity": "INTERNAL",
+    "versioningPolicy": "NONE",
+    "publicationPolicy": "NONE",
+    "initialPublicationPolicy": "NONE",
+    "removalPolicy": "RETAIN",
+    "selectionPolicy": "EXPLICIT",
+    "installer": "PROMOTION_REPORT_CHANNEL_CATALOGUE",
+    "files": {
+      "sample-v001/promotion/records/promotionReportChannels.json": "4443a049065dd9a898e04fa8ba299d49c9840b31ed10fd78fed5e56df02e87d3"
+    }
+  }
+}

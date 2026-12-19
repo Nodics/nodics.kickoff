@@ -21,7 +21,8 @@ const test = require("node:test");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const profile = require("./helpers/configuration").loadRuntime(
+const { loadRuntime, importedPriceRows } = require("./helpers/configuration");
+const profile = loadRuntime(
   "commerceStagedServer",
 );
 function uniqueMatch(items, predicate, description) {
@@ -30,7 +31,7 @@ function uniqueMatch(items, predicate, description) {
   return matches[0];
 }
 
-test("the Apparel release has consistent enterprise, currency and sellable references", () => {
+test("the Apparel release has consistent enterprise, currency and sellable references", async () => {
   const domain = uniqueMatch(
     profile.activeModules.compositions.agora.domains,
     candidate => candidate.code === "apparel",
@@ -62,6 +63,10 @@ test("the Apparel release has consistent enterprise, currency and sellable refer
     if (!relative.includes("/records/")) continue;
     const values = Object.values(require(file));
     for (const record of values) {
+      if (relative.endsWith("PriceRowData.js")) {
+        assert(!Object.hasOwn(record, "tenant") && !Object.hasOwn(record, "enterpriseCode"));
+        continue;
+      }
       assert.equal(record.tenant, "default");
       assert.equal(
         record.enterpriseCode,
@@ -100,9 +105,15 @@ test("the Apparel release has consistent enterprise, currency and sellable refer
     read("ProductData.js").map((item) => [item.code, item]),
   );
   assert(products.size > 0);
-  const prices = read("PriceRowData.js");
+  const authored = read("PriceRowData.js");
+  const prices = await importedPriceRows([...books.values()], authored, store.tenant);
+  assert.equal(prices.length, authored.length);
   for (const row of prices) {
-    assert(products.has(row.productCode));
+    const book = books.get(row.priceBookCode);
+    assert.equal(book.enterpriseCode, store.enterpriseRef.code);
+    assert.equal(row.tenant, store.tenant);
+    assert.equal(row.enterpriseCode, book.enterpriseCode);
+    assert.equal(products.get(row.productCode)?.enterpriseCode, book.enterpriseCode);
     assert.equal(row.currency, store.defaultCurrency);
     assert.equal(books.get(row.priceBookCode)?.currency, row.currency);
   }

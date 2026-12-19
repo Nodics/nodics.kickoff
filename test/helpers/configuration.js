@@ -28,20 +28,35 @@ const frameworkRoot = runtimeStart.resolveFrameworkRoot(projectRoot, process.env
 const { createProjectConfigurationTestHarness } = require(path.join(frameworkRoot,
   "nodics.foundation/modules/nTooling/test/helpers/projectConfiguration"));
 const harness = createProjectConfigurationTestHarness({ projectRoot, frameworkRoot });
-function reviewedReceiverApproval(sectionCode) {
-  const data = path.join(projectRoot, "modules/kickoffCore/data");
-  const { files, installer, selectionPolicy } = require(path.join(data, "manifest.json")).sections[sectionCode];
-  assert.equal(installer, "RUNTIME_RECEIVER_APPROVALS");
-  assert.equal(selectionPolicy, "EXPLICIT");
-  assert.equal(Object.keys(files).length, 1);
-  const [[relative, checksum]] = Object.entries(files);
-  const bytes = fs.readFileSync(path.join(data, relative));
-  assert.equal(createHash("sha256").update(bytes).digest("hex"), checksum);
-  return JSON.parse(bytes);
+
+/** Guard against restoring retired releases or conventional Sample folders. */
+function assertNoKickoffCoreData() {
+  assert.throws(() => fs.lstatSync(path.join(projectRoot, "modules/kickoffCore/data")), { code: "ENOENT" });
 }
 
-function reviewedCommunicationTemplates() {
+function reviewedReceiverApproval(sectionCode, expectedRole) {
   const data = path.join(projectRoot, "modules/kickoffCore/data");
+  assertNoKickoffCoreData();
+  const retired = require("../evidence/owner-sample-replay/retiredOperatorReleases.json")[sectionCode];
+  if (retired) {
+    assert.equal(retired.moduleName, "kickoffCore");
+    if (expectedRole) assert.equal(retired.section.destinationRole, expectedRole);
+    const [[member, pin]] = Object.entries(retired.section.files);
+    const file = path.join(data, member);
+    const exact = require("./exactFixtureSource");
+    const archived = JSON.parse(exact(file, pin));
+    if (archived.contractVersion !== 4) return archived;
+    const old = require("../evidence/owner-sample-replay/caller-placement-v3-checksums.json")[member];
+    const original = JSON.parse(exact(file, old));
+    assert.deepEqual(archived.policies.map(row => row.digest), original.policies.map(row => row.digest));
+    return { ...original, contractVersion: 4 };
+  }
+  assert.fail("Missing exact retired approval evidence for " + sectionCode);
+}
+
+/** Historical receipt evidence only. Current template choices come from deployed senders. */
+function reviewedCommunicationTemplates() {
+  const data = path.join(projectRoot, "test/evidence/owner-sample-replay/fulfillment-communication/kickoffCore/data");
   const { files, selectionPolicy } = require(path.join(data, "manifest.json")).sections.processCommunicationTemplates;
   assert.equal(selectionPolicy, "EXPLICIT");
   for (const [relative, checksum] of Object.entries(files)) {
@@ -54,8 +69,29 @@ function reviewedCommunicationTemplates() {
   };
   return { templates: records("/commsProcessTemplateData.js"), versions: records("/commsProcessTemplateVersionData.js") };
 }
+/** Projects authored rows through Pricing as nImport does before writing to the fixture's generated storage. */
+async function importedPriceRows(books, rows, tenant) {
+  const owner = require(path.join(frameworkRoot,
+    "nodics.commerce/modules/baseCommerce/modules/pricing/src/service/defaultPricingRowImportService"));
+  const previous = global.SERVICE;
+  global.SERVICE = { ...previous, DefaultPriceBookService: {
+    get: async ({ tenant: partition, query }) => {
+      const result = books.filter(book => book.tenant === partition &&
+        Object.entries(query).every(([key, value]) => book[key] === value));
+      return { code: "SUC_FIND_00000", count: result.length, result };
+    },
+  } };
+  try { return await owner.prepareImportRows({ tenant }, rows, books); }
+  finally {
+    if (previous === undefined) delete global.SERVICE;
+    else global.SERVICE = previous;
+  }
+}
+
 module.exports = {
+  importedPriceRows,
   ...harness,
+  assertNoKickoffCoreData,
   reviewedReceiverApproval,
   reviewedCommunicationTemplates,
   loadEnvironment: (environment = "kickoffLocal") => harness.loadEnvironment(environment),

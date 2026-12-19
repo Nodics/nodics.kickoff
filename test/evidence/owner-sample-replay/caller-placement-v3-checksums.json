@@ -1,0 +1,7 @@
+{
+  "sample-v001/approvals/commerce-staged-bundle-product-inspection/runtimeReceiverApprovals.json": "9deb597fe18958d1cd93dd2d389b13f3af4442d41c1f9846246ae9e683a36dfe",
+  "sample-v001/approvals/store-placement/runtimeReceiverApprovals.json": "9f815a430fd4909b74c0ce165e40c923828c7e113ec5184b8dc2adf778b7c59f",
+  "sample-v001/approvals/commerce/runtimeReceiverApprovals.json": "e598da3aec350b3596f3bd325be769f68fb3841d19e0a5a881286ac0cc3121d4",
+  "sample-v001/approvals/commerce-staged/runtimeReceiverApprovals.json": "5e1c2e72ddeb8c30e9111f373e4c9346f364f63215eaab784816116c711322ac",
+  "sample-v001/approvals/waste/runtimeReceiverApprovals.json": "12b50a49c1d4c44b8ba788dd151c284ae21a2fc258f33c863de655ca80c00f56"
+}

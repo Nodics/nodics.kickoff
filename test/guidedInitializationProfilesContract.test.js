@@ -49,7 +49,7 @@ test("operator entry points resolve complete plans on the selected Local runtime
   const maps = locationSetupRuntime(topology, bootstrap.locationInitializationProfile);
   assert.equal(maps.server, "wasteServer");
   const expected = {
-    platformServer: {[bootstrap.platformInitializationProfile]: ["init","core"], circaIdentityAuthority:["init"], axisIdentityDefinitions:["init"], contentAccessDefinitions:["init"]},
+    platformServer: {[bootstrap.platformInitializationProfile]: ["init","core"], circaIdentityAuthority:["init"], axisIdentityDefinitions:["init"], contentAccessDefinitions:["init"], enterpriseOnboarding:["init"]},
     [staged.server]: {[stagedProfile]:["init","core"],documentationFoundation:["init"]},
     [maps.server]: {[bootstrap.locationInitializationProfile]:["core"],wasteFoundation:["core","sample"]},
   };
@@ -93,6 +93,55 @@ test("operator entry points resolve complete plans on the selected Local runtime
       assert.equal(plan.blocked,false,item.profileCode);
       assert(plan.steps.some(step=>step.releases.length),item.profileCode);
       const codes = plan.steps.flatMap(step=>step.releases.map(release=>release.releaseCode));
+      if (item.profileCode === "enterpriseOnboarding") {
+        assert.deepEqual(codes, ["profile:enterpriseRoles"]);
+        assert.deepEqual(plan.requiredPermissions, ["import.init.run"]);
+        assert.equal(owner.discoverReleases("sample").some(release =>
+          release.releaseCode === "kickoffCore:platformEnterpriseOnboardingReceipt"), false);
+        assert.equal(plan.steps[0].releases[0].status, "NOT_INSTALLED");
+        assert.equal(owner.ownedInitializationProfiles().enterpriseOnboarding.startup, undefined);
+        const [step] = owner.initializationProfiles().enterpriseOnboarding.steps;
+        const fresh = await owner.preparePlan({ ...input, releaseRequest: step });
+        assert.deepEqual(fresh.requestSelection.requestedReleaseCodes, codes);
+        const referenceSections = new Set(["permissionCatalogue", "accessGroups", "enterpriseRoles"]);
+        for (const release of fresh.releases) {
+          assert(referenceSections.has(release.sectionCode), release.releaseCode);
+        }
+        const [roles] = plan.steps[0].releases;
+        assert.equal(roles.selectionPolicy, "EXPLICIT");
+        const current = {
+          ...owner,
+          getInstallations: async () => [{
+            code: owner.installationCode(input.tenant, roles), version: roles.version, checksum: roles.checksum,
+          }],
+          execute: async () => assert.fail("A current role release must not run again"),
+        };
+        const { data } = await current.runInitializationProfile({
+          ...input, authData: { permissions: ["import.init.run"] },
+        }, true);
+        assert.equal(data.profile.status, "CURRENT");
+        assert.equal(data.results[0].skipped, true);
+        // A guided root has the same physical receipt status as the ordinary catalogue.
+        for (const [version, checksum, status] of [
+          ["0.0.3", roles.checksum, "DOWNGRADE_AVAILABLE"],
+          [roles.version, "0".repeat(64), "INVALID_RELEASE"],
+        ]) {
+          const receipt = Object.freeze({ code: owner.installationCode(input.tenant, roles),
+            version, checksum, status: "CURRENT" });
+          const blocked = { ...current, getInstallations: async () => [receipt],
+            preflight: async () => assert.fail("A blocked role release must not enter preflight") };
+          const { data: view } = await blocked.getInitializationProfile(input);
+          assert.equal(view.status, "BLOCKED");
+          assert.equal(view.steps[0].releases[0].status, status);
+          assert.equal(view.steps[0].releases[0].installedVersion, version);
+          assert.equal(view.steps[0].releases[0].installedChecksum, checksum);
+          for (const execute of [false, true]) {
+            await assert.rejects(blocked.runInitializationProfile({
+              ...input, authData: { permissions: ["import.init.run"] },
+            }, execute), { code: "ERR_IMP_00003" });
+          }
+        }
+      }
       if (item.profileCode === bootstrap.platformInitializationProfile) {
         assert(codes.includes("profile:init-v001"),"Platform setup must include the Profile foundation");
         assert(codes.includes("loyaltyProgram:partnerEligibilityAdministrationPermission"),
@@ -182,6 +231,7 @@ for (const { moduleName, sections } of platformRuntime.data.dataReleases.contrib
 const owner = { ...SERVICE.DefaultDataReleaseService, getInstallations: async () => [] };
 const { data: initCatalogue } = await owner.getCatalogue({ tenant: "default", dataType: "init" });
 for (const releaseCode of [
+  "locationMap:permissionCatalogue",
   "wasteCarbon:participantAccessGroups",
   "pricing:administrativeAuthoringPermission",
   "pricing:administrativePublicationPermission",
@@ -192,6 +242,11 @@ for (const releaseCode of [
   assert.equal(matches[0].selectionPolicy, "EXPLICIT", releaseCode);
   assert.equal(matches[0].status, "NOT_INSTALLED", releaseCode);
 }
+assert.equal(
+  platformRuntime.activeModules.modules.includes("locationMap"),
+  false,
+  "discover Map permissions without activating the Map receiver on Platform",
+);
 assert.equal(
   platformRuntime.activeModules.modules.includes("wasteCollection"),
   false,

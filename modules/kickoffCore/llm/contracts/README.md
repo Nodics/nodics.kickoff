@@ -1,12 +1,23 @@
 # kickoffCore LLM Contracts
 
-`kickoffCore` carries the shared project documentation selection and reference data for explicit adoption. Its data manifest identifies each release and receiving owner. Profile, Workflow, Store and the other receiving modules validate and apply their own decisions.
+Kickoff Core selects the project documentation pack from the project root.
+It owns no data directory or release manifest. The reference modules own their
+Samples. Profile, Workflow, Store and the other receiving modules validate and
+apply their own decisions.
 
 Profile owns the installation's shared internal service account. Each runtime
 declares its identity and requests modules from the canonical deployment graph.
 The seven-runtime source gate is `test/runtimeAssignmentDataPack.test.js`.
 
 ## Commerce Acceptance Publication Bindings
+
+Use [the project fixture](../../../../test/fixtures/acceptance.json) only for
+the selected verification command. Individual applications own their
+reference records. A newly named project requires no copy of these bindings.
+
+Keep these expectations independent of the owner manifest. They are
+test inputs only. A partner can browse releases and run ordinary setup
+without authoring an acceptance catalogue.
 
 The Commerce Staged acceptance command reads the selected catalogue from
 `test/fixtures/acceptance.json` and the environment's fixture through

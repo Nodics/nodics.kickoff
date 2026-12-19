@@ -1,0 +1,41 @@
+{
+  "contractVersion": 3,
+  "previousReleaseCode": "kickoffCore:dedicatedOrderReviewPolicy",
+  "tenants": [
+    "AXIS_SERIES_F_ACCEPTANCE",
+    "CIRCA_SAMPLE_ONBOARDING",
+    "CIRCA_SAMPLE_ACTIVATION",
+    "axis-operations-149"
+  ],
+  "decisions": {
+    "DISPUTE": {
+      "stores": [
+        {
+          "storeCode": "agoraApparelStore",
+          "moduleName": "agora"
+        }
+      ],
+      "applicationStores": [
+        {
+          "storeCode": "circaMainStore",
+          "applicationCode": "CIRCA_EWASTE"
+        }
+      ]
+    },
+    "REFUND": {
+      "stores": [
+        {
+          "storeCode": "agoraApparelStore",
+          "moduleName": "agora",
+          "ownerPort": "fulfillmentCore"
+        }
+      ],
+      "applicationStores": [
+        {
+          "storeCode": "circaMainStore",
+          "applicationCode": "CIRCA_EWASTE"
+        }
+      ]
+    }
+  }
+}

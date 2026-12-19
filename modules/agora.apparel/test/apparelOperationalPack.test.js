@@ -18,7 +18,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const test = require('node:test');
-const { activeModuleNames, applicationProfile, frameworkRoot, loadRuntime } = require('../../../test/helpers/configuration');
+const { assertNoKickoffCoreData, activeModuleNames, applicationProfile, frameworkRoot, loadRuntime } = require('../../../test/helpers/configuration');
 const manifest = require('../data/manifest.json');
 const steps = applicationProfile(loadRuntime('platformServer', 'kickoffLocal', {
     NODICS_AGORA_DOMAINS: 'apparel',
@@ -30,7 +30,7 @@ test('Order derives physical Store admission from the reviewed Sample and active
     t.after(() => { global.SERVICE = previous; });
     const owner = require(path.join(frameworkRoot,
         'nodics.commerce/modules/checkout/modules/order/src/service/defaultOrderReviewPolicyService'));
-    const { decisions } = require('../../kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json');
+    const { decisions } = require('../../../test/evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json');
     for (const selection of ['apparel', 'none']) {
         const runtime = loadRuntime('commerceServer', 'kickoffLocal', { NODICS_AGORA_DOMAINS: selection });
         const active = activeModuleNames(runtime);
@@ -42,7 +42,7 @@ test('Order derives physical Store admission from the reviewed Sample and active
         for (const operation of ['DISPUTE', 'REFUND']) {
             const selected = owner.project(decisions[operation]);
             assert.deepEqual(selected.storeCodes, selection === 'apparel' ? { agoraApparelStore: true } : {});
-            assert.deepEqual(selected.orderCodePrefixes, ['CIRCA_ORDER_']);
+            assert.deepEqual(selected.applicationStores, [{ storeCode: 'circaMainStore', applicationCode: 'CIRCA_EWASTE' }]);
             assert.deepEqual(selected.ownerByStore,
                 selection === 'apparel' && operation === 'REFUND' ? { agoraApparelStore: 'fulfillmentCore' } : {});
         }
@@ -50,22 +50,32 @@ test('Order derives physical Store admission from the reviewed Sample and active
 });
 
 test('Order review Sample successors preserve each tenant, store and decision from the previous releases', () => {
-    const current = require('../../kickoffCore/data/manifest.json').sections;
+    const archived = path.resolve(__dirname, '../../../test/evidence/owner-sample-replay/axis-administration/kickoffCore/data');
+    const current = require(path.join(archived, 'manifest.json')).sections;
     const snapshot = path.resolve(__dirname, '../../../test/fixtures/orderReviewBeforeAgoraGroup');
+    assertNoKickoffCoreData();
     const previous = require(path.join(snapshot, 'sections.json'));
     for (const [code, prior] of Object.entries(previous)) {
-        const section = current[code];
+        const successor = code.replace('ReviewPolicy', 'ReviewOriginPolicy');
+        const section = current[successor];
+        assert.equal(current[code], undefined);
         assert.equal(prior.version, '0.0.1');
         assert.equal(section.version, '0.0.0');
         assert.deepEqual({ ...section, version: prior.version, files: prior.files }, prior);
         const [file] = Object.keys(prior.files);
         assert.deepEqual(Object.keys(section.files), [file]);
         const oldBytes = fs.readFileSync(path.join(snapshot, file));
-        const newBytes = fs.readFileSync(path.join(__dirname, '../../kickoffCore/data', file));
+        const newBytes = fs.readFileSync(path.join(archived, file));
         assert.equal(crypto.createHash('sha256').update(oldBytes).digest('hex'), prior.files[file]);
         assert.equal(crypto.createHash('sha256').update(newBytes).digest('hex'), section.files[file]);
         const expected = JSON.parse(oldBytes);
+        expected.contractVersion = 3;
+        expected.previousReleaseCode = "kickoffCore:" + code;
+        delete expected.placement;
         for (const decision of Object.values(expected.decisions)) {
+            assert.deepEqual(decision.orderCodePrefixes, ['CIRCA_ORDER_']);
+            delete decision.orderCodePrefixes;
+            decision.applicationStores = [{ storeCode: 'circaMainStore', applicationCode: 'CIRCA_EWASTE' }];
             for (const store of decision.stores) {
                 assert.equal(store.moduleName, 'apparel');
                 store.moduleName = 'agora';

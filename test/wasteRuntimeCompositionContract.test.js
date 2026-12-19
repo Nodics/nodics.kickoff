@@ -52,6 +52,9 @@ async function main() {
     assert.equal(NODICS.getSelectedEnvironmentName(), 'kickoffLocal');
     assert.equal(NODICS.getServerName(), 'wasteServer');
     assert.equal(CONFIG.get('runtimeRole').code, 'WASTE');
+    const media = require(path.join(frameworkRoot, 'nodics.wcms/modules/media/config/properties')).media;
+    assert.equal(CONFIG.get('eWaste').preparation.maximumPhotoBytes, media.customerUploads.maximumBytes);
+    assert.equal(NODICS.isModuleActive('media'), false);
     assert.equal(CONFIG.get('runtimeRole').roles, undefined, 'Functional ownership comes from the selected module graph');
     assert.equal(NODICS.isModuleActive('locationCore'), true);
     assert.equal(SERVICE.DefaultDatabaseConfigurationService

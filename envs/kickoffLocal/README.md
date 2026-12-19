@@ -2,9 +2,9 @@
 
 The Native catalogue selection in `../../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-catalogue.json` follows
 the 35 approved offer-copy successors and the 11 unchanged catalogue roots.
-Observation revision 25 pins the actual reviewed publications and receipts;
-revision 24 and the original sample source remain intact. This is deployment
-evidence, not permission to import, approve or publish again.
+The [Circa descriptor](../../modules/circa.ewaste/config/properties.js)
+selects the reviewed observation. Prior revisions and the original Sample
+remain historical evidence. They confer no permission to repeat an operation.
 
 Seven backend hosts: Platform (4300), WCMS Staged (4312), WCMS Online (4314),
 Process + Engagement (4330), Commerce + Loyalty (4350), Commerce Staged (4352),
@@ -13,11 +13,12 @@ routing preserves Loyalty, Location, Engagement and separate Cron storage.
 Frontend servers and Docker topology are independent.
 
 Commerce Staged selects Product's automatic bundle publication compatibility mode.
-Commerce selects Pricing bundle listings, merchant redemption and Store-required
-redemption. The Framework owners validate first-use approval for the exact tenant,
-Enterprise, Store and operation. Remove a compatibility selection only after the
-receiver confirms its matching approval. Pricing qualification, Digital holds and
-the original nPublish receipts are checked independently.
+Digital manages merchant redemption in Axis under Commerce settings. For the
+original reference journey, sign into the default Enterprise and require an
+eligible Store. Product manages direct listings without a Store through the
+Staged catalogue assignment of the signed Enterprise. A new Enterprise has
+no inherited assignment. Pricing qualification, Digital holds, staff permissions
+and the original nPublish receipts are checked independently.
 
 All seven Native runtimes include the Redis adapter for their Auth channel.
 The adapter derives the deployment namespace and inherits the offline cleanup
@@ -51,10 +52,10 @@ No other environment is enabled by importing or copying the demo source.
 On a fresh installation, sign in to Axis with the generated administrator account.
 **Initialize and submit** imports the managed workspace into WCMS Staged. Publication
 then waits for a Process review. If Axis reports that the publication workflow is
-missing, have the Process owner check the selected action adapters. The Native
-reference Sample `kickoffCore:processWorkflowActionApprovals` contains the reviewed
-adapter choices for this deployment. Preview its exact scope with the Process
-nImport owner before adoption. Reopen the original Axis request and use its
+missing, select its owner Init release on Process and preview it with the employee
+who will install it. The signed import uses that employee's import and Workflow
+definition rights. The owning module supplies the action. For an existing
+review, reopen its original Axis request and use its
 recovery action. Check the same publication, revision and Process task before
 approving. The Online workspace becomes available after the owner confirms
 publication.
@@ -115,24 +116,27 @@ The canonical loader graph supplies exact placement and requested module scope.
 runtime identities. Successful startup independently verifies token issuance.
 
 The Commerce owner selects its Store placement route for the Operational receiver.
-The signed `kickoffCore:storePlacementReceiverApprovals` release limits reads to
-the adopted caller and Store pairs. Commerce Staged selects the eWaste Product
+In Axis Commerce settings, open Store access. Check a Store and activity,
+confirm its owner and give a reason to grant or withdraw access. Shopping cart
+and Product listing access are independent. Commerce Staged selects the eWaste Product
 integration through its package metadata. Product and Profile continue to enforce
 their respective evidence and signed assignment checks. See
 `test/commerceOwnershipEvidenceAdoption.test.js` for the receiver and denial cases.
 
-Product discovery reads activated versions for Circa and, when Apparel is selected,
-for `agoraApparelStore`. Source imports remain Staged until their normal owner approvals;
-the Store selection supplies no publication, policy delivery or payment evidence.
+Product discovery serves activated versions to Stores admitted by their current
+rollout. Selecting an accelerator makes its reference data available. Importing
+Staged sources and approving their publication are separate operations.
 The Docker Local environment is deferred.
 
-The explicit `kickoffCore:publicationDeliveryPolicyDrafts` Sample brings the
-reviewed Store scopes into Operational Commerce. A same-tenant Platform
-administrator with publication withdrawal permission reviews and confirms each
-owner's nPublish draft before serving published data. Circa retains its exact
-Product, Pricing, Tax, Inventory and Promotion scopes. The Apparel selection
-admits `agoraApparelStore` for those same five owners. Pricing, Tax, Inventory
-and Promotion each read their own reviewed root codes. Every mapped root still needs its separately approved Online pointer.
+For a fresh demo, import the chosen Circa or Agora Apparel Store and business
+data Samples in Axis. In **Publishing → Store rollouts**, a same-tenant Platform
+administrator with publication withdrawal permission selects a domain and its
+Stores. For Pricing, Inventory, Tax and Promotion, select the exact record codes
+from that accelerator's publication or campaign records. Product uses Store
+membership. Save the draft and approve its reviewed revision. Each record also
+requires its ordinary publication approval. On an existing environment, open the
+saved rollout and respect any revoked Stores. Historical draft sources are kept
+in Kickoff test evidence for receipt verification.
 
 The `copilotProvider:platformBudget` Init release seeds the default Enterprise’s
 pool and the bootstrap administrator’s allocation in the tenant recorded by Profile.
@@ -142,9 +146,13 @@ revocations. Provider selection remains an independent decision.
 
 Platform hosts Telegram external identity. Process hosts the Communication
 module and its `telegramDelivery` schema alongside Engagement.
-The delivery service resolves its credential slot from the tenant’s adopted
-`telegramOutboundDelivery` decision. In the default tenant, the
-`kickoffCore:processCommunicationDeliverySelections` Sample selects that slot.
+Use **Service access → Outbound delivery** on Process for Telegram and employee SMTP.
+Enter only the logical Telegram credential reference. Keep credentials in the private
+provider setup. Existing adopted decisions remain effective until suspended or revoked.
+Use **Communication access** to select senders separately. Public and signed Review
+and Feedback participation have independent controls. For Knowledge refresh, select a
+visible source and version in Knowledge access, then the destination in Workflow access.
+A destination alone cannot authorize a source.
 Authoring the schema alone cannot activate delivery or supply credentials. After source rebuild/restart, verify each target separately;
 do not save delivery credentials on Platform or copy the Circa module into
 Engagement merely to obtain its form. Persisted records remain in their original
@@ -167,13 +175,42 @@ launch and configure the Mini App with its corresponding `/telegram` URL.
 Receiver admission, Profile enrollment and the Telegram bot destination for
 outcome notifications each have their own checks.
 
-For Local Bidding, preview and adopt the explicit `kickoffCore:auctionStorePolicy`
-Sample on Operational Commerce through nImport. Bidding verifies the signed
-tenant, the Store and the published Tax root before recording the decision.
-In the default tenant, the reviewed decision binds `circaMainStore` to
-`GREENPERKS_ONLINE` and `circaSamplePointsPolicy`. The buyer keeps its original
-signed Enterprise and actor. Rebuilding Commerce alone leaves the adopted
-decision unchanged. [Sample manifest](../../modules/kickoffCore/data/manifest.json)
+### Business settings in Axis
+
+Import the underlying reference data before reviewing a decision. Profile
+owns employee assignment. If an existing administrator needs the narrow Order
+review permissions, select the optional Order review administration Init release
+on Platform and assign the role through Profile. Importing definitions assigns
+nobody. Preserve earlier restrictions and revocations.
+
+Inspect a Store in Business settings. For the Circa example the merchant for
+circaMainStore is GREENPERKS_ONLINE. Staged uses POINTS for publication.
+Operational terms need the published Tax policy circaSamplePointsPolicy.
+Only enable owner reference after a business decision. The prior demonstration
+used circa-digital-bids-v1 with zero decimals and a maximum of 100000. Compare
+current and proposed terms before saving. Preserve the original decision for
+existing bids and checkouts. Never resubmit an uncertain change before inspection.
+
+For the Circa demo, review the Loyalty credit instruction
+`CIRCA_LOCAL_DEMO_BUYER_POINTS` for `GREENPERKS_ONLINE` under the signed
+administrator’s own identity. Profile resolves the Enterprise placement.
+Check the recipient and amount before confirming. Approval alone posts no
+credit. An employee with the import permission runs the Sample through Axis.
+Inspect the original result before retrying an interrupted import.
+
+For Apparel, use Guided setup to import the Store first and then Store delivery
+and returns. Fulfillment uses the Store currency. To change the promise, select
+return options or withdraw a Store offer, open Business settings → Delivery and
+returns. Inspect the Store, review the complete replacement and confirm. Existing
+Checkout delivery references retain their original terms. Paid delivery remains
+unavailable.
+
+For notifications, open Business settings → Notification templates on Process
+in the intended Enterprise. Choose Inspect to list available resources, select a
+message and channel, then inspect it before confirmation. For Circa select each
+required review outcome channel separately. For coupon reminders select Digital's
+in-app expiry notice. Changing a template never enables a sender, activates a
+schedule, grants consent or sends a message. Inspect again after uncertainty.
 
 ### Storefront endpoints
 
@@ -278,9 +315,8 @@ preserves reference model/assertion/index choices for tests. It is not startup
 configuration or deletion authority. Offline maintenance keeps its existing
 provider-owned selection, explicit outage and execution requirements.
 
-The selected sealed observation also resides in the Circa module's
-`test/evidence/setup-observation/circa-native-reviewed-revision-25.json`.
-The Circa module binds the plan file and its SHA-256 checksum. nPublish
+Follow the [read-only selection example](../../modules/circa.ewaste/llm/examples/README.md#sealed-setup-evidence-placement)
+to display the selected revision, stage count and verified SHA-256 checksum. nPublish
 resolves the plan selected by the preparation recipe on its six participating
 Native receivers. WCMS Online has no plan selection. Each observation request
 still requires its existing caller and deployment authority.

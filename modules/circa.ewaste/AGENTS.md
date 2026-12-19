@@ -13,29 +13,21 @@ updates, never replay of the employee snapshot or changes to role definitions. K
 Init definitions before the late Sample assignment, never cross-type manifest
 dependencies. Existing Local adoption is a separately reviewed delta, not a
 finance or Employee-snapshot replay. Superseded one-off assignments are removed;
-native observation revision 20 retains the reviewed stage inventory and refreshes two installed participation release pins. Revision 19 stays in history. Aggregate CURRENT
+historical observation revisions 19 and 20 remain evidence only. Aggregate CURRENT
 requires fresh installed-release and publication evidence from the receivers. Never rewrite an admitted journal to match changed source.
 
-The optional fixed-expiry rollout uses independently selected budget/issuance
-instructions for 35 separately authored approved new identities. Follow
-`llm/contracts/local-fixed-expiry-operational-selection.md`. Preserve all approved
-limits, exact policy pins and the new budget contribution checksum in issuance.
-Never replay the old installed releases or make these instructions automatic
-baseline prerequisites. No grants, counters, consent or token records belong in
-the instruction payload; Promotion and nImport remain the only executing owners.
-
-The remaining three approved RenewWorks/LoopCycle replacements use
-`llm/contracts/remaining-fixed-expiry-operational-selection.md`. Preserve the
-3000/5000/3000 caps as first-time admissions, no additional amount. Their source
-version-3 fingerprints are planned values requiring actual governed readback,
-not observed approval. SuperAdmin review is not issuer authoring authority;
-never rewrite legacy policies, replay the 35 or drop intended Store coverage.
+Use the [fixed-expiry examples](llm/examples/README.md#historical-selections)
+only to interpret the original issuer, cap and Store evidence. Before any new
+issue, require current owner eligibility, valid terms and reviewed publication.
+Never replay installed releases, change issuer scope or make demo instructions
+automatic prerequisites. Promotion and nImport retain execution authority.
 
 Follow the project root and modules AGENTS. This `circa.ewaste` reference extension
 owns demo data/composition ONLY: Circa identity, site composition, branding,
 content, sample data and explicit release/scenario composition selections.
-Actual valuation, provider and simulation policy selections remain in the existing
-deployment configuration, not this demo pack or universal framework defaults.
+Import the demo program and evidence records. Manage test-wallet provisioning
+and funding in Loyalty, and simulation and synthetic evidence use independently
+in Waste through Axis. Keep owner decisions out of the Circa Sample manifest.
 The framework has one eWaste domain accelerator, with no separate Circa accelerator.
 
 Reusable domain orchestration belongs in eWaste. Generic Waste schemas and
@@ -99,115 +91,10 @@ documentation data, imported independently of business records.
 
 ## Historical Demo Evidence And Installed-Data Boundaries
 
-The following dated approvals, selected roles, identifiers and setup observations
-preserve historical evidence. They do not define current standard access, require
-legacy role packs in the refactored source, or authorize replay/live operations.
-Reusable role/access definitions belong to implementing framework owners; only
-optional demo principals and assignments remain in Kickoff. Preserve original
-evidence and receipts without compatibility code. Reconcile actual installation
-state through separately authorized owner operations before claiming adoption.
-
-The complete `test/fixtures/circaDemoPolicyProposal.json` terms were explicitly
-approved by the human operator on 2026-10-09 for fictional native `kickoffLocal`
-testing only, including 100 coupon units per campaign and the exact nine monetary
-budgets, not a uniform budget of 100. Preserve its original proposal hash and
-review metadata. This test fixture is neither an importable pack nor runtime
-authority: approval does not waive signed issuer consent, Profile scopes,
-retained publication, installed private persistence, ITEM delivery, payment or
-asset-transfer gates. Adopt terms through their existing owner-controlled packs
-and operations; never enable production policy or rewrite installed receipts.
-
-Each Sample release declares its allowed environments in its manifest. Local test funding, opening samples and mock integrations require Local admission. Environment
-and server properties select providers, deployment identities and approvals;
-source portability neither imports data nor qualifies a deployment. Preserve
-installed payload bytes, release identities, historic observations and completed
-transactions, including stable codes containing `Local`. These are identifiers,
-not runtime admission predicates. Never replay sample identities or finance.
-
-Current Local standard Axis coupon redemption inherits Promotion merchantBenefits
-disabled, VERIFIED mode and no item evidence service, plus Digital's standard
-merchant-screen provider with pricedProvider unqualified. Do not copy these
-framework defaults into Kickoff. Existing Fulfillment simulator enablement does
-not select it for Promotion. Standard recording attests external use only; it is
-not verified goods delivery or simulation. Preserve historical simulation receipts
-and all 29 original ITEM quantities without replay. Isolated framework tests may
-explicitly select simulation; do not rewrite those fixtures to match deployment.
-No source configuration test establishes live redemption or grants authority.
-
-Approved Local human roles use separate sample contributions: credit role then
-credit staff assignment for only the original online administrator, and opening
-role then opening staff assignments for only the three original issuer
-administrators. Keep exact permissions and additive Profile owner dispatch;
-never replay employee snapshots or add broad administration, general earn or
-core-import authority. Read the local credit/opening contracts and source handoff
-under test/evidence before adoption. Preserve the unchanged 118/revision-0 credit
-guard and install the original credit before buyer wallet mutations. Platform
-prerequisites and sealed observation remain deployment-owned.
-
-The separate Local unused-coupon review role and additive staff assignment grant
-only `commerce.refund.exception.adjudicate`. They never make missing policy
-automatically refundable. Preserve Order's exact deployment-pinned original
-case/capture/unused-entitlement adjudication, private phase handoff and immutable
-purchase terms. Read `llm/contracts/circa-local-unused-refund-exception.md`;
-never add credit, retarget another purchase or enable redeemed-benefit reversal.
-
-Keep the marketplace and four issuer outlet Store references in the EXPLICIT
-`circa.ewaste:store` sample-v001 REFERENCE pack, COMMERCE, before publication.
-The approved marketplace association is GREENPERKS_ONLINE; the catalogue's
-Product, pricing, tax and warehouse source belongs to that marketplace, while
-each Promotion policy belongs to its canonical issuer. Do not couple Stores to
-coupon/batch/balance snapshots or include them in Staged publication. Preserve
-Store identities and portable Profile/Location references; source rows grant no
-enterprise authority, seller consent, membership or operational scope. Generated
-Store `saveAll` may update existing records under managed revision rules; do not
-claim insert-only safety, disable concurrency or rewrite installed receipts.
-
-`circa.ewaste:circaPublicationPlan` retains the complete inert 84-root inventory.
-Execute only its four exact authority-scoped subsets: circaCataloguePublicationPlan
-under GREENPERKS_ONLINE, and circaGreenPerksPublicationPlan,
-circaRenewWorksPublicationPlan and circaLoopCyclePublicationPlan under their
-respective signed issuers. Mixed-enterprise inventory is never one authorized
-submission or permission to override the signed caller. Preserve existing
-GOVERNED_PUBLICATIONS/Process approval and required AFTER_PUBLICATION gates.
-The retired commerce-operational snapshots are removed, not migrated or replayed.
-Each issuer selects its own circa*Budget instructions, reviews consent through
-Promotion, then selects its circa*Issuance instructions referencing the exact
-original admission checksum. Keep those six nImport installer selections explicit,
-environment-portable and v001; no stock, tokens, spent, grants or auth overrides belong
-in their JSON. Source selection grants neither approval nor supply. Read
-llm/contracts/circa-promotion-setup.md before changing this sequence.
-
-Native kickoffLocal has ten required operator-scoped after-publication stages:
-four publication subsets and six separate budget/issuance packs. Preserve exact
-`operatorEnterpriseCode` bindings and explicit `afterPublicationStepCode`
-selection. Foreign pending stages remain required and visible; never infer global
-readiness from one operator's local success. The local pre-sale ownership policy
-is a before-publication prerequisite. Do not restore the retired operational
-pack, execute the mixed publication inventory, or treat historical receipts as
-current authority or qualification evidence.
-The separate nonimportable issuer review checklist requires the canonical
-consent purpose ISSUED_COUPON_BENEFIT_V1; budget intent never installs a grant.
-circaDigitalOwnershipPolicies is a separate explicit environment-portable WASTE reference
-selection. Preserve its original transfer refund metadata before genuine sale
-reservation, full captured POINTS proceeds to the original seller and NONE
-carbon settlement. Never patch an older retained sale to add refund eligibility.
-Product variants and both localization families must retain DIGITAL attributes.
-The unreleased commerce baseline contains the five assets' DIGITAL_OWNERSHIP
-delivery and DIGITAL_COMMERCE inventory discriminators in roots, variants and
-both localization families. All 43 Product roots and their en/ar localizations
-reference canonical Media codes. Do not restore separate classification/media
-patch imports or duplicate publication selections. Import commerce through the
-deployment-owned nImport boundary, then select circaCataloguePublicationPlan
-for the 46-root catalogue under GREENPERKS_ONLINE.
-The fresh plan requires draft root version 0 and seals source version 1; differing
-native root/business values require reviewed reconciliation, not plan-pin retargeting.
-Do not append these steps to an already admitted circa setup plan or rewrite
-prior journals. Existing test evidence and frozen historical fixtures remain
-historical; consolidating source never rewrites installed receipts or authorizes
-fresh initialization. Native profile selection stays deployment-owned.
-Unsupported asset delivery must reject through its owner, never fall back to
-physical balances. Do not manufacture seller consent, campaign budgets or item
-fulfillment from catalogue labels or the demoPurchaseUnits quantity target.
+Use [past adoption evidence](llm/examples/demo-adoption-history.md) only to
+interpret original receipts. For current work, start with the selected owner
+manifest, exact actor and current operating scope. Never replay employee
+snapshots, funding, issuance or settled operations to fill a missing record.
 
 ## Partner Adoption And Owner Contracts
 
@@ -254,11 +141,11 @@ Native runtime overrides belong on the consuming runtimes. Keep the illustrative
 weight valuation rates in the existing Circa test. Live approval follows the
 Framework eWaste reward assessment and its selected Rules policy.
 
-The shared Waste sample installs collection points, submissions, evidence and verification records. Native Local selects two further batches on its Waste runtime. Waste Impact installs illustrative estimates from the reviewed impact payload. Waste Core installs each opening creation event and then its asset. Both installers require a human with Sample import and Waste approval permissions, a matching deployment review, the selected tenant and enterprise, and operational co-location of the domain owners listed by preflight. The Docker deployment uses the shared sample only.
+The shared Waste sample installs collection points, submissions, evidence and verification records. Native Local selects two further batches on its Waste runtime. Waste Impact installs illustrative estimates from the reviewed impact payload. Waste Core installs each opening creation event and then its asset. Both installers require a human with Sample import and Waste approval permissions, a confirmed release checksum, the verified destination Enterprise and its Profile tenant, and operational co-location of the domain owners listed by preflight. The Docker deployment uses the shared sample only.
 
-Native Local adopts `circa.ewaste:wasteOpeningSampleApprovals` through nAuth on
-Waste before retiring the two matching deployment review entries. Preserve the
-original release codes and checksums. Adopt `circa.ewaste:marketplaceBinding`
+The opening approval Sample is retired. Select the actual estimates and
+assets through the employee import. Preserve adopted release pins, suspension
+and revocation. Replay inputs belong only to test evidence. Adopt `circa.ewaste:marketplaceBinding`
 through nImport on Waste before retiring the three marketplace properties. The
 marketplace record selects the Store and Loyalty terms for the exact application
 and tenant. Neither sample changes the sealed setup or runs automatically.
@@ -295,19 +182,18 @@ A later payload change requires governed review of the sealed profile.
 
 ## Sealed setup evidence placement
 
-The selected revision-25 envelope and independent reviewed catalogue live under
-`test/evidence/setup-observation/` in this module:
-`circa-native-reviewed-revision-25.json` and `circa-native-reviewed-catalogue.json`.
-Keep the 93 ordered stages, revision 25 and exact file bytes immutable. The
-Circa module binds the plan's source module, evidence path and checksum.
-nPublish reads the revision from the verified envelope.
-Read the stage role from the same deployment alias selected for its target.
+Resolve the selected envelope from the Circa recipe and verify its checksum
+and ordered stages against the effective profile. See the
+[current selection and historical evidence](README.md#sealed-setup-evidence-placement).
+Keep the independent reviewed catalogue and every previous envelope immutable.
+Read each stage role from the deployment alias selected for its target.
 Bind the profile site to the selected CMS baseline root and reuse the
-application identity and visual in `eWaste.application`. Compare the fully
-resolved profile and ordered stages against the seal after a binding change.
+application identity and visual in `eWaste.application`.
 The independent catalogue stays separate from the original importable sample
 publication plan and the existing selected runtime publication intent. Its
 presence is not a default, approval, current readiness, a new release or
 permission to replay operations.
 Historical plans and the prior relocation journal retain their original bytes.
 A changed plan/catalogue requires the existing governed review process.
+
+- [Optional network employee](llm/contracts/circa-local-opening-human-roles.md#optional-network-employee). Keep networkOperators an explicit Profile Sample outside guided stages.

@@ -23,16 +23,17 @@ const creditRows = Object.values(require("../data/sample-v001/credit-staff/recor
 const opening = require(frameworkRoot + "/nodics.commerce/modules/baseCommerce/modules/inventory/data/init-v001/records/identity/inventorySpecialAccessGroupData").record0;
 const openingRows = Object.values(require("../data/sample-v001/opening-staff/records/circaLocalOpeningStaffData"));
 const exception = require(frameworkRoot + "/nodics.commerce/modules/checkout/modules/order/data/init-v001/records/identity/orderSpecialAccessGroupData").record0;
-const exceptionRows = Object.values(require("../data/sample-v001/refund-exception-staff/records/circaLocalUnusedRefundExceptionStaffData"));
+const exceptionRows = Object.values(require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/sample-v001/refund-exception-staff/records/circaLocalUnusedRefundExceptionStaffData"));
 const employees = Object.values(require("../data/sample-v001/operations/records/circaOperationalEmployeeData"));
 
-test("Local unused-coupon review grants one permission to only the original administrator through separate sealed packs", () => {
+test("Archived unused-coupon review granted one permission to only the original administrator through separate sealed packs", () => {
   assert.deepEqual(exception.permissions, ["commerce.refund.exception.adjudicate"]);
   assert.deepEqual(exception.parentGroups, ["employeeUserGroup"]);
   assert.equal(exception.active, true);
   assert.deepEqual(exceptionRows, [{ code: "circa-online-administrator", loginId: "online.administrator@circa.local",
     enterpriseCode: "GREENPERKS_ONLINE", roleCodes: ["COMMERCE_REFUND_EXCEPTION_REVIEW"], groupCodes: [exception.code] }]);
-  const manifest = require("../data/manifest.json");
+  assert.equal(require("../data/manifest.json").sections.circaLocalUnusedRefundExceptionStaffAssignment, undefined);
+  const manifest = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/manifest.json");
   for (const name of ["circaLocalUnusedRefundExceptionStaffAssignment"]) {
     const section = manifest.sections[name];
     assert.equal(section.dataType, "sample"); assert.equal(section.version, "0.0.0");
@@ -40,9 +41,9 @@ test("Local unused-coupon review grants one permission to only the original admi
     assert.deepEqual(section.environmentScope, ["ALL"]);
     assert.equal(Object.keys(section.files).length, 2);
     for (const [file, checksum] of Object.entries(section.files))
-      assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(data, file))).digest("hex"), checksum);
+      assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(__dirname,"../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data", file))).digest("hex"), checksum);
   }
-  const header = require("../data/sample-v001/refund-exception-staff/headers/circaLocalUnusedRefundExceptionStaffHeader");
+  const header = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/sample-v001/refund-exception-staff/headers/circaLocalUnusedRefundExceptionStaffHeader");
   assert.equal(header.profile.circaLocalUnusedRefundExceptionStaffData.options.operation, "addReferenceGroupsAll");
   const original = employees.find(row => row.code === exceptionRows[0].code);
   assert.equal(original.loginId, exceptionRows[0].loginId);
@@ -81,7 +82,7 @@ test("real nImport descriptor inspection accepts the new independent contributio
   global.CONFIG = { get: key => runtime[key] };
   const releases = require(path.join(frameworkRoot,
     "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
-  for (const [code, section] of Object.entries(require("../data/manifest.json").sections).filter(([code]) => ["circaLocalDemoCreditStaffAssignment", "circaLocalOpeningStaffAssignments", "circaLocalUnusedRefundExceptionStaffAssignment"].includes(code))) {
+  for (const [code, section] of Object.entries(require("../data/manifest.json").sections).filter(([code]) => ["circaLocalDemoCreditStaffAssignment", "circaLocalOpeningStaffAssignments"].includes(code))) {
     const release = releases.inspectManifest({ name: "circa.ewaste", index: "3100.90" }, "sample",
       path.join(data, "manifest.json"), section, code, true);
     assert.equal(release.releaseCode, "circa.ewaste:" + code);
@@ -165,4 +166,23 @@ test(`real Profile additive adoption preserves state, CAS and no-op replay for $
   current.metadata.enterpriseCode = "FOREIGN";
   await assert.rejects(owner.addReferenceGroupsAll({ tenant: "default", authData, models: [instruction] }), { code: "ERR_PROFILE_CREDENTIAL_OWNERSHIP" });
   assert.equal(writes, 1);
+});
+
+require('node:test')('network operator is optional and cannot import a scope grant or password', () => {
+  const assert = require('node:assert/strict');
+  const entry = require('../data/manifest.json').sections.networkOperators;
+  assert.equal(entry.selectionPolicy, 'EXPLICIT');
+  assert.equal(entry.version, '0.0.0');
+  assert.equal(Object.keys(entry.files).length, 2);
+  const pack = require('../data/sample-v001/network-operators/headers/circaNetworkOperatorHeader');
+  assert.deepEqual(Object.keys(pack.profile), ['circaNetworkOperatorData']);
+  assert.equal(pack.profile.circaNetworkOperatorData.options.operation, 'ensurePrivateSampleActors');
+  const owner = require('../data/sample-v001/network-operators/records/circaNetworkOperatorData').record0;
+  assert.deepEqual(owner.userGroups, ['wasteCentreOperatorUserGroup']);
+  assert.equal(owner.password, undefined);
+  const points = Object.values(require('../data/sample-v001/network-points/records/waste/sampleCollectionCentrePointData'));
+  const enterprises = Object.values(require('../data/sample-v001/network-enterprises/records/profile/circaNetworkEnterpriseData'));
+  assert.equal(points.length, 17);
+  for (const point of points) for (const ref of [point.operatorEnterpriseRef, point.assetOwnerEnterpriseRef])
+    assert.equal(enterprises.filter(row => row.active && row.code === ref.code).length, 1);
 });

@@ -1,0 +1,29 @@
+{
+  "moduleName": "kickoffCore",
+  "sectionCode": "processWorkflowActionApprovals",
+  "installedVersion": "0.0.1",
+  "releaseChecksum": "889cb34faaa70e7fe894adedc85b3c3249da243cfdd51f3b6861da7e4e880cb4",
+  "section": {
+    "kind": "DATA_RELEASE",
+    "dataType": "sample",
+    "sourceRoot": "sample-v001",
+    "version": "0.0.0",
+    "description": "Exact ordered Native Local Workflow adapters inherited by the five installed tenant scopes",
+    "owningDomain": "workflow",
+    "lifecycle": "REFERENCE",
+    "destinationRole": "PROCESS",
+    "environmentScope": [
+      "LOCAL"
+    ],
+    "sensitivity": "INTERNAL",
+    "versioningPolicy": "NONE",
+    "publicationPolicy": "NONE",
+    "initialPublicationPolicy": "NONE",
+    "removalPolicy": "RETAIN",
+    "selectionPolicy": "EXPLICIT",
+    "installer": "RUNTIME_RECEIVER_APPROVALS",
+    "files": {
+      "sample-v001/approvals/process-workflow/action-adapters/runtimeReceiverApprovals.json": "0c7d79d6d935d59f2c7d3ed413bba7817502a10b37ef8e98fc702cc1c99e5139"
+    }
+  }
+}

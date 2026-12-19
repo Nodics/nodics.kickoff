@@ -7,38 +7,24 @@ framework or eWaste owners. Profile owns standard bootstrap users, access mechan
 and runtime assignments; modules contribute their own permissions and business-area
 definitions. Demo identities/accounts/assignments are optional Kickoff data.
 
-Before exercising Commerce's public Circa lookups on a new or upgraded Local
-deployment, explicitly review and install the `circa.ewaste:circaRuntimeEnterpriseLookup`
-Sample release on Platform as a native Platform administrator. The targets must
-already exist. The release adds the four missing Profile approvals and preserves
-existing approval status. Manage later approvals through Profile's existing
-Principal Scope Assignment owner.
+In Axis open Business settings on Platform. Inspect each existing Enterprise
+that needs Order lookup, then confirm that purpose only. Review Waste customer
+evidence separately for GREENPERKS_ONLINE. Profile resolves placement and
+enforces the caller grant. Customer evidence also requires private capture.
+A withdrawn grant stays withdrawn.
 
-Waste's separate private Customer evidence approval uses
-`circa.ewaste:circaRuntimeCustomerEvidence`. Review and install this optional
-Sample release on Local Platform to admit the exact Waste deployment for
-GreenPerks Online. The receiver still requires private capture protection.
+For anonymous collection-centre maps, import the Location Core data first.
+In Public maps inspect COLLECTION_CENTRE_MAP for CIRCA and review the change
+before confirmation. A saved viewport alone leaves access unchanged.
 
-Local Circa Telegram sign-in uses the optional
-`circa.ewaste:circaTelegramExternalApplication` Sample release. Review and
-install this release on Platform through the owner-authorized data-release
-workflow once the selected Enterprise is available. Profile keeps the current
-enrollment and uses it for sign-in, refresh and handoff. The release inserts an
-enrollment only when one is absent. Existing disabled or changed enrollments stay
-under Profile administration. The separate Process delivery admission remains in
-force. Provision the bot credential through the governed stores authorized for
-Platform verification and Process delivery. Confirm a real Telegram sign-in
-after adoption.
-
-Customer self-registration uses the separate explicit Local
-`circa.ewaste:circaCustomerBrowserSignup` Sample. Review and install it on
-Platform through the owner-authorized data-release workflow, outside the
-sealed Circa setup plan. Profile reads the canonical Enterprise and resolves
-the selected Circa origins through existing nRouter endpoint aliases. The
-installer adds a missing admission and preserves existing active or disabled
-operator decisions. Profile offers native administrator inspect and configure
-commands under `/identity/browser-signup` for the equivalent approved
-transition on an existing installation.
+Use Axis Enterprise administration → Customer access. Select the intended
+Enterprise and inspect the application before changing access. For Telegram
+sign-in use the existing logical credential reference. Never enter a bot token.
+For browser registration select only the required admitted sites. Review the
+choice and confirm it. Inspect again after an uncertain response. Each command
+checks its own permission and the original Profile revision. Suspending one
+does not change the other or Process delivery rights. Preserve existing records.
+Neither decision is an import prerequisite or an automatic result of CORS.
 
 Axis presents business area + No access / View / Edit / Full control + Scope.
 Full control never bypasses approval, ledger/financial rules, simulation gates or
@@ -48,179 +34,17 @@ Documentation and business releases are independently selected and governed.
 See [AGENTS.md](AGENTS.md) for the standing ownership contract. This guidance update
 does not establish completed source migration or current installed readiness.
 
-The separately authored 35-offer fixed-expiry rollout uses explicit
-[budget and secure-issuance instructions](llm/contracts/local-fixed-expiry-operational-selection.md).
-It preserves approved limits and original installed releases; selection is not
-automatic initialization, consent, publication, issuance or completed acceptance.
-
-The [remaining three fixed-expiry selections](llm/contracts/remaining-fixed-expiry-operational-selection.md)
-cover RenewWorks/LoopCycle with unchanged approved caps and separately pinned
-publication, first-time admission and issuance. They require original issuer
-authoring and native administrative approval; planned source pins are not live evidence.
+The [Retail](llm/examples/local-fixed-expiry-operational-selection.md) and
+[issuer selections](llm/examples/remaining-fixed-expiry-operational-selection.md)
+describe historical fixed-expiry terms. Verify eligibility with Promotion
+before use. Selecting a release grants no consent or publication authority.
 
 ## Historical v001 Demo Dataset And Adoption Evidence
 
-The dataset details, named accounts, role-pack ordering and previous setup below
-describe the existing demonstration baseline. Preserve their evidence and installed
-receipts; they do not mandate legacy access definitions or authorize data replay.
-The refactored source uses owner-contributed definitions and optional demo
-assignments. Current installed state requires separate authorized verification.
-
-Current source selects `waste-policy` and `customer-workspace` at `0.0.0` from
-`sample-v001`, independently of framework-owned core references. Policy samples
-are materialized records, not partial overrides composed from a Circa core lane.
-Old core selections survive only in historical evidence and receipts, never as
-current import instructions. Each section declares its current version and file checksums in its owner manifest. The reviewed setup plan retains its exact release pins. Profile still owns tenant, enterprise,
-credentials and eligibility checks; Commerce owns coupon issuance and inventory
-admission. Source changes do not establish installed adoption.
-
-### Deployment Portability
-
-Release `environmentScope: ["ALL"]` makes the same source packs discoverable
-across environments through nImport's existing contract. It does not import
-them automatically or authorize any operation. Each environment selects its
-setup profile, providers and policies through normal configuration inheritance;
-server layers retain exact runtime identity and deployment selections. Profile
-defaults `profile.tenantProvisioning.runtimeDeploymentBootstrapEnabled` to true
-and projects the Enterprise code after an approved bind when the Tenant has no
-explicit auth configuration. Exact persisted Profile approvals govern dedicated
-Tenant provisioning and token renewal at either setting. Permission definitions
-and roles come from implementing-owner data packs. Profile authenticates the
-installation service account and signs the approved deployment coordinates and
-modules.
-Startup validates retained authority without restoring permissions, credentials
-or lockouts. Subsequent access changes require governed Profile/Axis operations;
-configuration changes never rewrite tenant namespace ceilings or assignments.
-Production deployments can disable sample operations through the existing
-`data.dataReleases.types.sample` configuration. Circa's Digital bundle listing
-destination is an explicit sample release because Store, category, price book and
-reward references are governed project business selections, not framework defaults.
-Never adopt demo credentials or
-fictional credit, stock or fulfillment into a real customer deployment.
-
-Carbon and material-value simulation default to disabled. Each Waste owner checks the tenant, receiver, enterprise and qualification in its adopted approval records. The separate mock-provider and synthetic-evidence decisions govern reads and use of matching scenario evidence. The E15 and E16 source Samples describe the scenarios. Generic Sample import refuses their read-only destinations. Provisioning requires a separately approved owner write path.
-Existing codes containing `Local`, including role, release, product and policy
-identifiers, are retained immutable references, not environment predicates.
-Changing them would break installed assignments, receipt pins and transactions.
-Payload versions/checksums, prior observations and completed demo evidence are
-unchanged; no data replay is needed for this configuration refactor.
-
-The retired `circa.ewaste:commerce-operational` snapshots are replaced with three
-issuer-specific budget packs and three subsequent issuance packs. They adopt the
-human-approved fictional Local terms: 38 campaigns, 100 coupon units each,
-nine exact monetary budgets and 29 exact ITEM bundles. Each issuance pack pins
-its original budget admission; current consent, signed Profile authority,
-retained publication and installed persistence qualification remain mandatory.
-Separate issuer review instructions require ISSUED_COUPON_BENEFIT_V1 through
-the existing signed consent command. No grant is imported. The explicit
-WASTE pack `circa.ewaste:circaDigitalOwnershipPolicies` carries the reviewed
-original-sale refund, complete seller proceeds and no-carbon policies before
-five genuine asset sales; it supplies no sale events or binding receipts.
-See [the ordered setup contract](llm/contracts/circa-promotion-setup.md).
-
-The approved fictional monetary outlet pack adds four ordinary goods, nine
-explicit sections and fourteen governed publication roots. Native
-Platform exposes its preparation, issuer publication and first-intake stages in
-the same Circa setup. See [source checksums and operator commands](llm/contracts/circa-monetary-outlet-pack.md).
-
-The required, separately selectable `circa.ewaste:store` reference pack prepares
-the GREENPERKS_ONLINE marketplace and four issuer outlets on COMMERCE before publication.
-It contains only Store master records, preserving their Profile and Location
-references; no coupons, balances, seller consent or membership are imported.
-Existing generated Store `saveAll` authorization and revision rules still apply.
-Fresh setup must be verified: this is not insert-only protection for an existing
-Store, and installed same-version checksum drift must not be bypassed.
-
-The `circa.ewaste:circaPublicationPlan` pins all 84 Commerce roots:
-43 Products, 38 promotions, one price book with all 43 price rows, one tax policy
-and one warehouse policy. Four separate exact subsets preserve signed marketplace
-and issuer boundaries; the complete mixed-authority inventory is not one signed
-submission. Native Local integration and installed qualification must select the
-correct operator for each subset. Docker Local has no new selection or readiness
-claim. Existing Process approvals and all exact Online roots remain required.
-This inert plan does not issue coupons or provide approval, consent or
-stock. Both locales retain digital classification. The five asset offers require
-the independent Digital ownership/eWaste binding, policies and installed owner
-qualification; a coupon-only owner must refuse them, never use physical stock.
-
-The unreleased `commerce` baseline includes canonical Media references for all
-43 Products and 86 en/ar localizations, plus digital ownership classification
-for the five assets across their root, variant and localized records. There are
-no separate classification/media patch packs or successor version IDs to import.
-`circaCataloguePublicationPlan` is the single 46-root catalogue selection:
-43 Products, Pricing, Inventory and Tax. Product publication still seals draft
-version 0 as source version 1 through its owner; import and approval remain
-separate operations. Historical fixtures, installed receipts and approval evidence
-are preserved. This source consolidation does not authorize live initialization,
-approval, Online activation or search reindexing.
-
-Fresh `kickoffLocal` application setup selects the immutable
-`circa.ewaste:circaLocalDemoCredit` source, whose revision-0 guard matches the
-fresh sample wallet. The separate `circaLocalE2ECustomerWalletCredit` remains an
-explicit continuation source for the exact retained revision-86 state and is not
-part of fresh application readiness. Loyalty owns validation, transactional
-posting and replay protection. Kickoff owns only the exact sample instructions,
-Local approval pins and deployment selection. Source presence and passing tests
-do not establish that either credit was imported.
-
-The demo includes seven enterprises, fourteen partner staff plus seven operational
-staff (twenty-one total), three customer personas, four redemption
-outlets and thirty-five GreenPerks offers on top of the original customer-facing
-assets and coupon cards. The eWaste `referenceDocumentation` pack selects
-the current Circa CMS guides through the owner manifest. Read the guides and
-[the application contract](llm/contracts/circa-application.md) before preparing
-or recovering an installed environment.
-
-### Predefined Demo Accounts
-
-The operations release 0.0.0 uses Profile's `ensureReferenceAll` for employees.
-It preserves existing credentials, roles and identity fields; separate reviewed
-Profile commands own role changes. Native observation revision 24 restores this
-exact previously installed release pin without replaying employee data or
-rewriting its installation receipt.
-
-Use the existing `circa-customer`, `circa-seller` and `circa-recipient` personas
-from the `profile` pack and staff from `operations`; obtain existing credentials
-only through the authorized private owner/handoff, never this README. Isolated
-new-account registration is a separate onboarding case, not a prerequisite for
-testing the predefined demo. The non-importable
-[test scenario](test/fixtures/circaAxisOnboardingScenario.json) supplies separate
-fictional Circa first-administrator and employee inputs for Axis onboarding
-acceptance. Its separate `liveActivation` inputs create a new sample enterprise
-after every selected runtime is ready, proving first-use activation without a
-restart and explicit withdrawal of the unused sample invitation. Create these only through Profile's advertised enterprise/invitation
-commands and explicit registration; the fixture contains no credentials, grants
-or installed receipt and is not a sample import. Local messages use the exact
-private capture recipient selection. Sample import is fresh-setup-only; never replay
-identity snapshots or reset completed transactions to recover a login.
-
-Use `circa-integrated-administrator` in CIRCA_INTEGRATED_SERVICES for the twenty-one
-seeded submission fixtures, including five originally pending examples. Its
-existing role permits verification and decisions under the unchanged owner policy;
-mark simulated facts explicitly, never treat artwork as physical custody.
-`circa-integrated-operator` sees the same fixtures but has read-only review access.
-The separate verifier/approver/centre operator remain scoped to YOU_AND_CO, which
-has no seeded Circa submissions. Default administrator/auditor review scopes also
-match no seeded points. Empty views are valid isolation checks, not permission to
-widen a scope; source fixture counts are not current installed business counts.
-
-Local setup explicitly selects the four Profile Commerce role packs before
-`circaCommerceStaffAssignments`, which augments seven existing staff, plus
-`circaMerchantOutletAccess` for the four exact outlets. Credit/opening roles and
-their additive staff packs are required before-publication selections in the
-current Local setup. Role data precedes its assignment and `operations` precedes
-employee augmentation; assignment imports do not replace credentials or authorize
-publication, credit or stock commands by themselves. The unused-refund-exception
-role/staff packs are **not** selected by that setup: they require separate explicit
-Local selection, role before staff after the original employee exists. Do not
-replay the completed financial demo to exercise them. Read the existing
-[opening-role](llm/contracts/circa-local-opening-human-roles.md) and
-[unused-refund](llm/contracts/circa-local-unused-refund-exception.md) contracts.
-
-Run `node --test modules/circa.ewaste/test/circaDemoDataset.test.js` for predefined
-persona/permission/scope/fixture coverage and selected role-pack ordering,
-payload freshness and sealed setup observation. These are source checks, not
-installed grants, balances, physical treatment or full E2E qualification.
+The [earlier demonstration](llm/examples/demo-dataset-history.md) records the original
+setup order and account relationships. For a fresh project, select current sections
+in the [manifest](data/manifest.json) and use Profile for access. Historical
+accounts, receipts and operator commands are not required setup inputs.
 
 ## Reference Composition And Owner Journeys
 
@@ -365,10 +189,12 @@ catalogue. A later payload change requires governed review of the sealed profile
 
 ## Sealed setup evidence placement
 
-The Circa Sample selects `test/evidence/setup-observation/circa-native-reviewed-revision-28.json`.
-Its SHA-256 is `3a4212ef191d22a0a71495a012d26973782856582b2a4a9fca6a9eee20103f97`.
+Use the [source check](llm/examples/README.md#sealed-setup-evidence-placement)
+to read the revision and SHA-256 from the [selection](config/properties.js).
 nPublish resolves that envelope through the existing module reference. The 93 ordered stages
 use documented owner release sources. The independent catalogue retains its original checksum.
+
+Revision 30 includes the four pricing pins from revision 29 and the Profile and Operations first-use credential changes. Keep revisions 28 and 29 unchanged for historical comparisons.
 
 Revision 26 is retained as the reviewed source envelope. Revision 27 corrects its WCMS Staged baseline digest.
 Both revisions have the same 93 stage entries.
@@ -383,3 +209,5 @@ presence is not a default, approval, current readiness, a new release or
 permission to replay operations.
 Historical plans and the prior relocation journal retain their original bytes.
 A changed plan/catalogue requires the existing governed review process.
+
+- [Optional network employee](llm/contracts/circa-local-opening-human-roles.md#optional-network-employee). Keep networkOperators an explicit Profile Sample outside guided stages.

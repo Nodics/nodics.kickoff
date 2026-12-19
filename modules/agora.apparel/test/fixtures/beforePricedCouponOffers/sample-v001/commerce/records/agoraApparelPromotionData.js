@@ -17,6 +17,7 @@
  * @owner agora.apparel
  * @lifecycle PUBLISHABLE
  * @destination COMMERCE_STAGED
+ * @override Keep original promotion terms for replay. Change the Sample in the owner data and retain a separate checksum for the new source.
  */
 module.exports = Object.freeze({
   record0: {

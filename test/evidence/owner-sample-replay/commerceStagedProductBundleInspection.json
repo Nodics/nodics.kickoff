@@ -1,0 +1,24 @@
+{
+  "contractVersion": 4,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "product",
+      "scopeCode": "automaticBundlePublication",
+      "action": "ADOPT",
+      "digest": "93284e94e4d6a256738188e8ab44fbcf8c331b79aa6d43307b3d42d5554011c6",
+      "entries": [
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "storeCode": "circaMainStore",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "catalogVersion": "circaStaged",
+          "phase": "inspect"
+        }
+      ]
+    }
+  ]
+}

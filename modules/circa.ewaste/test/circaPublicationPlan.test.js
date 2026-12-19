@@ -19,6 +19,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { test } = require("node:test");
 const {
+  importedPriceRows,
   applicationProfile,
   frameworkRoot,
   loadRuntime,
@@ -158,7 +159,7 @@ test("financial pins match real owner exact-version capture and retention with i
     const title = domain[0].toUpperCase() + domain.slice(1);
     const publication = owner(domain, `default${title}PublicationService`);
     const sources = { [rootType]: rows(name) };
-    if (domain === "pricing") sources.priceRow = rows("PriceRow");
+    if (domain === "pricing") sources.priceRow = await importedPriceRows(sources.priceBook, rows("PriceRow"), scope.tenant);
     const models = Object.fromEntries(
       Object.keys(sources).map((schema) => [
         schema,
@@ -462,6 +463,10 @@ test("Native Local selects the reviewed Circa publications and separates issuer 
     }
     const { runtimeTarget, ...expected } = selected;
     if (runtimeTarget !== undefined) {
+      if (runtimeTarget === true && !expected.targetServer) {
+        const previous = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/sample-v001/application-preparation/recipe.json").dataPackages;
+        expected.targetServer = previous.find(step => step.code === shared.code).targetServer;
+      }
       const receiver = runtimeTarget === true ? expected.targetServer : runtimeTarget;
       expected.targetServer ??= deployment.readRuntimeProperty(receiver, ["runtimeIdentity", "serverCode"]);
       expected.targetRuntimeRole = deployment.readRuntimeProperty(receiver, ["runtimeRole", "code"]);

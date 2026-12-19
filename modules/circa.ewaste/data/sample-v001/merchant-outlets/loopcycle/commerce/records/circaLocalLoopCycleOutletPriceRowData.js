@@ -19,8 +19,6 @@
  */
 module.exports = {
   "record0": {
-    "tenant": "default",
-    "enterpriseCode": "LOOPCYCLE_RECYCLING",
     "revision": 1,
     "active": true,
     "code": "CIRCA_LOCAL_RECYCLED_ACCESSORIES_AED",

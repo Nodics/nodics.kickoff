@@ -1,0 +1,46 @@
+{
+  "contractVersion": 4,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "store",
+      "scopeCode": "placementRead",
+      "action": "ADOPT",
+      "digest": "ccd5adab908e51c33dc57a3cfee08387456218f6a6e7c8c7bb3276af531e0141",
+      "entries": [
+        {
+          "callerRole": "COMMERCE_STAGED",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "placements": [
+            {
+              "storeCode": "circaMainStore",
+              "enterpriseCode": "GREENPERKS_ONLINE"
+            }
+          ]
+        },
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "serviceId": "apiAdmin",
+          "placements": [
+            {
+              "storeCode": "agoraApparelStore",
+              "enterpriseCode": "default"
+            },
+            {
+              "storeCode": "circaMainStore",
+              "enterpriseCode": "GREENPERKS_ONLINE"
+            },
+            {
+              "storeCode": "greenperks-cafe",
+              "enterpriseCode": "GREENPERKS_RETAIL"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

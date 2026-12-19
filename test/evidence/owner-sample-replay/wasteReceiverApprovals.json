@@ -1,0 +1,45 @@
+{
+  "contractVersion": 4,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "eWaste",
+      "scopeCode": "digitalOwnership",
+      "action": "ADOPT",
+      "digest": "a8ceeed12d20de5651d882f650b28e9feac31a97786eee160818094513d8bf32",
+      "entries": [
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "serviceId": "apiAdmin",
+          "permissions": [
+            "waste.asset.marketplace.project",
+            "waste.asset.sale.transfer"
+          ]
+        },
+        {
+          "callerRole": "COMMERCE_STAGED",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "serviceId": "apiAdmin",
+          "permissions": [
+            "waste.asset.listing.intent.read"
+          ]
+        },
+        {
+          "callerRole": "COMMERCE",
+          "tenant": "default",
+          "principalEnterpriseCode": "default",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "serviceId": "apiAdmin",
+          "permissions": [
+            "waste.asset.sale.transfer"
+          ]
+        }
+      ]
+    }
+  ]
+}

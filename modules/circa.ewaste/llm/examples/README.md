@@ -19,15 +19,45 @@ the inherited and adopted arrival policies. Live channel acceptance is a separat
 
 ## Sealed setup evidence placement
 
-The selected revision-25 envelope and independent reviewed catalogue live under
-`test/evidence/setup-observation/` in this module:
-`circa-native-reviewed-revision-25.json` and `circa-native-reviewed-catalogue.json`.
-Keep the 93 ordered stages, revision 25 and exact file bytes immutable. The
-properties bind the module, evidence path and checksum. The selected envelope
-supplies revision 25. nPublish reads the sealed plan through that binding.
-The independent catalogue stays separate from the original importable sample
-publication plan and the existing selected runtime publication intent. Its
-presence is not a default, approval, current readiness, a new release or
-permission to replay operations.
-Historical plans and the prior relocation journal retain their original bytes.
-A changed plan/catalogue requires the existing governed review process.
+Read the [application descriptor](../../config/properties.js). For a source
+check from the Kickoff root, this example prints the selected revision, number
+of stages and verified digest. It reads only the bound file. nPublish remains
+responsible for runtime validation, including receiver and actor checks.
+
+```sh
+node <<'NODE'
+const fs = require('node:fs')
+const crypto = require('node:crypto')
+const root = './modules/circa.ewaste/'
+const plans = require(root + 'config/properties.js').publish.setup.observation.plans
+const selection = plans['circa-native-reviewed']
+const bytes = fs.readFileSync(root + selection.path)
+const digest = crypto.createHash('sha256').update(bytes).digest('hex')
+if (digest !== selection.checksum) throw new Error('Observation checksum mismatch')
+const { code, revision, stages } = JSON.parse(bytes)
+if (code !== 'circa-native-reviewed') throw new Error('Unexpected observation')
+console.log({ revision, stages: stages.length, digest })
+NODE
+```
+
+Keep the independent reviewed catalogue as a test assertion. It cannot select
+a plan, authorize a release or certify a live receiver. Keep revision 25 and
+all retained envelopes unchanged for replay. A changed selection needs the
+existing review process. Never select by filename order or refresh a digest
+to make a mismatch pass.
+
+## Optional network employee
+
+Import the persona through Profile. Check approved point scope separately before treating an operator as assigned.
+
+## Historical selections
+
+Check the [owner contract](../contracts/README.md) and [manifest](../../data/manifest.json)
+before using any scenario. These references describe the original fixtures,
+decisions or commands. They confer no current permission, terms or readiness.
+
+- [Prior setup](demo-dataset-history.md) and [adoption evidence](demo-adoption-history.md)
+- [Arrival](arrival-acceptance.md), [release history](demo-release-history.md) and [Commerce sequence](commerce-demo-evidence.md)
+- [ITEM fixture](circa-coupon-acceptance-selection.md) and [demo credits](circa-local-demo-credit.md)
+- [Promotion setup](circa-promotion-setup.md), [Retail](local-fixed-expiry-operational-selection.md) and [other issuers](remaining-fixed-expiry-operational-selection.md)
+- [Agreement selection](local-agreement-boost-selection.md), [proposals](monetary-proposal-history.md) and [outlet commands](monetary-outlet-commands.md)

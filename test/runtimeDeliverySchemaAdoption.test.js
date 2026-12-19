@@ -32,10 +32,13 @@ test("Local Process adopts the delivery owner's schema without loading the Circa
   global.NODICS = { getModule: name => name === "commsSchema" ? {} : undefined };
   global.SERVICE = {
     DefaultCommunicationRuntimeService: deliveryOwner,
+    DefaultCommsSchemaOperationControlService: { get: async () => ({ code: "SUC_FIND_00000", count: 0, result: [] }) },
+    DefaultIdentityGovernanceService: { getSystemAuthData: () => ({}) },
     DefaultRuntimeReceiverApprovalService: {
+      digest: () => "absent",
       scope: (tenant, owner, operation) => {
         assert.deepEqual([tenant, owner, operation], ["default", "commsSchema", "telegramOutboundDelivery"]);
-        return { code: operation };
+        return { code: operation, scopeCode: operation, tenant, receiver: {moduleName:owner} };
       },
       read: async () => ({ status: "APPROVED", entries }),
     },

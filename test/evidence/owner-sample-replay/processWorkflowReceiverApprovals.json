@@ -1,0 +1,27 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "workflow",
+      "scopeCode": "ownedStarts",
+      "action": "ADOPT",
+      "digest": "bba3cdfc5c71d9e074b9c269527a8a3dbbd2350e1d8bf3202ed6ffc9a69c7bb6",
+      "entries": [
+        "profileEmployeeApplicationReview"
+      ]
+    },
+    {
+      "moduleName": "workflow",
+      "scopeCode": "remoteActionEnterprises",
+      "action": "ADOPT",
+      "digest": "3a919a7cf4462565cdcc5125927101585a6e8d215121263011ea5afac575193f",
+      "entries": [
+        "GREENPERKS_ONLINE",
+        "GREENPERKS_RETAIL",
+        "RENEWWORKS_REPAIR_REUSE",
+        "LOOPCYCLE_RECYCLING"
+      ]
+    }
+  ]
+}

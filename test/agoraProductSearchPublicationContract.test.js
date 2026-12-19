@@ -20,7 +20,7 @@ const test = require("node:test");
  */
 
 const projectRoot = path.resolve(__dirname, "..");
-const { frameworkRoot } = require('./helpers/configuration');
+const { frameworkRoot, importedPriceRows } = require('./helpers/configuration');
 const productRoot = path.join(
   frameworkRoot,
   "nodics.commerce/modules/baseCommerce/modules/product",
@@ -76,9 +76,10 @@ const couponBatches = require(
 const coupons = require(path.join(operationalFixtureRoot, "agoraApparelCouponData"));
 
 let indexed;
-test.beforeEach(() => {
+test.beforeEach(async () => {
+  assert(values(priceRows).every(row => !Object.hasOwn(row, "tenant") && !Object.hasOwn(row, "enterpriseCode")));
   ({ indexed } = publicationFixture({
-    priceBooks: values(priceBooks), priceRows: values(priceRows),
+    priceBooks: values(priceBooks), priceRows: await importedPriceRows(values(priceBooks), values(priceRows), request.tenant),
     inventoryBalances: values(inventoryBalances), generatedSearch: true,
   }));
 });

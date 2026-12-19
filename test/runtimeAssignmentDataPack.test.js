@@ -19,16 +19,14 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const {frameworkRoot, loadRuntime, activeModuleNames} = require('./helpers/configuration');
+const { assertNoKickoffCoreData, frameworkRoot, loadRuntime, activeModuleNames} = require('./helpers/configuration');
 const projectRoot = path.resolve(__dirname, '..');
 const foundation = path.join(frameworkRoot, 'nodics.foundation/modules');
 const probe = require(path.join(foundation, 'nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
 const graph = require(path.join(foundation, 'nConfig/src/service/defaultDeploymentModuleOwnershipService'));
 const provider = require(path.join(foundation, 'nService/src/service/authentication/defaultInternalAuthenticationProviderService'));
 test('each enabled native runtime requests its installed placement without a Kickoff grant pack', async () => {
-    const sections = require('../modules/kickoffCore/data/manifest.json').sections;
-    assert.equal(sections.nativeRuntimeAssignments, undefined);
-    assert.equal(sections.nativeRuntimePrincipalScope, undefined);
+    assertNoKickoffCoreData();
     await probe.resolve({projectRoot, frameworkRoot, environment:'kickoffLocal', server:'platformServer'});
     const placements = graph.runtimePlacements();
     assert.equal(placements.length, 7);

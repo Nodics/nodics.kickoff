@@ -1,0 +1,40 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "wasteReward",
+      "scopeCode": "mockEvidenceProvider",
+      "action": "ADOPT",
+      "digest": "f5fa38c735ba1b9b686bc79e20490d78de9a67e9179f5171bc779bdf401bdaf2",
+      "entries": [
+        {
+          "valuationProviderService": "DefaultWasteMaterialValueMockProviderService",
+          "paymentProviderService": "DefaultWasteMaterialValueMockProviderService",
+          "qualificationRef": {
+            "module": "wasteReward",
+            "schema": "wasteMaterialValueMockEvidence",
+            "code": "circa-e16-valuation-mock-v001"
+          }
+        }
+      ]
+    },
+    {
+      "moduleName": "wasteReward",
+      "scopeCode": "syntheticEvidence",
+      "action": "ADOPT",
+      "digest": "f5fa38c735ba1b9b686bc79e20490d78de9a67e9179f5171bc779bdf401bdaf2",
+      "entries": [
+        {
+          "valuationProviderService": "DefaultWasteMaterialValueMockProviderService",
+          "paymentProviderService": "DefaultWasteMaterialValueMockProviderService",
+          "qualificationRef": {
+            "module": "wasteReward",
+            "schema": "wasteMaterialValueMockEvidence",
+            "code": "circa-e16-valuation-mock-v001"
+          }
+        }
+      ]
+    }
+  ]
+}

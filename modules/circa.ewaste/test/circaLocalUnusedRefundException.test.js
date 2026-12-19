@@ -19,8 +19,8 @@ const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configurat
 test("the original 50-POINTS unused purchase remains review input for governed Order approval", () => {
   const runtime = loadRuntime("commerceServer");
   assert.equal(runtime.order.refunds.enabled, undefined);
-  const { decisions } = require("../../kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json");
-  assert(decisions.REFUND.orderCodePrefixes.includes("CIRCA_ORDER_"));
+  const { decisions } = require("../../../test/evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json");
+  assert.deepEqual(decisions.REFUND.applicationStores, [{ applicationCode: "CIRCA_EWASTE", storeCode: "circaMainStore" }]);
   const input = require("./fixtures/orderRefundExceptionApprovalAdoption.json");
   assert.deepEqual(input, {
     contractVersion: 1,

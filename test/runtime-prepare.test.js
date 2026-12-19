@@ -25,7 +25,7 @@ const path = require('node:path');
 
 const projectRoot = path.resolve(__dirname, '..');
 
-const { frameworkRoot, reviewedReceiverApproval } = require('./helpers/configuration');
+const { frameworkRoot } = require('./helpers/configuration');
 // Configuration-only projection: no runtime start, lifecycle hooks or providers.
 const prepareRuntime = require(path.join(frameworkRoot, 'nodics.foundation/modules/nTooling/test/helpers/projectRuntimePreparation.cjs'));
 
@@ -489,17 +489,15 @@ async function prepareScenario(scenario) {
         }
     }
     if (scenario.server === 'processServer') {
-        const [approval] = reviewedReceiverApproval('processWorkflowActionApprovals').policies;
         const registry = require(path.join(frameworkRoot, 'nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService'));
         const releases = require(path.join(frameworkRoot, 'nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService'));
-        const approvedActions = registry.deployedActions(approval).map(action => registry.actionKey(action));
+        const declaredActions = registry.availableDeployedActions().map(action => registry.actionKey(action));
         const ownerContributions = releases.processDefinitionContributions(releases.configuration(), new Set(NODICS.getActiveModules()));
-        assert.deepEqual(approvedActions, approval.entries);
         for (const domain of ['product', 'pricing', 'promotion', 'inventory', 'tax', 'media']) {
             assert.equal(NODICS.isModuleActive(domain), false, 'Process must not activate domain business runtimes');
             assert(NODICS.getRawModule(domain), 'Process must discover the selected workflow owner');
             assert(CONFIG.get('runtimeIdentity').remoteModules.includes(domain));
-            assert(approvedActions.includes(domain + '.applyPublicationDecision'));
+            assert(declaredActions.includes(domain + '.applyPublicationDecision'));
             assert(ownerContributions.some(item => item.moduleName === domain && item.requiresActionApproval));
         }
     }

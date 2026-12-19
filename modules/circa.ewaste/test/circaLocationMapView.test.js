@@ -20,8 +20,6 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createHash } = require('node:crypto');
-const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const config = require('../config/properties');
 const { applicationProfile, frameworkRoot, loadRuntime } = require('../../../test/helpers/configuration');
@@ -65,31 +63,41 @@ test('Circa reads the Sample viewport through LocationMap with tenant-owned prov
             .filter(record => record.tenant === tenant && record.usageCode === query.usageCode)),
     };
     SERVICE.DefaultLocationMapProviderService = { get: async () => found([]) };
-    const data = path.resolve(__dirname, '../data');
     const manifest = require('../data/manifest.json');
-    const release = sectionCode => {
-        const selected = imports.discoverManifestRelease({ moduleName: manifest.module, sectionCode }, 'sample');
-        assert.equal(selected.selectionPolicy, 'EXPLICIT');
-        assert.equal(selected.owningDomain, 'locationMap');
-        assert.equal(selected.destinationRole, 'WASTE');
-        assert.equal(imports.validateDestination(selected), true);
-        for (const [file, checksum] of Object.entries(manifest.sections[sectionCode].files))
-            assert.equal(createHash('sha256').update(readFileSync(path.join(data, file))).digest('hex'), checksum, file);
-        return selected;
-    };
-    const tenantPin = await imports.readContributionPayload(release('locationPublicSurfaceTenantPin'),
-        'LOCATION_MAP_USAGE_TENANT_PIN', 'locationMapUsageTenantPin.json');
-    release('locationPublicSurface');
-    const { circaLocationPublicSurface } = require('../data/sample-v001/location-public-surface/records/circaLocationPublicSurfaceData');
+    for (const sectionCode of ['locationPublicSurfaceTenantPin', 'locationPublicSurface']) {
+        assert.equal(manifest.sections[sectionCode], undefined);
+        assert.throws(() => imports.discoverManifestRelease({ moduleName: manifest.module, sectionCode }, 'sample'));
+    }
     const { record0 } = require(path.join(frameworkRoot,
         'nodics.location/modules/locationMap/data/core-v001/records/location/locationMapUsageData'));
-    assert.equal(tenantPin.referenceChecksum, createHash('sha256').update(JSON.stringify(record0)).digest('hex'));
-    assert.equal(tenantPin.usageCode, record0.code);
-    assert.equal(tenantPin.tenant, circaLocationPublicSurface.tenant);
+    const model = structuredClone(record0);
+    const tenant = CONFIG.get('defaultTenant');
+    const write = { tenant, authData: { tenant }, model };
+    assert.equal(map.pinUsage(write), true);
+    assert.equal(model.tenant, tenant);
+    assert.throws(() => map.pinUsage({ ...write, authData: { tenant: 'foreign' } }));
+    assert.throws(() => map.pinUsage({ ...write, model: { ...model, tenant: 'foreign' } }));
+    assert.throws(() => map.pinUsage({ ...write, authData: {} }));
     assert.equal(CONFIG.get('locationMapConfiguration').publicSurfaceCodes, null);
     const usageCode = 'COLLECTION_CENTRE_MAP';
-    const usage = { ...record0, ...circaLocationPublicSurface };
+    const usage = { ...model };
+    let allowed = true;
+    SERVICE.DefaultSecuredRequestPipelineService = {
+        getGrantedPermissions: () => allowed ? ['location.map.surface.review'] : ['system.schema.manage'],
+        isPermissionGranted: (permission, permissions) => permissions.includes(permission),
+    };
+    const command = (action, preview) => map.reviewSurface({ tenant, authData: { tenant, loginId: 'operator',
+        principalType: 'human', tokenType: 'access', entCode: 'default' },
+        httpRequest: { body: { usageCode, surfaceCode: 'CIRCA', action, ...(preview && { preview }) } } });
     SERVICE.DefaultLocationMapUsageService = {
+        update: async ({ query, model }) => {
+            assert.equal(query.revision, usage.revision);
+            assert.equal(query.tenant, tenant);
+            assert.equal(query.code, usageCode);
+            assert.deepEqual(query.publicApplicationSurfaceCodes, usage.publicApplicationSurfaceCodes ?? { $exists: false });
+            Object.assign(usage, model.$set);
+            return { code: 'SUC_UPD_00000', result: { matchedCount: 1, modifiedCount: 1 } };
+        },
         get: async ({ tenant, query }) => {
             assert.deepEqual(query, { tenant, code: usageCode });
             return found(tenant === usage.tenant ? [usage] : []);
@@ -107,7 +115,19 @@ test('Circa reads the Sample viewport through LocationMap with tenant-owned prov
     assert.equal(fresh.providerScope, 'FRAMEWORK');
     const publicView = (tenant, surfaceCode) => map.getPublicConfiguration({ tenant, query: { usageCode, surfaceCode } });
     const denied = { code: 'ERR_LOCATION_MAP_PUBLIC_USAGE_DENIED' };
-    assert.deepEqual(await publicView(usage.tenant, 'CIRCA'), fresh);
+    await assert.rejects(publicView(tenant, 'CIRCA'), denied);
+    const first = await command('enable');
+    assert.match(first.preview, /^[a-f0-9]{64}$/);
+    allowed = false;
+    await assert.rejects(command('enable', first.preview), denied);
+    allowed = true;
+    await command('enable', first.preview);
+    assert.deepEqual(await publicView(tenant, 'CIRCA'), fresh);
+    await assert.rejects(command('enable', first.preview));
+    await command('disable', (await command('disable')).preview);
+    await assert.rejects(publicView(tenant, 'CIRCA'), denied);
+    await assert.rejects(command('enable', first.preview));
+    await command('enable', (await command('enable')).preview);
     await assert.rejects(publicView(usage.tenant, 'AXIS'), denied);
     await assert.rejects(publicView('dedicated', 'CIRCA'), denied);
     const otherSurface = await read('fresh', 'SHARED');

@@ -28,11 +28,6 @@ module.exports = {
       firstName: "Circa",
       lastName: "Customer",
     },
-    password: {
-      password: "CircaDemo!2026",
-      confirmPassword: "CircaDemo!2026",
-      loginId: "customer@circa.local",
-    },
     metadata: {
       sample: true,
       applicationCode: "CIRCA_EWASTE",
@@ -50,11 +45,6 @@ module.exports = {
       firstName: "Maya",
       lastName: "Green",
     },
-    password: {
-      password: "CircaDemo!2026",
-      confirmPassword: "CircaDemo!2026",
-      loginId: "seller@circa.local",
-    },
     metadata: {
       sample: true,
       applicationCode: "CIRCA_EWASTE",
@@ -71,11 +61,6 @@ module.exports = {
     name: {
       firstName: "Sam",
       lastName: "Circa",
-    },
-    password: {
-      password: "CircaDemo!2026",
-      confirmPassword: "CircaDemo!2026",
-      loginId: "recipient@circa.local",
     },
     metadata: {
       sample: true,

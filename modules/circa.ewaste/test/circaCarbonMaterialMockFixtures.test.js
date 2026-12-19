@@ -34,10 +34,12 @@ function releaseHarness(destinationGroups) {
   return createReleaseHarness({ "circa.ewaste": { name: "circa.ewaste", index: "3100.90", path: path.resolve(__dirname, "..") } }, destinationGroups);
 }
 
+const retired = require("../../../test/evidence/owner-sample-replay/retiredOperatorReleases.json");
 function approvalSample(key) {
-  const manifestEntry = manifest.sections[key];
+  assert.equal(manifest.sections[key], undefined);
+  const manifestEntry = retired[key].section;
   const [[file, digest]] = Object.entries(manifestEntry.files);
-  const bytes = fs.readFileSync(path.join(root, file));
+  const bytes = require("../../../test/helpers/exactFixtureSource")(path.join(root, file), digest);
   assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), digest);
   return JSON.parse(bytes);
 }
@@ -47,7 +49,8 @@ async function adoptSimulationApproval(owner, key, defaults) {
   const businessUtilities = global.UTILS;
   const { service: releaseService } = releaseHarness();
   global.UTILS = { ...global.UTILS, ...businessUtilities };
-  const contribution = releaseService.discoverReleases("sample").find(release => release.releaseCode === `circa.ewaste:${key}`);
+  const contribution = { ...retired[key].section, moduleName: "circa.ewaste", releaseCode: "circa.ewaste:" + key,
+    checksum: retired[key].releaseChecksum };
   const payload = approvalSample(key);
   const authority = { code: "WASTE", publication: "OPERATIONAL" };
   const runtimeModule = { rawSchema: require(path.join(frameworkRoot, `nodics.waste/modules/${owner}/src/schemas/schemas`))[owner] };
@@ -61,7 +64,17 @@ async function adoptSimulationApproval(owner, key, defaults) {
   };
   global.SERVICE = Object.assign(businessServices, {
     DefaultRuntimeReceiverApprovalService: approvalService,
+    ["Default" + owner[0].toUpperCase() + owner.slice(1) + "OperationControlService"]: {
+      get: async input => {
+        approvalService.guardRead(input);
+        return { code: "SUC_FIND_00000", count: 0, result: [] };
+      }
+    },
     DefaultModuleService: { isLocalModuleActive: name => name === owner },
+    DefaultDeploymentModuleOwnershipService: { runtimeTopology: () => [{
+      projectCode: NODICS.getEnvironmentName(), environmentCode: NODICS.getSelectedEnvironmentName(),
+      serverCode: NODICS.getServerName(), runtimeRole: authority, modules: [owner], remoteModules: []
+    }] },
     DefaultSecuredRequestPipelineService: {
       getEffectiveUserGroupCodes: groups => groups,
       getGrantedPermissions: request => request.authData.principalType === "human"
@@ -104,7 +117,7 @@ async function adoptSimulationApproval(owner, key, defaults) {
   assert.deepEqual((await approvalService.preflightContribution(command)).approvalStates, states("APPROVED"));
 }
 
-test("the two Release 0 permission Samples are separate from the explicit simulation data", () => {
+test("retired simulation decisions replay with exact scopes and are absent from Sample discovery", () => {
   const { service } = releaseHarness();
   const releases = service.discoverReleases("sample");
   for (const [key, owner, schema, code, providers] of [
@@ -113,8 +126,8 @@ test("the two Release 0 permission Samples are separate from the explicit simula
     ["circaMaterialValueSimulationApproval", "wasteReward", "wasteMaterialValueMockEvidence", "circa-e16-valuation-mock-v001",
       { valuationProviderService: "DefaultWasteMaterialValueMockProviderService", paymentProviderService: "DefaultWasteMaterialValueMockProviderService" }]
   ]) {
-    const release = releases.find(item => item.releaseCode === `circa.ewaste:${key}`);
-    assert.equal(release.invalidManifest, undefined);
+    assert.equal(releases.some(item => item.releaseCode === "circa.ewaste:" + key), false);
+    const release = retired[key].section;
     assert.equal(release.owningDomain, owner);
     assert.equal(release.version, "0.0.0");
     assert.equal(release.selectionPolicy, "EXPLICIT");
@@ -123,9 +136,11 @@ test("the two Release 0 permission Samples are separate from the explicit simula
     assert.equal(release.installer, "RUNTIME_RECEIVER_APPROVALS");
     const sample = approvalSample(key);
     const entries = [{ ...providers, qualificationRef: ref(owner, schema, code) }];
+    const target = sample.contractVersion === 3 ? { contractVersion: 3 } : {
+      contractVersion: 1, receiver: { project: "nodics.kickoff", environment: "kickoffLocal", server: "wasteServer" },
+    };
     assert.deepEqual(sample, {
-      contractVersion: 1, tenant: "default",
-      receiver: { project: "nodics.kickoff", environment: "kickoffLocal", server: "wasteServer" },
+      ...target, tenant: "default",
       policies: ["mockEvidenceProvider", "syntheticEvidence"].map(scopeCode =>
         ({ moduleName: owner, scopeCode, action: "ADOPT", digest: approvalService.digest(entries), entries }))
     });

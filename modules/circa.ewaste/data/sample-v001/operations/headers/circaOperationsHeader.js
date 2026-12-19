@@ -46,7 +46,7 @@ module.exports = {
       options: {
         enabled: true,
         schemaName: "employee",
-        operation: "ensureReferenceAll",
+        operation: "ensurePrivateSampleActors",
         dataFilePrefix: "circaOperationalEmployeeData",
       },
       query: {

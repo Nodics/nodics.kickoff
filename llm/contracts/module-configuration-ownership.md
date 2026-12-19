@@ -4,6 +4,15 @@ Kickoff contributes the composition and reference content selected for this cust
 
 ## Project and module contributions
 
+| Optional reference | Existing owner | Project selection |
+| --- | --- | --- |
+| [agora.apparel](../../modules/agora.apparel/llm/contracts/README.md) | Agora Apparel with `agoraCore`, `agoraCatalog` and `agoraWeb` | Apparel catalogue, Store and linked Sample data |
+| [circa.ewaste](../../modules/circa.ewaste/llm/contracts/circa-application.md) | eWaste and the participating domain modules | Application identity, selected preparation and related Sample data |
+
+Neither reference is a required project template. Do not copy approvals,
+demo identities, port lists or test wallets into a new application. Use
+the effective deployment graph and owner records.
+
 | Configuration boundary | Current contribution and consumer |
 | --- | --- |
 | [Project root](../../config/properties.js) | Empty extension point. The shared [Native Local environment](../../envs/kickoffLocal/config/properties.js) also exports an empty properties object. |
@@ -25,7 +34,7 @@ The project root, structural group and five customer modules currently contribut
 
 The Circa profile selects `reviewedCircaPreparation` and references the application code and artwork already declared under `eWaste.application`. The package supplies the reference application's display and frontend identity. Its project module code comes from nConfig's module context. It extends the accelerator's required scenario modules with `wasteRecycling`.
 
-The nPublish descriptor identifies the sealed plan by module context, evidence path and checksum. The independent catalogue and plan are kept in the module's evidence directory. Revision 25 describes 93 stages. Discovery of the plan provides no approval to install a release or publish on behalf of an Enterprise. [Plan](../../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-25.json) · [Catalogue](../../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-catalogue.json)
+The nPublish descriptor identifies the sealed plan by module context, evidence path and checksum. The independent catalogue and plan are kept in the module's evidence directory. Read the selected envelope’s revision and stage count after verifying the bound checksum. Discovery of the plan provides no approval to install a release or publish on behalf of an Enterprise. [Selection](../../modules/circa.ewaste/config/properties.js) · [Inspect the selected plan](../../modules/circa.ewaste/llm/examples/README.md#sealed-setup-evidence-placement) · [Catalogue](../../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-catalogue.json)
 
 ## Verification
 

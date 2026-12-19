@@ -29,6 +29,7 @@ const {
   frameworkRoot,
   reviewedReceiverApproval,
   reviewedCommunicationTemplates,
+  assertNoKickoffCoreData,
 } = require("./helpers/configuration");
 
 const dockerLocalDeferred = !existsSync(path.join(__dirname, "../envs/kickoffDockerLocal/package.json"));
@@ -273,10 +274,10 @@ test("Native Waste selects reviewed sale admission and canonical evidence withou
   );
   const platform = loadRuntime("platformServer", "kickoffLocal");
   assert.deepEqual(platform.profileCustomerEvidence, { enabled: true });
-  const release = require("../modules/circa.ewaste/data/manifest.json").sections.circaRuntimeCustomerEvidence;
+  const release = require("./evidence/owner-sample-replay/axis-administration/circa.ewaste/data/manifest.json").sections.circaRuntimeCustomerEvidence;
   assert.equal(release.installer, "RUNTIME_CUSTOMER_EVIDENCE");
   assert.equal(release.selectionPolicy, "EXPLICIT");
-  const selection = require("../modules/circa.ewaste/data/sample-v001/runtime-customer-evidence/records/runtimeCustomerEvidence.json");
+  const selection = require("./evidence/owner-sample-replay/axis-administration/circa.ewaste/data/sample-v001/runtime-customer-evidence/records/runtimeCustomerEvidence.json");
   assert.deepEqual(selection.enterprises, ["GREENPERKS_ONLINE"]);
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal");
   assert.notEqual(staged.profileCustomerEvidence?.enabled, true);
@@ -335,16 +336,21 @@ test("Native Feedback follows its owner gate and Testimonial follows its registe
   } };
   assert.equal(source.customerFeedback, undefined);
   assert.equal(source.engagement, undefined);
-  assert.equal(runtime.engagement.capabilities.customerReview, undefined);
-  assert.equal(runtime.engagement.capabilities.customerFeedback, undefined);
+  const active = activeModuleNames(runtime);
+  for (const name of ["customerReview", "customerFeedback", "testimonial"]) assert.ok(active.includes(name), name);
+  assert.equal(runtime.engagement?.capabilities?.customerReview, undefined);
+  assert.equal(runtime.engagement?.capabilities?.customerFeedback, undefined);
   assert.ok(testimonial.getCapability().enabled);
   const activation = require(path.join(frameworkRoot,
     "nodics.engagement/modules/engagementCore/src/service/defaultEngagementCapabilityActivationService"));
   const approval = reviewedReceiverApproval("processEngagementActivationApprovals");
   const records = new Map();
   global.SERVICE.DefaultEngagementCapabilityActivationService = activation;
+  global.SERVICE.DefaultCustomerFeedbackOperationControlService = {get:async()=>({ code:"SUC_FIND_00000",count:0,result:[] })};
+  global.SERVICE.DefaultIdentityGovernanceService = {getSystemAuthData:()=>({})};
   global.SERVICE.DefaultRuntimeReceiverApprovalService = {
-    scope: (tenant, moduleName, scopeCode) => ({ code: tenant + "/" + moduleName + "/" + scopeCode, tenant, moduleName, scopeCode }),
+    digest: () => "absent",
+    scope: (tenant, moduleName, scopeCode) => ({ code: tenant + "/" + moduleName + "/" + scopeCode, tenant, receiver: {moduleName}, moduleName, scopeCode }),
     read: async ({ moduleName, scopeCode }) => records.get(moduleName + "/" + scopeCode),
   };
   const publicRequest = {
@@ -364,7 +370,9 @@ test("Native Feedback follows its owner gate and Testimonial follows its registe
   records.get("customerFeedback/publicActivation").status = "REVOKED";
   await assert.rejects(() => operation.assertEnabled(publicRequest, "submitFeedback"), { code: "ERR_FEEDBACK_00008" });
   await operation.assertEnabled(signedRequest);
-  runtime.engagement.capabilities.customerFeedback = false;
+  // Simulate a later deployment denial without modifying the loader's shared projection.
+  const denied = { ...runtime.engagement, capabilities: { ...runtime.engagement?.capabilities, customerFeedback: false } };
+  CONFIG.get = (key) => key === "engagement" ? denied : runtime[key];
   await assert.rejects(() => operation.assertEnabled(signedRequest), { code: "ERR_FEEDBACK_00008" });
 });
 
@@ -477,8 +485,8 @@ test("Native Waste policy stays role-scoped and transport stays deployment-owned
   assert.equal(commerce.bidding.validitySeconds, 86400);
   assert.equal(commerce.digitalCore.merchantRedemption.enabled, null);
   assert.equal(commerce.digitalCore.merchantRedemption.storeScope.enabled, null);
-  const enrollment = reviewedReceiverApproval("defaultEnterpriseMerchantRedemption");
-  assert.deepEqual(enrollment.receiver, { project: "nodics.kickoff", environment: "kickoffLocal", server: "commerceServer" });
+  assertNoKickoffCoreData();
+  const enrollment = require("./evidence/owner-sample-replay/defaultEnterpriseMerchantRedemption.json");
   assert.equal(enrollment.tenant, "default");
   assert.deepEqual(enrollment.policies, [{
     moduleName: "digitalCore", scopeCode: "merchantRedemption", action: "ADOPT",

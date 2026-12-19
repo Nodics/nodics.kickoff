@@ -18,12 +18,12 @@ const runtimePermissions = require("./fixtures/kickoffNativeRuntimePermissions.j
  * @module kickoff/test/runtimeEnterpriseResolutionAdoption @description Checks resolved Profile ownership and exact Local reference approvals without installed identity or publication qualification. @owner nodics.kickoff @layer test */
 const test = require("node:test"), assert = require("node:assert/strict");
 const { activeModuleNames, loadRuntime } = require("./helpers/configuration");
-const manifest = require("../modules/circa.ewaste/data/manifest.json");
-const reference = require("../modules/circa.ewaste/data/sample-v001/runtime-enterprise-lookup/records/runtimeEnterpriseLookup.json");
-const evidence = require("../modules/circa.ewaste/data/sample-v001/runtime-customer-evidence/records/runtimeCustomerEvidence.json");
+const manifest = require("./evidence/owner-sample-replay/axis-administration/circa.ewaste/data/manifest.json");
+const reference = require("./evidence/owner-sample-replay/axis-administration/circa.ewaste/data/sample-v001/runtime-enterprise-lookup/records/runtimeEnterpriseLookup.json");
+const evidence = require("./evidence/owner-sample-replay/axis-administration/circa.ewaste/data/sample-v001/runtime-customer-evidence/records/runtimeCustomerEvidence.json");
 const sample = require("../modules/circa.ewaste/data/sample-v001/operations/records/circaEnterpriseData");
 
-test("Local Commerce resolves remote Profile ownership with the same explicit four-enterprise approval Sample", () => {
+test("Local Commerce resolves remote Profile ownership while retaining the historical four-enterprise selection", () => {
   const commerce = loadRuntime("commerceServer", "kickoffLocal"), platform = loadRuntime("platformServer", "kickoffLocal");
   const authored = require("../envs/kickoffLocal/commerceServer/config/properties");
   assert.equal(authored.enterpriseResolution?.runtimeLookup, undefined);
@@ -49,7 +49,7 @@ test("Local Commerce resolves remote Profile ownership with the same explicit fo
   assert(commerce.runtimeIdentity.remoteModules.includes("profile"));
 });
 
-test("Local Waste private evidence approval is explicitly selected independently of Commerce", () => {
+test("Local Waste private evidence approval retains its independent historical scope of Commerce", () => {
   const platform = loadRuntime("platformServer", "kickoffLocal");
   const waste = loadRuntime("wasteServer", "kickoffLocal");
   assert.deepEqual(platform.profileCustomerEvidence, { enabled: true });

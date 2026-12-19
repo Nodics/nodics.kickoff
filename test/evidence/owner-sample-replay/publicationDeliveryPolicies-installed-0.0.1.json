@@ -1,0 +1,400 @@
+{
+  "contractVersion": 1,
+  "policies": [
+    {
+      "code": "publicationDeliveryPolicy:product",
+      "tenant": "default",
+      "ownerModule": "product",
+      "status": "DRAFT",
+      "revision": 0,
+      "stores": [
+        {
+          "storeCode": "circaMainStore",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "status": "ACTIVE",
+          "rootCodes": []
+        },
+        {
+          "storeCode": "greenperks-cafe",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "status": "ACTIVE",
+          "rootCodes": []
+        },
+        {
+          "storeCode": "greenperks-bistro",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "status": "ACTIVE",
+          "rootCodes": []
+        },
+        {
+          "storeCode": "renewworks-repair",
+          "enterpriseCode": "RENEWWORKS_REPAIR_REUSE",
+          "status": "ACTIVE",
+          "rootCodes": []
+        },
+        {
+          "storeCode": "loopcycle-accessories",
+          "enterpriseCode": "LOOPCYCLE_RECYCLING",
+          "status": "ACTIVE",
+          "rootCodes": []
+        },
+        {
+          "storeCode": "agoraApparelStore",
+          "enterpriseCode": "default",
+          "status": "ACTIVE",
+          "rootCodes": [],
+          "composition": {
+            "name": "agora",
+            "member": "apparel"
+          }
+        },
+        {
+          "storeCode": "agoraElectronicsStore",
+          "enterpriseCode": "default",
+          "status": "ACTIVE",
+          "rootCodes": [],
+          "composition": {
+            "name": "agora",
+            "member": "electronics"
+          }
+        },
+        {
+          "storeCode": "agoraTelcoStore",
+          "enterpriseCode": "default",
+          "status": "ACTIVE",
+          "rootCodes": [],
+          "composition": {
+            "name": "agora",
+            "member": "telco"
+          }
+        }
+      ]
+    },
+    {
+      "code": "publicationDeliveryPolicy:pricing",
+      "tenant": "default",
+      "ownerModule": "pricing",
+      "status": "DRAFT",
+      "revision": 0,
+      "stores": [
+        {
+          "storeCode": "circaMainStore",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaPointsPriceBook"
+          ]
+        },
+        {
+          "storeCode": "greenperks-cafe",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalGreenPerksAed"
+          ]
+        },
+        {
+          "storeCode": "greenperks-bistro",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalGreenPerksAed"
+          ]
+        },
+        {
+          "storeCode": "renewworks-repair",
+          "enterpriseCode": "RENEWWORKS_REPAIR_REUSE",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalRenewWorksAed"
+          ]
+        },
+        {
+          "storeCode": "loopcycle-accessories",
+          "enterpriseCode": "LOOPCYCLE_RECYCLING",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalLoopCycleAed"
+          ]
+        },
+        {
+          "storeCode": "agoraApparelStore",
+          "enterpriseCode": "default",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "agoraApparelRetailUsd"
+          ],
+          "composition": {
+            "name": "agora",
+            "member": "apparel"
+          }
+        }
+      ]
+    },
+    {
+      "code": "publicationDeliveryPolicy:tax",
+      "tenant": "default",
+      "ownerModule": "tax",
+      "status": "DRAFT",
+      "revision": 0,
+      "stores": [
+        {
+          "storeCode": "circaMainStore",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaSamplePointsPolicy"
+          ]
+        },
+        {
+          "storeCode": "greenperks-cafe",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalGreenPerksZeroTax"
+          ]
+        },
+        {
+          "storeCode": "greenperks-bistro",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalGreenPerksZeroTax"
+          ]
+        },
+        {
+          "storeCode": "renewworks-repair",
+          "enterpriseCode": "RENEWWORKS_REPAIR_REUSE",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalRenewWorksZeroTax"
+          ]
+        },
+        {
+          "storeCode": "loopcycle-accessories",
+          "enterpriseCode": "LOOPCYCLE_RECYCLING",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalLoopCycleZeroTax"
+          ]
+        },
+        {
+          "storeCode": "agoraApparelStore",
+          "enterpriseCode": "default",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "agoraAeVatPolicy"
+          ],
+          "composition": {
+            "name": "agora",
+            "member": "apparel"
+          }
+        }
+      ]
+    },
+    {
+      "code": "publicationDeliveryPolicy:inventory",
+      "tenant": "default",
+      "ownerModule": "inventory",
+      "status": "DRAFT",
+      "revision": 0,
+      "stores": [
+        {
+          "storeCode": "circaMainStore",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaDigitalRegistry"
+          ]
+        },
+        {
+          "storeCode": "greenperks-cafe",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalCafeWarehouse"
+          ]
+        },
+        {
+          "storeCode": "greenperks-bistro",
+          "enterpriseCode": "GREENPERKS_RETAIL",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalBistroWarehouse"
+          ]
+        },
+        {
+          "storeCode": "renewworks-repair",
+          "enterpriseCode": "RENEWWORKS_REPAIR_REUSE",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalRenewWorksWarehouse"
+          ]
+        },
+        {
+          "storeCode": "loopcycle-accessories",
+          "enterpriseCode": "LOOPCYCLE_RECYCLING",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "circaLocalLoopCycleWarehouse"
+          ]
+        },
+        {
+          "storeCode": "agoraApparelStore",
+          "enterpriseCode": "default",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "agoraApparelWarehouse"
+          ],
+          "composition": {
+            "name": "agora",
+            "member": "apparel"
+          }
+        }
+      ]
+    },
+    {
+      "code": "publicationDeliveryPolicy:promotion",
+      "tenant": "default",
+      "ownerModule": "promotion",
+      "status": "DRAFT",
+      "revision": 0,
+      "stores": [
+        {
+          "storeCode": "circaMainStore",
+          "enterpriseCode": "GREENPERKS_ONLINE",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "CIRCA_COUPON_GP-C01_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C02_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C03_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C04_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C05_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C06_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C07_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C08_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C09_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C10_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C11_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C12_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B01_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B02_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B03_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B04_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B05_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B06_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B07_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B08_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B09_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B10_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B11_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-B12_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A01_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A02_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A03_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A04_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A05_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A06_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A07_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A08_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A09_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A10_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-A11_PROMO_L08_20261110",
+            "CIRCA_COUPON_CPN-GRN-30_PROMO_L08_20261110",
+            "CIRCA_COUPON_CPN-SVC-50_PROMO_L08_20261110",
+            "CIRCA_COUPON_CPN-ECO-15_PROMO_L08_20261110",
+            "CIRCA_COUPON_GP-C01_PROMO",
+            "CIRCA_COUPON_GP-C02_PROMO",
+            "CIRCA_COUPON_GP-C03_PROMO",
+            "CIRCA_COUPON_GP-C04_PROMO",
+            "CIRCA_COUPON_GP-C05_PROMO",
+            "CIRCA_COUPON_GP-C06_PROMO",
+            "CIRCA_COUPON_GP-C07_PROMO",
+            "CIRCA_COUPON_GP-C08_PROMO",
+            "CIRCA_COUPON_GP-C09_PROMO",
+            "CIRCA_COUPON_GP-C10_PROMO",
+            "CIRCA_COUPON_GP-C11_PROMO",
+            "CIRCA_COUPON_GP-C12_PROMO",
+            "CIRCA_COUPON_GP-B01_PROMO",
+            "CIRCA_COUPON_GP-B02_PROMO",
+            "CIRCA_COUPON_GP-B03_PROMO",
+            "CIRCA_COUPON_GP-B04_PROMO",
+            "CIRCA_COUPON_GP-B05_PROMO",
+            "CIRCA_COUPON_GP-B06_PROMO",
+            "CIRCA_COUPON_GP-B07_PROMO",
+            "CIRCA_COUPON_GP-B08_PROMO",
+            "CIRCA_COUPON_GP-B09_PROMO",
+            "CIRCA_COUPON_GP-B10_PROMO",
+            "CIRCA_COUPON_GP-B11_PROMO",
+            "CIRCA_COUPON_GP-B12_PROMO",
+            "CIRCA_COUPON_GP-A01_PROMO",
+            "CIRCA_COUPON_GP-A02_PROMO",
+            "CIRCA_COUPON_GP-A03_PROMO",
+            "CIRCA_COUPON_GP-A04_PROMO",
+            "CIRCA_COUPON_GP-A05_PROMO",
+            "CIRCA_COUPON_GP-A06_PROMO",
+            "CIRCA_COUPON_GP-A07_PROMO",
+            "CIRCA_COUPON_GP-A08_PROMO",
+            "CIRCA_COUPON_GP-A09_PROMO",
+            "CIRCA_COUPON_GP-A10_PROMO",
+            "CIRCA_COUPON_GP-A11_PROMO",
+            "CIRCA_COUPON_GP-C01_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C02_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C03_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C04_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C05_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C06_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C07_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C08_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C09_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C10_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C11_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-C12_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B01_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B02_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B03_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B04_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B05_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B06_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B07_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B08_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B09_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B10_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B11_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-B12_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A01_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A02_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A03_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A04_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A05_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A06_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A07_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A08_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A09_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A10_PROMO_FIXED20261108",
+            "CIRCA_COUPON_GP-A11_PROMO_FIXED20261108",
+            "CIRCA_COUPON_CPN-GRN-30_PROMO_FIXED20261108",
+            "CIRCA_COUPON_CPN-SVC-50_PROMO_FIXED20261108",
+            "CIRCA_COUPON_CPN-ECO-15_PROMO_FIXED20261108",
+            "CIRCA_E07_CERTIFICATES_20261025_PROMO",
+            "CIRCA_E07_BOTH_20261025_PROMO"
+          ]
+        },
+        {
+          "storeCode": "agoraApparelStore",
+          "enterpriseCode": "default",
+          "status": "ACTIVE",
+          "rootCodes": [
+            "agoraStylePass5PercentRule",
+            "agoraCapsuleEdit10PercentRule",
+            "agoraPrivateSale20PercentRule"
+          ],
+          "composition": {
+            "name": "agora",
+            "member": "apparel"
+          }
+        }
+      ]
+    }
+  ]
+}

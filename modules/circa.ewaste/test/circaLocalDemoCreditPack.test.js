@@ -21,7 +21,7 @@ const test = require("node:test"),
 const manifest = require("../data/manifest.json");
 const { historicalSection } = require("./helpers/releasePortability");
 const payload = require("../data/sample-v001/operations/loyalty-credit/records/loyaltyCredits.json");
-const approvals = require("../../kickoffCore/data/sample-v001/loyalty/records/sampleCreditApprovals.json");
+const approvals = require("../../../test/evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/loyalty/records/sampleCreditApprovals.json");
 const {
   frameworkRoot,
   loadRuntime,
@@ -128,7 +128,7 @@ test("native Commerce hosts the Loyalty credit installer with its exact source a
   assert.equal(native.loyalty.transactions.enabled, null);
   assert.equal(native.loyalty.sampleCredits.enabled, undefined);
   assert.equal(native.loyalty.sampleCredits.allowedEnvironments, undefined);
-  const approvalManifest = require("../../kickoffCore/data/manifest.json").sections.loyaltyCreditSourceApprovals;
+  const approvalManifest = require("../../../test/evidence/owner-sample-replay/axis-administration/kickoffCore/data/manifest.json").sections.loyaltyCreditSourceApprovals;
   assert.deepEqual(approvalManifest.environmentScope, [native.environment.class]);
   assert.deepEqual(manifest.sections.circaLocalDemoCredit.environmentScope, ["ALL"]);
   assert.equal(native.database.transactions.enabled, true);
@@ -151,7 +151,7 @@ test("native Commerce hosts the Loyalty credit installer with its exact source a
       true,
     );
     assert.equal(native.loyalty.sampleCredits.approvedSources, undefined);
-    assert.equal(approvals.approvals.length, 2);
+    assert.equal(approvals.approvals.length, 1);
     assert.deepEqual(approvals.approvals[0], {
       environmentCode: "kickoffLocal",
       tenantCode: "default",
@@ -182,22 +182,27 @@ test("native Commerce hosts the Loyalty credit installer with its exact source a
   }
 });
 
-test("Retail test-wallet provisioning and funding approvals are independently selected on Native Commerce", () => {
+test("Retired Retail decisions replay independently outside current Sample discovery", () => {
   const native = loadRuntime("commerceServer", "kickoffLocal");
   const [provision, fund] = [
     ["circaLocalRetailTestProvisioningApproval", "enterpriseTestProvisioning"],
     ["circaLocalRetailTestFundingApproval", "enterpriseTestFunding"],
   ].map(([code, scopeCode]) => {
-    const section = manifest.sections[code];
+    assert.equal(manifest.sections[code], undefined);
+    const { section } = require("../../../test/evidence/owner-sample-replay/retiredOperatorReleases.json")[code];
     assert.equal(section.selectionPolicy, "EXPLICIT");
     assert.equal(section.installer, "RUNTIME_RECEIVER_APPROVALS");
     assert.equal(section.destinationRole, native.runtimeRole.code);
     assert.deepEqual(section.environmentScope, [native.environment.class]);
     const [[file, digest]] = Object.entries(section.files);
-    const bytes = fs.readFileSync(path.join(sourceRoot, file));
+    const bytes = require("../../../test/helpers/exactFixtureSource")(path.join(sourceRoot, file), digest);
     assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), digest);
     const approval = JSON.parse(bytes);
-    assert.deepEqual(approval.receiver, { project: "nodics.kickoff", environment: "kickoffLocal", server: "commerceServer" });
+    if (approval.contractVersion === 3) assert.equal(Object.hasOwn(approval, "receiver"), false);
+    else {
+      assert.equal(approval.contractVersion, 1);
+      assert.deepEqual(approval.receiver, { project: "nodics.kickoff", environment: "kickoffLocal", server: "commerceServer" });
+    }
     assert.equal(approval.tenant, "default");
     assert.equal(approval.policies.length, 1);
     const [policy] = approval.policies;

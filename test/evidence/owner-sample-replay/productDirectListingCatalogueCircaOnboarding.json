@@ -1,0 +1,18 @@
+{
+  "contractVersion": 3,
+  "tenant": "CIRCA_SAMPLE_ONBOARDING",
+  "policies": [
+    {
+      "moduleName": "product",
+      "scopeCode": "directListingCatalogue",
+      "action": "ADOPT",
+      "digest": "026ab8ecb4bcfe65e6ed7c71a2c1dd0003b25930d8bc2c54025741a689b74ef7",
+      "entries": [
+        {
+          "enterpriseCode": "CIRCA_SAMPLE_ONBOARDING",
+          "catalogVersion": "circaStaged"
+        }
+      ]
+    }
+  ]
+}

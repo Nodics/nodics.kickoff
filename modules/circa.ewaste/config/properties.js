@@ -54,8 +54,8 @@ module.exports = {
         plans: {
           "circa-native-reviewed": {
             "moduleName": { $config: "context", name: "moduleCode" },
-            "path": "test/evidence/setup-observation/circa-native-reviewed-revision-28.json",
-            "checksum": "3a4212ef191d22a0a71495a012d26973782856582b2a4a9fca6a9eee20103f97",
+            "path": "test/evidence/setup-observation/circa-native-reviewed-revision-30.json",
+            "checksum": "5b7b5f94e697f1124e22a9b96371ae834f07dad24d215ba8572c9d6764b4e029",
           }
         },
       },

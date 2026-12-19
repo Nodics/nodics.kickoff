@@ -16,7 +16,7 @@
  * @module kickoff/test/publicationOwnershipAdoption @description Checks reference selections against inherited owners without starting runtimes or replaying demos. @owner nodics.kickoff @layer test */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { loadRuntime, activeModuleNames, reviewedReceiverApproval } = require('./helpers/configuration');
+const { assertNoKickoffCoreData, loadRuntime, activeModuleNames } = require('./helpers/configuration');
 test('native deployment inherits standard publication bindings without a customer provider registry', () => {
     const source = require('../envs/kickoffLocal/commerceStagedServer/config/properties');
     const staged = loadRuntime('commerceStagedServer');
@@ -61,36 +61,19 @@ test('native deployment inherits standard publication bindings without a custome
     assert.equal(Object.hasOwn(commerceOverride.database, 'transactions'), false);
 });
 test('Native publication and deployment bootstrap select only their consuming runtimes', () => {
-    const enterpriseCodes = [
-        "GREENPERKS_ONLINE",
-        "GREENPERKS_RETAIL",
-        "RENEWWORKS_REPAIR_REUSE",
-        "LOOPCYCLE_RECYCLING",
-    ];
     const environment = require('../envs/kickoffLocal/config/properties');
     assert.equal(environment.publish?.approvalWorkflow, undefined);
     assert.equal(environment.identityGovernance?.migration?.runtimeDeploymentBootstrapEnabled, undefined);
     assert.equal(environment.profile?.tenantProvisioning?.runtimeDeploymentBootstrapEnabled, undefined);
-    const publications = {
-        commerceServer: 'commercePublishRuntimeEnterprises',
-        commerceStagedServer: 'commerceStagedPublishRuntimeEnterprises',
-        wcmsStagedServer: 'wcmsStagedPublishRuntimeEnterprises',
-    };
+    assertNoKickoffCoreData();
     const runtimes = ['commerceServer', 'commerceStagedServer', 'platformServer', 'processServer',
         'wasteServer', 'wcmsOnlineServer', 'wcmsStagedServer'];
     for (const server of runtimes) {
-        const selection = publications[server];
         const runtime = loadRuntime(server);
         const ownsProfile = activeModuleNames(runtime).includes('profile');
         assert.deepEqual(runtime.publish.approvalWorkflow.runtimeEnterpriseScope, {
             enterpriseCodes: [],
         }, server);
-        if (selection) {
-            const approved = reviewedReceiverApproval(selection);
-            assert.equal(approved.receiver.server, server);
-            assert.deepEqual(approved.policies.map(({ moduleName, scopeCode, entries }) =>
-                ({ moduleName, scopeCode, entries })), [{ moduleName: 'publish', scopeCode: 'runtimeEnterprises', entries: enterpriseCodes }]);
-        }
         assert.equal(runtime.identityGovernance?.migration?.runtimeDeploymentBootstrapEnabled, undefined, server);
         assert.equal(runtime.profile?.tenantProvisioning?.runtimeDeploymentBootstrapEnabled,
             ownsProfile ? true : undefined, server);
@@ -111,12 +94,6 @@ test('Native publication and deployment bootstrap select only their consuming ru
     assert.equal(ownedStarts.enabled, undefined);
     assert.equal(ownedStarts.permission, 'process.instance.start.internal');
     assert.deepEqual(ownedStarts.allowedDefinitions, []);
-    const process = reviewedReceiverApproval('processWorkflowReceiverApprovals');
-    assert.equal(process.receiver.server, 'processServer');
-    assert.deepEqual(process.policies.map(({ moduleName, scopeCode, entries }) => ({ moduleName, scopeCode, entries })), [
-        { moduleName: 'workflow', scopeCode: 'ownedStarts', entries: ['profileEmployeeApplicationReview'] },
-        { moduleName: 'workflow', scopeCode: 'remoteActionEnterprises', entries: enterpriseCodes },
-    ]);
 });
 test('Native publication receivers inherit their schema versioning and Media transport from their owners', () => {
     const stagedCommerce = loadRuntime('commerceStagedServer');

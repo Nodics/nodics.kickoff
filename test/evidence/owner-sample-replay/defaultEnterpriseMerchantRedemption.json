@@ -1,0 +1,18 @@
+{
+  "contractVersion": 3,
+  "tenant": "default",
+  "policies": [
+    {
+      "moduleName": "digitalCore",
+      "scopeCode": "merchantRedemption",
+      "action": "ADOPT",
+      "digest": "51c0c88e60a935baab8de03677841281753d212c82245c54d4fa2d7edb9ef15f",
+      "entries": [
+        {
+          "enterpriseCode": "default",
+          "outletPolicy": "STORE_REQUIRED"
+        }
+      ]
+    }
+  ]
+}

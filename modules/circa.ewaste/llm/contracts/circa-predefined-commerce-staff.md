@@ -8,12 +8,12 @@ consent, budgets, financial approval or qualification.
 
 ## Forward Explicit Release
 
-`circa.ewaste:circaCommerceStaffAssignments` is a distinct sample-v001/0.0.1
+`circa.ewaste:circaCommerceStaffAssignments` is a distinct sample-v001/0.0.0
 REFERENCE release for Platform with EXPLICIT selection and RETAIN removal. Its
 environment scope is `ALL`. Profile still requires the original active employees,
 matching Enterprises and independently authorised group changes. The assignment
 contains role and group references only.
-The release owns its staff-access header and assignment records. Revision 25
+The release owns its staff-access header and assignment records. Revision 30
 includes **ten employee assignments** across seven Enterprises. All seven
 administrators receive the five participant roles for their own cart, checkout,
 lifecycle actions, Order reads and bidding. The table shows the additional
@@ -47,27 +47,27 @@ Axis shell/dashboard/bootstrap access, without administrator ancestry or Profile
 assignment powers. It operates under the original GREENPERKS_ONLINE enterprise,
 not a substituted customer session or foreign merchant authority.
 
-## Staff preparation in revision 25
+## Staff preparation in revision 30
 
 BackOffice owns the reviewed preparation. Axis exposes its stages and nImport
 validates each selected release and its prerequisites. The ordinal positions
 below identify entries in the sealed plan. An operator can use the existing
 installation receipts to see which prerequisites still need adoption.
-[Revision 25](../../test/evidence/setup-observation/circa-native-reviewed-revision-25.json)
+[Revision 30](../../test/evidence/setup-observation/circa-native-reviewed-revision-30.json)
 
 | Plan position | Platform release and effect |
 | --- | --- |
 | 8–10 | Product, Promotion and Order contribute their access groups. |
-| 11 | `circa.ewaste:circaMerchantOutletAccess@0.0.1` selects four direct Store permissions for retail cafe/bistro, repair and recycling. |
-| 50 | `circa.ewaste:operations@0.0.3` supplies the demo employees and their operational references. Its employee records share a first-use credential. Using these identities outside an isolated demo requires private enrollment and an approved successor release. |
-| 51–52 | Digital and Loyalty supply their enterprise participation access releases at version `0.0.2`. |
-| 72 | `publish:accessGroups@0.0.4` contributes the publication-starter group. |
-| 77 | `circa.ewaste:circaCommerceStaffAssignments@0.0.1` adds the selected groups to existing employees through Profile. Refresh the affected sessions after an actual group change. |
+| 11 | `circa.ewaste:circaMerchantOutletAccess@0.0.0` selects four direct Store permissions for retail cafe/bistro, repair and recycling. |
+| 50 | `circa.ewaste:operations@0.0.0` supplies the demo employees and their operational references. Profile handles private first-use credentials for each employee. Preserve existing credentials on reuse. |
+| 51–52 | Digital and Loyalty supply their enterprise participation access releases at version `0.0.0`. |
+| 72 | `publish:accessGroups@0.0.0` contributes the publication-starter group. |
+| 77 | `circa.ewaste:circaCommerceStaffAssignments@0.0.0` adds the selected groups to existing employees through Profile. Refresh the affected sessions after an actual group change. |
 
 The BackOffice preparation recipe assigns order 11 to the outlet grant, 90 to the
 two enterprise participation definitions, 95 to operations and 100 to the
 staff assignment. Those ordering values govern preparation. The positions in
-the table let an operator find the original evidence in revision 25.
+the table let an operator find the original evidence in revision 30.
 
 Owner group and role releases prepare the referenced vocabulary. Seller consent,
 budgets, publication approvals and issuance each require their own authorized
@@ -127,3 +127,7 @@ identities, role composition, outlet joins, source hashes and absence of broad
 permissions/credentials. Profile owns the additive operation's actual CAS,
 governance, replay, denial and credential-preservation tests. Passing data tests
 does not mean that missing runtime owner code or required setup stages are ready.
+
+### Source verification
+
+The role fixture reads the selected observation through the module's existing plan reference and verifies its digest. It compares the role-stage scope with the retained revision 25 and resolves prerequisites against the current manifests. The graph checks preparation order and direct staff assignments. Live registration status, receiver grants and first-login results still require owner evidence.

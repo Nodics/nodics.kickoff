@@ -240,6 +240,13 @@ test("domain manifests isolate Commerce and WCMS releases and verify every immut
         ...["PointOfService", "SalesChannel", "Store"].map(schema =>
           `sample-v001/store/records/${apparel.prefix}${schema}Data.js`),
       ]);
+    } else if (section.owningDomain === "fulfillmentCore") {
+      assert.equal(section.lifecycle, "REFERENCE");
+      assert.equal(section.installer, undefined);
+      assert.deepEqual(Object.keys(section.files).sort(), [
+        "sample-v001/fulfillment/headers/agoraApparelDeliveryHeader.js",
+        "sample-v001/fulfillment/records/agoraApparelDeliveryData.js",
+      ]);
     } else {
       assert.equal(section.lifecycle, "OPERATIONAL_VERSIONED");
       assert(
@@ -304,7 +311,7 @@ test("domain manifests isolate Commerce and WCMS releases and verify every immut
           : section.destinationRole === "COMMERCE"
             ? section.owningDomain === "store"
               ? "store"
-              : "operations"
+              : section.owningDomain === "fulfillmentCore" ? "fulfillment" : "operations"
             : Object.keys(section.files).every((file) =>
                   file.startsWith(section.sourceRoot + "/publication/"),
                 )

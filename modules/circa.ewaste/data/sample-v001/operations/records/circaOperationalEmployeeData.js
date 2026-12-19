@@ -25,11 +25,6 @@ module.exports = {
       firstName: "Circa",
       lastName: "Enterprise administrator",
     },
-    password: {
-      loginId: "administrator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: [
       "wasteEnterpriseAdministratorUserGroup",
@@ -48,11 +43,6 @@ module.exports = {
       firstName: "Circa",
       lastName: "Centre operator",
     },
-    password: {
-      loginId: "centre-operator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteCentreOperatorUserGroup"],
     active: true,
@@ -67,11 +57,6 @@ module.exports = {
     name: {
       firstName: "Circa",
       lastName: "Verifier",
-    },
-    password: {
-      loginId: "verifier@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: ["wasteVerifierUserGroup"],
@@ -88,11 +73,6 @@ module.exports = {
       firstName: "Circa",
       lastName: "Approver",
     },
-    password: {
-      loginId: "approver@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteApproverUserGroup"],
     active: true,
@@ -107,11 +87,6 @@ module.exports = {
     name: {
       firstName: "Circa",
       lastName: "Coupon manager",
-    },
-    password: {
-      loginId: "coupon-manager@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: ["wasteCouponManagerUserGroup"],
@@ -128,11 +103,6 @@ module.exports = {
       firstName: "Circa",
       lastName: "Marketplace moderator",
     },
-    password: {
-      loginId: "marketplace-moderator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteMarketplaceModeratorUserGroup"],
     active: true,
@@ -148,11 +118,6 @@ module.exports = {
       firstName: "Circa",
       lastName: "Auditor",
     },
-    password: {
-      loginId: "auditor@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteAuditorUserGroup"],
     active: true,
@@ -167,11 +132,6 @@ module.exports = {
     name: {
       firstName: "Circa Integrated Services",
       lastName: "Administrator",
-    },
-    password: {
-      loginId: "integrated.administrator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: [
@@ -198,11 +158,6 @@ module.exports = {
       firstName: "Circa Integrated Services",
       lastName: "Operator",
     },
-    password: {
-      loginId: "integrated.operator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteCentreOperatorUserGroup"],
     active: true,
@@ -218,11 +173,6 @@ module.exports = {
     name: {
       firstName: "LoopCycle Recycling",
       lastName: "Administrator",
-    },
-    password: {
-      loginId: "recycling.administrator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: [
@@ -249,11 +199,6 @@ module.exports = {
       firstName: "LoopCycle Recycling",
       lastName: "Operator",
     },
-    password: {
-      loginId: "recycling.operator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteCentreOperatorUserGroup"],
     active: true,
@@ -269,11 +214,6 @@ module.exports = {
     name: {
       firstName: "RenewWorks Repair & Reuse",
       lastName: "Administrator",
-    },
-    password: {
-      loginId: "repair.administrator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: [
@@ -300,11 +240,6 @@ module.exports = {
       firstName: "RenewWorks Repair & Reuse",
       lastName: "Operator",
     },
-    password: {
-      loginId: "repair.operator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteCentreOperatorUserGroup"],
     active: true,
@@ -320,11 +255,6 @@ module.exports = {
     name: {
       firstName: "LoopLink Logistics",
       lastName: "Administrator",
-    },
-    password: {
-      loginId: "logistics.administrator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: [
@@ -351,11 +281,6 @@ module.exports = {
       firstName: "LoopLink Logistics",
       lastName: "Operator",
     },
-    password: {
-      loginId: "logistics.operator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteCentreOperatorUserGroup"],
     active: true,
@@ -371,11 +296,6 @@ module.exports = {
     name: {
       firstName: "GreenPerks Group",
       lastName: "Administrator",
-    },
-    password: {
-      loginId: "group.administrator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: [
@@ -402,11 +322,6 @@ module.exports = {
       firstName: "GreenPerks Group",
       lastName: "Operator",
     },
-    password: {
-      loginId: "group.operator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteCentreOperatorUserGroup"],
     active: true,
@@ -422,11 +337,6 @@ module.exports = {
     name: {
       firstName: "GreenPerks Online",
       lastName: "Administrator",
-    },
-    password: {
-      loginId: "online.administrator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: [
@@ -453,11 +363,6 @@ module.exports = {
       firstName: "GreenPerks Online",
       lastName: "Operator",
     },
-    password: {
-      loginId: "online.operator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
-    },
     principalType: "human",
     userGroups: ["wasteCouponManagerUserGroup"],
     active: true,
@@ -473,11 +378,6 @@ module.exports = {
     name: {
       firstName: "GreenPerks Retail",
       lastName: "Administrator",
-    },
-    password: {
-      loginId: "retail.administrator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: [
@@ -503,11 +403,6 @@ module.exports = {
     name: {
       firstName: "GreenPerks Retail",
       lastName: "Operator",
-    },
-    password: {
-      loginId: "retail.operator@circa.local",
-      password: "CircaDemo!2026",
-      active: true,
     },
     principalType: "human",
     userGroups: ["wasteCouponManagerUserGroup"],

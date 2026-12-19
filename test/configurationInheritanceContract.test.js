@@ -27,6 +27,7 @@ const {
   cacheConfiguration,
   databaseConfiguration,
   reviewedReceiverApproval,
+  assertNoKickoffCoreData,
 } = require("./helpers/configuration");
 const coreProperties = require("../modules/kickoffCore/config/properties");
 const metadata = require("../modules/kickoffCore/package.json");
@@ -106,11 +107,8 @@ require("node:test")(
     assert.deepEqual(owner.callers, []);
     assert.deepEqual(effective.loyalty.reservationDecisions, owner);
     assert.equal(effective.loyalty?.api?.readEvidence, undefined);
-    const sample = reviewedReceiverApproval("commerceReceiverApprovals");
+    const sample = reviewedReceiverApproval("commerceReceiverApprovals", "COMMERCE");
     assert.equal(sample.tenant, "default");
-    assert.deepEqual(sample.receiver, {
-      project: "nodics.kickoff", environment: "kickoffLocal", server: "commerceServer",
-    });
     const policies = sample.policies.filter(policy => policy.moduleName === "loyaltyWallet");
     const commerce = effective.runtimeIdentity;
     const tokens = require(path.join(frameworkRoot,
@@ -598,21 +596,12 @@ require("node:test")(
     assert.deepEqual(local.process.runtime.internalStarts.allowedDefinitions, []);
     const authored = require("../envs/kickoffLocal/processServer/config/properties");
     assert.equal(authored.process?.runtime?.internalStarts, undefined);
-    const approval = reviewedReceiverApproval("processWorkflowReceiverApprovals").policies.find(row => row.scopeCode === "ownedStarts");
-    assert.equal(approval.moduleName, "workflow");
-    assert.deepEqual(approval.entries, ["profileEmployeeApplicationReview"]);
     assert.equal(
       local.process.runtime.internalStarts.permission,
       "process.instance.start.internal",
     );
     assert.equal(local.process.runtime.internalRetirements.enabled, false);
     const action = "profile.applyEmployeeApplicationDecision";
-    assert.equal(
-      reviewedReceiverApproval("processWorkflowActionApprovals").policies[0].entries.filter(
-        (key) => key === action,
-      ).length,
-      1,
-    );
     assert.equal(authored.process?.actionAdapters, undefined);
     assert.equal(
       local.process.actionAdapters.definitions[action],
@@ -650,6 +639,8 @@ require("node:test")(
     );
 
     const platform = loadRuntime("platformServer", "kickoffLocal");
+    assert.equal(platform.enterpriseManagement.applications.review.definitionCode, "profileEmployeeApplicationReview");
+    assert.equal(platform.enterpriseManagement.applications.review.definitionVersion, 1);
     assert.equal(platform.enterpriseManagement.registration.enabled, false);
     assert.equal(
       platform.enterpriseManagement.registration.inventoryQualified,
@@ -766,7 +757,6 @@ require("node:test")(
   "Local Process resolves its complete remote action inventory without activating Profile",
   () => {
     const { execFileSync } = require("node:child_process");
-    const [approval] = reviewedReceiverApproval("processWorkflowActionApprovals").policies;
     const result = JSON.parse(
       execFileSync(
         process.execPath,
@@ -780,7 +770,9 @@ require("node:test")(
     const registry = require(path.join(options.frameworkRoot, "nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService"));
     process.stdout.write(JSON.stringify({
       profileActive: NODICS.getActiveModules().includes("profile"),
-      actions: registry.deployedActions(options.approval).map(action => registry.actionKey(action))
+      cmsActive: NODICS.getActiveModules().includes("cms"),
+      cmsTarget: registry.cmsDecisionTarget(),
+      actions: registry.availableDeployedActions().map(action => registry.actionKey(action))
     }));
     })().catch(error => { console.error(error); process.exitCode = 1; });
   `,
@@ -789,14 +781,15 @@ require("node:test")(
             frameworkRoot,
             environment: "kickoffLocal",
             server: "processServer",
-            approval,
           }),
         ],
         { encoding: "utf8" },
       ),
     );
     assert.equal(result.profileActive, false);
-    assert.deepEqual(result.actions, approval.entries);
+    assert.equal(result.cmsActive, false);
+    assert.deepEqual(result.cmsTarget, { moduleName: "cms", targetAuthority: { publication: "STAGED" }, timeoutMs: 10000, maxAttempts: 2 });
+    assert.equal(new Set(result.actions).size, result.actions.length);
     assert.ok(
       result.actions.includes("profile.applyEmployeeApplicationDecision"),
     );
@@ -901,7 +894,7 @@ const administration = {
     coreProperties.backofficeFunctionalModuleActivationData,
 };
 
-assert.deepEqual(metadata.nodics.owns, ["configuration", "data", "llm"]);
+assert.deepEqual(metadata.nodics.owns, ["configuration", "llm"]);
 assert.deepEqual(metadata.nodics.runtime, {
   router: false,
   publish: false,
@@ -1650,13 +1643,6 @@ require("node:test")(
           },
         },
       ],
-      [
-        "kickoffLocal",
-        "processServer",
-        "process",
-        "nodics.process/modules/workflow",
-        { publicationDecisionCallback: { target: { moduleName: "cms" } } },
-      ],
     ];
     for (const [environment, server, namespace, owner, removed] of cases) {
       const declaration = require(
@@ -1685,9 +1671,7 @@ require("node:test")(
       );
       assert(activeModuleNames(effective).includes(path.basename(owner)));
       const targets =
-        namespace === "process"
-          ? ["publicationDecisionCallback.target"]
-          : namespace === "cms"
+        namespace === "cms"
             ? ["publication.workflow.target", "publication.target"]
             : ["publication.target"];
       for (const targetPath of targets) {
@@ -1701,7 +1685,7 @@ require("node:test")(
         assert.deepEqual(read(effective[namespace]), read(resolve(before)));
         assert.equal(
           read(effective[namespace]).connectionName,
-          namespace === "process" ? undefined : null,
+          null,
         );
         const override = {};
         let cursor = override;
@@ -1754,13 +1738,7 @@ require("node:test")(
         );
         assert.equal(declaration.cms?.publication?.enabled, undefined);
         assert.equal(effective.cms.publication.enabled, null);
-        const sample = reviewedReceiverApproval("wcmsStagedDeliverySelections");
-        assert.equal(sample.receiver.server, server);
-        assert.equal(sample.tenant, "default");
-        const immutable = sample.policies.find(policy =>
-          policy.moduleName === "cms" && policy.scopeCode === "immutableDelivery");
-        assert.equal(immutable.action, "ADOPT");
-        assert.deepEqual(immutable.entries, ["IMMUTABLE"]);
+        assertNoKickoffCoreData();
         assert.equal(effective.runtimeRole.publication, "STAGED");
       }
     }

@@ -1,0 +1,17 @@
+{
+  "contractVersion": 1,
+  "approvals": [
+    {
+      "environmentCode": "kickoffLocal",
+      "tenantCode": "default",
+      "enterpriseCode": "GREENPERKS_ONLINE",
+      "releaseCode": "circa.ewaste:circaLocalDemoCredit",
+      "version": "0.0.0",
+      "checksum": "991a3f063caeaef83ada14a426c824650bdc5eef9c9cb43a5872ef2545e1c1d8",
+      "installer": "LOYALTY_SAMPLE_CREDITS",
+      "instructionCode": "CIRCA_LOCAL_DEMO_BUYER_POINTS",
+      "approvalReference": "CIRCA_LOCAL_DEMO_POINT_CREDIT_20261009",
+      "status": "APPROVED"
+    }
+  ]
+}
