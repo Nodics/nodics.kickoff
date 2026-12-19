@@ -76,7 +76,7 @@
       "description": "Owner-reviewed application preparation sequence for the selected Sample profile.",
       "sourceRoot": "sample-v001",
       "files": {
-        "sample-v001/application-preparation/recipe.json": "a0646a9483420fbf679e39c7a56942e48db10713c8fc83e437aca78539f6bce9"
+        "sample-v001/application-preparation/recipe.json": "068670a1a34bf8c19fa5263f9f40811170a5aa12715bb9c301ecfc01cdeba866"
       }
     },
     "circaLocalEnterpriseTestProgram": {
@@ -605,10 +605,10 @@
         "sample-v001/commerce/records/circaPriceBookData.js": "72354ec40a9fb791be4603416dfca1a30b4eb789943210f10577d91b3c38b4c2",
         "sample-v001/commerce/records/circaPriceRowData.js": "e1b6c1b00d85a23a13e1dae4fcdd46b3f2b0d57f5d03d45d25cbce72657024ce",
         "sample-v001/commerce/records/circaProductData.js": "bc1caf436f3643e87bf80667702c4e44ac8a9714820aef990f8539273d286625",
-        "sample-v001/commerce/records/circaProductLocalizationData.js": "efdb69c194c9e8b35aa320a6be4961359e930f705948be342b26508d8eca4980",
+        "sample-v001/commerce/records/circaProductLocalizationData.js": "e0ee97e190d3835b9d5aba844e95ff6d85433927e20ac5e377e6fde491c56307",
         "sample-v001/commerce/records/circaProductVariantData.js": "e0d56664ccc021e2a23f55d4c89a25816b8ba0b94ba958bb2fc01c8a91bbee82",
         "sample-v001/commerce/records/circaProductVariantLocalizationData.js": "785895a714912c11e56ce1d410c2e8cd71317c411f33a6a6605df3d3e0f7a656",
-        "sample-v001/commerce/records/circaPromotionData.js": "73de18b4344d15ea10dfc21bcbec8311bd9c68cfbcdc1ad127f9289dbb7aad22",
+        "sample-v001/commerce/records/circaPromotionData.js": "7cf7a0ffa11cc7f544a1cc9f9471336690d16f4757395291051c172a5a2b420e",
         "sample-v001/commerce/records/circaTaxPolicyData.js": "0e0cb7ecc93e57919fc8e99aa1e3ef3ae53a9b065b4f47b6129ab9312e77b3bc",
         "sample-v001/commerce/records/circaWarehouseData.js": "1dbdca99fb4fadd19a133a5686640f22205e3ee5ffc90e3089c624f4d7bb4959"
       },
@@ -931,7 +931,7 @@
       "initialPublicationPolicy": "NONE",
       "removalPolicy": "RETAIN",
       "files": {
-        "sample-v001/operations/promotion/greenperks/budget/records/promotionSetup.json": "c6f28ae4463a673d75a98d3c7673fdd1e1bd2fa294001a529fff90a675f2070c"
+        "sample-v001/operations/promotion/greenperks/budget/records/promotionSetup.json": "1814b4f03e9ced1269cd0607c98a7d3449bd51542a4d7bfed1974de9bc7d17d2"
       },
       "installer": "PROMOTION_CAMPAIGN_ISSUANCE"
     },
@@ -955,7 +955,7 @@
       "initialPublicationPolicy": "NONE",
       "removalPolicy": "RETAIN",
       "files": {
-        "sample-v001/operations/promotion/greenperks/issuance/records/promotionSetup.json": "e075fdc95d16e99d1e128da7a05a2e6acfcc501fba4d80741d7e1773c91a82ce"
+        "sample-v001/operations/promotion/greenperks/issuance/records/promotionSetup.json": "d9f9c688e5296858d20efdfd3cd97f36e338552c871479ab7a68540e4837a361"
       },
       "installer": "PROMOTION_CAMPAIGN_ISSUANCE"
     },
@@ -978,7 +978,7 @@
       "removalPolicy": "UNPUBLISH_OR_RETIRE",
       "selectionPolicy": "EXPLICIT",
       "files": {
-        "sample-v001/publication/greenperks/records/publicationPlan.json": "1960a9d720850d25ac31f6ba7b3de4204e196b0afff3ce51c5f57ac6710bccb3"
+        "sample-v001/publication/greenperks/records/publicationPlan.json": "8c444e1e99c4983d3199b39b478b1eb1ff30dcaf193b23e223a7756ccdd71b28"
       },
       "displayName": "Circa GreenPerks issuer publication"
     },
@@ -1002,7 +1002,7 @@
       "initialPublicationPolicy": "NONE",
       "removalPolicy": "RETAIN",
       "files": {
-        "sample-v001/operations/promotion/renewworks/budget/records/promotionSetup.json": "d12baa24bcae7c2bf066535c529a83eb540d92d889a856091c63d87b8163de6b"
+        "sample-v001/operations/promotion/renewworks/budget/records/promotionSetup.json": "847c106a9c0f606153178c27959f2e086b1f60a10c79209b6fad3b88436f783b"
       },
       "installer": "PROMOTION_CAMPAIGN_ISSUANCE"
     },
@@ -1026,7 +1026,7 @@
       "initialPublicationPolicy": "NONE",
       "removalPolicy": "RETAIN",
       "files": {
-        "sample-v001/operations/promotion/renewworks/issuance/records/promotionSetup.json": "191c4b4e5bfa62aa55111aeb4edd9475ba39f606561eff5f12163221a0a6fb68"
+        "sample-v001/operations/promotion/renewworks/issuance/records/promotionSetup.json": "453990fd81576354de43e964323760d5a9006830a220154c4936cad366cf0d6d"
       },
       "installer": "PROMOTION_CAMPAIGN_ISSUANCE"
     },
@@ -1049,7 +1049,7 @@
       "removalPolicy": "UNPUBLISH_OR_RETIRE",
       "selectionPolicy": "EXPLICIT",
       "files": {
-        "sample-v001/publication/renewworks/records/publicationPlan.json": "540cff5f1a93b48d5ca68bcbef71bdf37b359c744525e2b15e01699bd06e2be6"
+        "sample-v001/publication/renewworks/records/publicationPlan.json": "2e4305d2ca306d447aac1ac9bdb23467740d025da8f2f1f30eca035fcb2808b3"
       },
       "displayName": "Circa RenewWorks issuer publication"
     },
@@ -1073,7 +1073,7 @@
       "initialPublicationPolicy": "NONE",
       "removalPolicy": "RETAIN",
       "files": {
-        "sample-v001/operations/promotion/loopcycle/budget/records/promotionSetup.json": "651f0beeb9a2a8e36b580d37f56154d317f927ab3a6718c56f0543ab968b391d"
+        "sample-v001/operations/promotion/loopcycle/budget/records/promotionSetup.json": "fff14fcdf2944fd20fbae19cc8a33ae75e0869b3953d0dc7a1b1c396ebac0050"
       },
       "installer": "PROMOTION_CAMPAIGN_ISSUANCE"
     },
@@ -1097,7 +1097,7 @@
       "initialPublicationPolicy": "NONE",
       "removalPolicy": "RETAIN",
       "files": {
-        "sample-v001/operations/promotion/loopcycle/issuance/records/promotionSetup.json": "a73e827a6d3442daa729afa5c309793ce22a62d18d5e9c224eab4c1bc7824f9f"
+        "sample-v001/operations/promotion/loopcycle/issuance/records/promotionSetup.json": "83c6d019d3c4e9e10985424f8543d1994c4e7f0db50116a61f649d2a5be4e48c"
       },
       "installer": "PROMOTION_CAMPAIGN_ISSUANCE"
     },
@@ -1120,7 +1120,7 @@
       "removalPolicy": "UNPUBLISH_OR_RETIRE",
       "selectionPolicy": "EXPLICIT",
       "files": {
-        "sample-v001/publication/loopcycle/records/publicationPlan.json": "bd19697c86049d9565e6f35498c7d0857f6591bb9be46c639f0f9f0cbc7cc19a"
+        "sample-v001/publication/loopcycle/records/publicationPlan.json": "6c213419d0347899454f066a5629e188d2b8498c3c8ef3a635e1425ae17959b2"
       },
       "displayName": "Circa LoopCycle issuer publication"
     },

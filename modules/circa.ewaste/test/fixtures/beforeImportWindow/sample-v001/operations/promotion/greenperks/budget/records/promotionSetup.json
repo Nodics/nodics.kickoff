@@ -1,0 +1,250 @@
+{
+  "campaigns": [
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C01_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C01_PROMO",
+      "policyFingerprint": "6adb2c39354d83a637146077035521bc1680f3ec6e7079c9b7b1c474afdb4083",
+      "commandReference": "opening-CIRCA_COUPON_GP-C01_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C02_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C02_PROMO",
+      "policyFingerprint": "fd340891b183b79e5c647d83bdd9acf73b28a8dcbf5161de0332138906a71fc9",
+      "commandReference": "opening-CIRCA_COUPON_GP-C02_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C03_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C03_PROMO",
+      "policyFingerprint": "874e521effbc6cb8e4826af4fe2363682ce61bfe5127bbe2c41f4321825f4f69",
+      "commandReference": "opening-CIRCA_COUPON_GP-C03_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C04_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C04_PROMO",
+      "policyFingerprint": "30e026affdea8750097c818b7cad12c7ef27e4069d289bfa1bf44048522918a3",
+      "commandReference": "opening-CIRCA_COUPON_GP-C04_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C05_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C05_PROMO",
+      "policyFingerprint": "888c9e2f55ae27a00aeaa50aea93752f1e79e47f9c610504896394db63f287c1",
+      "commandReference": "opening-CIRCA_COUPON_GP-C05_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C06_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C06_PROMO",
+      "policyFingerprint": "34926bf3d5e32e1a53e173b2d183e6229acfee2a51609a9e4b9aedc712bd9395",
+      "commandReference": "opening-CIRCA_COUPON_GP-C06_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C07_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C07_PROMO",
+      "policyFingerprint": "809a8bc6ceb9b74f910ac6ba27230173639803e4558b89651c0b93ab8532ac3c",
+      "commandReference": "opening-CIRCA_COUPON_GP-C07_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C08_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C08_PROMO",
+      "policyFingerprint": "a5c476bb3eb062d5db83b89e4103af58817734d61bac27fca122270b005f4aff",
+      "commandReference": "opening-CIRCA_COUPON_GP-C08_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C09_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C09_PROMO",
+      "policyFingerprint": "dc8f5e041a039204749ae089661b7578269a8ecf6997294281e55cd0159508eb",
+      "commandReference": "opening-CIRCA_COUPON_GP-C09_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C10_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C10_PROMO",
+      "policyFingerprint": "525f6b54bd362191e899a546b8dcbc72024204aa71e7c181f71aff857beb9dd4",
+      "commandReference": "opening-CIRCA_COUPON_GP-C10_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C11_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C11_PROMO",
+      "policyFingerprint": "5ae37d8c5c62810fb76c1d801e31702796a07454a672dcd3aa9960275b45613d",
+      "commandReference": "opening-CIRCA_COUPON_GP-C11_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-C12_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-C12_PROMO",
+      "policyFingerprint": "39b2117979cb6d56b52810055e9e49cff70172eb5f6bec83509de69e6a0d0f3a",
+      "commandReference": "opening-CIRCA_COUPON_GP-C12_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B01_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B01_PROMO",
+      "policyFingerprint": "46571240a292902322b56bd5922e05ba718c0accbcedff7a2b66eba78a16366e",
+      "commandReference": "opening-CIRCA_COUPON_GP-B01_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B02_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B02_PROMO",
+      "policyFingerprint": "ee29913f15fc0425afc7c48674e3642c1a4f6620fe7eb93c41c423398bb9fe0b",
+      "commandReference": "opening-CIRCA_COUPON_GP-B02_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B03_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B03_PROMO",
+      "policyFingerprint": "bca03be8dc865091c00648888eb02e74945fc253c100d3fed94c4867fd83d221",
+      "commandReference": "opening-CIRCA_COUPON_GP-B03_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B04_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B04_PROMO",
+      "policyFingerprint": "a648e1fe458ad8279314efef730099710212c510e35798015a8680320d1982cc",
+      "commandReference": "opening-CIRCA_COUPON_GP-B04_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B05_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B05_PROMO",
+      "policyFingerprint": "7cd639899700145361af989e095fff3622ed2ce6abd0e6747baf375636f85bd7",
+      "commandReference": "opening-CIRCA_COUPON_GP-B05_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B06_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B06_PROMO",
+      "policyFingerprint": "204f8c760e4210372bd7bd669d6d72c3684e5ab27b8456a47610bde700b1a727",
+      "commandReference": "opening-CIRCA_COUPON_GP-B06_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B07_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B07_PROMO",
+      "policyFingerprint": "bfd78d94200384f5a7fcd359e4ec077f9d81f150abd32b4f10ff022f5454fe4e",
+      "commandReference": "opening-CIRCA_COUPON_GP-B07_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B08_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B08_PROMO",
+      "policyFingerprint": "adde6727e7bae7fbae7bea89ee6a5fdd7ce5e28bf5d2ea3c5c1a81bf54f25780",
+      "commandReference": "opening-CIRCA_COUPON_GP-B08_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B09_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B09_PROMO",
+      "policyFingerprint": "8794f5fa13bbd761d3ba054c05d8c3241425ba02c20ac36c8d69905a9a865c4e",
+      "commandReference": "opening-CIRCA_COUPON_GP-B09_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B10_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B10_PROMO",
+      "policyFingerprint": "2b63793226a051480f8d0d8b152059938dfb34ad14bd132196bb181437cad67a",
+      "commandReference": "opening-CIRCA_COUPON_GP-B10_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B11_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B11_PROMO",
+      "policyFingerprint": "71c467b4c3dc57c538efca7b5b56d9e26e270cb08899ace6f7127163db4d739f",
+      "commandReference": "opening-CIRCA_COUPON_GP-B11_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-B12_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-B12_PROMO",
+      "policyFingerprint": "486e097a8b5dff3cc68cb6458c8dd0b7ec9b24b00415e0518106d5174c3024bb",
+      "commandReference": "opening-CIRCA_COUPON_GP-B12_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A01_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A01_PROMO",
+      "policyFingerprint": "ac612a1300e39d32af2273e8332df2c263c140ae1fcb5b0c7683784ecd4d2b05",
+      "commandReference": "opening-CIRCA_COUPON_GP-A01_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A02_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A02_PROMO",
+      "policyFingerprint": "b4353a75b1cdfc3156d36b2f508f8ff1f20318cc9c6d2b2c01cd719ed4ab851a",
+      "commandReference": "opening-CIRCA_COUPON_GP-A02_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A03_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A03_PROMO",
+      "policyFingerprint": "79b8602685bb01bc7bab1c933ad2e648f17f8890debcc9631474f17aa0683c97",
+      "commandReference": "opening-CIRCA_COUPON_GP-A03_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A04_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A04_PROMO",
+      "policyFingerprint": "3bf694a3092b6650d27f6cf4066f20143ebfee785671d2829d1847fdccdd1740",
+      "commandReference": "opening-CIRCA_COUPON_GP-A04_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A05_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A05_PROMO",
+      "policyFingerprint": "efa04e9279b31cb20380cc1f27641b57e742df5ecfad206f2f715d618af6648b",
+      "commandReference": "opening-CIRCA_COUPON_GP-A05_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A06_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A06_PROMO",
+      "policyFingerprint": "20d6c802af25442536490a6de24904d9c517c6aad82372936949c8604fc0d748",
+      "commandReference": "opening-CIRCA_COUPON_GP-A06_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A07_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A07_PROMO",
+      "policyFingerprint": "bc8fa938e46f759576cf176860d630177f8e8858292ffd717246aacc43812442",
+      "commandReference": "opening-CIRCA_COUPON_GP-A07_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A08_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A08_PROMO",
+      "policyFingerprint": "d93d1712e751a9e368db9d26169f15f331c1be1c46b4ab86d098babf01074b1a",
+      "commandReference": "opening-CIRCA_COUPON_GP-A08_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A09_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A09_PROMO",
+      "policyFingerprint": "6f7bf3795e4eaf4c64c4fea3a0855693d0873b14af7eb2eab90690274a3056f8",
+      "commandReference": "opening-CIRCA_COUPON_GP-A09_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A10_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A10_PROMO",
+      "policyFingerprint": "1e7a12c07524edc775b4b2748c2bff810031fb257f70c25aaa8a1b866d1221b4",
+      "commandReference": "opening-CIRCA_COUPON_GP-A10_PROMO"
+    },
+    {
+      "promotionCode": "CIRCA_COUPON_GP-A11_PROMO",
+      "storeCode": "circaMainStore",
+      "rootCode": "CIRCA_COUPON_GP-A11_PROMO",
+      "policyFingerprint": "940e6fdbaeea2f311460cfdc768d599122058992d3c581168f1672def4802e37",
+      "commandReference": "opening-CIRCA_COUPON_GP-A11_PROMO"
+    }
+  ],
+  "couponBatches": []
+}

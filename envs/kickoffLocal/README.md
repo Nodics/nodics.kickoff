@@ -216,9 +216,9 @@ schedule, grants consent or sends a message. Inspect again after uncertainty.
 
 Agora Web (`agoraWeb`) and eWaste own the storefront endpoint defaults.
 Commerce admits the Apparel storefront origin when its Agora composition selects Apparel.
-Platform independently selects the `agora.apparel` project Sample. Its storefront
-therefore remains available to the WCMS Online and Process receivers when Commerce
-selects no Agora domain. Waste admits the Circa browser and Telegram origins from
+Platform, Commerce Staged and WCMS Staged request the reference pack for
+the selected domain. Selecting `none` also removes the derived Agora origin
+from receivers that rely on this deployment selection. Waste admits the Circa browser and Telegram origins from
 eWaste. It does not admit the Apparel origin. Platform and WCMS Online serve
 both applications. WCMS Staged serves Circa through its general Media proxy.
 Process serves Circa’s communications and Agora reviews. Agora discovers the

@@ -34,6 +34,7 @@ const proposal = require("./fixtures/circaDemoPolicyProposal.json");
 const manifest = require("../data/manifest.json");
 const plan = require("../data/sample-v001/publication/records/publicationPlan.json");
 const policies = Object.values(require("./fixtures/history/circaPromotionReviewedData"));
+const fresh = Object.values(require("../data/sample-v001/commerce/records/circaPromotionData"));
 const stores = Object.values(require("../data/sample-v001/store/records/circaStoreData"));
 const groups = [["GreenPerks", "greenperks", "GREENPERKS_RETAIL"],
   ["RenewWorks", "renewworks", "RENEWWORKS_REPAIR_REUSE"],
@@ -81,11 +82,14 @@ test("each issuer has a budget-only original and exact replay-only issuance of 1
     assert.equal(budget.campaigns.length, policies.filter(row => row.enterpriseCode === issuer).length);
     assert.equal(issuance.couponBatches.length, budget.campaigns.length);
     for (const campaign of budget.campaigns) {
-      const row = policies.find(row => row.code === campaign.promotionCode);
+      const row = SERVICE.DefaultCouponOfferService.prepareSampleRow(fresh.find(row => row.code === campaign.promotionCode),
+        "2027-01-02T12:30:00.000Z");
       assert.equal(row.enterpriseCode, issuer);
       assert.equal(campaign.storeCode, proposal.marketplaceStore);
       const policy = publication.capturePolicy("promotion", { ...row, versionId: 0 }, { tenant: row.tenant, enterpriseCode: issuer });
-      assert.equal(campaign.policyFingerprint, publication.fingerprint(policy));
+      assert.equal(campaign.policyFingerprint, publication.samplePolicySelection(policy));
+      const item = payload(manifest.sections["circa" + title + "PublicationPlan"]).items.find(entry => entry.rootCode === row.code);
+      assert.equal(item.sourceVersion, campaign.policyFingerprint);
       assert.deepEqual(issuance.campaigns.find(item => item.promotionCode === row.code), { ...campaign,
         admissionContribution: { moduleName: "circa.ewaste", releaseCode: `circa.ewaste:circa${title}Budget`,
           version: budgetSection.version, checksum: checksum(budgetSection) } });
@@ -124,7 +128,13 @@ test("four independently signed publication plans preserve all 84 roots without 
   const items = subsets.flatMap(subset => subset.items);
   assert.equal(items.length, 84);
   assert.equal(new Set(items.map(item => item.code)).size, 84);
-  assert.deepEqual(items.slice().sort((a, b) => a.code.localeCompare(b.code)), plan.items.slice().sort((a, b) => a.code.localeCompare(b.code)));
+  for (const item of items) {
+    const previous = plan.items.find(entry => entry.rootCode === item.rootCode && entry.domain === item.domain);
+    assert(previous);
+    if (item.domain !== "promotion") assert.deepEqual(item, previous);
+    else assert.deepEqual({ ...item, code: previous.code, sourceVersion: previous.sourceVersion,
+      input: { ...item.input, publicationCode: previous.code } }, previous);
+  }
   for (const item of items) assert.deepEqual(Object.keys(item).sort(), ["code", "domain", "input", "rootCode", "rootType", "sourceVersion"]);
 });
 
@@ -248,6 +258,54 @@ test("all coupon variants and both variant locales select the exact owner-issued
       assert.equal(row.attributes.couponBatchCode, intent.batchCode);
       assert.equal(row.attributes.demoPurchaseUnits, proposal.quantityPerCouponCampaign);
       assert.equal(row.attributes.inventoryStrategy, "COUPON_CODE_POOL");
+    }
+  }
+});
+
+test("only the exact Online policy and authorized issuer can resolve a Sample budget or issuance", async t => {
+  const prior = { CONFIG: global.CONFIG, SERVICE: global.SERVICE, CLASSES: global.CLASSES };
+  t.after(() => Object.assign(global, prior));
+  global.CLASSES = { NodicsError: class extends Error { constructor(code) { super(code); this.code = code; } } };
+  const admission = require(path.join(promotionRoot, "src/service/defaultPromotionBudgetAdmissionService"));
+  const offers = require(path.join(promotionRoot, "src/service/defaultCouponOfferService"));
+  const defaults = require(path.join(promotionRoot, "config/properties")).promotion;
+  global.CONFIG = { get: () => ({ ...defaults, publication: { ...defaults.publication, runtimeRole: "ONLINE" } }) };
+  let records, roots;
+  global.SERVICE = {
+    DefaultPromotionBudgetAdmissionService: admission,
+    DefaultCouponOfferService: offers,
+    DefaultSecuredRequestPipelineService: {
+      getGrantedPermissions: request => request.authData.loginId === "manager" ? ["commerce.promotion.manage"] : [],
+      isPermissionGranted: (name, granted) => granted.includes(name)
+    },
+    DefaultPromotionPublicationService: { ...publication, deliveryRoots: async () => roots, readActivated: async () => records }
+  };
+  for (const [title, , issuer] of groups) {
+    const section = manifest.sections["circa" + title + "Budget"];
+    const data = payload(section);
+    const request = { authData: { tokenType: "access", principalType: "human", loginId: "manager", tenant: "default", entCode: issuer },
+      contribution: { moduleName: "circa.ewaste", version: section.version, releaseCode: "circa.ewaste:circa" + title + "Budget", checksum: checksum(section) } };
+    for (const campaign of data.campaigns) {
+      const source = fresh.find(item => item.code === campaign.promotionCode);
+      const row = offers.prepareSampleRow(source, "2029-01-02T12:30:00.000Z");
+      const policy = publication.capturePolicy("promotion", { ...row, versionId: 0 }, { tenant: row.tenant, enterpriseCode: issuer });
+      const input = setup.campaignRequest(request, campaign);
+      roots = [row.code];
+      records = [{ schema: "promotion", policy }];
+      const resolver = { ...setup, payload: async () => ({ campaigns: [structuredClone(campaign)] }) };
+      const result = await resolver.resolvedPayload(request);
+      assert.equal(result.campaigns[0].policyFingerprint, publication.fingerprint(policy));
+      assert.ok(campaign.policyFingerprint.startsWith("sample."));
+      await assert.rejects(admission.resolveSampleFingerprint({ ...input, authData: { ...input.authData, loginId: "reader" } }));
+      await assert.rejects(admission.resolveSampleFingerprint({ ...input, authData: { ...input.authData, entCode: "other" } }));
+      await assert.rejects(admission.resolveSampleFingerprint({ ...input, storeCode: "different" }));
+      records = [{ schema: "promotion", policy: { ...policy, versionId: 1 } }];
+      await assert.rejects(resolver.resolvedPayload(request));
+      records = [{ schema: "promotion", policy: { ...policy, validFrom: "2029-01-03T12:30:00.000Z" } }];
+      await assert.rejects(resolver.resolvedPayload(request));
+      records = [{ schema: "promotion", policy }];
+      roots = [];
+      await assert.rejects(resolver.resolvedPayload(request));
     }
   }
 });

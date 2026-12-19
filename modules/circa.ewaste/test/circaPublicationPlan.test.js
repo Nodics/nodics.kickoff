@@ -158,7 +158,10 @@ test("financial pins match real owner exact-version capture and retention with i
   ]) {
     const title = domain[0].toUpperCase() + domain.slice(1);
     const publication = owner(domain, `default${title}PublicationService`);
-    const sources = { [rootType]: rows(name) };
+    // The retired, fixed November source is still the subject of the historical 84-root plan.
+    const sources = { [rootType]: domain === "promotion"
+      ? Object.values(require("./fixtures/history/revision-30/circaPromotionData"))
+      : rows(name) };
     if (domain === "pricing") sources.priceRow = await importedPriceRows(sources.priceBook, rows("PriceRow"), scope.tenant);
     const models = Object.fromEntries(
       Object.keys(sources).map((schema) => [
@@ -220,6 +223,34 @@ test("financial pins match real owner exact-version capture and retention with i
       retained.size,
       plan.items.filter((item) => item.domain === domain).length,
     );
+    if (domain === "promotion") {
+      const clock = "2027-01-02T12:30:00.000Z";
+      const fresh = rows(name).map(row => SERVICE.DefaultCouponOfferService.prepareSampleRow(row, clock));
+      sources.promotion.splice(0, sources.promotion.length, ...fresh);
+      for (const row of fresh) {
+        const item = plan.items.find(entry => entry.domain === domain && entry.rootCode === row.code);
+        const issuer = { ...scope, enterpriseCode: row.enterpriseCode };
+        const current = await publication.capture(issuer, item.input);
+        assert.notEqual(current.code, item.sourceVersion);
+        const fixed = current.payload.records[0].policy.couponOffer.expiry;
+        assert.deepEqual(fixed, { mode: "FIXED", at: "2027-03-03T12:30:00.000Z" });
+        assert.deepEqual(await publication.capture(issuer, item.input), current);
+        const selected = ["GreenPerks", "RenewWorks", "LoopCycle"].flatMap(title => {
+          const section = manifest.sections["circa" + title + "PublicationPlan"];
+          return JSON.parse(fs.readFileSync(path.join(dataRoot, Object.keys(section.files)[0]), "utf8")).items;
+        }).find(entry => entry.rootCode === row.code);
+        const exact = { ...selected, sourceVersion: current.code };
+        assert.equal(await publication.validateSetup(exact, issuer, selected), current.code);
+        SERVICE.DefaultPublicationLifecycleService = { create: async input => input.publication };
+        assert.equal((await publication.prepareSetup(issuer, selected)).sourceVersion, current.code);
+        assert.throws(() => publication.assertSetupSelection(current, selected, { ...issuer, enterpriseCode: "other" }));
+        const wrong = { ...selected, sourceVersion: "sample." + "0".repeat(64) };
+        await assert.rejects(publication.prepareSetup(issuer, wrong));
+        await assert.rejects(publication.validateSetup(exact, issuer, wrong));
+        assert.equal((await publication.retainedVersion(item.sourceVersion, issuer)).code, item.sourceVersion);
+      }
+      assert.equal(retained.size, 76);
+    }
   }
 });
 
@@ -447,9 +478,10 @@ test("Native Local selects the reviewed Circa publications and separates issuer 
     environmentCode: "kickoffLocal",
     serverCode: "platformServer",
   });
+  const ownerConfiguration = loadRuntime("wasteServer", "kickoffLocal", {});
   for (const shared of moduleSteps) {
     if (shared.useOwnerRelease) {
-      const ownerSteps = runtime.backofficeApplicationInitialization.preparationReleases.eWaste[shared.code];
+      const ownerSteps = ownerConfiguration.backofficeApplicationInitialization.preparationReleases.eWaste[shared.code];
       assert(ownerSteps.length);
       for (const step of ownerSteps) {
         assert.equal(profile.dataPackages.filter(item => item.code === step.code).length, 1, step.code);
@@ -457,10 +489,6 @@ test("Native Local selects the reviewed Circa publications and separates issuer 
       continue;
     }
     const selected = { ...shared };
-    const match = /^circa\.ewaste:circa(GreenPerks|RenewWorks|LoopCycle)(Budget|Issuance)$/.exec(selected.code);
-    if (match) {
-      selected.code = `circa.ewaste:circa${match[1]}L08${match[2]}`;
-    }
     const { runtimeTarget, ...expected } = selected;
     if (runtimeTarget !== undefined) {
       if (runtimeTarget === true && !expected.targetServer) {
@@ -520,7 +548,7 @@ test("Native Local selects the reviewed Circa publications and separates issuer 
     for (const [name, enterprise] of Object.entries(issuers)) {
       for (const stage of ["Budget", "Issuance"]) {
         const step = operations.find(
-          (item) => item.code === `circa.ewaste:circa${name}L08${stage}`,
+          (item) => item.code === `circa.ewaste:circa${name}${stage}`,
         );
         assert.equal(step.targetRuntimeRole, "COMMERCE");
         assert.equal(step.operatorEnterpriseCode, enterprise);
@@ -539,7 +567,7 @@ test("Native Local selects the reviewed Circa publications and separates issuer 
     // the immutable fresh source pack and the three issuer plans remain separate.
     // circaNativeObservationSelection verifies all 35 exact changes and 11 retained roots.
     const reviewedCatalogue = require("./evidence/setup-observation/circa-native-reviewed-catalogue.json");
-    const selectedSourceItems = ["circaCataloguePublicationPlan", "circaGreenPerksL08PublicationPlan", "circaRenewWorksL08PublicationPlan", "circaLoopCycleL08PublicationPlan"]
+    const selectedSourceItems = ["circaCataloguePublicationPlan", "circaGreenPerksPublicationPlan", "circaRenewWorksPublicationPlan", "circaLoopCyclePublicationPlan"]
       .flatMap(section => section === "circaCataloguePublicationPlan"
         ? reviewedCatalogue.items
         : JSON.parse(fs.readFileSync(path.join(dataRoot, Object.keys(manifest.sections[section].files)[0]), "utf8")).items);
@@ -552,9 +580,9 @@ test("Native Local selects the reviewed Circa publications and separates issuer 
       assert.equal(publication.targetServer, "commerceStaged");
       const publicationEnterprises = {
         "circa.ewaste:circaCataloguePublicationPlan": "GREENPERKS_ONLINE",
-        "circa.ewaste:circaGreenPerksL08PublicationPlan": issuers.GreenPerks,
-        "circa.ewaste:circaRenewWorksL08PublicationPlan": issuers.RenewWorks,
-        "circa.ewaste:circaLoopCycleL08PublicationPlan": issuers.LoopCycle,
+        "circa.ewaste:circaGreenPerksPublicationPlan": issuers.GreenPerks,
+        "circa.ewaste:circaRenewWorksPublicationPlan": issuers.RenewWorks,
+        "circa.ewaste:circaLoopCyclePublicationPlan": issuers.LoopCycle,
       };
       assert(Object.hasOwn(publicationEnterprises, publication.code));
       assert.equal(

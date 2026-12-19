@@ -13,7 +13,7 @@
 
 /**
  * @module nodics.kickoff/modules/kickoffCore/config/properties
- * @description Selects Kickoff project data and composition extensions; reusable defaults remain Framework-owned.
+ * @description Selects the optional Kickoff documentation bundle and CMS baseline.
  * @layer config
  * @owner kickoffCore
  * @override Later customer layers override actual project selections through normal configuration layering.
@@ -33,18 +33,6 @@ module.exports = {
       },
     },
 
-  },
-  activeModules: {
-    compositions: {
-      agora: {
-        environmentVariable: "NODICS_AGORA_DOMAINS",
-        domains: {
-          $config: "domainPacks",
-          groups: ["agora"],
-        },
-        emptySelections: ["none", "commerce"],
-      },
-    },
   },
   backofficeApplicationInitialization: {
     profiles: {

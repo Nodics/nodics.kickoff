@@ -256,7 +256,6 @@ test("project declarations omit extracted mechanics while retaining deployment a
   assert.equal(circa.eWaste.application.backendModuleName, undefined);
   assert.deepEqual(circa.eWaste.application.requiredScenarioModules, [
     { $config: "ref", module: "eWaste", path: "eWaste.application.requiredScenarioModules", spread: true },
-    "wasteRecycling",
   ]);
   assert.equal(circa.eWaste.application.code, "CIRCA_EWASTE");
   assert.equal(circa.eWaste.presentation, undefined);
@@ -270,10 +269,20 @@ test("project declarations omit extracted mechanics while retaining deployment a
   ]) {
     const owner = require(path.join(frameworkRoot, ownerRoot, "package.json"));
     assert.equal(owner.name, name);
-    assert(
-      Number(owner.index) <
-        Number(require("../modules/kickoffCore/package.json").index),
-    );
+    const initializer = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+    const project = require("../modules/kickoffCore/package.json");
+    assert.deepEqual(initializer.sortModules([project.index, owner.index]), [owner.index, project.index]);
+  }
+});
+
+test("customer capabilities load before every environment receiver", () => {
+  const initializer = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+  const project = require("../modules/kickoffCore/package.json");
+  for (const server of require("node:fs").readdirSync(path.join(__dirname, "../envs/kickoffLocal")).filter(name => name.endsWith("Server"))) {
+    const indexes = [project.index, require("../modules/agora.apparel/package.json").index,
+      require("../modules/circa.ewaste/package.json").index, require("../envs/kickoffLocal/package.json").index,
+      require("../envs/kickoffLocal/" + server + "/package.json").index];
+    assert.deepEqual(initializer.sortModules([...indexes].reverse()), indexes);
   }
 });
 
@@ -462,6 +471,6 @@ test("Native owner graph supplies defaults without widening optional capabilitie
   );
   assert.deepEqual(
     waste.eWaste.application.requiredScenarioModules,
-    [ewaste.eWaste.application.backendModuleName, "wasteRecycling"],
+    [ewaste.eWaste.application.backendModuleName],
   );
 });

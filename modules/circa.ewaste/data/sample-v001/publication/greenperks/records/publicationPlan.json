@@ -2,13 +2,13 @@
   "contractVersion": 1,
   "items": [
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C01_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C01_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C01_PROMO",
-      "sourceVersion": "f894c06a35173897b625ccd5d6a3890df32672f3529279e170e97b223759b48e",
+      "sourceVersion": "sample.cba119c5ea6acbc19c92058ea484e8555dee7ea44c06f0f628be37afa7ebf376",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C01_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C01_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C01_PROMO",
         "references": [
@@ -21,13 +21,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C02_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C02_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C02_PROMO",
-      "sourceVersion": "5ddc700f2be61aa8ee07a07f43eb37a11e9726725b62b6407fd2115e3aaaa04c",
+      "sourceVersion": "sample.5a4f0fae47949a2d29e5435be8beb187bc2a7585650606fa3d09e3fb99335865",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C02_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C02_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C02_PROMO",
         "references": [
@@ -40,13 +40,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C03_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C03_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C03_PROMO",
-      "sourceVersion": "275f873a6549eea13e53d99f9d29bdd51aea61024929712ea66d7cde59294e75",
+      "sourceVersion": "sample.7913b6ad055ffce3aabecd057e2f8c9e146445989e41100580bc64d896c18276",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C03_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C03_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C03_PROMO",
         "references": [
@@ -59,13 +59,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C04_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C04_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C04_PROMO",
-      "sourceVersion": "5d1b7e8bfd99e93174134340fa6cae5a45dff9201016e61b0a7cf7b120ba5f16",
+      "sourceVersion": "sample.6f77deb1683415123053c95b005fded4b1b96c6de6a436a08a87b23a77b2e84d",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C04_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C04_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C04_PROMO",
         "references": [
@@ -78,13 +78,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C05_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C05_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C05_PROMO",
-      "sourceVersion": "2c50e0f25926f2b5542d5d37eb22e495c8f0a5cbcd78c97ec973456854b8d2ac",
+      "sourceVersion": "sample.008c0b2e2b82b406fd70b747dac9b0ef8a11b4358ed1a25f4701da03f11b778c",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C05_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C05_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C05_PROMO",
         "references": [
@@ -97,13 +97,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C06_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C06_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C06_PROMO",
-      "sourceVersion": "1a7932998e920430662a0d73f5f4518f11cd25c41b7e24b0ae5c5ecded7b5c3e",
+      "sourceVersion": "sample.68b33e75625f4cf9a2ce3101b3063fd8ceee2fb04b43c62c7c4f0fa777223c16",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C06_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C06_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C06_PROMO",
         "references": [
@@ -116,13 +116,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C07_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C07_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C07_PROMO",
-      "sourceVersion": "4d3d8da929b01836c6c353755e6958d4bf9941c18a74a102d0e167f98e7988c7",
+      "sourceVersion": "sample.8bbbf42ecd19dab6a668a27856a0e0302abaaface67ed8c947e16eebb31e03f9",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C07_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C07_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C07_PROMO",
         "references": [
@@ -135,13 +135,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C08_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C08_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C08_PROMO",
-      "sourceVersion": "77d9ed304938f56891cc82b9f935cc39565a2f85189bf2a7b4b9c7a7efc7bb59",
+      "sourceVersion": "sample.43b559bdbfe65889fcb37144fd25fb791fb1e2826b9bcd7e909858ec9c801ced",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C08_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C08_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C08_PROMO",
         "references": [
@@ -154,13 +154,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C09_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C09_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C09_PROMO",
-      "sourceVersion": "0b236fa8e70497ee68f83c130ace4fd5032deddee3a05f8d19d12db77098c162",
+      "sourceVersion": "sample.37e7b599b161b3a98102418bb989ca4ccda43f8bbf1875523711b7e93052b9f5",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C09_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C09_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C09_PROMO",
         "references": [
@@ -173,13 +173,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C10_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C10_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C10_PROMO",
-      "sourceVersion": "fb44164048f06ac8ecbefa799a01e5169726b0cf17e5c30559531e7da7f9452f",
+      "sourceVersion": "sample.ea6fdb05d60a1a1c18aa7ff685974b1953707381ff7fec6790c9ba00d2c9f8a4",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C10_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C10_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C10_PROMO",
         "references": [
@@ -192,13 +192,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C11_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C11_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C11_PROMO",
-      "sourceVersion": "c765aff3d9cb651a7cb7422884fe5863bb4a33b40c27103e7f7dc82255643732",
+      "sourceVersion": "sample.9e88069d78c5c74da9e4214535a7a8488b8bd2961c558dc563dbdeda66cb5d83",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C11_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C11_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C11_PROMO",
         "references": [
@@ -211,13 +211,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-C12_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-C12_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-C12_PROMO",
-      "sourceVersion": "56b7926c6f2bc38780488bb18ab44dcb4d3180436b77f7a77378872600accbc9",
+      "sourceVersion": "sample.d39250dd10388df38e6c1fe2eef4d17e55a97470a547193b0327aedda069d835",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C12_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-C12_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-C12_PROMO",
         "references": [
@@ -230,13 +230,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B01_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B01_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B01_PROMO",
-      "sourceVersion": "c28bcdfdd7cf8d46cc6f84b9986d6d46ef797e81923c2e2261e47439b1505544",
+      "sourceVersion": "sample.bfdb1a8bec430c4c7907fbee1867bc9fb4adaee8e3332f8e3cebbadd1ed7bbd2",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B01_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B01_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B01_PROMO",
         "references": [
@@ -249,13 +249,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B02_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B02_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B02_PROMO",
-      "sourceVersion": "b6a73377c28724fb4bae4bf15b72ec090ff4ae49821f29776c6a5c2723345b66",
+      "sourceVersion": "sample.7b37b387c2b913808b1e3b1174deceda8c89c6e70291b77d0c18c312e847e8b0",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B02_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B02_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B02_PROMO",
         "references": [
@@ -268,13 +268,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B03_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B03_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B03_PROMO",
-      "sourceVersion": "11308a298676b85f81ab67f9a761b1e28d83a7c6a043e52b318ddbd428e3fac6",
+      "sourceVersion": "sample.9102144feb3736db314d5735397b604f80e3a876fdcd9cfc21b90032b19d78d6",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B03_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B03_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B03_PROMO",
         "references": [
@@ -287,13 +287,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B04_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B04_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B04_PROMO",
-      "sourceVersion": "b1c21ee399c391d74c7f430aa8a19277ff82898d5736f5bf6553f878ba30f051",
+      "sourceVersion": "sample.202bdc9e5fc0f47b2a2614d480d07133c4a8fa76ae8650e374cf4a6bc04e965f",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B04_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B04_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B04_PROMO",
         "references": [
@@ -306,13 +306,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B05_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B05_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B05_PROMO",
-      "sourceVersion": "ac8612bda08e484f7b860e46df8c31bbcd42935a84cdd2d8d822ad276c4c66f8",
+      "sourceVersion": "sample.258c9bfc030d331e9dc843d18e95d6479dac8aaf4ccd9d5fd3abdafef94e1f5f",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B05_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B05_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B05_PROMO",
         "references": [
@@ -325,13 +325,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B06_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B06_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B06_PROMO",
-      "sourceVersion": "ecfea20c80c820c757b5d5a4677983592102453ffd6c7e0f65c0a0d34b223d86",
+      "sourceVersion": "sample.2b4d14bd003bc22477e20ec0f5c9abf21ceb09062d49cbeaa710138a7d9908b5",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B06_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B06_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B06_PROMO",
         "references": [
@@ -344,13 +344,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B07_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B07_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B07_PROMO",
-      "sourceVersion": "dcd1635399ac2362416f4a4bc8682fe0661319f5ffd4029cafb8a9d05e1e18f6",
+      "sourceVersion": "sample.d85e451dd056663cf45d9faac604456dac983bf42827d7729a0994ca61b8a207",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B07_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B07_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B07_PROMO",
         "references": [
@@ -363,13 +363,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B08_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B08_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B08_PROMO",
-      "sourceVersion": "ee3ed108babe8b4c582352b7c741a0884d0f801a7088a794f62725c9929b2b1e",
+      "sourceVersion": "sample.4e4b6b39e633cca1fb4f7990ce87adbb0daeb53af93a52042bbc7c2c5e4ce844",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B08_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B08_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B08_PROMO",
         "references": [
@@ -382,13 +382,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B09_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B09_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B09_PROMO",
-      "sourceVersion": "335e47f823bbc93a17ee5d29f58f9816a1e4fd15110135bd45fbd04412055518",
+      "sourceVersion": "sample.2b178a6fb8282139f1ae18a2f2ae6f175f32a70fcdfabd664835f26b1bdd8409",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B09_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B09_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B09_PROMO",
         "references": [
@@ -401,13 +401,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B10_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B10_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B10_PROMO",
-      "sourceVersion": "a9887550d08c4dd1da8beb88a872f0c683c150500d790d15b758e707e6b6cea3",
+      "sourceVersion": "sample.270b0b3a358853e6c834988d2c507e67bdc54aaee14dfb878b8826b0ecb1c80a",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B10_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B10_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B10_PROMO",
         "references": [
@@ -420,13 +420,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B11_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B11_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B11_PROMO",
-      "sourceVersion": "cb17e5312f7f464bee29067a7cd7565e0d72d808f2e092609bd9e72bb105d794",
+      "sourceVersion": "sample.eccc37c25347e2c58df0c1d47853c89143fc7ec47bbd934977447b4e6ee1f175",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B11_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B11_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B11_PROMO",
         "references": [
@@ -439,13 +439,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-B12_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-B12_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-B12_PROMO",
-      "sourceVersion": "d1da85e32fafffba3e8ec8ce8c411bb352eafbc7358dff75a56cb3b3180f47c7",
+      "sourceVersion": "sample.b8695e94306bb09fb23979c748c41374d4942b986eb9aa134f0de94b04eb8f3c",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B12_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-B12_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-B12_PROMO",
         "references": [
@@ -458,13 +458,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A01_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A01_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A01_PROMO",
-      "sourceVersion": "4e3b79d4bbbdb49a8f3f57f721780ce7cf26cda873c0af5d3a7dbc7daf00fc66",
+      "sourceVersion": "sample.1e117e2cc3920dbdbfd9eaba5b2130b3fa27ed26f4d6bf248be8cbab74df3146",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A01_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A01_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A01_PROMO",
         "references": [
@@ -477,13 +477,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A02_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A02_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A02_PROMO",
-      "sourceVersion": "f78ce21cbc17bbd8d6445e9652242a80fd1793b85f893c34a8aa9f7d0b225319",
+      "sourceVersion": "sample.14382bc0791814965ab1444e0a38e005435a1bc8f880b4ccd8af03ab2e957900",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A02_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A02_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A02_PROMO",
         "references": [
@@ -496,13 +496,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A03_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A03_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A03_PROMO",
-      "sourceVersion": "0da6ddc56146b27bdb6c96f7420ad329b154671a7c27a275e16f1f1ea8cd49a0",
+      "sourceVersion": "sample.fc2630b8563deef98e67d72e34be40ed28f83ed5694f1626a151c4068e0d4218",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A03_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A03_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A03_PROMO",
         "references": [
@@ -515,13 +515,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A04_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A04_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A04_PROMO",
-      "sourceVersion": "b621e15f07d213ba6e1182d7aab4412233f12c5b603b661545648299215bdf58",
+      "sourceVersion": "sample.143da9b1fecbcc95efc15989ffee114e3d093f08cf1d10c616c8150fd0c13e81",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A04_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A04_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A04_PROMO",
         "references": [
@@ -534,13 +534,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A05_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A05_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A05_PROMO",
-      "sourceVersion": "e03354e9c2de7dac642802db77a8776eb9aac5142711994ac0d3c5928026302c",
+      "sourceVersion": "sample.c449564012f9651abb7929cd23aac651706633a1afea847da877ff0fe399999b",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A05_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A05_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A05_PROMO",
         "references": [
@@ -553,13 +553,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A06_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A06_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A06_PROMO",
-      "sourceVersion": "ff98bfa4971097c1491eaf8ed904ab8f812a4a72b96587ad6b4d5c536ff67d23",
+      "sourceVersion": "sample.e046d7418fb9480a6760fe3b254cfe53e68e610b6884d4e3a86bed7730710588",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A06_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A06_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A06_PROMO",
         "references": [
@@ -572,13 +572,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A07_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A07_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A07_PROMO",
-      "sourceVersion": "fdc506ae140cb79c23b904db0be77f4ba29ace26ded249105dd44f27e096d3cf",
+      "sourceVersion": "sample.d92789fa04ceb002efaf0b5c4d94a4a43aceb1ee8554ed4f922e286a95d7dd7b",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A07_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A07_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A07_PROMO",
         "references": [
@@ -591,13 +591,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A08_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A08_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A08_PROMO",
-      "sourceVersion": "c7be544bb3b120947bdd7cecb04d4aacf567ed73425e75840ffd28fd30b8c75c",
+      "sourceVersion": "sample.bc868c16a26b2d933e201e4283f5902b554282b5449b68306adc06d464e58f91",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A08_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A08_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A08_PROMO",
         "references": [
@@ -610,13 +610,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A09_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A09_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A09_PROMO",
-      "sourceVersion": "0bec8ce114ab09e56b50fb9393fd37a2e9e250a31e1403e487126a7878920500",
+      "sourceVersion": "sample.3e3f288bf4a22523e2e91419882104def3b5f8d98b05029a0cf9c07441314272",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A09_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A09_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A09_PROMO",
         "references": [
@@ -629,13 +629,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A10_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A10_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A10_PROMO",
-      "sourceVersion": "d0ec864ee294a16ea21af80af3eab2277d633e13d3a0f1d71f8a2beb123dd19c",
+      "sourceVersion": "sample.7d1ff257b4f8e5d6400114ffe6581c7cc2261c16b6cc455667257a47fc8f9292",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A10_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A10_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A10_PROMO",
         "references": [
@@ -648,13 +648,13 @@
       }
     },
     {
-      "code": "circa-promotion-CIRCA_COUPON_GP-A11_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_GP-A11_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_GP-A11_PROMO",
-      "sourceVersion": "63b03c33b29b62ca8b8a05b8f4f6e27976d3b91c161baf8af811727d79ad52aa",
+      "sourceVersion": "sample.43017e62b28b995f31b05044cb4f8585d482c0720671a772d779882d37afbbde",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A11_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_GP-A11_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_GP-A11_PROMO",
         "references": [

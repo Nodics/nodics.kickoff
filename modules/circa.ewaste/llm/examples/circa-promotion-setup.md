@@ -1,5 +1,7 @@
 # Circa Reviewed Promotion Setup
 
+For a fresh Sample use the [current window](../contracts/circa-promotion-setup.md#fresh-sample-window). The instructions below are replay evidence only.
+
 All 38 fixed-expiry offers reached their original deadline on 8 November 2026 in Dubai. The two selections below document historical adoption and receipt recovery. A fresh acceptance purchase needs an independently approved, currently valid offer and seller decision.
 
 The remaining three RenewWorks/LoopCycle replacements have a separate

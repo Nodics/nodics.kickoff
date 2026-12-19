@@ -32,7 +32,8 @@ test("Local Nexus setup targets co-hosted Engagement through its actual Process 
   const code = "nexus.web:nexusEngagementOperational";
   const workflowCode = "media:mediaPublicationWorkflow";
   assert.deepEqual(source.find(step => step.code === workflowCode), { code: workflowCode, useOwnerRelease: true });
-  const workflow = selected.properties.backofficeApplicationInitialization.preparationReleases.media[workflowCode];
+  assert.equal(selected.properties.backofficeApplicationInitialization.preparationReleases?.media, undefined);
+  const workflow = SERVICE.DefaultBackofficeApplicationInitializationService.preparationRelease({}, workflowCode);
   const importer = SERVICE.DefaultDataReleaseService;
   const release = importer.discoverPrerequisite({ moduleName: "media", sectionCode: "mediaPublicationWorkflow" }, workflow.dataType);
   const receiver = importer.releaseInstallerReceiver(release);

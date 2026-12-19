@@ -176,6 +176,14 @@ test('each application imports an independent operational Store before its Stage
     }
     assert.equal(records.store.code, 'agoraApparelStore');
     assert.equal(records.salesChannel.code, 'agoraApparelWeb');
+    const channels = SERVICE.DefaultStoreSalesChannelService;
+    const candidates = channels.discoverSources();
+    const source = channels.retainedCandidate(records.salesChannel, candidates);
+    assert.ok(source && channels.isWebChannel(records.salesChannel, candidates));
+    assert.deepEqual(records.salesChannel.sourceRef, channels.sourceFor(source));
+    assert.equal(source.moduleName, 'agoraCore');
+    assert.equal(source.channelCode, 'WEB');
+    assert.equal(channels.isWebChannel(records.salesChannel, []), false);
     assert.equal(records.pointOfService.code, 'agoraApparelOnline');
     assert.deepEqual(records.store.enterpriseRef, { moduleName: 'profile', schemaName: 'enterprise', code: 'default' });
     assert.equal(records.salesChannel.storeCode, records.store.code);
@@ -229,6 +237,17 @@ test('Native Commerce discovers only the exact explicit operational Samples for 
       assert(!service.discoverReleases('init').some(item => modules.includes(item.moduleName)), selection);
       assert(!service.discoverReleases('core').some(item => modules.includes(item.moduleName)), selection);
       if (selection === 'apparel') {
+        const ownership = SERVICE.DefaultDeploymentModuleOwnershipService;
+        const topology = ownership.runtimeTopology;
+        try {
+          ownership.runtimeTopology = () => topology.call(ownership).map(peer => ({
+            ...peer, modules: peer.modules.filter(name => name !== apparel),
+          }));
+          assert.deepEqual(service.operationalSampleContributions(new Set(NODICS.getActiveModules())), [],
+            'Active apparel alone selects no operational Sample without a Staged pack');
+        } finally {
+          ownership.runtimeTopology = topology;
+        }
         const policy = service.configuration();
         const previous = policy.contributions;
         policy.contributions = [...(previous || []), {

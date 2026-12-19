@@ -499,15 +499,17 @@ test("Native Waste policy stays role-scoped and transport stays deployment-owned
   );
 });
 
-test("WCMS Online admits the independently selected Apparel Sample origin while Waste keeps it closed", () => {
+test("WCMS Online admits only selected Apparel origins while Waste keeps them closed", () => {
   const variables = { NODICS_AGORA_DOMAINS: "none", VITE_AGORA_APPAREL_PORT: "3371" };
   const origin = "http://localhost:3371";
   const platform = loadRuntime("platformServer", "kickoffLocal", variables);
-  assert.ok(activeModuleNames(platform).includes("agora.apparel"));
+  assert.equal(activeModuleNames(platform).includes("agora.apparel"), false);
 
   const online = loadRuntime("wcmsOnlineServer", "kickoffLocal", variables);
   assert.equal(activeModuleNames(online).includes("agora.apparel"), false);
-  const admitted = corsOrigins(online);
+  assert.equal(corsOrigins(online).allowedOrigins.includes(origin), false);
+  const admitted = corsOrigins(loadRuntime("wcmsOnlineServer", "kickoffLocal",
+    { ...variables, NODICS_AGORA_DOMAINS: "apparel" }));
   assert.ok(admitted.allowedOrigins.includes(origin));
   assert.equal(admitted.deniedOrigins.includes(origin), false);
   assert.equal(admitted.allowedOrigins.includes("http://localhost:3300"), false);

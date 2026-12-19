@@ -29,7 +29,7 @@ const checksum = phase => sha(Object.entries(section(phase).files).sort().map(([
 
 test("new instructions preserve all reviewed identities, fingerprints, budgets and existing baseline selections", () => {
   const budget = payload("Budget"), issuance = payload("Issuance");
-  const source = Object.values(require("../data/sample-v001/commerce/records/circaPromotionData"));
+  const source = Object.values(require("./fixtures/history/revision-30/circaPromotionData"));
   assert.equal(reviewed.records.length, 35);
   assert.equal(new Set(reviewed.records.map(row => row.promotionCode)).size, 35);
   assert.equal(budget.campaigns.length, 35);

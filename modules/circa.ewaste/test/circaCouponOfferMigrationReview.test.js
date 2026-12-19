@@ -11,7 +11,7 @@
 
 /**
  * @module circa.ewaste/test/circaCouponOfferMigrationReview.test
- * @description Checks that all current localized coupon promises use the approved fixed expiry.
+ * @description Checks that all current localized coupon promises use the import-relative Sample window.
  * @layer test
  * @owner circa.ewaste
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
@@ -25,17 +25,19 @@ const prices = Object.values(require('../data/sample-v001/commerce/records/circa
 const fs = require('node:fs');
 const path = require('node:path');
 
-test('all current localized coupon promises use the approved fixed expiry', () => {
+test('all current localized coupon promises use the import-relative Sample window', () => {
     const dir = path.join(__dirname, '../data/sample-v001/commerce/records');
     for (const name of fs.readdirSync(dir)) {
         assert.doesNotMatch(fs.readFileSync(path.join(dir, name), 'utf8'), /30 days from successful purchase|"validityDays"/, name);
     }
     const localized = Object.values(require('../data/sample-v001/commerce/records/circaProductLocalizationData'));
-    const current = localized.filter(row => /Valid through 8 November/.test(JSON.stringify(row)));
-    assert.equal(current.length, 70, '35 GreenPerks offers in both existing locales');
+    const current = localized.filter(row => row.attributes?.kind === 'COUPON');
+    assert.equal(current.length, 76);
     for (const row of current) {
-        assert.match(row.description, /2026-11-08T19:59:59\.999Z/);
-        assert.ok(row.attributes.terms.some(term => term.includes(review.proposal.expiresAt)));
+        const window = row.locale === 'ar' ? /60 يومًا من تاريخ استيراد/ : /60 days from the original Sample import/;
+        assert.match(row.description, window);
+        assert.equal(row.attributes.expiresAt, undefined);
+        if (row.attributes.terms) assert.ok(row.attributes.terms.some(term => window.test(term)));
     }
 });
 
@@ -52,7 +54,7 @@ test('all 38 current offers preserve exact reward-price and benefit mappings', (
         assert.equal(row.couponOffer.requirements.priceRef, matches[0].code);
         assert.deepEqual(row.couponOffer.supply, {mode: 'LIMITED', quantity: 100});
         assert.equal(row.couponOffer.ownerLimit, 1);
-        assert.deepEqual(row.couponOffer.expiry, {mode: 'FIXED', at: review.proposal.expiresAt});
+        assert.deepEqual(row.couponOffer.expiry, {mode: 'FROM_IMPORT', days: 60});
         assert.ok(row.couponOffer.terms.length, row.code);
         assert(!JSON.stringify(row.couponOffer).includes('30 days'));
     }
@@ -66,9 +68,27 @@ test('approved source terms do not claim installed adoption', () => {
     assert.deepEqual(review.proposal, { status: 'APPROVED_LOCAL_NEW_OFFERS_ONLY', expiryDate: '2026-11-08',
         expiryTimeZone: 'Asia/Dubai', expiresAt: '2026-11-08T19:59:59.999Z', lifetimeSupply: 100, ownerLimit: 1 });
     assert.equal(new Date('2026-11-08T23:59:59.999+04:00').toISOString(), review.proposal.expiresAt);
-    assert.equal(promotions.filter(row => row.validTo).length, 3);
+    assert.equal(promotions.filter(row => row.validTo || row.validFrom).length, 0);
+    const previous = Object.values(require('./fixtures/history/revision-30/circaPromotionData'));
+    assert.equal(previous.filter(row => row.validTo).length, 3);
+    assert.ok(previous.every(row => row.couponOffer.expiry.at === review.proposal.expiresAt));
     assert.match(review.unresolved.sourceImplementation, /semantic source identities preserved/);
     assert.match(review.unresolved.liveAdoption, /pending/);
     assert.match(review.installedAdoption, /Existing receipts retain original identities and rights/);
     assert.equal(Object.hasOwn(review, 'couponOffer'), false);
+});
+
+test('revision 30 Commerce replays from its exact original file set', () => {
+    const hash = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+    const directory = path.join(__dirname, 'fixtures/history/revision-30');
+    const files = require('./fixtures/history/revision-30/commerce.json').files;
+    const plan = require('./evidence/setup-observation/circa-native-reviewed-revision-30.json');
+    const pinned = plan.stages.find(step => step.code === 'circa.ewaste:commerce').release;
+    const members = Object.keys(files).sort().map(file => {
+        const prior = path.join(directory, path.basename(file));
+        const bytes = fs.readFileSync(fs.existsSync(prior) ? prior : path.join(__dirname, '../data', file));
+        assert.equal(hash(bytes), files[file], file);
+        return file + ':' + files[file];
+    });
+    assert.equal(hash(members.join('|')), pinned.checksum);
 });

@@ -12,16 +12,15 @@
       "modules": [
         "redisCache",
         "ewaste",
+        "web",
         "catalog",
         "wcmsExperience",
         "cmsStaged",
         "kickoffCore",
-        "kickoffApi",
-        "kickoffInt",
         {
           "$config": "composition",
           "name": "agora",
-          "field": "projectPacks",
+          "field": "referencePacks",
           "spread": true
         }
       ]
@@ -58,6 +57,7 @@
       "nodics.platform",
       "nodics.process",
       "nodics.docs",
+      "nodics.accelerators/modules/agora",
       "nodics.accelerators/modules/nexus"
     ],
     "runtimeIdentity": {

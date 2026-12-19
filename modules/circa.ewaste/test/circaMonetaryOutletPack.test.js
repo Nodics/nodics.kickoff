@@ -329,9 +329,9 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
   const publications = steps.filter(step => step.type === "GOVERNED_PUBLICATIONS");
   const expectedPublications = [
     ["circaCataloguePublicationPlan", "GREENPERKS_ONLINE", 46],
-    ["circaGreenPerksL08PublicationPlan", "GREENPERKS_RETAIL", 35],
-    ["circaRenewWorksL08PublicationPlan", "RENEWWORKS_REPAIR_REUSE", 2],
-    ["circaLoopCycleL08PublicationPlan", "LOOPCYCLE_RECYCLING", 1],
+    ["circaGreenPerksPublicationPlan", "GREENPERKS_RETAIL", 35],
+    ["circaRenewWorksPublicationPlan", "RENEWWORKS_REPAIR_REUSE", 2],
+    ["circaLoopCyclePublicationPlan", "LOOPCYCLE_RECYCLING", 1],
     ["circaGreenPerksOutletPublicationPlan", "GREENPERKS_RETAIL", 6],
     ["circaRenewWorksOutletPublicationPlan", "RENEWWORKS_REPAIR_REUSE", 4],
     ["circaLoopCycleOutletPublicationPlan", "LOOPCYCLE_RECYCLING", 4],
@@ -353,7 +353,7 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
   const plan = JSON.parse(fs.readFileSync(path.resolve(__dirname, "..", selectedPlan.path), "utf8"));
   assert.equal(predecessor.revision, 3);
   assert.equal(previousObservation.revision, 7);
-  assert.equal(plan.revision, 30);
+  assert.equal(plan.revision, 32);
   assert(plan.revision > previousObservation.revision);
   const retained = require("./evidence/setup-observation/history/circa-native-reviewed-revision-4.json");
   const historical = require("./evidence/setup-observation/history/circa-native-reviewed-revision-18.json");

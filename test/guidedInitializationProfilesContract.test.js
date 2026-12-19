@@ -379,3 +379,39 @@ assert.deepEqual(
 assert.equal(platformRuntime.servers.wasteServer.endpoint.httpPort, 4370);
 
 });
+
+test("Platform offers owner access definitions separately from startup and assignments", async () => {
+  await resolveRuntime("platformServer");
+  const imports = SERVICE.DefaultDataReleaseService;
+  const catalogue = imports.discoverReleases("init");
+  const profiles = imports.ownedInitializationProfiles();
+  const startup = new Set(Object.values(profiles).filter(profile => profile.startup)
+    .flatMap(profile => profile.steps.flatMap(step => step.releaseCodes)));
+  const roots = [
+    "checkoutCore:enterpriseSpendingAccessRoles",
+    "commercialAgreement:permissionCatalogue",
+    "wasteImpact:carbonEvidencePermission",
+  ].map(code => {
+    const matches = catalogue.filter(entry => entry.releaseCode === code);
+    assert.equal(matches.length, 1, code);
+    const [entry] = matches;
+    assert.equal(entry.selectionPolicy, "EXPLICIT");
+    assert.equal(entry.destinationRole, "PLATFORM");
+    assert.equal(imports.validateDestination(entry), true);
+    assert.equal(NODICS.getActiveModules().includes(entry.moduleName), false);
+    assert.equal(startup.has(code), false);
+    return entry;
+  });
+  const plan = imports.resolvePrerequisiteReleases(roots, "init", CONFIG.get("defaultTenant"));
+  const checkout = plan.releases.filter(release => release.moduleName === "checkoutCore");
+  assert.deepEqual(checkout.map(release => release.sectionCode), [
+    "enterpriseSpendingPermission", "enterpriseSpendingAccessGroups", "enterpriseSpendingAccessRoles",
+  ]);
+  for (const release of plan.releases) {
+    assert.equal(imports.validateDestination(release), true);
+    for (const target of imports.releaseDestinationTargets(release)) {
+      assert.equal(target.moduleName, "profile");
+      assert(["permission", "userGroup", "enterpriseRole"].includes(target.schemaName), target.schemaName);
+    }
+  }
+});

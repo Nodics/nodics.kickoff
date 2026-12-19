@@ -28,9 +28,6 @@
           "field": "sharedModules",
           "spread": true
         },
-        "kickoffCore",
-        "kickoffApi",
-        "kickoffInt",
         "redisCache"
       ]
     },
@@ -41,7 +38,13 @@
     "runtimeConfigurationContributions": [
       {
         "moduleName": "eWaste",
-        "namespace": "digitalCore"
+        "namespace": "digitalCore",
+        "path": ["digitalOwnership"]
+      },
+      {
+        "moduleName": "eWaste",
+        "namespace": "digitalCore",
+        "path": ["ownershipEvidence", "bindingAdmission"]
       }
     ],
     "kind": "server",

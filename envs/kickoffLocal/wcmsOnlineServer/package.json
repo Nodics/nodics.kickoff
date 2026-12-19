@@ -9,9 +9,7 @@
       "modules": [
         "redisCache",
         "wcmsExperience",
-        "kickoffCore",
-        "kickoffApi",
-        "kickoffInt"
+        "kickoffCore"
       ]
     },
     "runtimeRole": {

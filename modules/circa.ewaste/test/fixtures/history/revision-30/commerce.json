@@ -1,0 +1,34 @@
+{
+  "kind": "DATA_RELEASE",
+  "dataType": "sample",
+  "sourceRoot": "sample-v001",
+  "version": "0.0.0",
+  "description": "GREENPERKS_ONLINE marketplace catalogue and 38 issuer-owned approved policies, including exact monetary budgets and ITEM bundles; source terms are not operational authority.",
+  "owningDomain": "circa.ewaste",
+  "lifecycle": "PUBLISHABLE",
+  "destinationRole": "COMMERCE_STAGED",
+  "environmentScope": [
+    "ALL"
+  ],
+  "sensitivity": "PUBLIC",
+  "versioningPolicy": "IMMUTABLE",
+  "publicationPolicy": "REQUIRED",
+  "initialPublicationPolicy": "ADMIN_INITIATED",
+  "removalPolicy": "UNPUBLISH_OR_RETIRE",
+  "files": {
+    "sample-v001/commerce/headers/circaCommerceCatalogHeader.js": "e5d41a28a4dd849143cf3e90887579f86367a0c1c9688baff7d07ee653575d13",
+    "sample-v001/commerce/records/circaCategoryData.js": "24e6bf76f162f0f1ab1648ebf941fcd4478e778bd1d48788f2d3e66b5648c500",
+    "sample-v001/commerce/records/circaCategoryLocalizationData.js": "e5809e31708f7765fbb02c897736264685f6ac833e2f3e55cb448310e33cbb23",
+    "sample-v001/commerce/records/circaPriceBookData.js": "72354ec40a9fb791be4603416dfca1a30b4eb789943210f10577d91b3c38b4c2",
+    "sample-v001/commerce/records/circaPriceRowData.js": "e1b6c1b00d85a23a13e1dae4fcdd46b3f2b0d57f5d03d45d25cbce72657024ce",
+    "sample-v001/commerce/records/circaProductData.js": "bc1caf436f3643e87bf80667702c4e44ac8a9714820aef990f8539273d286625",
+    "sample-v001/commerce/records/circaProductLocalizationData.js": "efdb69c194c9e8b35aa320a6be4961359e930f705948be342b26508d8eca4980",
+    "sample-v001/commerce/records/circaProductVariantData.js": "e0d56664ccc021e2a23f55d4c89a25816b8ba0b94ba958bb2fc01c8a91bbee82",
+    "sample-v001/commerce/records/circaProductVariantLocalizationData.js": "785895a714912c11e56ce1d410c2e8cd71317c411f33a6a6605df3d3e0f7a656",
+    "sample-v001/commerce/records/circaPromotionData.js": "73de18b4344d15ea10dfc21bcbec8311bd9c68cfbcdc1ad127f9289dbb7aad22",
+    "sample-v001/commerce/records/circaTaxPolicyData.js": "0e0cb7ecc93e57919fc8e99aa1e3ef3ae53a9b065b4f47b6129ab9312e77b3bc",
+    "sample-v001/commerce/records/circaWarehouseData.js": "1dbdca99fb4fadd19a133a5686640f22205e3ee5ffc90e3089c624f4d7bb4959"
+  },
+  "displayName": "Circa Commerce catalogue",
+  "selectionPolicy": "EXPLICIT"
+}

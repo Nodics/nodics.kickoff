@@ -461,7 +461,7 @@ test("35 new offers retain 12 cafe, 12 bistro, 11 either-outlet terms and origin
     );
     assert.equal(price.currency, "POINTS");
     assert.equal(Number(price.unitAmount), localized.attributes.rewardPrice);
-    assert.deepEqual(promotion.couponOffer.expiry, { mode: "FIXED", at: "2026-11-08T19:59:59.999Z" });
+    assert.deepEqual(promotion.couponOffer.expiry, { mode: "FROM_IMPORT", days: 60 });
     assert.equal(
       promotion.sellerAuthorizations,
       undefined,
@@ -562,6 +562,57 @@ test("submission, evidence and asset agree with the physical Sample artwork sour
   }
   for(const asset of assets)assert.deepEqual(asset.metadata.photo,one(submissions,asset.sourceSubmissionCode).metadata.photo);
   assert.deepEqual([submissions.length,evidence.length,artwork.size,assets.length],[21,21,10,11]);
+});
+
+test("opening rewards reconcile once to the approved submission, customer and wallet", () => {
+  const section = manifest.sections["waste-opening-assets"];
+  const member = Object.keys(section.files).find(file => file.endsWith("/circaWasteAssetData.json"));
+  const assets = Object.values(require(path.join(root, member)));
+  const submissions = records("waste", "circaWasteSubmissionData");
+  const customers = records("profile", "circaCustomerData");
+  const wallets = records("loyalty", "circaLoyaltyWalletData");
+  const entries = records("loyalty", "circaRewardLedgerEntryData");
+  const balances = records("loyalty", "circaLoyaltyWalletRewardBalanceData");
+  const [program] = records("loyalty", "circaLoyaltyProgramData");
+  const [carbon] = records("loyalty", "circaLoyaltyRewardTypeData");
+  const once = (rows, match) => {
+    const found = rows.filter(match);
+    assert.equal(found.length, 1);
+    return found[0];
+  };
+  const rewardTypes = [program.defaultRewardTypeCode, carbon.code];
+  const credited = new Set();
+  assert.equal(new Set(entries.map(row => row.idempotencyKey)).size, entries.length);
+  assert.deepEqual(assets.map(row => row.sourceSubmissionCode).sort(),
+    submissions.filter(row => row.submissionStatus === "APPROVED").map(row => row.code).sort());
+  for (const asset of assets) {
+    const submission = once(submissions, row => row.code === asset.sourceSubmissionCode);
+    const customer = once(customers, row => row.code === submission.submitterRef.code);
+    const wallet = once(wallets, row => row.ownerType === "CUSTOMER" && row.ownerCode === customer.code);
+    for (const [refs, type] of [[asset.rewardSettlementRefs, rewardTypes[0]], [asset.carbonSettlementRefs, rewardTypes[1]]]) {
+      const entry = once(entries, row => row.sourceType === "WASTE_ASSET" && row.sourceCode === asset.code &&
+        row.entryType === "EARN" && row.programCode === program.code && row.rewardTypeCode === type);
+      assert.deepEqual(refs, [{ module: "loyaltyLedger", schema: "rewardLedgerEntry", code: entry.code }]);
+      assert.equal(entry.walletCode, wallet.code);
+      credited.add(entry.code);
+    }
+  }
+  assert.equal(credited.size, entries.length);
+  // These opening entries are whole amounts expressed at up to three decimal places.
+  const units = value => {
+    assert.match(value, /^\d+(?:\.\d{1,3})?$/);
+    const [whole, fraction = ""] = value.split(".");
+    return BigInt(whole + fraction.padEnd(3, "0"));
+  };
+  assert.equal(balances.length, wallets.length * rewardTypes.length);
+  for (const wallet of wallets) for (const type of rewardTypes) {
+    const matches = row => row.walletCode === wallet.code && row.rewardTypeCode === type && row.programCode === program.code;
+    const balance = once(balances, matches);
+    const total = entries.filter(matches).reduce((sum, row) => sum + units(row.amount), 0n);
+    assert.equal(units(balance.earned), total);
+    assert.equal(units(balance.available), total);
+    assert.equal(units(balance.reserved), 0n);
+  }
 });
 
 test("each listed Sample certificate has a unique localized Product and a matching primary image", () => {

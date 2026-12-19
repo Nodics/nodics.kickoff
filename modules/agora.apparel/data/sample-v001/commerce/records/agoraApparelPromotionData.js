@@ -25,7 +25,7 @@ module.exports = Object.freeze({
     couponOffer: {
       version: 1,
       supply: { mode: "LIMITED", quantity: 100 },
-      expiry: { mode: "FIXED", at: "2028-01-01T00:00:00.000Z" },
+      expiry: { mode: "FROM_IMPORT", days: 60 },
       requirements: { type: "PAYMENT", priceRef: "agoraStylePass5CouponPrice" },
       terms: [],
     },
@@ -51,8 +51,6 @@ module.exports = Object.freeze({
     budget: {
       limit: "500.00",
     },
-    validFrom: "2026-01-01T00:00:00.000Z",
-    validTo: "2028-01-01T00:00:00.000Z",
     revision: 1,
     active: true,
     enterpriseCode: "default",
@@ -62,7 +60,7 @@ module.exports = Object.freeze({
     couponOffer: {
       version: 1,
       supply: { mode: "LIMITED", quantity: 50 },
-      expiry: { mode: "FIXED", at: "2028-01-01T00:00:00.000Z" },
+      expiry: { mode: "FROM_IMPORT", days: 60 },
       requirements: { type: "PAYMENT", priceRef: "agoraCapsuleEdit10CouponPrice" },
       terms: [],
     },
@@ -88,8 +86,6 @@ module.exports = Object.freeze({
     budget: {
       limit: "500.00",
     },
-    validFrom: "2026-01-01T00:00:00.000Z",
-    validTo: "2028-01-01T00:00:00.000Z",
     revision: 1,
     active: true,
     enterpriseCode: "default",
@@ -99,7 +95,7 @@ module.exports = Object.freeze({
     couponOffer: {
       version: 1,
       supply: { mode: "LIMITED", quantity: 20 },
-      expiry: { mode: "FIXED", at: "2028-01-01T00:00:00.000Z" },
+      expiry: { mode: "FROM_IMPORT", days: 60 },
       requirements: { type: "PAYMENT", priceRef: "agoraPrivateSale20CouponPrice" },
       terms: [],
     },
@@ -125,8 +121,6 @@ module.exports = Object.freeze({
     budget: {
       limit: "400.00",
     },
-    validFrom: "2026-01-01T00:00:00.000Z",
-    validTo: "2028-01-01T00:00:00.000Z",
     revision: 1,
     active: true,
     enterpriseCode: "default",

@@ -2,13 +2,13 @@
   "contractVersion": 1,
   "items": [
     {
-      "code": "circa-promotion-CIRCA_COUPON_CPN-ECO-15_PROMO-v001",
+      "code": "circa-promotion-CIRCA_COUPON_CPN-ECO-15_PROMO-window",
       "domain": "promotion",
       "rootType": "promotion",
       "rootCode": "CIRCA_COUPON_CPN-ECO-15_PROMO",
-      "sourceVersion": "d3c828bdf10939cb903c6deda81443698fc6eed12ec9d48c07695bc3dd542a5e",
+      "sourceVersion": "sample.b837ac9bfa0ae6ba81b8243894a0ad465b3b242833293f0f90757a85ab4b7e8b",
       "input": {
-        "publicationCode": "circa-promotion-CIRCA_COUPON_CPN-ECO-15_PROMO-v001",
+        "publicationCode": "circa-promotion-CIRCA_COUPON_CPN-ECO-15_PROMO-window",
         "rootType": "promotion",
         "rootCode": "CIRCA_COUPON_CPN-ECO-15_PROMO",
         "references": [

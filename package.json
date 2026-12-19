@@ -26,32 +26,14 @@
     "applicationBuilder": {
       "presets": {
         "commerce": {
-          "label": "Commerce storefront",
           "selected": [
             "commerce"
           ],
-          "domains": [],
-          "excluded": [
-            "agora"
-          ],
           "composition": "commerce",
-          "routes": [
-            "/",
-            "/products"
-          ],
-          "renderers": [
-            "commerce.product.card"
-          ],
           "catalogs": [
             "mainProductCatalog",
             "mainContentCatalog"
           ],
-          "packs": [],
-          "journeys": [
-            "commerce.discovery",
-            "commerce.checkout"
-          ],
-          "explanation": "Base Commerce storefront with shared product discovery and checkout foundations.",
           "storefront": "AGORA",
           "frontends": [
             "AGORA",
@@ -73,7 +55,6 @@
           "packDomains": {
             "nexus.web": "content"
           },
-          "rendererByDomain": {},
           "market": {
             "country": "AE",
             "locale": "en-AE",
@@ -81,34 +62,15 @@
           }
         },
         "apparel": {
-          "label": "Apparel commerce storefront",
           "selected": [
             "commerce",
             "agora"
           ],
-          "domains": [
-            "APPAREL"
-          ],
-          "excluded": [],
           "composition": "apparel",
-          "routes": [
-            "/",
-            "/apparel"
-          ],
-          "renderers": [
-            "agora.apparel.product-card"
-          ],
           "catalogs": [
             "apparelProductCatalog",
             "apparelContentCatalog"
           ],
-          "packs": [
-            "agora.apparel"
-          ],
-          "journeys": [
-            "apparel.size-colour-checkout"
-          ],
-          "explanation": "Apparel storefront with size, colour, style, brand, and fit-oriented product behavior.",
           "storefront": "AGORA",
           "frontends": [
             "AGORA",
@@ -130,9 +92,6 @@
           "packDomains": {
             "agora.apparel": "apparel",
             "nexus.web": "content"
-          },
-          "rendererByDomain": {
-            "apparel": "agora.apparel.product-card"
           },
           "market": {
             "country": "AE",
@@ -253,7 +212,7 @@
     "nodics:publishing-soak": "nodics qualification:publishing-soak",
     "nodics:publishing-interruption-contracts": "nodics qualification:publishing-interruption-contracts",
     "release:check": "nodics release:check",
-    "test:data-ownership": "node --test test/referenceDemoOwnership.test.js test/agoraDataOwnershipContract.test.js test/agoraCommerceReleaseAdmission.test.js modules/agora.apparel/test/apparelOperationalPack.test.js test/circaCommercePublicationAcceptanceConfig.test.mjs test/circaEnterpriseTestProgram.test.js"
+    "test:data-ownership": "node --test test/mediaSampleUseReview.test.js test/referenceDemoOwnership.test.js test/agoraDataOwnershipContract.test.js test/agoraCommerceReleaseAdmission.test.js modules/agora.apparel/test/apparelOperationalPack.test.js test/circaCommercePublicationAcceptanceConfig.test.mjs test/circaEnterpriseTestProgram.test.js"
   },
   "dependencies": {
     "nodics.foundation": "file:../nodics.ai/nodics.foundation"

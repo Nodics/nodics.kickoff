@@ -8,9 +8,6 @@
     "activeModules": {
       "modules": [
         "redisCache",
-        "kickoffCore",
-        "kickoffApi",
-        "kickoffInt",
         "web"
       ]
     },
@@ -74,21 +71,13 @@
     "runtimeConfigurationContributions": [
       {
         "moduleName": "rulesEngine",
-        "namespace": "data"
+        "namespace": "data",
+        "path": ["dataReleases", "contributions"]
       },
       {
         "moduleName": "digitalCore",
-        "namespace": "communication"
-      },
-      {
-        "moduleName": "ewaste",
-        "namespace": "publish",
-        "path": [
-          "setup",
-          "observation",
-          "plans",
-          "circa-native-reviewed"
-        ]
+        "namespace": "communication",
+        "path": ["dispatchEligibilityOwners", "digitalCore"]
       }
     ],
     "runtimeAliases": [

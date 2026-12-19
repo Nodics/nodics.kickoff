@@ -79,5 +79,5 @@ The [original source handoff](../../test/evidence/circa-monetary-outlet-source-h
 records the original payload, manifest and observation hashes. The
 [placement correction](../../test/evidence/circa-monetary-outlet-placement-revision-4-handoff-2026-10-09.json)
 records the subsequent catalogue and observation hashes for revision 4. The
-reviewed revision 30 above identifies the current plan. Runtime imports, approvals, stock admission,
+[module selection](../../config/properties.js) identifies the current plan. Runtime imports, approvals, stock admission,
 signed-in Axis and monetary journeys require their own installed evidence.

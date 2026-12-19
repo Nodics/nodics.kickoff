@@ -37,13 +37,18 @@ test("the Apparel release has consistent enterprise, currency and sellable refer
     candidate => candidate.code === "apparel",
     "Apparel domain in the current Agora composition",
   );
-  assert.equal(domain.projectPack, "agora.apparel");
-  const dataRoot = path.resolve(
-    __dirname,
-    "../modules",
-    domain.projectPack,
-    "data",
+  assert.equal(domain.frameworkGroup, "agora");
+  assert.equal(Object.hasOwn(domain, "projectPack"), false);
+  const pack = uniqueMatch(
+    profile.activeModules.modules,
+    name => name === "agora.apparel",
+    "Explicit Apparel Sample on Commerce Staged",
   );
+  const root = path.resolve(__dirname, "../modules", pack);
+  const metadata = require(path.join(root, "package.json")).nodics;
+  assert.equal(metadata.referenceDemo, true);
+  assert.ok(metadata.extends.includes(domain.frameworkGroup));
+  const dataRoot = path.join(root, "data");
   const manifest = require(path.join(dataRoot, "manifest.json"));
   const sections = Object.values(manifest.sections);
   const release = uniqueMatch(

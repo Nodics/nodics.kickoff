@@ -107,6 +107,16 @@ assert(centreScopes.length > 0);
 for (const scope of centreScopes) assert(pointCodes.has(scope.scopeCode), scope.code);
 
 const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
+// An imported persona has no implicit point grant. Resolve the exact point or its operating Enterprise.
+const access = require(path.join(framework, 'nodics.waste/modules/wasteCore/src/service/defaultWasteOperationalAccessService'));
+const employee = require('../data/sample-v001/network-operators/records/circaNetworkOperatorData').record0;
+assert.deepEqual(employee.userGroups, ['wasteCentreOperatorUserGroup']);
+for (const point of pointRecords) {
+    assert.equal(access.matchesPoint({ scopeType: 'BUSINESS_UNIT', scopeCode: point.code }, point), true);
+    assert.equal(access.matchesPoint({ scopeType: 'BUSINESS_UNIT', scopeCode: employee.code }, point), false);
+    assert.equal(access.matchesPoint({ scopeType: 'ENTERPRISE', scopeCode: point.operatorEnterpriseRef.code }, point), true);
+    assert.equal(access.matchesPoint({ scopeType: 'ENTERPRISE', scopeCode: 'another-operator' }, point), false);
+}
 const vocabulary = (owner, section, schema) => {
     const data = path.join(framework, owner, 'data');
     const release = require(path.join(data, 'manifest.json')).sections[section];

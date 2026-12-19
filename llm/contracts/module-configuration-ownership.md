@@ -17,22 +17,30 @@ the effective deployment graph and owner records.
 | --- | --- |
 | [Project root](../../config/properties.js) | Empty extension point. The shared [Native Local environment](../../envs/kickoffLocal/config/properties.js) also exports an empty properties object. |
 | [Module group](../../modules/config/properties.js), [Kickoff API](../../modules/kickoffApi/config/properties.js) and [Kickoff Integration](../../modules/kickoffInt/config/properties.js) | Empty extension points. Their standard pre- and postscripts remain available for project-specific hooks. |
-| [Kickoff Core](../../modules/kickoffCore/config/properties.js) | Supplies the project's Agora domain composition and documentation pack, setup profile and publication baseline. The four declarations and their consumers are described below. |
+| [Kickoff Core](../../modules/kickoffCore/config/properties.js) | Selects the project documentation pack, setup profile and publication baseline on Platform and the two WCMS receivers. |
 | [Agora Apparel](../../modules/agora.apparel/config/properties.js) | Selects one owner-backed BackOffice Sample profile by code. The empty profile object selects the recipe. Its defaults come from the accelerator owner. |
-| [Circa eWaste](../../modules/circa.ewaste/config/properties.js) | Supplies the reference application's identity, artwork, additional scenario module, reviewed preparation and sealed observation descriptor. BackOffice, eWaste and nPublish consume these declarations. |
+| [Circa eWaste](../../modules/circa.ewaste/config/properties.js) | Supplies the reference application's identity, artwork, reviewed preparation and sealed observation descriptor. BackOffice, eWaste and nPublish consume these declarations. |
 
 The project root, structural group and five customer modules currently contribute no pre- or postscript steps. The Native deployment selects its receivers through their package metadata. A project or runtime selection alone grants no import, publication or caller authority. [Native Local composition](../../envs/kickoffLocal/README.md)
 
+## Accelerator selection
+
+Agora owns `activeModules.compositions.agora`. Commerce selects capabilities.
+Platform, Commerce Staged and WCMS Staged explicitly request `referencePacks`
+for the selected domain. The accelerator works without a Sample when those
+requests are omitted. A deliberate `none` selection removes both. Commerce
+derives the selected operational sections from the Staged pack and its recipe.
+nImport still checks the receiver and the import decision.
+
 ## Kickoff Core
 
-- `activeModules.compositions.agora` selects the current `agora` group or Commerce alone. nConfig resolves the customer Sample pack from package metadata. The group loads `agoraCore`, `agoraCatalog` and `agoraWeb` through its declared dependencies. `agoraCatalog` owns the Product search enrichment.
 - `data.contentPacks.packs.kickoffDocumentation` names the source manifest section and the project's display title. nImport resolves the pack through its content-pack service.
 - `backofficeApplicationInitialization.profiles.kickoffdocs` identifies the Axis documentation reader profile, its type, presentation order and summary. The existing context binding supplies the owning project code.
 - `cms.publication.baselines.kickoffdocs.contentPackCode` connects the CMS publication baseline to that pack. Its release identity, files and checksums come from the project manifest. The current release is `nodics.kickoff@0.0.0`. Release-numbered filenames in its manifest are physical source names. It targets WCMS Staged and requires administrator-initiated publication. [Project data manifest](../../data/manifest.json)
 
 ## Circa reference selection
 
-The Circa profile selects `reviewedCircaPreparation` and references the application code and artwork already declared under `eWaste.application`. The package supplies the reference application's display and frontend identity. Its project module code comes from nConfig's module context. It extends the accelerator's required scenario modules with `wasteRecycling`.
+The Circa profile selects `reviewedCircaPreparation` and references the application code and artwork already declared under `eWaste.application`. The package supplies the reference application's display and frontend identity. Its project module code comes from nConfig's module context. The profile inherits the eWaste scenario requirement. The Waste group already requires `wasteRecycling` on its operational receiver.
 
 The nPublish descriptor identifies the sealed plan by module context, evidence path and checksum. The independent catalogue and plan are kept in the module's evidence directory. Read the selected envelope’s revision and stage count after verifying the bound checksum. Discovery of the plan provides no approval to install a release or publish on behalf of an Enterprise. [Selection](../../modules/circa.ewaste/config/properties.js) · [Inspect the selected plan](../../modules/circa.ewaste/llm/examples/README.md#sealed-setup-evidence-placement) · [Catalogue](../../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-catalogue.json)
 

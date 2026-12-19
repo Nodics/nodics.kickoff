@@ -1069,10 +1069,13 @@ require("node:test")(
     "Native Local inherits the owner empty default until its method catalogue is installed",
   );
   const environmentRoot = path.join(__dirname, "../envs", environment);
-  assert(
-    Number(metadata.index) >
-      Number(require(path.join(environmentRoot, "package.json")).index),
-    "Project-owned defaults load after environment identity and before server overrides",
+  const initializer = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+  const environmentIndex = require(path.join(environmentRoot, "package.json")).index;
+  assert.deepEqual(
+    initializer.sortModules([environmentIndex, metadata.index]),
+    [metadata.index, environmentIndex],
+    "Environment overrides follow project defaults",
   );
   for (const entry of fs.readdirSync(environmentRoot, {
     withFileTypes: true,

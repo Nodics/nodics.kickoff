@@ -28,13 +28,10 @@
           "field": "sharedModules",
           "spread": true
         },
-        "kickoffCore",
-        "kickoffApi",
-        "kickoffInt",
         {
           "$config": "composition",
           "name": "agora",
-          "field": "projectPacks",
+          "field": "referencePacks",
           "spread": true
         },
         "redisCache"
@@ -47,7 +44,8 @@
     "runtimeConfigurationContributions": [
       {
         "moduleName": "eWaste",
-        "namespace": "product"
+        "namespace": "product",
+        "path": ["marketplaceAuthoring", "intentSource"]
       }
     ],
     "kind": "server",

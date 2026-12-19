@@ -42,7 +42,7 @@ const scenarios = Object.freeze([
             'cyberSourceProvider', 'visaProvider', 'paymentProviders', 'payment',
             'fulfillmentCore', 'fulfillment', 'nodics.commerce',
             'agoraCore', 'agoraCatalog', 'agoraWeb', 'agora', 'nodics.kickoff',
-            'kickoffCore', 'kickoffApi', 'kickoffInt', 'kickoffLocal',
+            'kickoffLocal',
             'commerceServer'
         ]),
         expectedApiExposure: Object.freeze(['serviceRegistry', 'commerceCustomer']),
@@ -74,7 +74,6 @@ const scenarios = Object.freeze([
             'cyberSourceProvider', 'visaProvider', 'paymentProviders', 'payment',
             'fulfillmentCore', 'fulfillment', 'nodics.commerce',
             'agoraCore', 'agoraCatalog', 'agoraWeb', 'agora', 'nodics.kickoff',
-            'kickoffCore', 'kickoffApi', 'kickoffInt',
             'agora.apparel',
             'kickoffLocal',
             'commerceStagedServer'
@@ -92,7 +91,9 @@ const scenarios = Object.freeze([
             assert.equal(NODICS.isModuleActive('nodics.discovery'), false);
             assert.equal(NODICS.isModuleActive('search'), true);
             assert.equal(NODICS.isModuleActive('elastic'), true);
-            const selected = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(CONFIG.get('activeModules').compositions.agora).domains;
+            const selected = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(
+        CONFIG.get('activeModules').compositions?.agora ??
+        require(path.join(coreRoot, '../nodics.accelerators/modules/agora/config/properties')).activeModules.compositions.agora).domains;
             assert.equal(NODICS.isModuleActive('agora.apparel'), selected.includes('apparel'));
             assert.equal(NODICS.isModuleActive('agoraCatalog'), selected.includes('apparel'));
             assert.equal(NODICS.isModuleActive('commerceServer'), false);
@@ -121,9 +122,6 @@ const scenarios = Object.freeze([
             'rulesEvaluation',
             'rulesApi',
             'nodics.kickoff',
-            'kickoffCore',
-            'kickoffApi',
-            'kickoffInt',
             'kickoffLocal',
             'wasteServer',
             'waste',
@@ -165,9 +163,6 @@ const scenarios = Object.freeze([
             'locationApproval',
             'locationProjection',
             'nodics.kickoff',
-            'kickoffCore',
-            'kickoffApi',
-            'kickoffInt',
             'kickoffLocal',
             'wasteServer'
         ]),
@@ -186,7 +181,7 @@ const scenarios = Object.freeze([
     }),
     Object.freeze({
         server: 'processServer',
-        expectedModules: Object.freeze(['nodics.foundation', 'publish', 'commsSchema', 'commsCore', 'commsVerification', 'localCommsProvider', 'commsApi', 'nodics.communication', 'engagementCore', 'customerReview', 'customerFeedback', 'testimonial', 'contactSubmission', 'engagementComms', 'engagementApi', 'nodics.engagement', 'nodics.kickoff', 'kickoffCore', 'kickoffApi', 'kickoffInt', 'nexus.web', 'kickoffLocal', 'processServer']),
+        expectedModules: Object.freeze(['nodics.foundation', 'publish', 'commsSchema', 'commsCore', 'commsVerification', 'localCommsProvider', 'commsApi', 'nodics.communication', 'engagementCore', 'customerReview', 'customerFeedback', 'testimonial', 'contactSubmission', 'engagementComms', 'engagementApi', 'nodics.engagement', 'nodics.kickoff', 'nexus.web', 'kickoffLocal', 'processServer']),
         verify: function (coreRoot) {
             const capabilities = CONFIG.get('engagement')?.capabilities || {};
             assert.equal(capabilities.contactSubmission, undefined);
@@ -238,8 +233,6 @@ const scenarios = Object.freeze([
             'nodics.copilot',
             'nodics.kickoff',
             'kickoffCore',
-            'kickoffApi',
-            'kickoffInt',
             'kickoffLocal',
             'platformServer'
         ]),
@@ -273,7 +266,7 @@ const scenarios = Object.freeze([
             'nodics.foundation', 'publish', 'nodics.wcms', 'media', 'cms', 'cmsStaged', 'wcms',
             'discoveryConfig', 'discoveryMapping', 'discoveryProjection', 'discoveryPublication',
             'discoveryQuery', 'discoveryRanking', 'discoveryRuntime', 'nodics.discovery', 'discoverySource',
-            'nodics.kickoff', 'kickoffCore', 'kickoffApi', 'kickoffInt', 'nexus.web',
+            'nodics.kickoff', 'kickoffCore', 'nexus.web',
             'kickoffLocal', 'wcmsStagedServer'
         ]),
         expectedApiExposure: Object.freeze(['schemaApi', 'schemaMaintenance', 'openApiContract', 'mediaManagement', 'dataImport', 'dataExport']),
@@ -302,7 +295,7 @@ const scenarios = Object.freeze([
             'discoveryConfig', 'discoveryMapping', 'discoveryProjection', 'discoveryPublication',
             'discoveryQuery', 'discoveryRanking', 'discoveryRuntime', 'nodics.discovery', 'discoverySource',
             'nodics.kickoff',
-            'kickoffCore', 'kickoffApi', 'kickoffInt', 'kickoffLocal', 'wcmsOnlineServer'
+            'kickoffCore', 'kickoffLocal', 'wcmsOnlineServer'
         ]),
         verify: function (coreRoot) {
             assert.notEqual(CONFIG.get('publishEnabled'), true);
@@ -325,9 +318,6 @@ const scenarios = Object.freeze([
             'nodics.process',
             'cronjob',
             'nodics.kickoff',
-            'kickoffCore',
-            'kickoffApi',
-            'kickoffInt',
             'kickoffLocal',
             'processServer'
         ]),
@@ -363,11 +353,13 @@ async function prepareScenario(scenario) {
     });
 
     assert.equal(NODICS.isModuleActive('kickoffAdministration'), false, 'Synthetic administration module must not be selected');
-    assert.equal(NODICS.isModuleActive('kickoffCore'), true, 'Project-owned administration defaults live in Kickoff Core');
+    for (const name of ['kickoffApi', 'kickoffInt']) assert.equal(NODICS.isModuleActive(name), false);
+    const documentation = ['platformServer', 'wcmsStagedServer', 'wcmsOnlineServer'].includes(scenario.server);
+    assert.equal(NODICS.isModuleActive('kickoffCore'), documentation);
     assert.equal(Boolean(CONFIG.get('backofficeApplicationInitialization')?.runtimeRoleProfiles), false, 'Effective configuration must not contain retired role-profile declarations');
     const apparel = SERVICE.DefaultDataReleaseService?.storefrontPreparationProfiles(
         CONFIG.get('backofficeApplicationInitialization')?.profiles).agoraapparel;
-    if (scenario.server === 'platformServer') assert.ok(apparel);
+
     if (apparel) assert.equal(apparel.owner, 'agora.apparel');
     assert.equal(NODICS.isModuleActive('backoffice'), scenario.server === 'platformServer',
         'Only Platform may serve the shared BackOffice administration profiles');
@@ -382,10 +374,13 @@ async function prepareScenario(scenario) {
             `${pack.code} must target the Platform Profile owner`);
     }
 
-    const selectedDomains = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(CONFIG.get('activeModules').compositions.agora).domains;
+    const selectedDomains = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(
+        CONFIG.get('activeModules').compositions?.agora ??
+        require(path.join(coreRoot, '../nodics.accelerators/modules/agora/config/properties')).activeModules.compositions.agora).domains;
     const apparelSelected = selectedDomains.includes('apparel');
     const disabledModules = apparelSelected ? [] : ['agoraCore', 'agoraCatalog', 'agoraWeb', 'agora'];
-    if (!apparelSelected && scenario.server !== 'platformServer') disabledModules.push('agora.apparel');
+    if (scenario.server === 'platformServer') assert.equal(Boolean(apparel), apparelSelected);
+    if (!apparelSelected) disabledModules.push('agora.apparel');
     scenario.expectedModules.filter(moduleName => !disabledModules.includes(moduleName)).forEach(moduleName => {
         assert.equal(NODICS.isModuleActive(moduleName), true, `${moduleName} should be active`);
     });

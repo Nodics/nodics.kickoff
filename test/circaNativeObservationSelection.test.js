@@ -25,7 +25,7 @@ const root = path.resolve(__dirname, "..");
 const receivers = ["platformServer", "processServer", "commerceServer", "commerceStagedServer",
   "wcmsStagedServer", "wasteServer"];
 const planCode = "circa-native-reviewed";
-const selectedFile = "test/evidence/setup-observation/circa-native-reviewed-revision-30.json";
+const selectedFile = "test/evidence/setup-observation/circa-native-reviewed-revision-32.json";
 const bytes = fs.readFileSync(path.join(root, "modules/circa.ewaste", selectedFile));
 const plan = JSON.parse(bytes);
 const checksum = crypto.createHash("sha256").update(bytes).digest("hex");
@@ -66,7 +66,7 @@ test("historical revision 28 and the independent reviewed catalogue stay exact o
     assert.equal(fs.existsSync(path.join(root, "modules/circa.ewaste/config/setup-observation", name)), false);
 });
 
-test("the two Circa successors change only their reviewed release pins", () => {
+test("Circa successors change only their reviewed release pins", () => {
   const read = (revision, hash) => {
     const bytes = fs.readFileSync(path.join(root, "modules/circa.ewaste/test/evidence/setup-observation",
       "circa-native-reviewed-revision-" + revision + ".json"));
@@ -78,6 +78,7 @@ test("the two Circa successors change only their reviewed release pins", () => {
     [29, "21001bbdc87ecdb5e20884e86fceada41e92e70814359dc4feabb0e2ced1375f",
       ["circaGreenPerksOutletCommerce", "circaRenewWorksOutletCommerce", "circaLoopCycleOutletCommerce", "commerce"]],
     [30, "5b7b5f94e697f1124e22a9b96371ae834f07dad24d215ba8572c9d6764b4e029", ["profile", "operations"]],
+    [31, "c298a4e414b993b2910f67718a38cdbd0dc7af6e6cf7c0a50ce0bba1a5886a36", ["commerce"]],
   ]) {
     const next = read(revision, hash), comparison = structuredClone(next), changed = [];
     comparison.revision = previous.revision;
@@ -92,7 +93,30 @@ test("the two Circa successors change only their reviewed release pins", () => {
     assert.deepEqual(comparison, previous);
     previous = next;
   }
-  assert.deepEqual(plan, previous);
+  assert.equal(checksum, "b8e56983db129eab5ab035298ff526ca2cec7c70408a7c645c694ca6f194f39b");
+  assert.equal(plan.revision, 32);
+  assert.equal(plan.stages.length, 93);
+  const restored = structuredClone(plan);
+  restored.revision = previous.revision;
+  restored.profileDigest = previous.profileDigest;
+  let changes = 0;
+  for (const [index, stage] of restored.stages.entries()) {
+    const old = previous.stages[index];
+    if (!old.code.includes("L08")) continue;
+    changes++;
+    const code = old.code.replace("L08", "");
+    assert.equal(stage.code, code);
+    assert.equal(stage.descriptor.code, code);
+    stage.code = stage.descriptor.code = old.code;
+    if (stage.release) {
+      assert.equal(stage.release.releaseCode, code);
+      assert.equal(stage.release.sectionCode, code.split(":")[1]);
+      Object.assign(stage.release, { releaseCode: old.code, sectionCode: old.release.sectionCode,
+        declaredFiles: old.release.declaredFiles, environmentScope: old.release.environmentScope, checksum: old.release.checksum });
+    } else stage.descriptor.publicationPlan = old.descriptor.publicationPlan;
+  }
+  assert.equal(changes, 9);
+  assert.deepEqual(restored, previous);
 });
 
 test("governed Commerce adoption is explicit and stays outside the sealed Circa plan", async () => {
@@ -160,7 +184,8 @@ test("six native receivers inherit coordinator discovery and adopt the same conf
     const policy = runtime.publish.setup.observation;
     assert.equal(policy.enabled, null);
     assert(activeModuleNames(runtime).includes("publish"));
-    assert.deepEqual(policy.plans[planCode], {
+    if (server === "processServer") assert.equal(policy.plans[planCode], undefined);
+    else assert.deepEqual(policy.plans[planCode], {
       moduleName: "circa.ewaste", path: selectedFile, checksum,
     });
     assert.equal(policy.callers, null);
@@ -406,15 +431,19 @@ test("each native receiver admits its pinned source on the resolved deployment g
     await projection.resolve({ projectRoot: root, frameworkRoot, server, environment: "kickoffLocal" });
     const owner = SERVICE.DefaultPublicationSetupObservationService;
     const imports = SERVICE.DefaultDataReleaseService;
-    const resolved = owner.resolvePlan(planCode);
-    assert.equal(resolved.checksum, checksum);
-    assert.equal(resolved.plan.revision, plan.revision);
     const coordinatorPlacements = SERVICE.DefaultDeploymentModuleOwnershipService.runtimeTopology()
       .filter(placement => placement.serverCode === "platformServer" &&
         placement.runtimeRole.publication === "OPERATIONAL" && placement.modules.includes("backoffice") &&
         !placement.remoteModules.includes("backoffice"));
     assert.equal(coordinatorPlacements.length, 1);
     const coordinator = coordinatorPlacements[0];
+    if (server === "processServer") {
+      assert.throws(() => owner.resolvePlan(planCode));
+      assert.throws(() => owner.resolvePlan(planCode, { ...coordinator, modules: [] }));
+    }
+    const resolved = owner.resolvePlan(planCode, coordinator);
+    assert.equal(resolved.checksum, checksum);
+    assert.equal(resolved.plan.revision, plan.revision);
     const owners = coordinator.modules.filter(module => !coordinator.remoteModules.includes(module));
     const context = initializer.getPropertyBindingContext(path.join(root, "envs", "kickoffLocal", server, "config", "properties.js"));
     const read = property => context.readRuntimeProperty(coordinator.serverCode, property, coordinator.nodeCode, resolved.reference.moduleName);
@@ -461,13 +490,10 @@ test("complete role setup is inherited once and keeps definitions before additiv
   assert.equal(local.backofficeApplicationInitialization.referencePreparation?.[sample.preparationSelection]?.observationPlan, undefined);
   assert.equal(reference.observationPlan, planCode);
   assert.deepEqual(profile.presentation.visual, local.eWaste.application.visual);
-  assert.equal(Object.keys(reference.releaseSelections).length, 6);
-  for (const [original, replacement] of Object.entries(reference.releaseSelections)) {
-    const index = basePackages.findIndex(step => step.code === original);
-    assert(index >= 0);
-    assert.match(original, /(?:Budget|Issuance)$/);
-    assert.equal(profile.dataPackages.filter(step => step.code.startsWith("circa.ewaste:"))[index].code, replacement);
-  }
+  assert.equal(reference.releaseSelections, undefined);
+  const campaigns = basePackages.filter(step => /(?:Budget|Issuance)$/.test(step.code));
+  assert.equal(campaigns.length, 6);
+  for (const { code } of campaigns) assert.equal(profile.dataPackages.filter(step => step.code === code).length, 1);
   const backoffice = require(path.join(frameworkRoot,
     "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
   const steps = backoffice.preparationSteps(profile);
@@ -502,7 +528,7 @@ test("Local catalogue publication selects its reviewed approved successors witho
     "circaProductMediaPublicationPlan", "circaCatalogueMediaCurrentPublicationPlan"];
   for (const code of removed) assert(!steps.some(step => step.code === `circa.ewaste:${code}`));
   for (const issuer of ["GreenPerks", "RenewWorks", "LoopCycle"])
-    assert(steps.some(step => step.code === `circa.ewaste:circa${issuer}L08PublicationPlan`));
+    assert(steps.some(step => step.code === `circa.ewaste:circa${issuer}PublicationPlan`));
 });
 
 test("Native revision 25 changes only the 35 approved copy successors and pins their exact receipts", () => {
@@ -555,4 +581,24 @@ test("Online observer selects only target read hooks without source publication 
   });
   for (const key of ["domainAdapters", "versionProviders", "workflowProviders"])
     assert(Object.values(online.providers[key] || {}).every(value => !value), "Online has no selected source provider");
+});
+
+test("the two prior coupon selections remain reconstructable from their manifests and unchanged members", () => {
+  for (const [moduleName, count] of [["agora.apparel", 3], ["circa.ewaste", 10]]) {
+    const directory = path.join(root, "modules", moduleName);
+    const retained = path.join(directory, "test/fixtures/beforeImportWindow");
+    const { sections } = require(path.join(retained, "manifest.json"));
+    const previous = fs.readdirSync(path.join(retained, "sample-v001"), { recursive: true })
+      .map(name => "sample-v001/" + name).filter(name => fs.statSync(path.join(retained, name)).isFile());
+    assert.equal(previous.length, count);
+    for (const file of previous) {
+      const matches = Object.values(sections).filter(section => section.files?.[file]);
+      assert.equal(matches.length, 1);
+      for (const [member, hash] of Object.entries(matches[0].files)) {
+        const prior = path.join(retained, member);
+        const bytes = fs.readFileSync(fs.existsSync(prior) ? prior : path.join(directory, "data", member));
+        assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), hash, member);
+      }
+    }
+  }
 });

@@ -155,8 +155,9 @@ The canonical project identity is `package.json.name`. Do not create
 `nodics.project.json`; project command aliases are discovered from environment
 server metadata and conventional acceptance scripts. Human-readable project
 metadata lives in `package.json.nodics`. nTooling builds the Native deployment
-from the environment and server packages. `kickoffCore` offers the selected
-Agora domain packs through module metadata. Acceptance commands read project
+from the environment and server packages. Agora owns its capability composition.
+The selected reference receivers request optional content through `referencePacks`.
+`kickoffCore` supplies project documentation. Acceptance commands read project
 fixtures from `test/fixtures/acceptance.json` and Native evidence from
 `test/fixtures/acceptance/kickoffLocal.json`. Data packs are declared by
 each module's `data/manifest.json`. Runtime startup facts are discovered from

@@ -100,7 +100,7 @@ test('governed publication plan covers all active physical and digital roots and
     for (const [domain, count] of [['pricing', 1], ['inventory', 1], ['tax', 1], ['promotion', 3]]) {
         const intents = payload.items.filter(item => item.domain === domain);
         assert.equal(intents.length, count);
-        assert(intents.every(item => /^[a-f0-9]{64}$/.test(item.sourceVersion) && item.input.references.length &&
+        assert(intents.every(item => (domain === 'promotion' ? /^sample\.[a-f0-9]{64}$/ : /^[a-f0-9]{64}$/).test(item.sourceVersion) && item.input.references.length &&
             item.input.references.every(ref => ref.versionId === 0)));
     }
     const step = steps.find(item => item.type === 'GOVERNED_PUBLICATIONS');
@@ -166,7 +166,10 @@ test('campaign instructions pin exact initial policy and bounded coupon intents 
     const payload = JSON.parse(fs.readFileSync(path.join(dataRoot, 'sample-v001/operations/records/promotionSetup.json')));
     assert.equal(payload.campaigns.length, rows.length); assert.equal(payload.couponBatches.length, rows.length);
     assert.equal(new Set(payload.campaigns.map(item => item.promotionCode)).size, rows.length);
-    for (const row of rows) {
+    for (const source of rows) {
+        assert.deepEqual(source.couponOffer.expiry, { mode: 'FROM_IMPORT', days: 60 });
+        const row = owner.prepareSampleRow(source, '2027-12-20T12:00:00.000Z');
+        assert.equal(row.validTo, '2028-02-18T12:00:00.000Z');
         for (const key of ['enterpriseRef', 'issuerEnterpriseRef', 'vendorEnterpriseRef'])
             assert.deepEqual(row[key], { moduleName: 'profile', schemaName: 'enterprise', code: row.enterpriseCode });
         const campaign = payload.campaigns.find(item => item.promotionCode === row.code);
@@ -182,11 +185,10 @@ test('campaign instructions pin exact initial policy and bounded coupon intents 
         assert.equal(Object.hasOwn(row.couponOffer, 'ownerLimit'), false);
         assert.deepEqual(owner.validate(row.couponOffer, row.tenant), row.couponOffer);
         const policy = publication.capturePolicy('promotion', { ...row, versionId: 0 }, { tenant: row.tenant, enterpriseCode: row.enterpriseCode });
-        assert.equal(campaign.policyFingerprint, publication.fingerprint(policy));
+        assert.equal(campaign.policyFingerprint, publication.samplePolicySelection(policy));
         const intent = require('../data/sample-v001/publication/records/publicationPlan.json').items
             .find(item => item.domain === 'promotion' && item.rootCode === row.code);
-        assert.equal(intent.sourceVersion, publication.fingerprint({ tenant: row.tenant, enterpriseCode: row.enterpriseCode,
-            rootType: 'promotion', rootCode: row.code, records: [{ schema: 'promotion', policy }] }));
+        assert.equal(intent.sourceVersion, campaign.policyFingerprint);
         const batch = payload.couponBatches.find(item => item.promotionCode === row.code);
         assert.deepEqual(Object.keys(batch).sort(), ['batchCode', 'commandReference', 'promotionCode', 'quantity']);
         assert(Number.isSafeInteger(batch.quantity) && batch.quantity > 0 && batch.quantity <= 1000);

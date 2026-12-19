@@ -15,11 +15,13 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { loadRuntime, activeModuleNames } = require('./helpers/configuration');
+const { loadRuntime, activeModuleNames, frameworkRoot } = require('./helpers/configuration');
 const projectRoot = path.resolve(__dirname, '..');
 assert.equal(fs.existsSync(path.join(projectRoot, 'modules/nexus.web')), false, 'There must be one content owner');
 const staged = activeModuleNames(loadRuntime('wcmsStagedServer', 'kickoffLocal'));
 assert(staged.includes('nexus'));
+assert.deepEqual(require(path.join(frameworkRoot, 'nodics.accelerators/modules/nexus/package.json')).requiredModules, ['nexusCore']);
+assert(require('../envs/kickoffLocal/wcmsStagedServer/package.json').nodics.activeModules.modules.includes('web'));
 assert(staged.includes('nexus.web'));
 
 const platform = activeModuleNames(loadRuntime('platformServer', 'kickoffLocal'));

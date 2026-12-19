@@ -4,14 +4,14 @@
       "promotionCode": "CIRCA_COUPON_CPN-GRN-30_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_CPN-GRN-30_PROMO",
-      "policyFingerprint": "87f474625cc04dff9a0156cb37cc3b386a4bf9efd07346e9a9aeba49d71d0358",
+      "policyFingerprint": "sample.4839ded358666b613a34e8d0a0b1322f2fcfe9cb8183a9cf543ec7e95102d9e3",
       "commandReference": "opening-CIRCA_COUPON_CPN-GRN-30_PROMO"
     },
     {
       "promotionCode": "CIRCA_COUPON_CPN-SVC-50_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_CPN-SVC-50_PROMO",
-      "policyFingerprint": "c3f140ed895aa30e28dfa4912480a025c793e3754ebd768c18595c5056076cf8",
+      "policyFingerprint": "sample.01a49e300a160c4f7ffc83d84ecc70c66a49ef6d813149b7cccbc332dda84fb4",
       "commandReference": "opening-CIRCA_COUPON_CPN-SVC-50_PROMO"
     }
   ],

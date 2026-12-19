@@ -28,3 +28,5 @@ An import cannot confer publication or production rights.
 Use [Profile’s private handoff](../examples/circa-staff-and-opening.md#collection-operator)
 for the intended operator. Preserve first-use credentials and disabled
 accounts on retry. No generic application needs these demo identities.
+
+The 17 imported points name `NODICS_WASTE_MANAGEMENT_CO` as operator. Use the current point relationship for Enterprise scope or the specific point code for a business unit. The operator Sample prepares a queue reader. It does not select a Store, create a staff assignment or authorize verification. Keep the asset owner separate.

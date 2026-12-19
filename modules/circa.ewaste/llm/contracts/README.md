@@ -31,7 +31,7 @@ customer module supplies the profile wording. eWaste owns the 27 reusable
 release references. Explicit preparation and employee assignment each require
 their own authorised action.
 
-Use the existing manifest-owned Sample JSON for the three L08 issuer and three
+Use the existing manifest-owned Sample JSON for the three import-relative issuer and three
 merchant-outlet publication plans. Their stage selectors keep the reviewed
 order, phase, destination and operator scope. The Native catalogue is a distinct
 reviewed selection with 35 successor intents. Keep that selection explicit

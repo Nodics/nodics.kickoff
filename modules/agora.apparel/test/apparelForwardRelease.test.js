@@ -225,15 +225,24 @@ test('renewal preserves the original purchase terms and changes only the Sample 
         assert.equal(crypto.createHash('sha256').update(exactFixtureSource(source, files[member])).digest('hex'), files[member]);
         files[member] = crypto.createHash('sha256').update(fs.readFileSync(source)).digest('hex');
     }
+    const channel = 'sample-v001/store/records/agoraApparelSalesChannelData.js';
+    const channelFiles = projected.sections.agoraApparelStoreReference.files;
+    const currentChannel = path.join(dataRoot, channel);
+    const historicalChannel = exactFixtureSource(currentChannel, channelFiles[channel]);
+    assert.deepEqual(historicalChannel, fs.readFileSync(path.join(previous, channel)));
+    const { applicationCode, channelCode, sourceRef, ...original } = require(currentChannel).record0;
+    assert.deepEqual(original, require(path.join(previous, channel)).record0);
+    assert.deepEqual([applicationCode, channelCode, sourceRef.applicationCode], ['agoraapparel', 'WEB', applicationCode]);
+    channelFiles[channel] = crypto.createHash('sha256').update(fs.readFileSync(currentChannel)).digest('hex');
     assert.deepEqual(manifest, projected);
     const before = require(path.join(previous, allowed[0]));
     const next = require(path.join(dataRoot, allowed[0]));
     assert.equal(Object.keys(next).length, 3);
     for (const [key, row] of Object.entries(next)) {
         const expected = structuredClone(before[key]);
-        const end = new Date(expected.validTo);
-        end.setUTCFullYear(end.getUTCFullYear() + 1);
-        expected.couponOffer.expiry.at = expected.validTo = end.toISOString();
+        delete expected.validFrom;
+        delete expected.validTo;
+        expected.couponOffer.expiry = { mode: 'FROM_IMPORT', days: 60 };
         assert.deepEqual(row, expected);
     }
     const setup = require(path.join(previous, allowed[1]));
@@ -247,7 +256,7 @@ test('renewal preserves the original purchase terms and changes only the Sample 
     const active = require(path.join(dataRoot, allowed[2]));
     for (const [index, item] of plan.items.entries()) {
         if (item.domain !== 'promotion') continue;
-        item.code = item.input.publicationCode = item.code.replace(/-v002$/, '-v003');
+        item.code = item.input.publicationCode = item.code.replace(/-v002$/, '-window');
         assert.notEqual(item.sourceVersion, active.items[index].sourceVersion);
         item.sourceVersion = active.items[index].sourceVersion;
     }

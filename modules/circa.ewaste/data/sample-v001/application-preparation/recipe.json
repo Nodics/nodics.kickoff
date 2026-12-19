@@ -228,14 +228,6 @@
   "referencePreparation": {
     "reviewedCircaPreparation": {
       "observationPlan": "circa-native-reviewed",
-      "releaseSelections": {
-        "circa.ewaste:circaGreenPerksBudget": "circa.ewaste:circaGreenPerksL08Budget",
-        "circa.ewaste:circaGreenPerksIssuance": "circa.ewaste:circaGreenPerksL08Issuance",
-        "circa.ewaste:circaRenewWorksBudget": "circa.ewaste:circaRenewWorksL08Budget",
-        "circa.ewaste:circaRenewWorksIssuance": "circa.ewaste:circaRenewWorksL08Issuance",
-        "circa.ewaste:circaLoopCycleBudget": "circa.ewaste:circaLoopCycleL08Budget",
-        "circa.ewaste:circaLoopCycleIssuance": "circa.ewaste:circaLoopCycleL08Issuance"
-      },
       "prerequisites": [
         {
           "code": "circa.ewaste:waste-opening-impact",
@@ -285,7 +277,7 @@
           "publicationSource": "circaReviewedCataloguePreparation"
         },
         {
-          "code": "circa.ewaste:circaGreenPerksL08PublicationPlan",
+          "code": "circa.ewaste:circaGreenPerksPublicationPlan",
           "type": "GOVERNED_PUBLICATIONS",
           "kind": "GreenPerks issuer policy publication",
           "operatorEnterpriseCode": "GREENPERKS_RETAIL",
@@ -296,7 +288,7 @@
           "publicationSource": true
         },
         {
-          "code": "circa.ewaste:circaRenewWorksL08PublicationPlan",
+          "code": "circa.ewaste:circaRenewWorksPublicationPlan",
           "type": "GOVERNED_PUBLICATIONS",
           "kind": "RenewWorks issuer policy publication",
           "operatorEnterpriseCode": "RENEWWORKS_REPAIR_REUSE",
@@ -307,7 +299,7 @@
           "publicationSource": true
         },
         {
-          "code": "circa.ewaste:circaLoopCycleL08PublicationPlan",
+          "code": "circa.ewaste:circaLoopCyclePublicationPlan",
           "type": "GOVERNED_PUBLICATIONS",
           "kind": "LoopCycle issuer policy publication",
           "operatorEnterpriseCode": "LOOPCYCLE_RECYCLING",

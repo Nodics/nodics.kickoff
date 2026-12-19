@@ -4,455 +4,455 @@
       "promotionCode": "CIRCA_COUPON_GP-C01_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C01_PROMO",
-      "policyFingerprint": "6adb2c39354d83a637146077035521bc1680f3ec6e7079c9b7b1c474afdb4083",
+      "policyFingerprint": "sample.cba119c5ea6acbc19c92058ea484e8555dee7ea44c06f0f628be37afa7ebf376",
       "commandReference": "opening-CIRCA_COUPON_GP-C01_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C02_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C02_PROMO",
-      "policyFingerprint": "fd340891b183b79e5c647d83bdd9acf73b28a8dcbf5161de0332138906a71fc9",
+      "policyFingerprint": "sample.5a4f0fae47949a2d29e5435be8beb187bc2a7585650606fa3d09e3fb99335865",
       "commandReference": "opening-CIRCA_COUPON_GP-C02_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C03_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C03_PROMO",
-      "policyFingerprint": "874e521effbc6cb8e4826af4fe2363682ce61bfe5127bbe2c41f4321825f4f69",
+      "policyFingerprint": "sample.7913b6ad055ffce3aabecd057e2f8c9e146445989e41100580bc64d896c18276",
       "commandReference": "opening-CIRCA_COUPON_GP-C03_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C04_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C04_PROMO",
-      "policyFingerprint": "30e026affdea8750097c818b7cad12c7ef27e4069d289bfa1bf44048522918a3",
+      "policyFingerprint": "sample.6f77deb1683415123053c95b005fded4b1b96c6de6a436a08a87b23a77b2e84d",
       "commandReference": "opening-CIRCA_COUPON_GP-C04_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C05_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C05_PROMO",
-      "policyFingerprint": "888c9e2f55ae27a00aeaa50aea93752f1e79e47f9c610504896394db63f287c1",
+      "policyFingerprint": "sample.008c0b2e2b82b406fd70b747dac9b0ef8a11b4358ed1a25f4701da03f11b778c",
       "commandReference": "opening-CIRCA_COUPON_GP-C05_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C06_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C06_PROMO",
-      "policyFingerprint": "34926bf3d5e32e1a53e173b2d183e6229acfee2a51609a9e4b9aedc712bd9395",
+      "policyFingerprint": "sample.68b33e75625f4cf9a2ce3101b3063fd8ceee2fb04b43c62c7c4f0fa777223c16",
       "commandReference": "opening-CIRCA_COUPON_GP-C06_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C07_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C07_PROMO",
-      "policyFingerprint": "809a8bc6ceb9b74f910ac6ba27230173639803e4558b89651c0b93ab8532ac3c",
+      "policyFingerprint": "sample.8bbbf42ecd19dab6a668a27856a0e0302abaaface67ed8c947e16eebb31e03f9",
       "commandReference": "opening-CIRCA_COUPON_GP-C07_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C08_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C08_PROMO",
-      "policyFingerprint": "a5c476bb3eb062d5db83b89e4103af58817734d61bac27fca122270b005f4aff",
+      "policyFingerprint": "sample.43b559bdbfe65889fcb37144fd25fb791fb1e2826b9bcd7e909858ec9c801ced",
       "commandReference": "opening-CIRCA_COUPON_GP-C08_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C09_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C09_PROMO",
-      "policyFingerprint": "dc8f5e041a039204749ae089661b7578269a8ecf6997294281e55cd0159508eb",
+      "policyFingerprint": "sample.37e7b599b161b3a98102418bb989ca4ccda43f8bbf1875523711b7e93052b9f5",
       "commandReference": "opening-CIRCA_COUPON_GP-C09_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C10_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C10_PROMO",
-      "policyFingerprint": "525f6b54bd362191e899a546b8dcbc72024204aa71e7c181f71aff857beb9dd4",
+      "policyFingerprint": "sample.ea6fdb05d60a1a1c18aa7ff685974b1953707381ff7fec6790c9ba00d2c9f8a4",
       "commandReference": "opening-CIRCA_COUPON_GP-C10_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C11_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C11_PROMO",
-      "policyFingerprint": "5ae37d8c5c62810fb76c1d801e31702796a07454a672dcd3aa9960275b45613d",
+      "policyFingerprint": "sample.9e88069d78c5c74da9e4214535a7a8488b8bd2961c558dc563dbdeda66cb5d83",
       "commandReference": "opening-CIRCA_COUPON_GP-C11_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-C12_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-C12_PROMO",
-      "policyFingerprint": "39b2117979cb6d56b52810055e9e49cff70172eb5f6bec83509de69e6a0d0f3a",
+      "policyFingerprint": "sample.d39250dd10388df38e6c1fe2eef4d17e55a97470a547193b0327aedda069d835",
       "commandReference": "opening-CIRCA_COUPON_GP-C12_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B01_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B01_PROMO",
-      "policyFingerprint": "46571240a292902322b56bd5922e05ba718c0accbcedff7a2b66eba78a16366e",
+      "policyFingerprint": "sample.bfdb1a8bec430c4c7907fbee1867bc9fb4adaee8e3332f8e3cebbadd1ed7bbd2",
       "commandReference": "opening-CIRCA_COUPON_GP-B01_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B02_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B02_PROMO",
-      "policyFingerprint": "ee29913f15fc0425afc7c48674e3642c1a4f6620fe7eb93c41c423398bb9fe0b",
+      "policyFingerprint": "sample.7b37b387c2b913808b1e3b1174deceda8c89c6e70291b77d0c18c312e847e8b0",
       "commandReference": "opening-CIRCA_COUPON_GP-B02_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B03_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B03_PROMO",
-      "policyFingerprint": "bca03be8dc865091c00648888eb02e74945fc253c100d3fed94c4867fd83d221",
+      "policyFingerprint": "sample.9102144feb3736db314d5735397b604f80e3a876fdcd9cfc21b90032b19d78d6",
       "commandReference": "opening-CIRCA_COUPON_GP-B03_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B04_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B04_PROMO",
-      "policyFingerprint": "a648e1fe458ad8279314efef730099710212c510e35798015a8680320d1982cc",
+      "policyFingerprint": "sample.202bdc9e5fc0f47b2a2614d480d07133c4a8fa76ae8650e374cf4a6bc04e965f",
       "commandReference": "opening-CIRCA_COUPON_GP-B04_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B05_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B05_PROMO",
-      "policyFingerprint": "7cd639899700145361af989e095fff3622ed2ce6abd0e6747baf375636f85bd7",
+      "policyFingerprint": "sample.258c9bfc030d331e9dc843d18e95d6479dac8aaf4ccd9d5fd3abdafef94e1f5f",
       "commandReference": "opening-CIRCA_COUPON_GP-B05_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B06_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B06_PROMO",
-      "policyFingerprint": "204f8c760e4210372bd7bd669d6d72c3684e5ab27b8456a47610bde700b1a727",
+      "policyFingerprint": "sample.2b4d14bd003bc22477e20ec0f5c9abf21ceb09062d49cbeaa710138a7d9908b5",
       "commandReference": "opening-CIRCA_COUPON_GP-B06_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B07_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B07_PROMO",
-      "policyFingerprint": "bfd78d94200384f5a7fcd359e4ec077f9d81f150abd32b4f10ff022f5454fe4e",
+      "policyFingerprint": "sample.d85e451dd056663cf45d9faac604456dac983bf42827d7729a0994ca61b8a207",
       "commandReference": "opening-CIRCA_COUPON_GP-B07_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B08_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B08_PROMO",
-      "policyFingerprint": "adde6727e7bae7fbae7bea89ee6a5fdd7ce5e28bf5d2ea3c5c1a81bf54f25780",
+      "policyFingerprint": "sample.4e4b6b39e633cca1fb4f7990ce87adbb0daeb53af93a52042bbc7c2c5e4ce844",
       "commandReference": "opening-CIRCA_COUPON_GP-B08_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B09_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B09_PROMO",
-      "policyFingerprint": "8794f5fa13bbd761d3ba054c05d8c3241425ba02c20ac36c8d69905a9a865c4e",
+      "policyFingerprint": "sample.2b178a6fb8282139f1ae18a2f2ae6f175f32a70fcdfabd664835f26b1bdd8409",
       "commandReference": "opening-CIRCA_COUPON_GP-B09_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B10_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B10_PROMO",
-      "policyFingerprint": "2b63793226a051480f8d0d8b152059938dfb34ad14bd132196bb181437cad67a",
+      "policyFingerprint": "sample.270b0b3a358853e6c834988d2c507e67bdc54aaee14dfb878b8826b0ecb1c80a",
       "commandReference": "opening-CIRCA_COUPON_GP-B10_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B11_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B11_PROMO",
-      "policyFingerprint": "71c467b4c3dc57c538efca7b5b56d9e26e270cb08899ace6f7127163db4d739f",
+      "policyFingerprint": "sample.eccc37c25347e2c58df0c1d47853c89143fc7ec47bbd934977447b4e6ee1f175",
       "commandReference": "opening-CIRCA_COUPON_GP-B11_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-B12_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-B12_PROMO",
-      "policyFingerprint": "486e097a8b5dff3cc68cb6458c8dd0b7ec9b24b00415e0518106d5174c3024bb",
+      "policyFingerprint": "sample.b8695e94306bb09fb23979c748c41374d4942b986eb9aa134f0de94b04eb8f3c",
       "commandReference": "opening-CIRCA_COUPON_GP-B12_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A01_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A01_PROMO",
-      "policyFingerprint": "ac612a1300e39d32af2273e8332df2c263c140ae1fcb5b0c7683784ecd4d2b05",
+      "policyFingerprint": "sample.1e117e2cc3920dbdbfd9eaba5b2130b3fa27ed26f4d6bf248be8cbab74df3146",
       "commandReference": "opening-CIRCA_COUPON_GP-A01_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A02_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A02_PROMO",
-      "policyFingerprint": "b4353a75b1cdfc3156d36b2f508f8ff1f20318cc9c6d2b2c01cd719ed4ab851a",
+      "policyFingerprint": "sample.14382bc0791814965ab1444e0a38e005435a1bc8f880b4ccd8af03ab2e957900",
       "commandReference": "opening-CIRCA_COUPON_GP-A02_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A03_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A03_PROMO",
-      "policyFingerprint": "79b8602685bb01bc7bab1c933ad2e648f17f8890debcc9631474f17aa0683c97",
+      "policyFingerprint": "sample.fc2630b8563deef98e67d72e34be40ed28f83ed5694f1626a151c4068e0d4218",
       "commandReference": "opening-CIRCA_COUPON_GP-A03_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A04_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A04_PROMO",
-      "policyFingerprint": "3bf694a3092b6650d27f6cf4066f20143ebfee785671d2829d1847fdccdd1740",
+      "policyFingerprint": "sample.143da9b1fecbcc95efc15989ffee114e3d093f08cf1d10c616c8150fd0c13e81",
       "commandReference": "opening-CIRCA_COUPON_GP-A04_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A05_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A05_PROMO",
-      "policyFingerprint": "efa04e9279b31cb20380cc1f27641b57e742df5ecfad206f2f715d618af6648b",
+      "policyFingerprint": "sample.c449564012f9651abb7929cd23aac651706633a1afea847da877ff0fe399999b",
       "commandReference": "opening-CIRCA_COUPON_GP-A05_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A06_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A06_PROMO",
-      "policyFingerprint": "20d6c802af25442536490a6de24904d9c517c6aad82372936949c8604fc0d748",
+      "policyFingerprint": "sample.e046d7418fb9480a6760fe3b254cfe53e68e610b6884d4e3a86bed7730710588",
       "commandReference": "opening-CIRCA_COUPON_GP-A06_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A07_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A07_PROMO",
-      "policyFingerprint": "bc8fa938e46f759576cf176860d630177f8e8858292ffd717246aacc43812442",
+      "policyFingerprint": "sample.d92789fa04ceb002efaf0b5c4d94a4a43aceb1ee8554ed4f922e286a95d7dd7b",
       "commandReference": "opening-CIRCA_COUPON_GP-A07_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A08_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A08_PROMO",
-      "policyFingerprint": "d93d1712e751a9e368db9d26169f15f331c1be1c46b4ab86d098babf01074b1a",
+      "policyFingerprint": "sample.bc868c16a26b2d933e201e4283f5902b554282b5449b68306adc06d464e58f91",
       "commandReference": "opening-CIRCA_COUPON_GP-A08_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A09_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A09_PROMO",
-      "policyFingerprint": "6f7bf3795e4eaf4c64c4fea3a0855693d0873b14af7eb2eab90690274a3056f8",
+      "policyFingerprint": "sample.3e3f288bf4a22523e2e91419882104def3b5f8d98b05029a0cf9c07441314272",
       "commandReference": "opening-CIRCA_COUPON_GP-A09_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A10_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A10_PROMO",
-      "policyFingerprint": "1e7a12c07524edc775b4b2748c2bff810031fb257f70c25aaa8a1b866d1221b4",
+      "policyFingerprint": "sample.7d1ff257b4f8e5d6400114ffe6581c7cc2261c16b6cc455667257a47fc8f9292",
       "commandReference": "opening-CIRCA_COUPON_GP-A10_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     },
     {
       "promotionCode": "CIRCA_COUPON_GP-A11_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_GP-A11_PROMO",
-      "policyFingerprint": "940e6fdbaeea2f311460cfdc768d599122058992d3c581168f1672def4802e37",
+      "policyFingerprint": "sample.43017e62b28b995f31b05044cb4f8585d482c0720671a772d779882d37afbbde",
       "commandReference": "opening-CIRCA_COUPON_GP-A11_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaGreenPerksBudget",
         "version": "0.0.0",
-        "checksum": "804a1a1d0e3fd6180dc0350ba3f898d2ee4e5f9e32c2a2d186190eb3edbd5f75"
+        "checksum": "933f1066cc9fe88b6b856aa7ba2add287db2388aa5882a152a6b7e92ed8efc0e"
       }
     }
   ],

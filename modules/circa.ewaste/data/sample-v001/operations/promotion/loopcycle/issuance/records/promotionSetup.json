@@ -4,13 +4,13 @@
       "promotionCode": "CIRCA_COUPON_CPN-ECO-15_PROMO",
       "storeCode": "circaMainStore",
       "rootCode": "CIRCA_COUPON_CPN-ECO-15_PROMO",
-      "policyFingerprint": "1b707447cb2f98021ad5edb11a2347c3eb0766541a21e6ebb617c0f0bbe9c1c7",
+      "policyFingerprint": "sample.b837ac9bfa0ae6ba81b8243894a0ad465b3b242833293f0f90757a85ab4b7e8b",
       "commandReference": "opening-CIRCA_COUPON_CPN-ECO-15_PROMO",
       "admissionContribution": {
         "moduleName": "circa.ewaste",
         "releaseCode": "circa.ewaste:circaLoopCycleBudget",
         "version": "0.0.0",
-        "checksum": "5b935a9bdc342723bc4ee2724f9ecc8448611da3516f7cea5add8991715bf4c0"
+        "checksum": "25c981aae28a9feb1cc16f4c125291f313e52d61ea65674340e7e6ef9c415c6a"
       }
     }
   ],

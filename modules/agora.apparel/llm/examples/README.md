@@ -78,4 +78,4 @@ raw stored fields.
 
 ## Apparel coupon dates
 
-The Release 0 Sample ends at 2028-01-01 00:00 UTC. The previous terms and manifest are retained under test/fixtures/beforeApparelOfferRenewal for comparison.
+The three Release 0 coupons run for 60 days from the first Sample import. A retry keeps that original date. Publish the captured Staged versions before planning budgets and issuance. The previous fixed dates, publication plan, setup and manifest are retained in `test/fixtures/beforeImportWindow` for comparison.

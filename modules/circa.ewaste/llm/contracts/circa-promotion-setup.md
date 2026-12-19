@@ -20,3 +20,9 @@ Check the original owner result before resuming an interrupted operation.
 Do not replay funded budgets or completed issuance. The [original execution
 and recovery examples](../examples/circa-promotion-setup.md#source-pins-and-recovery)
 document earlier evidence only.
+
+## Fresh Sample window
+
+The 38 base offers in `commerce` run for 60 days from the original Sample import. The two locales describe the same deadline. Publish the persisted Staged version through Promotion and use its exact fingerprint for a new budget and issuance. Earlier fixed-date captures and separate L08 campaigns retain their original authority. Never substitute a new offer under one of those receipts.
+
+Guided setup uses one publication, budget and issuance step per issuer for these 38 base offers. Match each publication to its exact imported terms and revision. Funding and issuance resolve the active Online policy again before writing. Never select an L08 release to fill a missing base offer.

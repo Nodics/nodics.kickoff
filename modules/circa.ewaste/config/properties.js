@@ -19,10 +19,7 @@ module.exports = {
         applicationCode: { $config: "ref", path: "eWaste.application.code" },
         preparationSelection: "reviewedCircaPreparation",
         presentation: {
-          visual: {
-            mediaCode: { $config: "ref", path: "eWaste.application.visual.mediaCode" },
-            alt: { $config: "ref", path: "eWaste.application.visual.alt" },
-          },
+          visual: { $config: "ref", path: "eWaste.application.visual", fields: ["mediaCode", "alt"] },
         },
       },
     },
@@ -44,7 +41,6 @@ module.exports = {
           path: "eWaste.application.requiredScenarioModules",
           spread: true,
         },
-        "wasteRecycling",
       ],
     },
   },
@@ -54,8 +50,8 @@ module.exports = {
         plans: {
           "circa-native-reviewed": {
             "moduleName": { $config: "context", name: "moduleCode" },
-            "path": "test/evidence/setup-observation/circa-native-reviewed-revision-30.json",
-            "checksum": "5b7b5f94e697f1124e22a9b96371ae834f07dad24d215ba8572c9d6764b4e029",
+            "path": "test/evidence/setup-observation/circa-native-reviewed-revision-32.json",
+            "checksum": "b8e56983db129eab5ab035298ff526ca2cec7c70408a7c645c694ca6f194f39b",
           }
         },
       },

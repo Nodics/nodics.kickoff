@@ -23,7 +23,14 @@ module.exports = {
     "name": "Agora Apparel Web",
     "status": "ACTIVE",
     "storeCode": "agoraApparelStore",
+    "applicationCode": "agoraapparel",
+    "channelCode": "WEB",
     "channelType": "WEB",
+    "sourceRef": {
+      "applicationCode": "agoraapparel",
+      "moduleName": "agoraCore",
+      "code": "browser"
+    },
     "enterpriseRef": {
       "moduleName": "profile",
       "schemaName": "enterprise",

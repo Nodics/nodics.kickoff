@@ -44,8 +44,6 @@ module.exports = {
     "budget": {
       "limit": "3000"
     },
-    "validFrom": "2026-01-01T00:00:00.000Z",
-    "validTo": "2026-12-31T23:59:59.000Z",
     "enterpriseRef": {
       "moduleName": "profile",
       "schemaName": "enterprise",
@@ -70,8 +68,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -79,7 +77,7 @@ module.exports = {
       },
       "terms": [
         "Redeem AED 30 repair credit once at renewworks-repair.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value."
       ]
     }
@@ -111,8 +109,6 @@ module.exports = {
     "budget": {
       "limit": "3000"
     },
-    "validFrom": "2026-01-01T00:00:00.000Z",
-    "validTo": "2026-11-15T23:59:59.000Z",
     "enterpriseRef": {
       "moduleName": "profile",
       "schemaName": "enterprise",
@@ -136,8 +132,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -145,7 +141,7 @@ module.exports = {
       },
       "terms": [
         "Redeem 15% recycled accessories offer once at loopcycle-accessories.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value."
       ]
     }
@@ -176,8 +172,6 @@ module.exports = {
     "budget": {
       "limit": "5000"
     },
-    "validFrom": "2026-01-01T00:00:00.000Z",
-    "validTo": "2027-01-20T23:59:59.000Z",
     "enterpriseRef": {
       "moduleName": "profile",
       "schemaName": "enterprise",
@@ -201,8 +195,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -210,7 +204,7 @@ module.exports = {
       },
       "terms": [
         "Redeem AED 50 device diagnosis once at renewworks-repair.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value."
       ]
     }
@@ -270,8 +264,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -279,7 +273,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Espresso once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -340,8 +334,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -349,7 +343,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Americano once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -410,8 +404,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -419,7 +413,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Cappuccino once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -480,8 +474,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -489,7 +483,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Latte once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -550,8 +544,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -559,7 +553,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Tea once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -620,8 +614,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -629,7 +623,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Iced coffee once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -690,8 +684,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -699,7 +693,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Croissant once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -760,8 +754,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -769,7 +763,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Muffin once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -830,8 +824,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -839,7 +833,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Cookie pair once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -905,8 +899,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -914,7 +908,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Coffee and croissant once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -980,8 +974,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -989,7 +983,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Tea and cake slice once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1055,8 +1049,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1064,7 +1058,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Breakfast sandwich and coffee once at GreenPerks Hills Cafe.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1125,8 +1119,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1134,7 +1128,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Soup of the day once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1195,8 +1189,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1204,7 +1198,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Side salad once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1265,8 +1259,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1274,7 +1268,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Starter plate once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1335,8 +1329,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1344,7 +1338,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Sandwich once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1405,8 +1399,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1414,7 +1408,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Pasta dish once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1475,8 +1469,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1484,7 +1478,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Pizza once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1545,8 +1539,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1554,7 +1548,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Main-course salad once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1615,8 +1609,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1624,7 +1618,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Dessert once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1690,8 +1684,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1699,7 +1693,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Main and soft drink once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1765,8 +1759,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1774,7 +1768,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Two-course lunch once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1840,8 +1834,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1849,7 +1843,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Meal for two once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -1905,8 +1899,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1914,7 +1908,7 @@ module.exports = {
       },
       "terms": [
         "Redeem AED 25 bill discount once at GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Minimum eligible bill subtotal AED 100.00."
       ]
@@ -1976,8 +1970,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -1985,7 +1979,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Bottled water once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -2047,8 +2041,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2056,7 +2050,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Tea once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -2118,8 +2112,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2127,7 +2121,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Americano once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -2189,8 +2183,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2198,7 +2192,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Fresh juice once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -2260,8 +2254,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2269,7 +2263,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Soft drink once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -2336,8 +2330,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2345,7 +2339,7 @@ module.exports = {
       },
       "terms": [
         "Redeem Dessert and tea once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Exact listed SKU quantities only; no substitutions."
       ]
@@ -2402,8 +2396,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2411,7 +2405,7 @@ module.exports = {
       },
       "terms": [
         "Redeem AED 10 bill discount once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Minimum eligible bill subtotal AED 40.00."
       ]
@@ -2468,8 +2462,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2477,7 +2471,7 @@ module.exports = {
       },
       "terms": [
         "Redeem AED 20 bill discount once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Minimum eligible bill subtotal AED 80.00."
       ]
@@ -2534,8 +2528,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2543,7 +2537,7 @@ module.exports = {
       },
       "terms": [
         "Redeem AED 30 bill discount once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Minimum eligible bill subtotal AED 120.00."
       ]
@@ -2601,8 +2595,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2610,7 +2604,7 @@ module.exports = {
       },
       "terms": [
         "Redeem 10% bill discount once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Minimum eligible bill subtotal AED 50.00.",
         "Maximum discount AED 20.00."
@@ -2669,8 +2663,8 @@ module.exports = {
       },
       "ownerLimit": 1,
       "expiry": {
-        "mode": "FIXED",
-        "at": "2026-11-08T19:59:59.999Z"
+        "mode": "FROM_IMPORT",
+        "days": 60
       },
       "requirements": {
         "type": "REWARDS",
@@ -2678,7 +2672,7 @@ module.exports = {
       },
       "terms": [
         "Redeem 15% bill discount once at GreenPerks Hills Cafe or GreenPerks Hills Bistro.",
-        "Valid through 8 November 2026, 23:59:59.999 Asia/Dubai (2026-11-08T19:59:59.999Z), independent of purchase time.",
+        "Valid for 60 days from the original Sample import, independent of purchase time.",
         "Fictional local demonstration offer; no real-world venue participation or cash value.",
         "Minimum eligible bill subtotal AED 100.00.",
         "Maximum discount AED 40.00."

@@ -5,21 +5,21 @@
       "commandReference": "opening-agoraStylePass5PercentRule",
       "rootCode": "agoraStylePass5PercentRule",
       "storeCode": "agoraApparelStore",
-      "policyFingerprint": "251b6965ce75fad5cc63c5f4efb17d102537d53f0ff458cfda845298d44840c2"
+      "policyFingerprint": "sample.3f47a54803910fbd7af2e6c69b913cbac3bcab225df80902028f6c3469f584f7"
     },
     {
       "promotionCode": "agoraCapsuleEdit10PercentRule",
       "commandReference": "opening-agoraCapsuleEdit10PercentRule",
       "rootCode": "agoraCapsuleEdit10PercentRule",
       "storeCode": "agoraApparelStore",
-      "policyFingerprint": "3c346eb9aeffbbc4a0d9375b6118471450682401b01d843658e587f892bf2ad9"
+      "policyFingerprint": "sample.fd22092e080485f71af4573b2f25c33cdbba17152e035c4d33aaab92e638b915"
     },
     {
       "promotionCode": "agoraPrivateSale20PercentRule",
       "commandReference": "opening-agoraPrivateSale20PercentRule",
       "rootCode": "agoraPrivateSale20PercentRule",
       "storeCode": "agoraApparelStore",
-      "policyFingerprint": "00ae328607229d9fc0af0298ab68df3ace25addfcc7ef6a687a1080a061053b4"
+      "policyFingerprint": "sample.284c78f7eb7e6c84f13f183bd48af7da4b45be4ad3bba6803e83d0e0e9fb02a8"
     }
   ],
   "couponBatches": [

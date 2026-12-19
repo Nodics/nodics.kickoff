@@ -180,7 +180,7 @@ Do not restore tooling.acceptance scenario data here. Keep actual runtime policy
 in its owning layer. Historical tuples remain historical; missing/current evidence
 must pass the existing owner APIs before any readiness claim.
 
-Use the existing manifest-owned Sample JSON for the three L08 issuer and three
+Use the existing manifest-owned Sample JSON for the three import-relative issuer and three
 merchant-outlet publication plans. Their stage selectors keep the reviewed
 order, phase, destination and operator scope. The Native catalogue is a distinct
 reviewed selection with 35 successor intents. Keep that selection explicit
@@ -193,6 +193,10 @@ Use the [source check](llm/examples/README.md#sealed-setup-evidence-placement)
 to read the revision and SHA-256 from the [selection](config/properties.js).
 nPublish resolves that envelope through the existing module reference. The 93 ordered stages
 use documented owner release sources. The independent catalogue retains its original checksum.
+
+Revision 32 selects the import-relative issuer plans for the three publication, three budget and three issuance stages. It keeps all other 84 stages and the independent catalogue unchanged. The previous [source inputs](test/fixtures/beforeImportWindow/manifest.json) are available for replay.
+
+Revision 31 selects the 60-day [Sample window](llm/contracts/circa-promotion-setup.md#fresh-sample-window) for the 38 base offers. Only the Commerce release checksum changed. The original [revision 30 sources](test/fixtures/history/revision-30/commerce.json) preserve the previous fixed dates for historical checks.
 
 Revision 30 includes the four pricing pins from revision 29 and the Profile and Operations first-use credential changes. Keep revisions 28 and 29 unchanged for historical comparisons.
 

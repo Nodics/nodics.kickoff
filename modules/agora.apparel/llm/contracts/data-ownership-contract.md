@@ -39,6 +39,11 @@ remain external. Every Store keeps its own admission scope.
 The explicit `agoraApparelStoreReference` sample installs `agoraApparelStore`,
 its `agoraApparelWeb` sales channel and `agoraApparelOnline` point of service on
 COMMERCE. The Staged catalogue selects the same store code for publication.
+For a fresh selection, the Web channel binds the deployed Apparel profile
+`agoraapparel` to `WEB` through the `agoraCore` browser source. The unique Web
+channel needs no extra default. This does not authorize client attribution.
+Use Store's revision-checked adoption for an existing unbound channel.
+Never replay the Store Sample to rewrite a historical association.
 The next explicit Sample, `agoraApparelDelivery`, selects the Store, delivery
 promise and return codes. Fulfillment resolves the current merchant and Store
 currency inside the import partition. An existing record is managed in Axis.
