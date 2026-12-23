@@ -99,10 +99,14 @@ test("kickoffLocal derives the fresh Platform Init plan from the active owners",
     "profile:init-v001",
   ]);
   const releaseCodes = plan.releases.map(({ releaseCode }) => releaseCode);
-  assert.equal(releaseCodes.length, 68);
+  // Only owners with a contributed permission catalogue enter the startup graph.
+  for (const retired of ["catalog:permissionCatalogue", "wcmsExperience:permissionCatalogue"]) {
+    assert.equal(releaseCodes.includes(retired), false);
+  }
+  assert.equal(releaseCodes.length, 66);
   assert.equal(
     createHash("sha256").update(JSON.stringify(releaseCodes)).digest("hex"),
-    "1386c4ce72cf7d35c61df7489959e1aa5feac4140a7a3867615273ff47d744b8",
+    "4ed196afca0ad8b51188bd68cad46fc4d27838334a57b5c1edd55aab964782b0",
     "The ordered startup release graph must match the reviewed Native Platform plan",
   );
 
