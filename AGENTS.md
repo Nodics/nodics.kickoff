@@ -232,12 +232,14 @@ use independent fixtures in their framework owners, and generic test consumers
 delegate to the framework rather than copying loader or policy mechanics here.
 
 
-Application Builder reference choices are declared in this project's
-`package.json` under `nodics.applicationBuilder`. The selected data modules opt
-in through their own package metadata. Use an explicit frontend root, or select
-`--frontend-code` when using an experience workspace with multiple storefronts.
-These choices describe intended reference wiring; generated starter checks do
-not replace Local/Docker deployment acceptance.
+Application Builder inherits Commerce and Apparel templates from their owners.
+A project without a `nodics.applicationBuilder` declaration starts with Commerce
+and can select Apparel. Kickoff's `package.json` keeps its Store, catalogs,
+AE market, frontend, renderer, backend role, proposed origin and pack choices.
+Only `agora.apparel` and `nexus.web` opt into Builder. The Circa Sample stays
+outside this catalogue. Select an explicit frontend root or `--frontend-code`
+when the experience workspace has multiple storefronts. A plan leaves runtime
+activation, import, CORS, build permission and deployment acceptance unchanged.
 
 Apply the framework configuration coding restrictions through the existing
 nSetup customer configuration classification contract. Do not add an environment

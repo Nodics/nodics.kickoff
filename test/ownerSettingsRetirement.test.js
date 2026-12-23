@@ -28,23 +28,17 @@ const projectRoot = path.resolve(__dirname, '..');
 const evidence = path.join(__dirname, 'evidence/owner-sample-replay/owner-settings');
 const projection = require(frameworkRoot + '/nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService');
 
-test('retired decisions remain digest-exact only in evidence', () => {
-  for (const [name, removed] of Object.entries({
-    'circa.ewaste': ['circaTelegramExternalApplication', 'circaCustomerBrowserSignup', 'locationPublicSurfaceTenantPin',
-      'circaLocalE2ECustomerWalletCredit','circaLocalUnusedRefundExceptionStaffAssignment'],
-    kickoffCore: ['dedicatedProcessCommunicationTemplates'],
-  })) {
-    const archived = path.join(evidence, name, 'data');
-    const current = path.join(projectRoot, 'modules', name, 'data');
-    const prior = require(path.join(archived, 'manifest.json')).sections;
-    if (name === 'kickoffCore') assertNoKickoffCoreData();
-    const sections = name === 'kickoffCore' ? {} : require(path.join(current, 'manifest.json')).sections;
-    for (const key of removed) {
-      assert.equal(sections[key], undefined);
-      for (const [file, hash] of Object.entries(prior[key].files)) {
-        assert.equal(createHash('sha256').update(fs.readFileSync(path.join(archived, file))).digest('hex'), hash);
-        if (!Object.values(sections).some(row => row.files?.[file])) assert(!fs.existsSync(path.join(current, file)));
-      }
+test('retired Circa decisions remain digest-exact only in evidence', () => {
+  const archived = path.join(evidence, 'circa.ewaste/data');
+  const current = path.join(projectRoot, 'modules/circa.ewaste/data');
+  const prior = require(path.join(archived, 'manifest.json')).sections;
+  const sections = require(path.join(current, 'manifest.json')).sections;
+  for (const key of ['circaTelegramExternalApplication', 'circaCustomerBrowserSignup', 'locationPublicSurfaceTenantPin',
+    'circaLocalE2ECustomerWalletCredit', 'circaLocalUnusedRefundExceptionStaffAssignment']) {
+    assert.equal(sections[key], undefined);
+    for (const [file, hash] of Object.entries(prior[key].files)) {
+      assert.equal(createHash('sha256').update(fs.readFileSync(path.join(archived, file))).digest('hex'), hash);
+      if (!Object.values(sections).some(row => row.files?.[file])) assert(!fs.existsSync(path.join(current, file)));
     }
   }
 });
@@ -74,7 +68,9 @@ test('both active recipes recover all original logical names without changing de
       assert.equal(selected.dataPackages[position].targetServer,selected.dataPackages[position-1].targetServer);
     }
     for (const row of previous) {
-      const step = steps(selected).find(candidate => candidate.code === row.code);
+      const code = row.code.replace(/^(circa\.ewaste:circa(?:GreenPerks|RenewWorks|LoopCycle))L08PublicationPlan$/, '$1PublicationPlan');
+      const step = steps(selected).find(candidate => candidate.code === code);
+      assert.ok(step, row.code);
       assert.equal(step.targetServer,row.targetServer,row.code);
       if (row.runtimeTarget) assert.equal(step.targetRuntimeRole,options.getBindingContext().readRuntimeProperty(row.targetServer,['runtimeRole','code']));
     }
@@ -124,7 +120,10 @@ function repository() {
 
 /** Keep the owner command, nAuth digest and discovery real. Replace login and generated persistence only. */
 function operator(permission) {
-  SERVICE.DefaultSecuredRequestPipelineService={hasPlatformFullAccess:()=>true,getGrantedPermissions:()=>[permission],
+  SERVICE.DefaultSecuredRequestPipelineService={hasPlatformFullAccess:()=>true,getAuthorizationView(request) {
+          return { permissions: this.getGrantedPermissions(request), platform: this.hasPlatformFullAccess(request) };
+      },
+      getGrantedPermissions:()=>[permission],
     isPermissionGranted:value=>value===permission};
   return (body,loginId='admin')=>({tenant:'default',authData:{loginId,tenant:'default',entCode:'default',
     tokenType:'access',principalType:'human'},httpRequest:{body}});
@@ -134,7 +133,7 @@ test('Process discovers original resource pins and can withdraw just one channel
   await projection.resolve({projectRoot,frameworkRoot,environment:'kickoffLocal',server:'processServer'});
   const runtime=SERVICE.DefaultCommunicationRuntimeService;
   const owner=SERVICE.DefaultCommunicationTemplateReviewService;
-  const input=operator('runtime.config.update');
+  const input=operator('communication.template.manage');
   const parents=SERVICE.DefaultCommsTemplateService=repository();
   const versions=SERVICE.DefaultCommsTemplateVersionService=repository();
   const available=await owner.templates(input({action:'inspect'}));
@@ -205,7 +204,7 @@ test('Apparel imports only Store choices and honors reviewed changes, withdrawal
   SERVICE.DefaultDataInstallationService=DefaultDataInstallationService;
   delete SERVICE.DefaultDataReleaseExecutionService;
   const owner=SERVICE.DefaultFulfillmentMethodReviewService;
-  const input=operator('system.schema.manage');
+  const input=operator('commerce.fulfillment.method.manage');
   const terms=SERVICE.DefaultFulfillmentCustomerMethodsService=repository();
   const store=require('../modules/agora.apparel/data/sample-v001/store/records/agoraApparelStoreData').record0;
   const data=require('../modules/agora.apparel/data/sample-v001/fulfillment/records/agoraApparelDeliveryData').catalogue;
@@ -265,7 +264,7 @@ test('Store review keeps actor, tenant, original receipt, independent permission
   order.read = async () => structuredClone(original);
   bidding.originalStores = async () => ({});
   const placement = { publication:'OPERATIONAL',server:'storeServer',environment:'local',project:'project' };
-  const permission = new Set(['commerce.dispute.review','commerce.bid.manage','import.sample.run']);
+  const permission = new Set(['commerce.dispute.review','commerce.bid.manage']);
   const input = (body, loginId='operator') => ({ tenant:'test', authData:{tenant:'test',entCode:'shop',loginId,
     principalType:'human',tokenType:'access'},httpRequest:{ body } });
   const repository = owner => {
@@ -293,9 +292,12 @@ test('Store review keeps actor, tenant, original receipt, independent permission
   const service = {
     DefaultOrderReviewSelectionService:repository(order), DefaultBiddingStoreSelectionService:repository(bidding),
     DefaultRuntimeReceiverApprovalService:{...auth,fail(){throw Error('refused');}},
-    DefaultOrderReviewAdmissionService:{placement:()=>placement},
+    DefaultOrderReviewAdmissionService:{placement:()=>placement, fail(){throw Error('refused');}},
     DefaultIdentityGovernanceService:{getSystemAuthData:()=>({})},
-    DefaultSecuredRequestPipelineService:{getGrantedPermissions:()=>[...permission],hasPlatformFullAccess:()=>true,
+    DefaultSecuredRequestPipelineService:{getAuthorizationView(request) {
+            return { permissions: this.getGrantedPermissions(request), platform: this.hasPlatformFullAccess(request) };
+        },
+        getGrantedPermissions:()=>[...permission],hasPlatformFullAccess:()=>true,
       isPermissionGranted:key=>permission.has(key)},
     DefaultModuleService:{isLocalModuleActive:()=>true},
     DefaultStoreSalesChannelService:{store:async(_,code)=>({code,enterpriseCode:'shop',revision:2}),
@@ -312,7 +314,40 @@ test('Store review keeps actor, tenant, original receipt, independent permission
       bidding:{orderCodePrefix:'BID_ORDER_'}}[key])};
     const choice={storeCode:'store',applicationCode:'app',action:'enable'};
     assert.throws(()=>order.selectionSave({}));
-    await assert.rejects(order.reviewStore(input(choice),'refund'));
+    assert.throws(()=>order.scope(input(choice), ['DISPUTE']), /refused/);
+    assert.throws(()=>bidding.scope(input(choice)), /refused/);
+    await assert.rejects(order.reviewStore(input(choice),'refund'), /refused/);
+    // A dedicated administrator must still prove Store ownership on reads and withdrawals.
+    const security=service.DefaultSecuredRequestPipelineService;
+    security.hasPlatformFullAccess=()=>false;
+    security.getEffectiveUserGroupCodes=groups=>groups;
+    NODICS.getActiveEnterprises=()=>['shop','sibling'];
+    NODICS.getTenantForEnterprise=()=> 'test';
+    const scoped = (action, enterprise='shop') => {
+      const request=input({...choice,action});
+      Object.assign(request.authData,{entCode:enterprise,userGroups:['adminGroup'],authenticationMethod:'PASSWORD'});
+      return request;
+    };
+    for (const action of ['inspect','enable','disable']) {
+      await assert.rejects(order.reviewStore(scoped(action,'sibling'),'dispute'), /refused/);
+    }
+    assert((await order.reviewStore(scoped('inspect'),'dispute')).details);
+    const refundRequest=scoped('enable');
+    await assert.rejects(order.reviewStore(refundRequest,'refund'), /refused/);
+    permission.add('commerce.refund.execute');
+    const refund=await order.reviewStore(refundRequest,'refund');
+    assert(refund.preview);
+    permission.delete('commerce.refund.execute');
+    refundRequest.httpRequest.body.preview=refund.preview;
+    await assert.rejects(order.reviewStore(refundRequest,'refund'), /refused/);
+    permission.add('commerce.refund.execute');
+    await order.reviewStore(refundRequest,'refund');
+    const stopRefund=scoped('disable');
+    stopRefund.httpRequest.body.preview=(await order.reviewStore(stopRefund,'refund')).preview;
+    await order.reviewStore(stopRefund,'refund');
+    permission.delete('commerce.refund.execute');
+    security.hasPlatformFullAccess=()=>true;
+    service.DefaultOrderReviewSelectionService=repository(order);
     const {preview}=await order.reviewStore(input(choice),'dispute');
     assert.match(preview,/^[a-f0-9]{64}$/);
     await assert.rejects(order.reviewStore(input({...choice,preview},'other'),'dispute'));
@@ -360,7 +395,11 @@ test('Apparel content preserves the lifecycle description without granting appea
   const previous = fs.readFileSync(path.join(evidence, 'agora.apparel/data', file), 'utf8');
   const component = fs.readFileSync(path.join(current, file), 'utf8');
   assert.equal(createHash('sha256').update(previous).digest('hex'), '17358afc44ed74b62a1971ff42b7890d25685dcbb8756268961dec0b28ad5b9a');
-  assert.equal(component, previous.replace('      appealSupportedByPolicy: true,\n', ''));
+  const panel = source => Object.values(require(source)).find(row => row.code === 'agoraOrderLifecyclePanel');
+  const expected = structuredClone(panel(path.join(evidence, 'agora.apparel/data', file)));
+  assert.equal(expected.properties.appealSupportedByPolicy, true);
+  delete expected.properties.appealSupportedByPolicy;
+  assert.deepEqual(panel(path.join(current, file)), expected);
   assert.equal(createHash('sha256').update(component).digest('hex'),
     require(path.join(current, 'manifest.json')).sections.agoraApparelContentCatalog.files[file]);
 });
@@ -396,7 +435,9 @@ test('retired Axis decisions are replay evidence only and the optional role neve
   const src=path.join(NODICS.getRawModule('order').path,'data/init-v001/records/identity');
   const row = part=>require(path.join(src,'orderReviewAdministration'+part+'Data.js')).record0;
   const before = require(path.join(prior,'kickoffCore/data/init-v001/dedicated-cutover-operator/assignments/profileReferenceRoleAssignments.json'));
-  assert.deepEqual(row('Group').permissions,before.permissions);
+  assert.deepEqual(row('Group').permissions,before.permissions.filter(code => code !== 'import.sample.run'));
+  assert.deepEqual(row('Group').permissions,['commerce.dispute.review','commerce.refund.execute']);
+  assert.deepEqual(release.prerequisites.map(item => item.moduleName),['profile','order']);
   assert.deepEqual(row('Role').groupCodes,[row('Group').code]);
   assert.deepEqual(row('Role').assignmentPermissions,['identity.migration.apply']);
   assert.equal(row('Role').ownerModule,'order');
@@ -435,8 +476,7 @@ test('each active decision workspace matches its exact signed route, role and pe
         assert.deepEqual(ownerSelector,{runtimeRoleCode:role.code,publicationRole:role.publication});
         const route=definition[viewCode];
         assert.deepEqual(item.requiredPermissions,[route.permission,
-          ...(viewCode==='refund'?['commerce.dispute.review']:[]),
-          ...(['bids','refund','dispute'].includes(viewCode)?['import.sample.run']:[]) ]);
+          ...(viewCode==='refund'?['commerce.dispute.review']:[])]);
         assert.equal(route.method,'POST');
         assert.equal(route.key,'/administration/review/'+viewCode);
         assert.equal(route.secured,true);

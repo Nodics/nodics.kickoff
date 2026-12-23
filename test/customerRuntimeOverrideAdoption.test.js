@@ -22,84 +22,74 @@ const root = path.resolve(__dirname, "..");
 const properties = (environment, server) =>
   require(path.join(root, "envs", environment, server || "", "config/properties"));
 
-const declaredEnvironments = Object.entries({ kickoffLocal: 7, kickoffDockerLocal: 10 })
-  .filter(([environment]) => fs.existsSync(path.join(root, "envs", environment, "package.json")));
+const environment = "kickoffLocal";
 
-test("Declared environments retain their backend counts and effective API/CORS restrictions", () => {
+test("Native Local retains its seven backend receivers and effective API/CORS restrictions", () => {
   const { activeModuleNames, corsOrigins, frameworkRoot, loadRuntime } = require("./helpers/configuration");
   const configUtils = require(path.join(frameworkRoot,
     "nodics.foundation/modules/nConfig/src/utils/utils"));
   const resolveSelector = configUtils.createConfigurationSelectorReader({ framework: frameworkRoot, project: root });
   const router = require(path.join(frameworkRoot,
     "nodics.foundation/modules/nRouter/src/service/defaultHttpHardeningService"));
-  assert.ok(declaredEnvironments.some(([environment]) => environment === "kickoffLocal"));
-  for (const [environment, count] of declaredEnvironments) {
-    const directory = path.join(root, "envs", environment);
-    const servers = fs.readdirSync(directory).filter((name) => {
-      const file = path.join(directory, name, "package.json");
-      if (!fs.existsSync(file)) return false;
-      const metadata = JSON.parse(fs.readFileSync(file, "utf8")).nodics;
-      return metadata?.kind === "server" && metadata.runtimeTooling?.enabled !== false;
-    });
-    assert.equal(servers.length, count);
-    const nativeRuntimes = new Map();
-    for (const server of ["", ...servers]) {
-      assert.ok(!JSON.stringify(properties(environment, server)).includes('"runtimeRoleProfiles"'), `${environment}/${server}`);
-      if (server && environment === "kickoffLocal") {
-        const metadata = require(path.join(directory, server, "package.json")).nodics;
-        const authored = properties(environment, server);
-        assert.ok(metadata.runtimeRole.code && metadata.runtimeRole.publication, server);
-        assert.equal(authored.runtimeRole, undefined, server);
-        const effective = loadRuntime(server, environment, { NODICS_AGORA_DOMAINS: "all" });
-        nativeRuntimes.set(server, effective);
-        assert.equal(effective.runtimeRole.code, metadata.runtimeRole.code, server);
-        assert.equal(effective.runtimeRole.publication, metadata.runtimeRole.publication, server);
-        const loadedModules = activeModuleNames(effective);
-        for (const key of ["groups", "modules"]) {
-          if (!metadata.activeModules?.[key]) continue;
-          assert.ok(effective.activeModules[key].every(name => typeof name === "string"), server);
-          for (const name of metadata.activeModules[key].filter(entry => typeof entry === "string")) {
-            assert.ok(loadedModules.includes(resolveSelector(name)), `${server} ${key}: ${name}`);
-          }
-          assert.equal(authored.activeModules?.[key], undefined, server);
+  const directory = path.join(root, "envs", environment);
+  const servers = fs.readdirSync(directory).filter((name) => {
+    const file = path.join(directory, name, "package.json");
+    if (!fs.existsSync(file)) return false;
+    const metadata = JSON.parse(fs.readFileSync(file, "utf8")).nodics;
+    return metadata?.kind === "server" && metadata.runtimeTooling?.enabled !== false;
+  });
+  assert.equal(servers.length, 7);
+  const nativeRuntimes = new Map();
+  for (const server of ["", ...servers]) {
+    assert.ok(!JSON.stringify(properties(environment, server)).includes('"runtimeRoleProfiles"'), `${environment}/${server}`);
+    if (server) {
+      const metadata = require(path.join(directory, server, "package.json")).nodics;
+      const authored = properties(environment, server);
+      assert.ok(metadata.runtimeRole.code && metadata.runtimeRole.publication, server);
+      assert.equal(authored.runtimeRole, undefined, server);
+      const effective = loadRuntime(server, environment, { NODICS_AGORA_DOMAINS: "all" });
+      nativeRuntimes.set(server, effective);
+      assert.equal(effective.runtimeRole.code, metadata.runtimeRole.code, server);
+      assert.equal(effective.runtimeRole.publication, metadata.runtimeRole.publication, server);
+      const loadedModules = activeModuleNames(effective);
+      for (const key of ["groups", "modules"]) {
+        if (!metadata.activeModules?.[key]) continue;
+        assert.ok(effective.activeModules[key].every(name => typeof name === "string"), server);
+        for (const name of metadata.activeModules[key].filter(entry => typeof entry === "string")) {
+          assert.ok(loadedModules.includes(resolveSelector(name)), `${server} ${key}: ${name}`);
         }
-      }
-      const workflowTarget = properties(environment, server).copilot?.knowledge?.workflowRefresh?.actionAuthority;
-      assert.equal(workflowTarget?.runtimeRole, undefined, `${environment}/${server}: retired Workflow role`);
-      assert.equal(workflowTarget?.publication, undefined, `${environment}/${server}: inherit Workflow publication default`);
-    }
-    for (const server of ["processServer", "wcmsStagedServer"]) {
-      const authored = properties(environment, server).httpHardening?.cors;
-      if (environment === "kickoffLocal") {
-        const effective = nativeRuntimes.get(server);
-        const nexus = router.resolveCorsEndpointOrigins(effective.httpHardening.cors).get("nexus");
-        assert.ok(nexus, `${server}: Nexus endpoint resolves from its owner`);
-        const origins = corsOrigins(effective);
-        assert.equal(origins.deniedOrigins.includes(nexus), server === "wcmsStagedServer", server);
-        if (server === "processServer") assert.equal(effective.httpHardening.cors.originEndpointPublicRoutes.nexus.length, 4);
-        assert.ok(!origins.allowedOrigins.includes(nexus), `${server}: Nexus is not allowed`);
-        assert.equal(authored?.originEndpoints?.nexus, undefined, server);
-      } else {
-        assert.equal(authored?.originEndpointOverrides?.nexus, false);
+        assert.equal(authored.activeModules?.[key], undefined, server);
       }
     }
-    const authoredOnline = properties(environment, "wcmsOnlineServer").apiExposure?.categories;
-    const online = nativeRuntimes.get("wcmsOnlineServer")?.apiExposure.categories || authoredOnline;
-    for (const category of ["schemaApi", "schemaMaintenance", "dataImport", "mediaManagement"]) {
-      assert.equal(online[category].enabled, false, `${environment}/${category}`);
-      if (environment === "kickoffLocal") assert.equal(authoredOnline?.[category], undefined, category);
-    }
-    for (const server of ["processServer", "wcmsOnlineServer"]) {
-      assert.equal(properties(environment, server).apiExposure?.categories?.dataExport, undefined);
-    }
-    if (environment === "kickoffLocal") {
-      const commerce = properties(environment, "commerceServer");
-      assert.equal(commerce.stripeProvider, undefined);
-      assert.equal(commerce.paymentCore, undefined);
-      assert.deepEqual(commerce.commerce.payment, { providerSelection: { CARD: "stripe-sandbox" } });
-      assert.equal(properties(environment, "commerceStagedServer").commerce?.payment, undefined);
-    }
+    const workflowTarget = properties(environment, server).copilot?.knowledge?.workflowRefresh?.actionAuthority;
+    assert.equal(workflowTarget?.runtimeRole, undefined, `${environment}/${server}: retired Workflow role`);
+    assert.equal(workflowTarget?.publication, undefined, `${environment}/${server}: inherit Workflow publication default`);
   }
+  for (const server of ["processServer", "wcmsStagedServer"]) {
+    const authored = properties(environment, server).httpHardening?.cors;
+    const effective = nativeRuntimes.get(server);
+    const nexus = router.resolveCorsEndpointOrigins(effective.httpHardening.cors).get("nexus");
+    assert.ok(nexus, `${server}: Nexus endpoint resolves from its owner`);
+    const origins = corsOrigins(effective);
+    assert.equal(origins.deniedOrigins.includes(nexus), server === "wcmsStagedServer", server);
+    if (server === "processServer") assert.equal(effective.httpHardening.cors.originEndpointPublicRoutes.nexus.length, 4);
+    assert.ok(!origins.allowedOrigins.includes(nexus), `${server}: Nexus is not allowed`);
+    assert.equal(authored?.originEndpoints?.nexus, undefined, server);
+  }
+  const authoredOnline = properties(environment, "wcmsOnlineServer").apiExposure?.categories;
+  const online = nativeRuntimes.get("wcmsOnlineServer")?.apiExposure.categories || authoredOnline;
+  for (const category of ["schemaApi", "schemaMaintenance", "dataImport", "mediaManagement"]) {
+    assert.equal(online[category].enabled, false, `${environment}/${category}`);
+    assert.equal(authoredOnline?.[category], undefined, category);
+  }
+  for (const server of ["processServer", "wcmsOnlineServer"]) {
+    assert.equal(properties(environment, server).apiExposure?.categories?.dataExport, undefined);
+  }
+  const commerce = properties(environment, "commerceServer");
+  assert.equal(commerce.stripeProvider, undefined);
+  assert.equal(commerce.paymentCore, undefined);
+  assert.deepEqual(commerce.commerce.payment, { providerSelection: { CARD: "stripe-sandbox" } });
+  assert.equal(properties(environment, "commerceStagedServer").commerce?.payment, undefined);
 });
 
 test("Native environment and server layers inherit the resolved policies selected in the cleanup", () => {
@@ -271,80 +261,125 @@ test("module-owned descriptors and guided selections resolve at their designated
   const core = require("../modules/kickoffCore/config/properties");
   assert.equal(core.copilot, undefined);
   assert.equal(core.data?.dataReleases, undefined);
-  for (const [environment] of declaredEnvironments) {
-    const platform = properties(environment, "platformServer");
-    assert.deepEqual(platform.copilot.workbench?.target, environment === "kickoffLocal"
-      ? undefined
-      : { connectionName: "commerceStaged", targetAuthority: { publication: "STAGED" } });
-    assert.equal(platform.copilot.core?.environment, undefined);
-    const { frameworkRoot, loadRuntime } = require("./helpers/configuration");
-    const projection = require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-    const options = { projectRoot: root, frameworkRoot, environment, server: "platformServer" };
-    const effective = environment === "kickoffLocal" ? await projection.resolve(options) : projection.read(options);
-    const releases = effective.properties.data.dataReleases;
-    if (environment === "kickoffLocal") {
-      assert.equal(platform.data?.dataReleases, undefined);
-      assert.deepEqual(releases.types.init.startupProfileSelections, []);
-      const guided = Object.fromEntries(effective.initializationProfiles.map(item => [item.code, item.template]));
-      assert.equal(guided.axisIdentityDefinitions, "axisAccessDefinitions");
-      assert.equal(guided.contentAccessDefinitions, "axisContentAccessDefinitions");
-      assert.equal(guided.circaIdentityAuthority, "eWasteIdentityDefinitions");
-      const axisManifest = require(path.join(frameworkRoot, "nodics.platform/modules/axis/data/manifest.json"));
-      assert.equal(axisManifest.initializationProfiles.axisIdentityDefinitions.includeAccessDefinitions, true);
-      const imports = SERVICE.DefaultDataReleaseService;
-      const loyaltyOwner = path.join(frameworkRoot, "nodics.loyalty/modules/loyaltyWallet");
-      const loyaltyManifest = require(path.join(loyaltyOwner, "data/manifest.json"));
-      const loyaltySources = imports.discoveryOwners("init").find(entry => entry.moduleName === "loyaltyWallet");
-      assert.equal(loyaltySources.active, false);
-      for (const sectionCode of ["participantAccessGroups", "specialAccessRoles"]) {
-        assert.ok(loyaltySources.sections.includes(sectionCode));
-        const release = imports.discoverManifestRelease({ moduleName: "loyaltyWallet", sectionCode }, "init");
-        assert.equal(release.invalidManifest, undefined);
-        assert.equal(release.version, loyaltyManifest.sections[sectionCode].version);
-        assert.equal(release.selectionPolicy, "EXPLICIT");
-        assert.equal(release.destinationRole, "PLATFORM");
-      }
-    } else {
-      assert.equal(platform.data.dataReleases.initializationProfiles, undefined);
+  const platform = properties(environment, "platformServer");
+  assert.equal(platform.copilot.workbench?.target, undefined);
+  assert.equal(platform.copilot.core?.environment, undefined);
+  const { frameworkRoot, loadRuntime } = require("./helpers/configuration");
+  const projection = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const options = { projectRoot: root, frameworkRoot, environment, server: "platformServer" };
+  const effective = await projection.resolve(options);
+  // Requested names are included in runtimePlacements. Only local providers prove an owner exists.
+  const topology = SERVICE.DefaultDeploymentModuleOwnershipService.runtimeTopology();
+  assert.ok(topology.some(runtime => runtime.serverCode === options.server));
+  const providers = new Set(topology.flatMap(runtime =>
+    runtime.modules.filter(name => !runtime.remoteModules.includes(name))));
+  // These existing signed capabilities must still be supplied by local composition.
+  const localCapabilities = {
+    commerceServer: ["loyaltyCore", "loyaltyApi"],
+    platformServer: ["publish"],
+    wasteServer: ["locationCore"],
+  };
+  for (const [server, names] of Object.entries(localCapabilities)) {
+    const runtime = topology.find(item => item.serverCode === server);
+    for (const name of names) {
+      assert.ok(runtime?.modules.includes(name) && !runtime.remoteModules.includes(name),
+        server + " lost local ownership of " + name);
     }
-    const effectiveSources = releases.contributions;
-    assert.ok(effectiveSources.every(entry =>
-      typeof entry.moduleName === "string" && Array.isArray(entry.sections) && entry.sections.length > 0));
-    const process = properties(environment, "processServer");
-    if (environment === "kickoffLocal") {
-      assert.equal(process.data?.dataReleases, undefined);
-      assert.equal(process.process?.actionAdapters?.allowedActions, undefined);
-      const projected = await projection.resolve({ ...options, server: "processServer" });
-      assert.equal(projected.properties.data.dataReleases.contributions.find(entry => entry.moduleName === "editorial"),
-        undefined);
-      const imports = SERVICE.DefaultDataReleaseService;
-      const editorialSources = imports.discoveryOwners("init").filter(entry => entry.moduleName === "editorial");
-      const ownerRecipe = require(path.join(frameworkRoot, "nodics.wcms/modules/editorial/config/properties"))
-        .data.dataReleases.contributionDefaults.editorial.processDefinitions.value;
-      assert(ownerRecipe.includes("editorialWorkflows"));
-      assert.deepEqual(editorialSources, [{
-        moduleName: "editorial", sections: ownerRecipe, active: false, initOnly: true, processOnly: true,
-        requiresActionApproval: true,
-      }]);
-      const manifest = require(path.join(frameworkRoot, "nodics.wcms/modules/editorial/data/manifest.json"));
-      const release = imports.discoverManifestRelease(
-        { moduleName: "editorial", sectionCode: "editorialWorkflows" }, "init");
+  }
+  for (const runtime of topology) {
+    const grants = runtime.remoteModuleGrants;
+    assert.equal(grants.length, new Set(grants).size, runtime.serverCode + " repeats a remote request");
+    for (const name of grants) {
+      assert.ok(!runtime.modules.includes(name) || runtime.remoteModules.includes(name),
+        runtime.serverCode + " repeats a local module " + name);
+      assert.ok(providers.has(name), runtime.serverCode + " requests an unserved module " + name);
+    }
+  }
+  // Employee image reads, public content and provider labels do not grant service authority.
+  const profile = require(path.join(frameworkRoot,
+    "nodics.platform/modules/profile/src/service/identity/defaultRuntimeAuthorizationService"));
+  const placements = SERVICE.DefaultDeploymentModuleOwnershipService.runtimePlacements();
+  for (const [server, excluded] of Object.entries({
+    commerceServer: ["wasteCore", "media"],
+    commerceStagedServer: ["loyaltyCore", "wasteCore", "media"],
+    platformServer: ["editorial"],
+    wasteServer: ["cms", "editorial", "loyaltyCore", "engagementCore"],
+  })) {
+    const placement = placements.find(item => item.serverCode === server);
+    assert.ok(placement, server);
+    const { modules, ...claims } = placement;
+    assert.deepEqual(profile.deployment(claims, modules), placement);
+    for (const name of excluded) {
+      assert.ok(providers.has(name), name + " must retain its actual owner");
+      assert.throws(() => profile.deployment(claims, [...modules, name]), { code: "ERR_AUTH_00003" });
+    }
+  }
+  const releases = effective.properties.data.dataReleases;
+  {
+    assert.equal(platform.data?.dataReleases, undefined);
+    assert.deepEqual(releases.types.init.startupProfileSelections, []);
+    const guided = Object.fromEntries(effective.initializationProfiles.map(item => [item.code, item.template]));
+    assert.equal(guided.axisIdentityDefinitions, "axisAccessDefinitions");
+    assert.equal(guided.contentAccessDefinitions, "axisContentAccessDefinitions");
+    assert.equal(guided.circaIdentityAuthority, "eWasteIdentityDefinitions");
+    const axisManifest = require(path.join(frameworkRoot, "nodics.platform/modules/axis/data/manifest.json"));
+    assert.equal(axisManifest.initializationProfiles.axisIdentityDefinitions.includeAccessDefinitions, true);
+    const imports = SERVICE.DefaultDataReleaseService;
+    const loyaltyOwner = path.join(frameworkRoot, "nodics.loyalty/modules/loyaltyWallet");
+    const loyaltyManifest = require(path.join(loyaltyOwner, "data/manifest.json"));
+    const owners = imports.discoveryOwners("init");
+    const required = ["accessGroups", "businessAccessGroups", "businessAccessRoles", "enterpriseRoles", "permissionCatalogue"];
+    for (const [moduleName, sections] of [
+      ["product", required], ["promotion", required], ["wasteCore", required],
+      ["engagementCore", ["accessGroups", "permissionCatalogue"]],
+      ["pricing", ["administrativeAuthoringPermission", "administrativePublicationPermission", "permissionCatalogue"]],
+    ]) {
+      const matches = owners.filter(entry => entry.moduleName === moduleName);
+      assert.equal(matches.length, 1, moduleName);
+      assert.equal(matches[0].active, false);
+      assert.equal(matches[0].initOnly, true);
+      assert.deepEqual([...matches[0].sections].sort(), sections, moduleName);
+    }
+    const loyaltySources = owners.find(entry => entry.moduleName === "loyaltyWallet");
+    assert.equal(loyaltySources.active, false);
+    for (const sectionCode of ["participantAccessGroups", "specialAccessRoles"]) {
+      assert.ok(loyaltySources.sections.includes(sectionCode));
+      const release = imports.discoverManifestRelease({ moduleName: "loyaltyWallet", sectionCode }, "init");
       assert.equal(release.invalidManifest, undefined);
-      assert.equal(release.version, manifest.sections.editorialWorkflows.version);
+      assert.equal(release.version, loyaltyManifest.sections[sectionCode].version);
       assert.equal(release.selectionPolicy, "EXPLICIT");
-      assert.equal(release.destinationRole, "PROCESS");
-      assert.equal(release.installer, "PROCESS_DEFINITION");
-      assert.equal(imports.discoveryOwners("sample").some(entry => entry.moduleName === "editorial"), false);
-    } else {
-      const processContributions = process.data.dataReleases.contributions;
-      assert.equal(processContributions.$config, "keyed");
-      assert.equal(processContributions.entries.find(entry => entry.moduleName === "editorial").sections.$config, "replace");
-      const effectiveProcessSources = loadRuntime("processServer", environment).data.dataReleases.contributions;
-      assert.deepEqual(effectiveProcessSources.filter(entry => entry.moduleName === "editorial"), [{
-        moduleName: "editorial", sections: ["editorialWorkflows"],
-      }]);
+      assert.equal(release.destinationRole, "PLATFORM");
     }
+  }
+  const effectiveSources = releases.contributions;
+  assert.ok(effectiveSources.every(entry =>
+    typeof entry.moduleName === "string" && Array.isArray(entry.sections) && entry.sections.length > 0));
+  const process = properties(environment, "processServer");
+  {
+    assert.equal(process.data?.dataReleases, undefined);
+    assert.equal(process.process?.actionAdapters?.allowedActions, undefined);
+    const projected = await projection.resolve({ ...options, server: "processServer" });
+    assert.equal(projected.properties.data.dataReleases.contributions.find(entry => entry.moduleName === "editorial"),
+      undefined);
+    const imports = SERVICE.DefaultDataReleaseService;
+    const editorialSources = imports.discoveryOwners("init").filter(entry => entry.moduleName === "editorial");
+    assert.equal(editorialSources.length, 1);
+    const [source] = editorialSources;
+    assert.deepEqual([...source.sections].sort(), ["editorialWorkflows", "employeeArticleReview"]);
+    assert.deepEqual(source, {
+      moduleName: "editorial", sections: source.sections, active: false, initOnly: true, processOnly: true,
+      requiresActionApproval: true,
+    });
+    const manifest = require(path.join(frameworkRoot, "nodics.wcms/modules/editorial/data/manifest.json"));
+    const release = imports.discoverManifestRelease(
+      { moduleName: "editorial", sectionCode: "editorialWorkflows" }, "init");
+    assert.equal(release.invalidManifest, undefined);
+    assert.equal(release.version, manifest.sections.editorialWorkflows.version);
+    assert.equal(release.selectionPolicy, "EXPLICIT");
+    assert.equal(release.destinationRole, "PROCESS");
+    assert.equal(release.installer, "PROCESS_DEFINITION");
+    assert.equal(imports.discoveryOwners("sample").some(entry => entry.moduleName === "editorial"), false);
   }
 });
 

@@ -15,10 +15,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
-const { existsSync } = require("node:fs");
 const { pathToFileURL } = require("node:url");
-const dockerLocalPresent = existsSync(path.join(__dirname, "../envs/kickoffDockerLocal/package.json"));
-const environments = dockerLocalPresent ? ["kickoffLocal", "kickoffDockerLocal"] : ["kickoffLocal"];
 
 const {
   frameworkRoot,
@@ -74,106 +71,91 @@ test("Commerce inherits Product locales and Process inherits retry bounds withou
       "nodics.process/modules/workflow/config/properties",
     ),
   ).process;
-  for (const environment of environments) {
-    const source = require(`../envs/${environment}/config/properties`);
-    for (const server of ["commerceServer", "commerceStagedServer"]) {
-      assert.equal(require(`../envs/${environment}/${server}/config/properties`).product?.localization, undefined);
-    }
-    for (const server of ["commerceServer", "commerceStagedServer"]) {
-      for (const selection of ["all", "none"]) {
-        const runtime = loadRuntime(server, environment, {
-          NODICS_AGORA_DOMAINS: selection,
-        });
-        assert(activeModuleNames(runtime).includes("product"));
-        assert.deepEqual(runtime.product.localization, product.localization);
-      }
-    }
-
-    const waste = loadRuntime("wasteServer", environment);
-    assert.equal(activeModuleNames(waste).includes("product"), false);
-    assert.equal(waste.product?.localization, undefined);
-    assert.equal(
-      waste.eWaste.outcomeCommunication.detailLinks.IN_APP.parameter,
-      "submission",
-    );
-    const process = loadRuntime("processServer", environment);
-    assert(activeModuleNames(process).includes("workflow"));
-    if (environment === "kickoffLocal") {
-      const processMetadata = require("../envs/kickoffLocal/processServer/package.json").nodics;
-      for (const name of ["workflow", "cronjob", "publish"]) {
-        assert.equal(processMetadata.activeModules.modules.includes(name), false, name);
-        assert(activeModuleNames(process).includes(name), name);
-      }
-      const platformMetadata = require("../envs/kickoffLocal/platformServer/package.json").nodics;
-      const platform = loadRuntime("platformServer", environment);
-      assert.equal(platformMetadata.activeModules.modules.includes("axis"), false);
-      assert(activeModuleNames(platform).includes("axis"));
-      for (const name of ["profile", "publish", "import"]) {
-        assert.equal(platformMetadata.runtimeConfigurationContributions.some(({ moduleName, namespace }) =>
-          moduleName === name && namespace === "backofficeApplicationInitialization"), false, name);
-      }
-    }
-    assert.equal(
-      process.process.runtime.deadLetterRequeue.maximumRequeues,
-      workflow.runtime.deadLetterRequeue.maximumRequeues,
-    );
-    const authoredRequeue = require(`../envs/${environment}/processServer/config/properties`).process?.runtime?.deadLetterRequeue;
-    assert.equal(authoredRequeue?.maximumRequeues, undefined);
-    if (environment === "kickoffLocal") {
-      assert.equal(authoredRequeue?.enabled, undefined);
-      assert.equal(process.process.runtime.deadLetterRequeue.enabled, null);
-      assertNoKickoffCoreData();
-      assert.equal(activeModuleNames(process).includes("workflow"), true);
-    } else assert.equal(process.process.runtime.deadLetterRequeue.enabled, false);
+  const environment = "kickoffLocal";
+  const source = require(`../envs/${environment}/config/properties`);
+  for (const server of ["commerceServer", "commerceStagedServer"]) {
+    assert.equal(require(`../envs/${environment}/${server}/config/properties`).product?.localization, undefined);
   }
+  for (const server of ["commerceServer", "commerceStagedServer"]) {
+    for (const selection of ["all", "none"]) {
+      const runtime = loadRuntime(server, environment, {
+        NODICS_AGORA_DOMAINS: selection,
+      });
+      assert(activeModuleNames(runtime).includes("product"));
+      assert.deepEqual(runtime.product.localization, product.localization);
+    }
+  }
+
+  const waste = loadRuntime("wasteServer", environment);
+  assert.equal(activeModuleNames(waste).includes("product"), false);
+  assert.equal(waste.product?.localization, undefined);
+  assert.equal(
+    waste.eWaste.outcomeCommunication.detailLinks.IN_APP.parameter,
+    "submission",
+  );
+  const process = loadRuntime("processServer", environment);
+  assert(activeModuleNames(process).includes("workflow"));
+  const processMetadata = require("../envs/kickoffLocal/processServer/package.json").nodics;
+  for (const name of ["workflow", "cronjob", "publish"]) {
+    assert.equal(processMetadata.activeModules.modules.includes(name), false, name);
+    assert(activeModuleNames(process).includes(name), name);
+  }
+  const platformMetadata = require("../envs/kickoffLocal/platformServer/package.json").nodics;
+  const platform = loadRuntime("platformServer", environment);
+  assert.equal(platformMetadata.activeModules.modules.includes("axis"), false);
+  assert(activeModuleNames(platform).includes("axis"));
+  for (const name of ["profile", "publish", "import"]) {
+    assert.equal(platformMetadata.runtimeConfigurationContributions.some(({ moduleName, namespace }) =>
+      moduleName === name && namespace === "backofficeApplicationInitialization"), false, name);
+  }
+  assert.equal(
+    process.process.runtime.deadLetterRequeue.maximumRequeues,
+    workflow.runtime.deadLetterRequeue.maximumRequeues,
+  );
+  const authoredRequeue = require(`../envs/${environment}/processServer/config/properties`).process?.runtime?.deadLetterRequeue;
+  assert.equal(authoredRequeue?.maximumRequeues, undefined);
+  assert.equal(authoredRequeue?.enabled, undefined);
+  assert.equal(process.process.runtime.deadLetterRequeue.enabled, null);
+  assertNoKickoffCoreData();
+  assert.equal(activeModuleNames(process).includes("workflow"), true);
 });
 
 test("reference roles omit unconsumed locales and retired refund selections", () => {
-  for (const environment of environments) {
-    const source = require(`../envs/${environment}/config/properties`);
-    assert.equal(source.order?.refunds?.defaultOwnerPort, undefined);
-    for (const server of [
-      "platformServer",
-      "wasteServer",
-      "processServer",
-      "wcmsStagedServer",
-      "wcmsOnlineServer",
-      "locationServer",
-      "loyaltyServer",
-      "engagementServer",
-    ]) {
-      if (environment === "kickoffLocal" && ["locationServer", "loyaltyServer", "engagementServer"].includes(server)) continue;
-      const runtime = loadRuntime(server, environment);
-      assert.equal(activeModuleNames(runtime).includes("product"), false);
-      assert.equal(runtime.product?.localization, undefined);
-      assert.equal(runtime.order?.refunds?.defaultOwnerPort, undefined);
-    }
-    for (const server of ["commerceServer", "commerceStagedServer"]) {
-      for (const selection of ["all", "none"]) {
-        const runtime = loadRuntime(server, environment, {
-          NODICS_AGORA_DOMAINS: selection,
-        });
-        assert.equal(runtime.order.refunds.defaultOwnerPort, undefined);
-        assert.equal(runtime.order.refunds.ownerPorts.eWaste, undefined);
-        if (environment === "kickoffLocal") {
-          const authored = require(`../envs/${environment}/${server}/config/properties`).order;
-          assert.equal(authored?.disputes?.orderCodePrefixes, undefined);
-          assert.equal(authored?.disputes?.storeCodes, undefined);
-          assert.equal(authored?.refunds?.orderCodePrefixes, undefined);
-          assert.equal(authored?.refunds?.storeCodes, undefined);
-          assert.equal(authored?.refunds?.ownerByStore, undefined);
-          assert.equal(runtime.order.disputes.orderCodePrefixes, undefined);
-          assert.deepEqual(runtime.order.disputes.storeCodes, {});
-          assert.equal(runtime.order.refunds.orderCodePrefixes, undefined);
-          assert.deepEqual(runtime.order.refunds.storeCodes, {});
-          assert.deepEqual(runtime.order.refunds.ownerByStore, {});
-          assert.equal(runtime.order.disputes.enabled, undefined);
-          assert.equal(runtime.order.refunds.enabled, undefined);
-        } else {
-          assert.equal(runtime.order.refunds.ownerByStore.agoraApparelStore,
-            server === "commerceServer" && selection === "all" ? "fulfillmentCore" : undefined);
-        }
-      }
+  const environment = "kickoffLocal";
+  const source = require(`../envs/${environment}/config/properties`);
+  assert.equal(source.order?.refunds?.defaultOwnerPort, undefined);
+  for (const server of [
+    "platformServer",
+    "wasteServer",
+    "processServer",
+    "wcmsStagedServer",
+    "wcmsOnlineServer",
+  ]) {
+    const runtime = loadRuntime(server, environment);
+    assert.equal(activeModuleNames(runtime).includes("product"), false);
+    assert.equal(runtime.product?.localization, undefined);
+    assert.equal(runtime.order?.refunds?.defaultOwnerPort, undefined);
+  }
+  for (const server of ["commerceServer", "commerceStagedServer"]) {
+    for (const selection of ["all", "none"]) {
+      const runtime = loadRuntime(server, environment, {
+        NODICS_AGORA_DOMAINS: selection,
+      });
+      assert.equal(runtime.order.refunds.defaultOwnerPort, undefined);
+      assert.equal(runtime.order.refunds.ownerPorts.eWaste, undefined);
+      const authored = require(`../envs/${environment}/${server}/config/properties`).order;
+      assert.equal(authored?.disputes?.orderCodePrefixes, undefined);
+      assert.equal(authored?.disputes?.storeCodes, undefined);
+      assert.equal(authored?.refunds?.orderCodePrefixes, undefined);
+      assert.equal(authored?.refunds?.storeCodes, undefined);
+      assert.equal(authored?.refunds?.ownerByStore, undefined);
+      assert.equal(runtime.order.disputes.orderCodePrefixes, undefined);
+      assert.deepEqual(runtime.order.disputes.storeCodes, {});
+      assert.equal(runtime.order.refunds.orderCodePrefixes, undefined);
+      assert.deepEqual(runtime.order.refunds.storeCodes, {});
+      assert.deepEqual(runtime.order.refunds.ownerByStore, {});
+      assert.equal(runtime.order.disputes.enabled, undefined);
+      assert.equal(runtime.order.refunds.enabled, undefined);
     }
   }
   const operational = require("./evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json");
@@ -203,12 +185,8 @@ test("root config and empty extension hooks retain explicit project boundaries",
   const group = require("../modules/package.json").nodics;
   assert.equal(group.kind, "group");
   assert.equal(group.runtimeModule, false);
-  assert.equal(group.loadableByNodicsModuleLoader, false);
-  assert.deepEqual(group.runtime, {
-    router: false,
-    publish: false,
-    web: false,
-  });
+  assert.equal(group.loadableByNodicsModuleLoader, undefined);
+  assert.equal(group.runtime, undefined);
   assert.deepEqual(require("../modules/kickoffApi/config/properties"), {});
   assert.deepEqual(require("../modules/kickoffInt/config/properties"), {},
     "Integration template does not duplicate the Editorial-owned workflow adapter");
@@ -254,9 +232,7 @@ test("project declarations omit extracted mechanics while retaining deployment a
   );
   assert.equal(circa.eWaste.application.frameworkModuleName, undefined);
   assert.equal(circa.eWaste.application.backendModuleName, undefined);
-  assert.deepEqual(circa.eWaste.application.requiredScenarioModules, [
-    { $config: "ref", module: "eWaste", path: "eWaste.application.requiredScenarioModules", spread: true },
-  ]);
+  assert.equal(circa.eWaste.application.requiredScenarioModules, undefined);
   assert.equal(circa.eWaste.application.code, "CIRCA_EWASTE");
   assert.equal(circa.eWaste.presentation, undefined);
   assert.equal(require("../modules/circa.ewaste/data/sample-v001/experience/records/presentation.json").brandName, "Circa");
@@ -297,10 +273,28 @@ test("Copilot context defaults are inherited by the selected customer deployment
   const orchestration = require(path.join(frameworkRoot,
     "nodics.copilot/modules/copilotCore/src/service/defaultCopilotOrchestrationService"));
   const previousConfig = global.CONFIG;
+  const previousService = global.SERVICE;
   try {
     global.CONFIG = { get: key => platform[key] };
-    assert.equal(orchestration.securityContext({}, selected).customerProject, platform.runtimeIdentity.projectCode);
+    global.SERVICE = {
+      DefaultCopilotPolicyService: require(path.join(frameworkRoot,
+        "nodics.copilot/modules/copilotPolicy/src/service/defaultCopilotPolicyService")),
+      DefaultSecuredRequestPipelineService: require(path.join(frameworkRoot,
+        "nodics.foundation/modules/nRouter/src/service/request/defaultSecuredRequestPipelineService")),
+    };
+    const request = {
+      tenant: "default",
+      authData: {
+        tenant: "default", entCode: "default", loginId: "employee",
+        principalType: "human", tokenType: "access", permissions: [],
+      },
+    };
+    const context = orchestration.securityContext(request, selected);
+    assert.equal(context.customerProject, platform.runtimeIdentity.projectCode);
+    assert.deepEqual(context.permissions, []);
   } finally {
+    if (previousService === undefined) delete global.SERVICE;
+    else global.SERVICE = previousService;
     if (previousConfig === undefined) delete global.CONFIG;
     else global.CONFIG = previousConfig;
   }
@@ -469,8 +463,6 @@ test("Native owner graph supplies defaults without widening optional capabilitie
     waste.eWaste.application.frameworkModuleName,
     ewaste.eWaste.application.frameworkModuleName,
   );
-  assert.deepEqual(
-    waste.eWaste.application.requiredScenarioModules,
-    [ewaste.eWaste.application.backendModuleName],
-  );
+  assert.equal(waste.eWaste.application.requiredScenarioModules, undefined);
+  assert.equal(waste.eWaste.application.frontendModuleName, undefined);
 });

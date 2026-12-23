@@ -47,7 +47,7 @@ const productAsset = function (mediaCode, fileName, name, productCode) {
   };
 };
 
-module.exports = Object.freeze([
+module.exports = [
   cmsAsset(
     "agora-owned-home-hero-summer-edit",
     "agora-owned-home-hero-summer-edit.jpg",
@@ -546,4 +546,4 @@ module.exports = Object.freeze([
     "Modern Knit Set primary image",
     "agoraModernKnitSet",
   ),
-]);
+];

@@ -216,7 +216,10 @@ test("the five price books reconstruct every original row with its exact tenant 
       const current = require(path.join(root, directory, key));
       const context = { module: { exports: {} } };
       vm.runInNewContext(member(directory + key).toString("utf8"), context, { timeout: 1000 });
-      const original = JSON.parse(JSON.stringify(context.module.exports));
+      const historical = JSON.parse(JSON.stringify(context.module.exports));
+      const original = key.endsWith("/agoraApparelPriceRowData.js")
+        ? Object.fromEntries(Object.values(historical).map(row => [row.code, row])) : historical;
+      assert.equal(Object.keys(original).length, Object.keys(historical).length);
       assert.deepEqual(Object.keys(current), Object.keys(original));
       for (const [id, row] of Object.entries(current)) {
         const matches = books.filter(book => book.code === row.priceBookCode);

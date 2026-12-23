@@ -18,12 +18,10 @@
     },
     "kind": "server",
     "extends": [
-      { "functionalModule": "wcms" },
-      "discovery"
+      { "functionalModule": "wcms" }
     ],
     "runtimeModuleRoots": [
       "nodics.wcms",
-      "nodics.discovery",
       "nodics.platform",
       "nodics.docs"
     ],
@@ -56,30 +54,19 @@
       }
     ],
     "runtimeModule": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "configuration",
       "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "displayName": "WCMS Online Server",
     "runtimeAliases": [
       "cmsOnline"
     ],
     "runtimeIdentity": {
-      "instanceCode": "kickoff-local-wcms-online-1",
-      "remoteModules": [
-        "profile",
-        "backoffice"
-      ]
+      "instanceCode": "kickoff-local-wcms-online-1"
     },
     "runtimeTooling": {
       "code": "wcmsOnline",
-      "script": "start:wcms:online",
       "order": 1
     }
   },

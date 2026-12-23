@@ -19,8 +19,8 @@
  * @destination COMMERCE_STAGED
  * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
-module.exports = Object.freeze({
-  record0: {
+module.exports = {
+  "agoraNewArrivals-en": {
     code: "agoraNewArrivals-en",
     tenant: "default",
     categoryCode: "agoraNewArrivals",
@@ -33,7 +33,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record1: {
+  "agoraWomen-en": {
     code: "agoraWomen-en",
     tenant: "default",
     categoryCode: "agoraWomen",
@@ -46,7 +46,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record2: {
+  "agoraMen-en": {
     code: "agoraMen-en",
     tenant: "default",
     categoryCode: "agoraMen",
@@ -59,7 +59,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record3: {
+  "agoraWomenDresses-en": {
     code: "agoraWomenDresses-en",
     tenant: "default",
     categoryCode: "agoraWomenDresses",
@@ -72,7 +72,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record4: {
+  "agoraWomenTops-en": {
     code: "agoraWomenTops-en",
     tenant: "default",
     categoryCode: "agoraWomenTops",
@@ -85,7 +85,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record5: {
+  "agoraWomenAccessories-en": {
     code: "agoraWomenAccessories-en",
     tenant: "default",
     categoryCode: "agoraWomenAccessories",
@@ -98,7 +98,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record6: {
+  "agoraWomenBags-en": {
     code: "agoraWomenBags-en",
     tenant: "default",
     categoryCode: "agoraWomenBags",
@@ -111,7 +111,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record7: {
+  "agoraSale-en": {
     code: "agoraSale-en",
     tenant: "default",
     categoryCode: "agoraSale",
@@ -124,7 +124,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record8: {
+  "agoraMenShirts-en": {
     code: "agoraMenShirts-en",
     tenant: "default",
     categoryCode: "agoraMenShirts",
@@ -137,7 +137,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record9: {
+  "agoraMenTrousers-en": {
     code: "agoraMenTrousers-en",
     tenant: "default",
     categoryCode: "agoraMenTrousers",
@@ -150,7 +150,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record10: {
+  "agoraMenAccessories-en": {
     code: "agoraMenAccessories-en",
     tenant: "default",
     categoryCode: "agoraMenAccessories",
@@ -163,7 +163,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record11: {
+  "agoraNewArrivals-ar": {
     code: "agoraNewArrivals-ar",
     tenant: "default",
     categoryCode: "agoraNewArrivals",
@@ -176,7 +176,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record12: {
+  "agoraWomen-ar": {
     code: "agoraWomen-ar",
     tenant: "default",
     categoryCode: "agoraWomen",
@@ -189,7 +189,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record13: {
+  "agoraMen-ar": {
     code: "agoraMen-ar",
     tenant: "default",
     categoryCode: "agoraMen",
@@ -202,7 +202,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record14: {
+  "agoraWomenDresses-ar": {
     code: "agoraWomenDresses-ar",
     tenant: "default",
     categoryCode: "agoraWomenDresses",
@@ -215,7 +215,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record15: {
+  "agoraWomenTops-ar": {
     code: "agoraWomenTops-ar",
     tenant: "default",
     categoryCode: "agoraWomenTops",
@@ -228,7 +228,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record16: {
+  "agoraWomenAccessories-ar": {
     code: "agoraWomenAccessories-ar",
     tenant: "default",
     categoryCode: "agoraWomenAccessories",
@@ -241,7 +241,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record17: {
+  "agoraWomenBags-ar": {
     code: "agoraWomenBags-ar",
     tenant: "default",
     categoryCode: "agoraWomenBags",
@@ -254,7 +254,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record18: {
+  "agoraSale-ar": {
     code: "agoraSale-ar",
     tenant: "default",
     categoryCode: "agoraSale",
@@ -267,7 +267,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record19: {
+  "agoraMenShirts-ar": {
     code: "agoraMenShirts-ar",
     tenant: "default",
     categoryCode: "agoraMenShirts",
@@ -280,7 +280,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record20: {
+  "agoraMenTrousers-ar": {
     code: "agoraMenTrousers-ar",
     tenant: "default",
     categoryCode: "agoraMenTrousers",
@@ -293,7 +293,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record21: {
+  "agoraMenAccessories-ar": {
     code: "agoraMenAccessories-ar",
     tenant: "default",
     categoryCode: "agoraMenAccessories",
@@ -306,7 +306,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record22: {
+  "agoraDigitalCoupons-en": {
     code: "agoraDigitalCoupons-en",
     tenant: "default",
     categoryCode: "agoraDigitalCoupons",
@@ -320,7 +320,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record23: {
+  "agoraDigitalCoupons-ar": {
     code: "agoraDigitalCoupons-ar",
     tenant: "default",
     categoryCode: "agoraDigitalCoupons",
@@ -334,4 +334,4 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-});
+};

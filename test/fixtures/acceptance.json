@@ -175,7 +175,7 @@
       "value": {
         "$config": "composition",
         "name": "agora",
-        "field": "projectPacks"
+        "field": "referencePacks"
       }
     }
   },

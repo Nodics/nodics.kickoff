@@ -11,7 +11,7 @@
 
 "use strict";
 // Frozen reviewed fixture, not deployed authority or configuration-derived access.
-const runtimePermissions = require("./fixtures/kickoffNativeRuntimePermissions.json");
+const { permissions: runtimePermissions } = require("./helpers/runtimeAssignments");
 
 /**
  * @layer test
@@ -20,7 +20,6 @@ const runtimePermissions = require("./fixtures/kickoffNativeRuntimePermissions.j
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
-const { existsSync } = require("node:fs");
 const {
   loadRuntime,
   activeModuleNames,
@@ -32,7 +31,6 @@ const {
   assertNoKickoffCoreData,
 } = require("./helpers/configuration");
 
-const dockerLocalDeferred = !existsSync(path.join(__dirname, "../envs/kickoffDockerLocal/package.json"));
 
 test("Native Circa derives the browser storefront and keeps the governed Telegram destination", async (t) => {
   const owner = require(path.join(frameworkRoot,
@@ -58,9 +56,11 @@ test("Native Circa derives the browser storefront and keeps the governed Telegra
   global.CONFIG = { get: (key) => runtime[key] };
   const eWastePackage = require(path.join(frameworkRoot,
     "nodics.accelerators/modules/waste/modules/eWaste/package.json"));
+  const pack = require("../modules/circa.ewaste/package.json");
+  const modules = new Map([eWastePackage, pack].map(metaData => [metaData.name, { name: metaData.name, metaData }]));
   global.NODICS = {
     getActiveModules: () => activeModuleNames(runtime),
-    getRawModule: name => name === "eWaste" ? { metaData: eWastePackage } : undefined,
+    getRawModule: name => modules.get(name),
   };
   global.SERVICE = {
     DefaultHttpHardeningService: router,
@@ -85,6 +85,8 @@ test("Native Circa derives the browser storefront and keeps the governed Telegra
   assert.equal(owner.detailLink(communication, "TELEGRAM", "WST_A"),
     "https://t.me/nodics_ewaste_circa_local_bot?startapp=WST_A");
   assert(corsOrigins(runtime).allowedOrigins.includes("http://localhost:3690"));
+  modules.delete(pack.name);
+  assert.equal(owner.detailLink(communication, "IN_APP", "WST_A"), null);
 });
 
 test("reference server lifecycle hooks do not duplicate Knowledge startup", async (t) => {
@@ -129,9 +131,8 @@ test("Native Waste inherits Framework photo and conversation defaults", () => {
   assert.equal(profiles?.eWastePhotoMetadata, undefined);
   assert.equal(profiles?.customerGuidance, undefined);
   const commerce = loadRuntime("commerceServer", "kickoffLocal");
-  assert.equal(commerce.store.placementRead.runtimeRole, undefined, "Store does not carry a duplicate runtime-role selector");
+  assert.equal(commerce.store?.placementRead, undefined);
   assert.equal(commerce.runtimeRole.publication, "OPERATIONAL");
-  assert.equal(commerce.store.placementRead.enabled, undefined);
   const raw = require("../envs/kickoffLocal/commerceServer/config/properties");
   assert.equal(raw.store?.placementRead, undefined);
   assert.equal(
@@ -167,11 +168,11 @@ test("Native Telegram launch input stays out of the authored credential maps", (
 
 test("Native Waste selects reviewed sale admission and canonical evidence without claiming installed financial success", () => {
   const native = require("../envs/kickoffLocal/wasteServer/config/properties");
-  const identity = require("../envs/kickoffLocal/wasteServer/package.json")
-    .nodics.runtimeIdentity;
+  const identity = loadRuntime("wasteServer", "kickoffLocal").runtimeIdentity;
   assert.equal(native.eWaste?.marketplace?.digitalOwnership, undefined);
-  for (const name of ["digitalCore", "product", "loyaltyApi", "profile"])
+  for (const name of ["digitalCore", "pricing", "loyaltyApi", "profile"])
     assert(identity.remoteModules.includes(name));
+  assert(!identity.remoteModules.includes("product"));
   const permissions = runtimePermissions.wasteServer;
   assert(permissions.includes("commerce.digital.own.read"));
   assert(permissions.includes("loyalty.wallet.read"));
@@ -185,15 +186,17 @@ test("Native Waste selects reviewed sale admission and canonical evidence withou
   assert.equal(runtime.eWaste.marketplace.digitalOwnership.qualified, null);
   const { circaMarketplaceOperationPolicy } = require("../modules/circa.ewaste/data/sample-v001/marketplace-operation-policy/records/circaEWasteMarketplaceOperationPolicyData");
   assert.deepEqual(circaMarketplaceOperationPolicy.digitalOwnership, { enabled: true, qualified: true });
-  assert.deepEqual(runtime.eWaste.marketplace.digitalOwnership.allowedServicePrincipals, []);
+  assert.equal(runtime.eWaste.marketplace.digitalOwnership.allowedServicePrincipals, undefined);
   const [principalApproval] = reviewedReceiverApproval("wasteDigitalOwnershipServicePrincipals").policies;
   assert.equal(principalApproval.moduleName, "eWaste");
   assert.equal(principalApproval.scopeCode, "digitalOwnershipServicePrincipals");
   assert.deepEqual(principalApproval.entries, ["apiAdmin"]);
-  assert.equal(
-    runtime.eWaste.marketplace.digitalOwnership.customerEvidenceApiName,
-    "/internal/customer-evidence",
-  );
+  const settings = runtime.eWaste.marketplace.digitalOwnership;
+  assert.equal(settings.customerEvidenceApiName, undefined);
+  const client = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/utils/utils"));
+  const route = require(path.join(frameworkRoot, "nodics.platform/modules/profile/src/router/routers")).profile.references.customerEvidence;
+  assert.deepEqual(client.saleCustomer(settings), { moduleName: "profile", methodName: route.method, apiName: route.key });
+  assert.equal(client.saleCustomer({ ...settings, customerEvidenceApiName: "/other" }), undefined);
   assert.equal(runtime.eWaste.marketplace.digitalOwnership.businessCallers, undefined);
   const business = reviewedReceiverApproval("wasteReceiverApprovals").policies[0].entries;
   assert.equal(business.length, 3);
@@ -225,19 +228,9 @@ test("Native Waste selects reviewed sale admission and canonical evidence withou
   const loyalty = loadRuntime("commerceServer", "kickoffLocal");
   assert.equal(loyalty.apiExposure.categories.loyaltyInternal.enabled, true);
   assert.equal(loyalty.loyalty?.api?.readEvidence, undefined);
-  const receiverOwner = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
   const wallet = require(path.join(frameworkRoot,
     "nodics.loyalty/modules/loyaltyWallet/src/schemas/schemas")).loyaltyWallet;
-  const previous = global.CONFIG;
-  try {
-    global.CONFIG = { get: (key, tenant) => {
-      assert.equal(tenant, loyalty.defaultTenant);
-      return loyalty[key];
-    } };
-    assert.deepEqual(receiverOwner.legacy({ tenant: loyalty.defaultTenant,
-      path: wallet.loyaltyWalletRuntimeReceiverApproval.runtimeReceiverApprovalScopes.readEvidence }), []);
-  } finally { global.CONFIG = previous; }
+  assert.equal(wallet.loyaltyWalletRuntimeReceiverApproval.runtimeReceiverApprovalScopes.readEvidence, null);
   assert.deepEqual(
     reviewedReceiverApproval("commerceReceiverApprovals").policies
       .find(item => item.moduleName === "loyaltyWallet" && item.scopeCode === "readEvidence").entries,
@@ -293,7 +286,7 @@ test("Local communication policy follows the selected Process runtime without ac
   );
   assert.equal(local.communication.templateResources.modules.eWaste, undefined);
   assert.deepEqual(local.communication.templateResources.selections, {});
-  assert.deepEqual(local.communication.trustedSourceModules, []);
+  assert.equal(local.communication.trustedSourceModules, undefined);
   assert.equal(authored.communication, undefined);
   const sources = reviewedReceiverApproval("processCommunicationApprovals").policies.find(entry => entry.scopeCode === "intentSources");
   assert.deepEqual(sources.entries, [
@@ -357,7 +350,7 @@ test("Native Feedback follows its owner gate and Testimonial follows its registe
     tenant: "default", entCode: "default", enterprise: { code: "default", tenant: { code: "default" } },
     router: { secured: false, apiExposure: "engagementPublic", operation: "submitFeedback" },
   };
-  const signedRequest = { tenant: "default", authData: { tenant: "default", tokenType: "access" } };
+  const signedRequest = { tenant: "default", authData: { tenant: "default", entCode: "default", tokenType: "access" } };
   await assert.rejects(() => operation.assertEnabled(publicRequest, "submitFeedback"), { code: "ERR_FEEDBACK_00008" });
   for (const policy of approval.policies.filter(entry => entry.moduleName === "customerFeedback")) {
     records.set(policy.moduleName + "/" + policy.scopeCode, { entries: policy.entries, status: "APPROVED" });
@@ -376,71 +369,69 @@ test("Native Feedback follows its owner gate and Testimonial follows its registe
   await assert.rejects(() => operation.assertEnabled(signedRequest), { code: "ERR_FEEDBACK_00008" });
 });
 
-for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-  const options = { skip: environment === "kickoffDockerLocal" && dockerLocalDeferred && "Docker Local is deferred" };
-  test(`${environment}: application baselines follow selection and consuming role`, options, async (t) => {
-    const platform = loadRuntime("platformServer", environment, { NODICS_AGORA_DOMAINS: "all" });
-    const projection = require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-    const previous = process.env.NODICS_AGORA_DOMAINS;
-    t.after(() => {
-      if (previous === undefined) delete process.env.NODICS_AGORA_DOMAINS;
-      else process.env.NODICS_AGORA_DOMAINS = previous;
-    });
-    for (const selection of [
-      "all",
-      "none",
-      "apparel",
-    ]) {
-      await projection.resolve({ projectRoot: path.resolve(__dirname, ".."), frameworkRoot, environment, server: "wcmsStagedServer",
-        variables: { NODICS_AGORA_DOMAINS: selection } });
-      const baselines = SERVICE.DefaultCmsPublicationBaselineService;
-      const code = "agoraapparel";
-      const selected = selection === "all" || selection === "apparel";
-      const declaration = baselines.baselineSelection(code);
-      assert.equal(Boolean(declaration), selected);
-      if (selected) {
-        const source = require("../modules/agora.apparel/data/sample-v001/application-preparation/recipe.json");
-        const pack = require("../modules/agora.apparel/package.json");
-        const owner = require("../modules/agora.apparel/config/properties");
-        assert.deepEqual(owner, { backofficeApplicationInitialization: { profiles: { [code]: {} } } });
-        assert.deepEqual(declaration, { ...source.baseline, dataType: "sample" });
-        assert.equal(baselines.descriptor(code).releaseVersion, source.baseline.releaseVersion);
-        const profile = applicationProfile(platform, code);
-        assert.equal(profile.presentation.title, pack.nodics.displayName);
-        assert.equal(profile.applicationCode, source.applicationCode);
-        assert.equal(profile.presentation.category, "application");
-        assert.equal(
-          profile.presentation.activationPolicy.approvalRequiredForOnline,
-          true,
-        );
-        assert.equal(
-          profile.presentation.activationPolicy.requiredDataTrigger,
-          "USER",
-        );
-      }
-    }
-    assert.equal(activeModuleNames(platform).includes("cms"), false, "Inert application source metadata never activates the CMS owner on Platform");
-    assert.equal(applicationProfile(platform, "agoraapparel").owner, "agora.apparel");
-    const profiles = platform.backofficeApplicationInitialization.profiles;
-    profiles.agoraapparel = { applicationCode: "partner-storefront" };
-    assert.equal(applicationProfile(platform, "agoraapparel").applicationCode, "partner-storefront");
-    assert.equal(applicationProfile(platform, "agoraapparel").owner, "agora.apparel");
-    for (const denial of [null, false, { enabled: false }]) {
-      profiles.agoraapparel = denial;
-      const profile = applicationProfile(platform, "agoraapparel");
-      assert.ok(!profile || profile.enabled === false);
-    }
-    const bindings = require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
-    const replacement = bindings.merge(platform, {
-      backofficeApplicationInitialization: { profiles: { $config: "replace", value: { agoraapparel: {} } } },
-    });
-    platform.backofficeApplicationInitialization.profiles = replacement.backofficeApplicationInitialization.profiles;
-    assert.equal(applicationProfile(platform, "agoraapparel").owner, "agora.apparel");
-    assert.deepEqual(Object.keys(platform.backofficeApplicationInitialization.profiles), ["agoraapparel"]);
+test("Native application baselines follow selection and consuming role", async (t) => {
+  const environment = "kickoffLocal";
+  const platform = loadRuntime("platformServer", environment, { NODICS_AGORA_DOMAINS: "all" });
+  const projection = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const previous = process.env.NODICS_AGORA_DOMAINS;
+  t.after(() => {
+    if (previous === undefined) delete process.env.NODICS_AGORA_DOMAINS;
+    else process.env.NODICS_AGORA_DOMAINS = previous;
   });
-}
+  for (const selection of [
+    "all",
+    "none",
+    "apparel",
+  ]) {
+    await projection.resolve({ projectRoot: path.resolve(__dirname, ".."), frameworkRoot, environment, server: "wcmsStagedServer",
+      variables: { NODICS_AGORA_DOMAINS: selection } });
+    const baselines = SERVICE.DefaultCmsPublicationBaselineService;
+    const code = "agoraapparel";
+    const selected = selection === "all" || selection === "apparel";
+    const declaration = baselines.baselineSelection(code);
+    assert.equal(Boolean(declaration), selected);
+    if (selected) {
+      const source = require("../modules/agora.apparel/data/sample-v001/application-preparation/recipe.json");
+      const pack = require("../modules/agora.apparel/package.json");
+      const owner = require("../modules/agora.apparel/config/properties");
+      assert.deepEqual(owner, {});
+      assert.deepEqual(declaration, { ...source.baseline, dataType: "sample" });
+      assert.equal(baselines.descriptor(code).releaseVersion, source.baseline.releaseVersion);
+      const profile = applicationProfile(platform, code);
+      assert.equal(profile.presentation.title, pack.nodics.displayName);
+      assert.equal(profile.applicationCode, source.applicationCode);
+      assert.equal(profile.presentation.category, "application");
+      assert.equal(
+        profile.presentation.activationPolicy.approvalRequiredForOnline,
+        true,
+      );
+      assert.equal(
+        profile.presentation.activationPolicy.requiredDataTrigger,
+        "USER",
+      );
+    }
+  }
+  assert.equal(activeModuleNames(platform).includes("cms"), false, "Inert application source metadata never activates the CMS owner on Platform");
+  assert.equal(applicationProfile(platform, "agoraapparel").owner, "agora.apparel");
+  const profiles = platform.backofficeApplicationInitialization.profiles;
+  profiles.agoraapparel = { applicationCode: "partner-storefront" };
+  assert.equal(applicationProfile(platform, "agoraapparel").applicationCode, "partner-storefront");
+  assert.equal(applicationProfile(platform, "agoraapparel").owner, "agora.apparel");
+  for (const denial of [null, false, { enabled: false }]) {
+    profiles.agoraapparel = denial;
+    const profile = applicationProfile(platform, "agoraapparel");
+    assert.ok(!profile || profile.enabled === false);
+  }
+  const bindings = require(path.join(frameworkRoot,
+    "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
+  const replacement = bindings.merge(platform, {
+    backofficeApplicationInitialization: { profiles: { $config: "replace", value: { agoraapparel: {} } } },
+  });
+  platform.backofficeApplicationInitialization.profiles = replacement.backofficeApplicationInitialization.profiles;
+  assert.equal(applicationProfile(platform, "agoraapparel").owner, "agora.apparel");
+  assert.deepEqual(Object.keys(platform.backofficeApplicationInitialization.profiles), ["agoraapparel"]);
+});
 
 test("Native Waste policy stays role-scoped and transport stays deployment-owned", async t => {
   const waste = loadRuntime("wasteServer", "kickoffLocal");

@@ -22,12 +22,6 @@
         "search",
         "elastic",
         "commerceSearch",
-        {
-          "$config": "composition",
-          "name": "agora",
-          "field": "sharedModules",
-          "spread": true
-        },
         "redisCache"
       ]
     },
@@ -54,35 +48,16 @@
       "loyalty"
     ],
     "runtimeModule": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "configuration",
       "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "displayName": "Commerce Server",
     "runtimeIdentity": {
-      "instanceCode": "kickoff-local-commerce-1",
-      "remoteModules": [
-        "profile",
-        "backoffice",
-        "loyaltyCore",
-        "loyaltyApi",
-        "wasteCore",
-        "media",
-        "eWaste",
-        "wasteCarbon",
-        "workflow",
-        "commsApi"
-      ]
+      "instanceCode": "kickoff-local-commerce-1"
     },
     "runtimeTooling": {
       "code": "commerce",
-      "script": "start:commerce",
       "order": 9,
       "readinessTimeoutMs": 300000
     },
@@ -91,9 +66,7 @@
     ],
     "runtimeModuleRoots": [
       "nodics.discovery",
-      "nodics.commerce",
       "nodics.accelerators",
-      "nodics.loyalty",
       "nodics.process/modules/cronjob",
       "nodics.process/modules/workflow"
     ]

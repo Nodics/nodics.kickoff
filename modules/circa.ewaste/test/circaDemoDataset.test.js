@@ -91,7 +91,7 @@ test("Circa administrator retains setup group assignments without granting owner
   );
   assert(admin);
   assert(admin.userGroups.includes("wasteEnterpriseAdministratorUserGroup"));
-  assert(admin.userGroups.includes("runtimeConfigAdminUserGroup"));
+  assert(!admin.userGroups.includes("runtimeConfigAdminUserGroup"));
 });
 
 test("Circa sample scopes never rewrite the framework bootstrap administrator", () => {

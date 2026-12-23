@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module circa.ewaste/data/sample-v001/network-addresses/records/profile/sampleCollectionCentreAddressData @description Profile address records for demo collection centres. @layer data @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/network-addresses/records/profile/sampleCollectionCentreAddressData
+ * @description Profile address records for demo collection centres.
+ * @layer data
+ * @owner circa.ewaste
+ * @override Provide project records in a separate Sample using the same owner mapping and stable centre codes.
+ */
 const centres = [
     ['YOU_AND_CO', 'You&Co - Dubai Production City - Dubai', 25.025768101083198, 55.19116827649078],
     ['AVERDA_NADD_AL_HAMAR', '34 14B St - Nadd Al Hamar - Dubai', 25.2010045, 55.3808318],

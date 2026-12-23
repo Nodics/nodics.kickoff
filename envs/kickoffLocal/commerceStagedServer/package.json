@@ -25,12 +25,6 @@
         {
           "$config": "composition",
           "name": "agora",
-          "field": "sharedModules",
-          "spread": true
-        },
-        {
-          "$config": "composition",
-          "name": "agora",
           "field": "referencePacks",
           "spread": true
         },
@@ -54,38 +48,21 @@
       "accelerators"
     ],
     "runtimeModule": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "configuration",
       "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "displayName": "Commerce Staged Server",
     "runtimeModuleRoots": [
       "nodics.discovery",
-      "nodics.commerce",
       "nodics.accelerators",
       "nodics.process"
     ],
     "runtimeIdentity": {
-      "instanceCode": "kickoff-local-commerce-staged-1",
-      "remoteModules": [
-        "profile",
-        "backoffice",
-        "loyaltyCore",
-        "wasteCore",
-        "eWaste",
-        "media",
-        "workflow"
-      ]
+      "instanceCode": "kickoff-local-commerce-staged-1"
     },
     "runtimeTooling": {
       "code": "commerceStaged",
-      "script": "start:commerce:staged",
       "order": 8,
       "readinessTimeoutMs": 180000
     }

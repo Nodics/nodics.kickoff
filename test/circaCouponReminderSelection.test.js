@@ -37,7 +37,7 @@ test.beforeEach(t => {
 
 test("Local Engagement retains qualified reminder source and template selections after role projection", () => {
   const engagement = loadRuntime("processServer", "kickoffLocal");
-  assert.deepEqual(engagement.communication.trustedSourceModules, []);
+  assert.equal(engagement.communication.trustedSourceModules, undefined);
   const approval = reviewedReceiverApproval("processCommunicationApprovals").policies.find(entry => entry.scopeCode === "intentSources");
   assert.deepEqual(approval.entries, ["eWaste", "profile", "digitalCore"]);
   assert.equal(
@@ -51,7 +51,7 @@ test("Local Engagement retains qualified reminder source and template selections
   assert.equal(Object.hasOwn(engagement.communication.sourceEligibilityTransport, "allowInsecureLoopback"), false);
   assert.equal(activeModuleNames(engagement).includes("digitalCore"), false);
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal");
-  assert.notEqual(staged.communication?.trustedSourceModules?.includes("digitalCore"), true);
+  assert.equal(staged.communication?.trustedSourceModules, undefined);
 });
 test("Local reminder uses selected runtimes and IN_APP-only owner selection", () => {
   const commerce = loadRuntime("commerceServer", "kickoffLocal"),
@@ -67,7 +67,7 @@ test("Local reminder uses selected runtimes and IN_APP-only owner selection", ()
   assert.equal(p.delivery.channel, "IN_APP");
   const approvals = reviewedReceiverApproval("commerceReceiverApprovals").policies;
   for (const field of ["sourceCallers", "sweepCallers", "dispatchCallers"]) {
-    assert.deepEqual(p[field], []);
+    assert.equal(p[field], undefined);
     const { entries } = approvals.find(row => row.moduleName === "digitalCore" && row.scopeCode === field);
     assert.equal(entries.length, 1);
     assert.equal(entries[0].enterpriseCode, "GREENPERKS_ONLINE");
@@ -76,16 +76,8 @@ test("Local reminder uses selected runtimes and IN_APP-only owner selection", ()
   assert.equal(Object.hasOwn(platform.profileCouponNotifications, "enabled"), false);
   assert.equal(Object.hasOwn(platform.profileCouponNotifications, "allowInsecureLoopback"), false);
   assert.equal(Object.hasOwn(p.delivery, "allowInsecureLoopback"), false);
-  const definitions = [
-    ["nodics.commerce/modules/digitalCommerce/modules/digitalCore", "digitalCore", ["couponReminderWorkflow", "couponReminderTrigger", "couponReminderSchedule"]],
-    ["nodics.wcms/modules/editorial", "editorial", ["editorialWorkflows"]],
-  ];
-  for (const [owner, name, sections] of definitions) {
+  for (const name of ["digitalCore", "editorial"]) {
     assert.equal((process.data.dataReleases.contributions || []).some(entry => entry.moduleName === name), false);
-    const defaults = require(path.join(frameworkRoot, owner, "config/properties"));
-    const recipe = defaults.data.dataReleases.contributionDefaults[name].processDefinitions.value;
-    for (const section of sections) assert(recipe.includes(section));
-    if (name === "digitalCore") assert.deepEqual(recipe, sections);
   }
   assert(["workflow", "cronjob"].every(moduleName => activeModuleNames(process).includes(moduleName)));
   assert.equal(activeModuleNames(process).includes("digitalCore"), false);
@@ -100,7 +92,11 @@ test("Local reminder uses selected runtimes and IN_APP-only owner selection", ()
     },
   );
   const digital = require(path.join(frameworkRoot, "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties"));
-  assert.equal(digital.process.actionAdapters.definitions["digitalCore.couponExpirySweep"].operation, "couponExpirySweep");
+  const registry = require(path.join(frameworkRoot,
+    "nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService"));
+  const key = "digitalCore.couponExpirySweep";
+  const action = registry.selectedAction(key, "digitalCore", digital.process.actionAdapters.definitions[key]);
+  assert.equal(action.operation, "couponExpirySweep");
   const workflowDefaults = require(path.join(frameworkRoot, "nodics.process/modules/workflow/config/properties"));
   assert.deepEqual(process.process.actionAdapters.allowedActions, workflowDefaults.process.actionAdapters.allowedActions);
   assert.equal(require("../envs/kickoffLocal/processServer/config/properties").process?.actionAdapters, undefined);
@@ -210,6 +206,16 @@ test("Workflow metadata supplies detached Init recipes without reading an approv
   const runtime = await probe.resolve({
     projectRoot: path.resolve(__dirname, ".."), frameworkRoot, server: "processServer", environment: "kickoffLocal",
   });
+  const sources = releases.discoveryOwners("init");
+  for (const [name, expected] of [
+    ["digitalCore", ["couponReminderSchedule", "couponReminderTrigger", "couponReminderWorkflow"]],
+    ["editorial", ["editorialWorkflows", "employeeArticleReview"]],
+  ]) {
+    const selected = sources.filter(row => row.moduleName === name);
+    assert.equal(selected.length, 1);
+    assert.deepEqual([...selected[0].sections].sort(), expected);
+    assert(selected[0].requiresActionApproval && selected[0].processOnly && !selected[0].active);
+  }
   const approval = require("./evidence/owner-sample-replay/workflowActionApprovals.json").policies[0];
   let current = [];
   Object.assign(SERVICE, {

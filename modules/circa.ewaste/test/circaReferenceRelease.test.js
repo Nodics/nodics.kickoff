@@ -81,22 +81,8 @@ test("reference adoption preserves customer additions and final policy without s
     ["eWaste:core-reference", "circa.ewaste:waste-policy"],
   );
   for (const [schema, filename] of [
-    ["wasteCategory", "circaWasteCategoryData"],
-    ["wasteItemType", "circaWasteItemTypeData"],
-  ]) {
-    for (const record of Object.values(
-      require("./fixtures/compatibility/waste/" + filename),
-    )) {
-      if (!record.code.startsWith("CIRCA_")) continue;
-      assert.deepEqual(
-        state.models.get(schema + ":" + record.code),
-        record,
-        record.code,
-      );
-    }
-  }
-  for (const [schema, filename] of [
     ["wasteCategory", "eWasteCategoryData"],
+    ["wasteItemType", "eWasteItemTypeData"],
     ["wasteCollectionPreset", "eWasteCollectionPresetData"],
     ["wasteCollectionAcceptanceRule", "eWasteAcceptanceRuleData"],
     ["wasteImpactProfile", "eWasteImpactProfileData"],
@@ -111,11 +97,8 @@ test("reference adoption preserves customer additions and final policy without s
       );
     }
   }
-  assert.deepEqual(
-    state.models.get("wasteImpactProfile:CIRCA_EWASTE_ESTIMATE"),
-    require("./fixtures/compatibility/waste/circaWasteImpactProfileData")
-      .record0,
-  );
+  assert.equal(state.models.get("wasteImpactProfile:CIRCA_EWASTE_ESTIMATE").metadata.publicClaimAllowed, false);
+  assert.equal(state.models.get("wasteItemType:MOBILE_PHONE").impactProfileCode, "CIRCA_EWASTE_ESTIMATE");
   assert.deepEqual(
     state.models.get("wasteImpactResult:saved-assessment"),
     historical,

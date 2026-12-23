@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module circa.ewaste/data/sample-v001/network-addresses/headers/profile/sampleCollectionCentreAddressHeader @description Imports demo collection-centre addresses into the Profile address authority. @layer data-header @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/network-addresses/headers/profile/sampleCollectionCentreAddressHeader
+ * @description Imports demo collection-centre addresses into the Profile address authority.
+ * @layer data
+ * @owner circa.ewaste
+ * @override Keep the importer mapping aligned with the owner schema and paired Sample records.
+ */
 module.exports = {
     profile: {
         sampleCollectionCentreAddressData: {

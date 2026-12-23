@@ -27,8 +27,6 @@ import {
   ACCEPTANCE_STATUSES,
   CIRCA_SCENARIOS,
   OWNER_OPERATIONS,
-  classifyOwnerOperation,
-  classifyScenario,
   executeOwnerOperation,
   helpText,
   main,
@@ -38,8 +36,6 @@ import {
   runCircaEndToEndAcceptance,
 } from "../scripts/acceptance/defaultProjectCircaEndToEndAcceptanceService.mjs";
 import { inspectCircaDigitalBundlePublicationPrerequisite } from "../scripts/acceptance/prerequisites/circaDigitalBundlePublicationPrerequisite.mjs";
-import { inspectCircaCouponReminderDeliveryPrerequisite } from "../scripts/acceptance/prerequisites/circaCouponReminderDeliveryPrerequisite.mjs";
-import { inspectCircaWriteRecoveryResiliencePrerequisite } from "../scripts/acceptance/prerequisites/circaWriteRecoveryResiliencePrerequisite.mjs";
 import { restartCircaCommunicationRuntime } from "../scripts/acceptance/adapters/circaCommunicationRuntimeRestartAdapter.mjs";
 
 const roots = { projectRoot: "/project", frameworkRoot: "/framework" };
@@ -65,7 +61,9 @@ test("the coordinator and its adapters honor a Framework root relative to the se
 });
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
-const foundationRoot = path.join(require("./helpers/configuration").frameworkRoot, "nodics.foundation");
+const frameworkRoot = require("./helpers/configuration").frameworkRoot;
+const foundationRoot = path.join(frameworkRoot, "nodics.foundation");
+const sourceRoots = { projectRoot, frameworkRoot };
 
 test("dry run covers E01-E17 without executing owner operations", async () => {
   let calls = 0;
@@ -80,6 +78,9 @@ test("dry run covers E01-E17 without executing owner operations", async () => {
   assert.equal(calls, 0);
   assert.equal(report.environment, "kickoffLocal");
   assert.equal(report.mode, "DRY_RUN");
+  assert.deepEqual(new Set(report.operations.map(row => row.code)), new Set(Object.keys(OWNER_OPERATIONS)));
+  assert.equal(report.operations.length, 25);
+  assert(!Object.values(OWNER_OPERATIONS).some(operation => operation.sourcePrerequisite));
   assert.equal(report.summary[ACCEPTANCE_STATUSES.NOT_RUN], 17);
   assert(
     report.operations.every(
@@ -100,6 +101,8 @@ test("help is inert and documents execute plus per-operation approval", async ()
   assert.match(result.help, /--execute/);
   assert.match(result.help, /--approve=<operation>/);
   assert.match(helpText(), /E12/);
+  assert.match(helpText(), /E11 is report-only/);
+  assert.doesNotMatch(helpText(), /Scenarios with owner operations: .*E11|profile-runtime-grant-observation/);
   assert.match(helpText(), /separately approved topology restart/);
   assert.equal(calls, 0);
 });
@@ -201,7 +204,7 @@ test("unapproved operations stay blocked and are never invoked", async () => {
 test("owner execution delegates through the framework bridge with kickoffLocal correlation", () => {
   let invocation;
   const result = executeOwnerOperation(
-    OWNER_OPERATIONS["profile-runtime-grant-observation"],
+    OWNER_OPERATIONS["waste-backoffice-observation"],
     {
       projectRoot: "/project",
       frameworkRoot: "/framework",
@@ -218,7 +221,7 @@ test("owner execution delegates through the framework bridge with kickoffLocal c
   assert.deepEqual(invocation.args, [
     "/framework/nodics.foundation/modules/nTooling/bin/nodics-project.js",
     "project:run",
-    "acceptance:runtime-grants",
+    "acceptance:waste-backoffice",
   ]);
   assert.equal(invocation.options.cwd, "/project");
   assert.equal(invocation.options.env.ENV, "kickoffLocal");
@@ -422,14 +425,12 @@ test("E17 composes the canonical nTooling recovery coordinator after baseline ev
   ]);
   const operation = OWNER_OPERATIONS["write-recovery-resilience"];
   assert.equal(operation.command, "acceptance:write-recovery-resilience");
-  assert.equal(operation.prerequisite, "circa-write-recovery-resilience");
-  assert.equal(operation.appendRunId, true);
-  assert.deepEqual(operation.approvedOperations, []);
+  assert.equal(operation.prerequisite, "write-recovery-resilience");
+  assert.equal(operation.approvedOperations, undefined);
   assert.deepEqual(operation.arguments, [
     "--execute",
     "--selection=scripts/acceptance/fixtures/circa-write-recovery-resilience.json",
-    "--approve-fault-injection",
-    "--approve-restarts",
+    "--run-id={runId}",
   ]);
 });
 
@@ -469,28 +470,12 @@ test("E17 owner command resolves from nTooling and receives the stable coordinat
     "acceptance:write-recovery-resilience",
     "--execute",
     "--selection=scripts/acceptance/fixtures/circa-write-recovery-resilience.json",
-    "--approve-fault-injection",
-    "--approve-restarts",
     "--run-id=circa-e17-run",
   ]);
 });
 
 test("E17 remains source-blocked without fabricating owner fault contracts or adapters", async () => {
   const { frameworkRoot } = require("./helpers/configuration.js");
-  const prerequisite = await inspectCircaWriteRecoveryResiliencePrerequisite(
-    { projectRoot, frameworkRoot },
-    OWNER_OPERATIONS["write-recovery-resilience"],
-  );
-  assert.equal(prerequisite.ready, false);
-  assert.equal(
-    prerequisite.reasonCode,
-    "WRITE_RECOVERY_SELECTION_REQUIRED",
-  );
-  assert.equal(prerequisite.evidence.selectionPresent, false);
-  assert.equal(prerequisite.evidence.selectedOperationCount, 0);
-  assert.equal(prerequisite.evidence.checkpointAdapterCount, 0);
-  assert.equal(prerequisite.evidence.qualifiedOwnerCommandCount, 0);
-  assert.equal(prerequisite.evidence.boundedRestartAvailable, true);
   assert.match(CIRCA_SCENARIOS.E17.gap, /all write journeys, session refresh/u);
 
   const calls = [];
@@ -523,6 +508,12 @@ test("E17 remains source-blocked without fabricating owner fault contracts or ad
     (operation) => operation.code === "write-recovery-resilience",
   );
   assert.equal(recovery.status, ACCEPTANCE_STATUSES.BLOCKED);
+  const evidence = recovery.prerequisiteEvidence;
+  assert.equal(evidence.selectionPresent, false);
+  assert.equal(evidence.selectedOperationCount, 0);
+  assert.equal(evidence.checkpointAdapterCount, 0);
+  assert.equal(evidence.qualifiedOwnerCommandCount, 0);
+  assert.equal(evidence.boundedRestartAvailable, true);
   assert.equal(
     recovery.reason,
     "WRITE_RECOVERY_SELECTION_REQUIRED",
@@ -532,24 +523,6 @@ test("E17 remains source-blocked without fabricating owner fault contracts or ad
 
 test("Optional E12 coordinator requires its authored job and profiles despite configured Communication", async () => {
   const { frameworkRoot } = require("./helpers/configuration.js");
-  const prerequisite = await inspectCircaCouponReminderDeliveryPrerequisite({
-    projectRoot,
-    frameworkRoot,
-  });
-  assert.equal(prerequisite.ready, false);
-  assert.equal(
-    prerequisite.reasonCode,
-    "COUPON_REMINDER_ACCEPTANCE_PROFILES_REQUIRED",
-  );
-  assert.equal(prerequisite.evidence.sourceOnly, true);
-  assert.equal(prerequisite.evidence.receiverAdoptionVerified, false);
-  assert.equal(prerequisite.evidence.reminderJobCount, 1);
-  assert.equal(prerequisite.evidence.digitalConfigured, true);
-  assert.equal(prerequisite.evidence.profileConfigured, true);
-  assert.equal(prerequisite.evidence.communicationConfigured, true);
-  assert.equal(prerequisite.evidence.digitalProfilePresent, false);
-  assert.equal(prerequisite.evidence.cronProfilePresent, false);
-  assert.equal(prerequisite.evidence.communicationProfilePresent, false);
   assert.equal(CIRCA_SCENARIOS.E12.gap, null);
   assert(
     CIRCA_SCENARIOS.E12.operations.every(
@@ -590,6 +563,16 @@ test("Optional E12 coordinator requires its authored job and profiles despite co
         operation.reason === "COUPON_REMINDER_ACCEPTANCE_PROFILES_REQUIRED",
     ),
   );
+  const evidence = report.operations[0].prerequisiteEvidence;
+  assert.equal(evidence.sourceOnly, true);
+  assert.equal(evidence.receiverAdoptionVerified, false);
+  assert.equal(evidence.reminderJobCount, 1);
+  assert.equal(evidence.digitalConfigured, true);
+  assert.equal(evidence.profileConfigured, true);
+  assert.equal(evidence.communicationConfigured, true);
+  assert.equal(evidence.digitalProfilePresent, false);
+  assert.equal(evidence.cronProfilePresent, false);
+  assert.equal(evidence.communicationProfilePresent, false);
   assert.equal(report.scenarios[0].status, ACCEPTANCE_STATUSES.BLOCKED);
 });
 
@@ -639,22 +622,6 @@ test("E12 restart adapter delegates the restart to canonical topology lifecycle"
 
 test("E03 remains source-blocked without a reviewed publication profile", async () => {
   const { frameworkRoot } = require("./helpers/configuration.js");
-  const prerequisite = await inspectCircaDigitalBundlePublicationPrerequisite({
-    projectRoot,
-    frameworkRoot,
-  });
-  assert.equal(prerequisite.ready, false);
-  assert.equal(
-    prerequisite.reasonCode,
-    "CIRCA_DIGITAL_BUNDLE_PUBLICATION_PROFILE_REQUIRED",
-  );
-  assert.equal(
-    prerequisite.evidence.acceptanceName,
-    "circaDigitalBundlePublication",
-  );
-  assert.equal(prerequisite.evidence.profilePresent, false);
-  assert(prerequisite.evidence.certificateRecordCount > 0);
-  assert.equal(prerequisite.evidence.realizedCarbonRecordCount, 0);
   assert.match(CIRCA_SCENARIOS.E03.gap, /certificate-only, carbon-only and mixed listings/u);
   assert(CIRCA_SCENARIOS.E03.operations.includes("digital-bundle-publication"));
 
@@ -685,6 +652,12 @@ test("E03 remains source-blocked without a reviewed publication profile", async 
     )?.status,
     ACCEPTANCE_STATUSES.BLOCKED,
   );
+  const digital = report.operations.find(operation => operation.code === "digital-bundle-publication");
+  assert.equal(digital.reason, "CIRCA_DIGITAL_BUNDLE_PUBLICATION_PROFILE_REQUIRED");
+  const evidence = digital.prerequisiteEvidence;
+  assert.equal(evidence.profilePresent, false);
+  assert.equal(evidence.certificateRecordCount, 0);
+  assert.equal(evidence.realizedCarbonRecordCount, 0);
   assert.equal(report.scenarios[0].status, ACCEPTANCE_STATUSES.BLOCKED);
 });
 
@@ -696,7 +669,7 @@ test("publication prerequisites require only selected source components, never f
   const receiverSettings = require(receiverFile);
   fs.writeFileSync(receiverFile, "module.exports = " + JSON.stringify({
     ...receiverSettings,
-    digitalCore: { ...receiverSettings.digitalCore, bundles: { maximumComponents: 1 } },
+    digitalCore: { ...receiverSettings.digitalCore, bundles: { maximumComponents: 2 } },
   }) + ";");
   const configuration = {
     environment: "kickoffLocal",
@@ -753,7 +726,7 @@ test("publication prerequisites require only selected source components, never f
       endsAt: null,
     },
   };
-  const inspect = async () => {
+  const inspect = async options => {
     fs.writeFileSync(
       path.join(temporaryRoot, "test/fixtures/acceptance.json"),
       JSON.stringify({ circaDigitalBundlePublication: selected }),
@@ -762,15 +735,18 @@ test("publication prerequisites require only selected source components, never f
       projectRoot: temporaryRoot,
       frameworkRoot,
       configuration,
-    });
+    }, options);
   };
   const certificateOnly = await inspect();
   assert.equal(certificateOnly.ready, true);
+  assert(certificateOnly.evidence.certificateRecordCount > 0);
   assert.equal(certificateOnly.evidence.realizedCarbonRecordCount, 0);
   const certificate = selected.manifest.components[0];
-  selected.manifest.components.push({ ...certificate, reference: { ...certificate.reference, code: "EWA-1043" } });
+  selected.manifest.components.push(...["EWA-1043", "EWA-1044"].map(code => ({
+    ...certificate, reference: { ...certificate.reference, code },
+  })));
   assert.equal((await inspect()).reasonCode, "REVIEWED_BUNDLE_PUBLICATION_MANIFEST_REQUIRED");
-  selected.manifest.components.pop();
+  selected.manifest.components.splice(1);
   selected.manifest.components[0].reference.code = "missing-certificate";
   assert.equal(
     (await inspect()).reasonCode,
@@ -793,6 +769,31 @@ test("publication prerequisites require only selected source components, never f
     (await inspect()).reasonCode,
     "CIRCA_REALIZED_CARBON_OWNER_RECORD_REQUIRED",
   );
+  configuration.topology.groups.backends.push({ server: "wasteServer", functionalModules: ["wasteCarbon"], httpsPort: 8888 });
+  const reads = [];
+  const options = { execute: true, environment: { NODICS_DIGITAL_BUNDLE_PUBLICATION_PARTICIPANT_TOKEN: "isolated" },
+    fetch: async (url, request) => {
+      reads.push([String(url), request.headers.Authorization, request.headers.tenant, request.headers["x-enterprise-code"]]);
+      return Response.json({ data: { ownerRef: selected.owner.ownerRef, page: 1, total: 1, items: [
+        { lotCode: "selected-carbon", revision: 0, state: "REALIZED", synthetic: false, scale: 0, available: "1", unitOfMeasure: "KG_CO2E" },
+      ] } });
+    } };
+  selected.manifest.components[0].reference.code = "selected-carbon";
+  assert.equal((await inspect({ ...options, execute: false })).ready, false);
+  assert.deepEqual(reads, []);
+  const carbonOnly = await inspect(options);
+  assert.equal(carbonOnly.ready, true);
+  assert.equal(carbonOnly.evidence.certificateRecordCount, 0);
+  assert.equal(carbonOnly.evidence.realizedCarbonRecordCount, 1);
+  assert.equal(carbonOnly.evidence.registryQualified, false);
+  assert.deepEqual(reads, [["https://localhost:8888/nodics/wasteCarbon/v0/carbon/holdings", "Bearer isolated", "default", "participant"]]);
+  selected.manifest.components.push({ ...certificate, reference: { ...certificate.reference, code: "EWA-1042" } });
+  const mixed = await inspect(options);
+  assert.equal(mixed.ready, true);
+  assert(mixed.evidence.certificateRecordCount > 0);
+  assert.equal(mixed.evidence.realizedCarbonRecordCount, 1);
+  selected.manifest.components[0].expectedRevision = 1;
+  assert.equal((await inspect(options)).ready, false);
   selected.manifest.components = [];
   assert.equal((await inspect()).ready, false);
 });
@@ -838,17 +839,13 @@ test("E01 and E08 use their exact framework owners without claiming absent Circa
     "coupon-offer-lifecycle",
     "coupon-catalogue-availability",
   ]);
-  assert.match(
-    CIRCA_SCENARIOS.E01.gap,
-    /Profile now owns the exact actor\/owner suite/,
-  );
-  assert.match(
-    CIRCA_SCENARIOS.E08.gap,
-    /Promotion and Product now own the exact lifecycle and catalogue suites/,
-  );
+  assert.equal(CIRCA_SCENARIOS.E01.gap, null);
+  assert.equal(CIRCA_SCENARIOS.E08.gap, null);
 
   let calls = 0;
   const project = createIsolatedProfileProject(t);
+  const configuration = { environment: "kickoffLocal",
+    topology: { groups: { backends: [{ server: "commerceServer", role: "COMMERCE" }] } } };
   const inspect = () => runCircaEndToEndAcceptance(
     parseArguments([
       "--execute",
@@ -859,7 +856,7 @@ test("E01 and E08 use their exact framework owners without claiming absent Circa
       "--approve=coupon-catalogue-availability",
     ]),
     {
-      roots: { projectRoot: project, frameworkRoot: require("./helpers/configuration").frameworkRoot },
+      roots: { projectRoot: project, frameworkRoot, configuration },
       executeOperation: async () => {
         calls += 1;
       },
@@ -874,9 +871,8 @@ test("E01 and E08 use their exact framework owners without claiming absent Circa
   );
   assert(
     report.operations.every((operation) =>
-      operation.code === "coupon-catalogue-availability"
-        ? operation.reason === "ACCEPTANCE_PROFILE_REQUIRED"
-        : /Circa has no reviewed/.test(operation.reason),
+      operation.reason === (operation.code === "enterprise-actor-owner"
+        ? "OWNER_SELECTION_REQUIRED" : "ACCEPTANCE_PROFILE_REQUIRED"),
     ),
   );
   assert(
@@ -891,19 +887,36 @@ test("E01 and E08 use their exact framework owners without claiming absent Circa
   assert.equal(catalogue.status, ACCEPTANCE_STATUSES.BLOCKED);
   assert.match(catalogue.reason, /Scenario preflight blocked before owner mutation: coupon-offer-lifecycle/);
   assert.equal(calls, 0);
+  const pathToSelection = path.join(project, "scripts/acceptance/fixtures/circa-enterprise-actor-owner.json");
+  fs.mkdirSync(path.dirname(pathToSelection), { recursive: true });
+  fs.writeFileSync(pathToSelection, "{}");
+  const invalid = await runCircaEndToEndAcceptance(parseArguments([
+    "--execute", "--run-id=invalid-actor", "--scenario=E01", "--approve=enterprise-actor-owner",
+  ]), { roots: { projectRoot: project, frameworkRoot }, executeOperation: () => assert.fail("Invalid actor must stay blocked") });
+  assert.equal(invalid.operations[0].reason, "OWNER_SELECTION_INVALID");
+  fs.writeFileSync(pathToSelection, JSON.stringify({
+    contractVersion: 1, approvalReference: "isolated-test", runCode: "isolated-case",
+    owner: { tenantCode: "tenant", enterpriseCode: "owner", membershipAssignmentCode: "admin",
+      requiredScopes: [{ scopeType: "ENTERPRISE", scopeCode: "owner" }] },
+    relatedEnterprise: { enterpriseCode: "related", grantCode: "test-grant", sourceEnterpriseCode: "owner" },
+    unrelatedEnterpriseCode: "other", foreignTenantCode: "foreign",
+    revocation: { assignmentCode: "disposable", enterpriseCode: "owner", revision: 1, operationId: "isolated_test_revoke_001" },
+  }));
+  const ownerRefusal = await runCircaEndToEndAcceptance(parseArguments([
+    "--execute", "--run-id=isolated-actor", "--scenario=E01", "--approve=enterprise-actor-owner",
+  ]), { roots: { projectRoot: project, frameworkRoot }, executeOperation: async operation => {
+    assert.equal(operation.command, "acceptance:enterprise-actor-owner");
+    return { exitCode: 1, stderr: "missing current Profile evidence" };
+  } });
+  assert.equal(ownerRefusal.scenarios[0].status, "FAIL");
+  assert.equal(ownerRefusal.operations[0].stderr, "missing current Profile evidence");
 });
 
-test("E07 and E09 preflight missing real transaction selections before Checkout mutation", async () => {
+test("E04, E05, E07, E09 and E13 check selected profiles before any owner mutation", async () => {
   assert.deepEqual(CIRCA_SCENARIOS.E07.operations, ["coupon-acquisition"]);
   assert.deepEqual(CIRCA_SCENARIOS.E09.operations, ["coupon-redemption"]);
-  assert.match(
-    CIRCA_SCENARIOS.E07.gap,
-    /Checkout Core now owns the exact three-consideration/,
-  );
-  assert.match(
-    CIRCA_SCENARIOS.E09.gap,
-    /Checkout Core now owns staff-recorded redemption/,
-  );
+  assert.equal(CIRCA_SCENARIOS.E07.gap, null);
+  assert.equal(CIRCA_SCENARIOS.E09.gap, null);
 
   const properties = require(
     path.join(projectRoot, "modules/circa.ewaste/config/properties.js"),
@@ -916,12 +929,16 @@ test("E07 and E09 preflight missing real transaction selections before Checkout 
     parseArguments([
       "--execute",
       "--run-id=coupon-source-prerequisite",
-      "--scenario=E07,E09",
+      "--scenario=E07,E09,E04,E05,E13",
       "--approve=coupon-acquisition",
       "--approve=coupon-redemption",
+      "--approve=digital-whole-bundle-gift",
+      "--approve=loyalty-reward-checkout",
+      "--approve=digital-fixed-bundle-sale",
+      "--approve=coupon-acquisition-report",
     ]),
     {
-      roots,
+      roots: sourceRoots,
       executeOperation: async () => {
         calls += 1;
       },
@@ -933,18 +950,15 @@ test("E07 and E09 preflight missing real transaction selections before Checkout 
       (operation) => operation.status === ACCEPTANCE_STATUSES.BLOCKED,
     ),
   );
-  assert.match(
-    report.operations.find(
-      (operation) => operation.code === "coupon-acquisition",
-    ).reason,
-    /no reviewed customer-owned certificate holdings/,
-  );
-  assert.match(
-    report.operations.find(
-      (operation) => operation.code === "coupon-redemption",
-    ).reason,
-    /no reviewed purchased coupon order, entitlement and receipt state/,
-  );
+  assert.deepEqual(report.operations.filter(row => row.prerequisiteEvidence).map(row => [row.reason, row.prerequisiteEvidence.profile]), [
+    ["ACCEPTANCE_PROFILE_REQUIRED", "circaCouponAcquisition"],
+    ["ACCEPTANCE_PROFILE_REQUIRED", "circaCouponRedemption"],
+    ["ACCEPTANCE_PROFILE_REQUIRED", "circaDigitalWholeBundleGift"],
+    ["ACCEPTANCE_PROFILE_REQUIRED", "circaDigitalFixedBundleSale"],
+    ["ACCEPTANCE_PROFILE_REQUIRED", "circaCouponAcquisitionReport"],
+  ]);
+  assert.match(report.operations.find(row => row.code === "loyalty-reward-checkout").reason,
+    /Scenario preflight blocked before owner mutation: digital-fixed-bundle-sale/);
   assert(
     report.scenarios.every(
       (item) => item.status === ACCEPTANCE_STATUSES.BLOCKED,
@@ -1109,7 +1123,7 @@ test("E02 requires explicit approval and delegates live admission without provis
   );
   const refused = await runCircaEndToEndAcceptance(
     parseArguments([...args, "--approve=loyalty-participant-transfer"]),
-    { roots, executeOperation },
+    { roots: sourceRoots, executeOperation },
   );
   assert.equal(calls.length, 1);
   assert.equal(calls[0].command, "acceptance:loyalty-participant-transfer");
@@ -1210,32 +1224,6 @@ test("owner failures fail scenarios while external provider claims remain blocke
   );
 });
 
-test("owner commands pass only on exit zero", () => {
-  const operation = OWNER_OPERATIONS["loyalty-reward-checkout"];
-  assert.deepEqual(
-    classifyOwnerOperation(operation, {
-      exitCode: 1,
-      stdout:
-        'project output\n{"status":"API_CHECKS_PASSED","fullAcceptance":false}',
-    }),
-    { status: ACCEPTANCE_STATUSES.FAIL },
-  );
-  assert.deepEqual(
-    classifyOwnerOperation(operation, {
-      exitCode: 1,
-      stdout: '{"status":"FAIL","fullAcceptance":false}',
-    }),
-    { status: ACCEPTANCE_STATUSES.FAIL },
-  );
-  assert.deepEqual(
-    classifyOwnerOperation(operation, {
-      exitCode: 0,
-      stdout: "owner pass",
-    }),
-    { status: ACCEPTANCE_STATUSES.PASS },
-  );
-});
-
 test("redaction removes common secret forms and bounds evidence", () => {
   const redacted = redactText(
     "Authorization: Bearer abc.def password=hunter2 api_key=qwerty " +
@@ -1255,15 +1243,7 @@ test("redaction removes common secret forms and bounds evidence", () => {
   assert.match(redacted, /\[TRUNCATED\]$/);
 });
 
-test("PASS is possible only when an exact owner composition has no remaining gap", () => {
-  assert.equal(
-    classifyScenario({
-      execute: true,
-      operationResults: [{ status: ACCEPTANCE_STATUSES.PASS }],
-      scenarioDefinition: { gap: null, externalBoundary: null },
-    }),
-    ACCEPTANCE_STATUSES.PASS,
-  );
+test("all Circa operations use owner commands or the explicit topology restart", () => {
   assert.equal(
     Object.values(OWNER_OPERATIONS).every(
       (operation) =>
@@ -1273,4 +1253,82 @@ test("PASS is possible only when an exact owner composition has no remaining gap
     ),
     true,
   );
+});
+
+test("E17 never infers fault, restart or checkpoint approval from a selected plan", async t => {
+  const isolated = fs.mkdtempSync(path.join(os.tmpdir(), "circa-recovery-test-"));
+  t.after(() => fs.rmSync(isolated, { recursive: true, force: true }));
+  for (const dir of ["scripts/acceptance/adapters", "scripts/acceptance/fixtures", "envs/kickoffLocal/config"])
+    fs.mkdirSync(path.join(isolated, dir), { recursive: true });
+  fs.writeFileSync(path.join(isolated, "envs/kickoffLocal/config/properties.js"), "module.exports = {};");
+  const operations = [["first", "acceptance:enterprise-actor-owner"], ["second", "acceptance:loyalty-participant-transfer"]]
+    .map(([code, ownerCommand]) => {
+      const checkpointAdapter = "scripts/acceptance/adapters/" + code + ".mjs";
+      fs.writeFileSync(path.join(isolated, checkpointAdapter), 'throw new Error("offline test must never load an adapter");');
+      return { code, ownerCommand, checkpointAdapter, runtimeCodes: ["platform"], faultPhase: "AFTER_WRITE_BEFORE_ACK" };
+    });
+  fs.writeFileSync(path.join(isolated, "scripts/acceptance/fixtures/circa-write-recovery-resilience.json"),
+    JSON.stringify({ contractVersion: 1, code: "isolated-test", operations }));
+  const argv = ["--execute", "--run-id=recovery-case", "--scenario=E17",
+    ...CIRCA_SCENARIOS.E17.operations.map(code => "--approve=" + code)];
+  assert.throws(() => parseArguments(["--scenario=E01", "--approve-restarts"]), /Recovery approvals require/);
+  const calls = [];
+  const inspect = controls => runCircaEndToEndAcceptance(parseArguments([...argv, ...controls]), {
+    roots: { projectRoot: isolated, frameworkRoot },
+    executeOperation: async operation => { calls.push(operation); return { exitCode: 0 }; },
+  });
+  const approvals = ["--approve-operation=first", "--approve-operation=second"];
+  assert.equal((await inspect([])).operations.at(-1).reason, "WRITE_RECOVERY_OPERATION_APPROVALS_REQUIRED");
+  for (const flag of ["--approve-fault-injection", "--approve-restarts"]) {
+    assert.equal((await inspect([...approvals, flag])).operations.at(-1).reason, "WRITE_RECOVERY_EXPLICIT_APPROVALS_REQUIRED");
+  }
+  assert.deepEqual(calls, []);
+  const controls = [...approvals, "--approve-fault-injection", "--approve-restarts"];
+  const report = await inspect(controls);
+  assert.equal(calls.length, 3);
+  assert.deepEqual(calls.at(-1).arguments.slice(3), controls);
+  assert.equal(report.scenarios[0].status, "BLOCKED");
+});
+
+test("E06 compares the reviewed wait to the actual selected Bidding policy before owner dispatch", async t => {
+  const calls = [];
+  const configuration = { environment: "kickoffLocal",
+    topology: { groups: { backends: [{ server: "commerceServer", role: "COMMERCE" }] } } };
+  const inspect = root => runCircaEndToEndAcceptance(parseArguments([
+    "--execute", "--run-id=isolated-auction", "--scenario=E06", "--approve=bidding-auction",
+  ]), {
+    roots: { projectRoot: root, frameworkRoot, configuration },
+    executeOperation: async operation => { calls.push(operation.command); return { exitCode: 1, stderr: "owner refused publication" }; },
+  });
+  const blocked = await inspect(projectRoot);
+  assert.equal(blocked.operations[0].reason, "AUCTION_GRACE_OUTSIDE_REVIEWED_WAIT");
+  assert.deepEqual(blocked.operations[0].prerequisiteEvidence, {
+    graceHours: 24, maximumWaitMs: 3600000, holdTiming: "RESERVE_ON_BID",
+  });
+  assert.deepEqual(calls, []);
+  const isolated = createIsolatedProfileProject(t);
+  fs.mkdirSync(path.join(isolated, "node_modules"));
+  fs.symlinkSync(foundationRoot, path.join(isolated, "node_modules/nodics.foundation"), "dir");
+  for (const folder of ["scripts/acceptance", "modules/circa.ewaste/data"]) {
+    fs.cpSync(path.join(projectRoot, folder), path.join(isolated, folder), { recursive: true });
+  }
+  const file = path.join(isolated, "envs/kickoffLocal/commerceServer/config/properties.js");
+  const receiver = require(file);
+  fs.writeFileSync(file, "module.exports = " + JSON.stringify({ ...receiver,
+    bidding: { ...receiver.bidding, auction: { ...receiver.bidding?.auction, graceHours: 0.5 } },
+  }) + ";");
+  const selected = await inspect(isolated);
+  assert.deepEqual(calls, ["acceptance:bidding-auction"]);
+  assert.equal(selected.scenarios[0].status, "FAIL");
+});
+
+test("E03's missing approval blocks the shared Waste write regardless of scenario order", async () => {
+  for (const scenarios of ["E03,E15,E16", "E16,E15,E03"]) {
+    const report = await runCircaEndToEndAcceptance(parseArguments([
+      "--execute", "--run-id=shared-preflight", "--scenario=" + scenarios, "--approve=waste-management-journey",
+    ]), { roots, executeOperation: () => assert.fail("No partially approved writes") });
+    assert.equal(report.summary.BLOCKED, 3);
+    assert(report.operations.every(operation => operation.status === "BLOCKED"));
+    assert.equal(report.operations.filter(row => row.code === "waste-management-journey").length, 1);
+  }
 });

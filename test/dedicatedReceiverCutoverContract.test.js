@@ -39,7 +39,7 @@ function signedRequest(tenant, releaseCode, version = "0.0.0") {
       tokenType: "access",
       loginId: "fixtureOperator",
       userGroups: ["adminGroup"],
-      permissions: ["import.sample.run", "profile.enterpriseAccess.assign"],
+      permissions: ["import.sample.run"],
     },
     releaseRequest: { dataType: "sample", releaseCodes: [releaseCode],
       expectedReleases: { [releaseCode]: version } },
@@ -48,7 +48,7 @@ function signedRequest(tenant, releaseCode, version = "0.0.0") {
 
 async function checkSelection(policy, tenant, expected) {
   const { moduleName, scopeCode, entries } = policy;
-  const authData = { tenant, tokenType: "access" };
+  const authData = { tenant, entCode: "fixtureEnterprise", tokenType: "access" };
   const request = { tenant, authData };
   if (moduleName === "customerReview" || moduleName === "customerFeedback") {
     const operation = scopeCode === "publicActivation" ?
@@ -130,15 +130,7 @@ test("retired dedicated Samples are absent from fresh setup and preserve replay,
           assert(result.every(row => row.tenant === input.tenant));
           return { code: "SUC_FIND_00000", count: result.length, result };
         },
-        async save(input) {
-          owner.guardSave(input);
-          assert.equal(input.options.insertOnly, true);
-          assert.equal(memory.has(input.model.code), false);
-          assert.equal(input.tenant, input.model.tenant);
-          const stored = { ...structuredClone(input.model), _id: input.model.code };
-          memory.set(stored.code, stored);
-          return { code: "SUC_SAVE_00000", result: structuredClone(stored) };
-        },
+        save: () => assert.fail("A retained decision cannot be recreated by an importer"),
       };
     }
 
@@ -146,15 +138,18 @@ test("retired dedicated Samples are absent from fresh setup and preserve replay,
     for (const tenant of dedicated.tenants) {
       CONFIG.setProperties(structuredClone(CONFIG.getProperties()), tenant);
       const request = { ...signedRequest(tenant, releaseCode), contribution };
-      const uninstalled = await owner.preflightContribution(request);
-      assert.equal(uninstalled.approvalStates.length, dedicated.policies.length);
-      assert(uninstalled.approvalStates.every(row => row.status === "ABSENT"));
-      for (const policy of dedicated.policies) await checkSelection(policy, tenant, "ABSENT");
-      await owner.installContribution(request);
-      const confirmed = await owner.preflightContribution(request);
-      assert.deepEqual(confirmed.approvalStates.map(row => [row.scopeCode, row.status, row.digest]),
-        dedicated.policies.map(policy => [policy.scopeCode, "APPROVED", policy.digest]));
+      // An ordinary importer cannot recreate a privileged snapshot. Exercise the
+      // already adopted rows under their original tenant and immutable source.
+      await assert.rejects(owner.preflightContribution(request), error => error.code === "ERR_AUTH_00003");
+      await assert.rejects(owner.installContribution(request), error => error.code === "ERR_AUTH_00003");
       for (const policy of dedicated.policies) {
+        await checkSelection(policy, tenant, "ABSENT");
+        const { code, receiver } = owner.scope(tenant, policy.moduleName, policy.scopeCode);
+        assert.equal(owner.digest(policy.entries), policy.digest);
+        memory.set(code, { _id: code, code, receiver, tenant, scopeCode: policy.scopeCode,
+          entries: structuredClone(policy.entries), digest: policy.digest, status: "APPROVED", active: true,
+          adoptedBy: "fixtureOperator", adoptionSource: { moduleName: pin.moduleName, releaseCode,
+            version: pin.section.version, checksum: pin.releaseChecksum } });
         await checkSelection(policy, tenant, "APPROVED");
         const approval = owner.scope(tenant, policy.moduleName, policy.scopeCode);
         const row = memory.get(approval.code);
@@ -183,8 +178,8 @@ test("Online Samples retire while HTTP and co-located import admission stay clos
     "nodics.foundation/modules/nData/nImport/import/src/router/routers")).import;
   const router = SERVICE.DefaultRequestHandlerPipelineService;
   for (const route of [dataReleases.preflightSample, dataReleases.executeSample]) {
-    assert.equal(route.apiExposure, "dataImport");
-    assert.equal(router.isApiExposureEnabled(route.apiExposure), false);
+    assert.equal(router.getApiExposureCategory(route), "dataImport");
+    assert.equal(router.isApiExposureEnabled(router.getApiExposureCategory(route), { route }), false);
   }
 
   const nImport = { ...SERVICE.DefaultDataReleaseService, getInstallations: async () => [] };

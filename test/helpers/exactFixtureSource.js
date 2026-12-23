@@ -72,14 +72,6 @@ module.exports = function exactFixtureSource(file, expected) {
     const original = retired || archivedAction || archivedPublisher ? undefined : recover(fs.readFileSync(file), digest, receipt);
     if (original) return original;
 
-    // The earlier Store release retained its channel identity without a verified application.
-    if (key === 'modules/agora.apparel/data/sample-v001/store/records/agoraApparelSalesChannelData.js') {
-        const retained = file.replace(path.join('agora.apparel', 'data') + path.sep,
-            path.join('agora.apparel', 'test', 'fixtures', 'beforeApparelOfferRenewal') + path.sep);
-        const verified = recover(fs.readFileSync(retained), digest, receipt);
-        if (verified) return verified;
-    }
-
     // A business-data revision can also precede an earlier documentation-only revision.
     if (/^modules\/[A-Za-z0-9_.-]+\/data\//.test(key) && !key.split('/').includes('..') && /^[a-f0-9]{64}$/.test(digest || '')) {
         const archive = fs.readFileSync(path.join(projectRoot, 'test/evidence/owner-sample-replay/previous-release-zero.tar.gz'));

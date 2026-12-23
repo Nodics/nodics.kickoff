@@ -55,7 +55,9 @@ async function adoptSimulationApproval(owner, key, defaults) {
   const authority = { code: "WASTE", publication: "OPERATIONAL" };
   const runtimeModule = { rawSchema: require(path.join(frameworkRoot, `nodics.waste/modules/${owner}/src/schemas/schemas`))[owner] };
   const records = new Map();
-  global.CONFIG = { get: name => name === "runtimeRole" ? authority : name === "environment" ? { class: "LOCAL" } : defaults[name] };
+  const configuration = { ...defaults, runtimeRole: authority, environment: { class: "LOCAL" },
+    identityGovernance: { principalPolicy: { serviceGroup: "serviceAccountUserGroup" } } };
+  global.CONFIG = { get: name => configuration[name] };
   global.NODICS = {
     getEnvironmentName: () => "nodics.kickoff",
     getSelectedEnvironmentName: () => "kickoffLocal",
@@ -75,12 +77,8 @@ async function adoptSimulationApproval(owner, key, defaults) {
       projectCode: NODICS.getEnvironmentName(), environmentCode: NODICS.getSelectedEnvironmentName(),
       serverCode: NODICS.getServerName(), runtimeRole: authority, modules: [owner], remoteModules: []
     }] },
-    DefaultSecuredRequestPipelineService: {
-      getEffectiveUserGroupCodes: groups => groups,
-      getGrantedPermissions: request => request.authData.principalType === "human"
-        ? ["import.sample.run", "profile.enterpriseAccess.assign"] : request.authData.permissions,
-      isPermissionGranted: (permission, permissions) => permissions.includes(permission)
-    },
+    DefaultSecuredRequestPipelineService: require(path.join(frameworkRoot,
+      "nodics.foundation/modules/nRouter/src/service/request/defaultSecuredRequestPipelineService")),
     DefaultDataReleaseService: {
       matchesContributionTenant: releaseService.matchesContributionTenant,
       readContributionPayload: async (release, installer, filename) => {
@@ -108,7 +106,8 @@ async function adoptSimulationApproval(owner, key, defaults) {
     }
   });
   const command = { tenant: "default", contribution, authData: {
-    tenant: "default", principalType: "human", tokenType: "access", loginId: "test-only", entCode: "default", userGroups: ["adminGroup"]
+    tenant: "default", principalType: "human", tokenType: "access", loginId: "test-only", entCode: "default",
+    userGroups: ["platformAdministratorUserGroup"], authenticationMethod: "PASSWORD", permissions: ["*"]
   } };
   const states = status => payload.policies.map(({ moduleName, scopeCode, digest }) =>
     ({ moduleName, scopeCode, status, digest: status === "ABSENT" ? null : digest }));

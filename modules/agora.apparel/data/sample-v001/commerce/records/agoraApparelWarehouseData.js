@@ -19,8 +19,8 @@
  * @lifecycle PUBLISHABLE
  * @destination COMMERCE_STAGED
  */
-module.exports = Object.freeze({
-  record0: {
+module.exports = {
+  "agoraApparelWarehouse": {
     code: "agoraApparelWarehouse",
     tenant: "default",
     name: "Agora apparel Warehouse",
@@ -30,4 +30,4 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-});
+};

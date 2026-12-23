@@ -130,10 +130,10 @@ test.describe("Agora Apparel Sample", () => {
     assert(fs.existsSync(path.join(dataRoot, section.sourceRoot, media.asset.sourceFile)));
   });
 
-  test("BackOffice selects the customer module profile", () => {
+  test("BackOffice discovers the selected owner recipe without a customer profile", () => {
     const profileCode = "agoraapparel";
     const properties = require(path.join(packRoot, "config", "properties.js"));
-    assert.deepEqual(properties, { backofficeApplicationInitialization: { profiles: { [profileCode]: {} } } });
+    assert.deepEqual(properties, {});
     const { applicationProfile, loadRuntime } = require("./helpers/configuration");
     const platform = loadRuntime("platformServer", "kickoffLocal", { NODICS_AGORA_DOMAINS: "apparel" });
     const profile = applicationProfile(platform, profileCode);

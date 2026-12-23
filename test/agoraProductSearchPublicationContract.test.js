@@ -61,26 +61,40 @@ const priceBooks = require(
 const priceRows = require(
   path.join(agoraProductRoot, "agoraApparelPriceRowData"),
 );
-// Historical records are isolated operational doubles, never the active import
-// plan. Live stock and coupon issuance require their Online owner commands.
-const operationalFixtureRoot = path.join(__dirname, "fixtures/compatibility/apparelOperational");
-const inventoryBalances = require(
-  path.join(operationalFixtureRoot, "agoraApparelInventoryBalanceData"),
-);
-const promotions = require(
-  path.join(agoraProductRoot, "agoraApparelPromotionData"),
-);
-const couponBatches = require(
-  path.join(operationalFixtureRoot, "agoraApparelCouponBatchData"),
-);
-const coupons = require(path.join(operationalFixtureRoot, "agoraApparelCouponData"));
+const promotions = require(path.join(agoraProductRoot, "agoraApparelPromotionData"));
+const { sections } = require(path.join(agoraDataRoot, "manifest.json"));
+const instructions = section => {
+  const files = Object.keys(section.files);
+  assert.equal(files.length, 1);
+  return require(path.join(agoraDataRoot, files[0]));
+};
+const { receipts } = instructions(sections.agoraApparelOpeningStock);
+const { couponBatches } = instructions(sections.agoraApparelPromotionSetup);
+
+/** Supply the Search reader with the planned quantities without issuing coupons or receiving stock. */
+function plannedBalances() {
+  return values(variants).map(variant => {
+    const { tenant, enterpriseCode, sku, attributes } = variant;
+    const coupon = attributes.inventoryStrategy === "COUPON_CODE_POOL";
+    const matches = coupon
+      ? couponBatches.filter(row => row.batchCode === attributes.couponBatchCode && row.promotionCode === attributes.promotionCode)
+      : receipts.filter(row => row.variantCode === variant.code && row.productCode === variant.productCode && row.sku === sku);
+    assert.equal(matches.length, 1, sku);
+    const [plan] = matches;
+    assert.ok(Number(plan.quantity) > 0);
+    return {
+      tenant, enterpriseCode, sku, active: true, available: String(plan.quantity),
+      ...(coupon ? { inventoryStrategy: attributes.inventoryStrategy } : { warehouseCode: plan.warehouseCode }),
+    };
+  });
+}
 
 let indexed;
 test.beforeEach(async () => {
   assert(values(priceRows).every(row => !Object.hasOwn(row, "tenant") && !Object.hasOwn(row, "enterpriseCode")));
   ({ indexed } = publicationFixture({
     priceBooks: values(priceBooks), priceRows: await importedPriceRows(values(priceBooks), values(priceRows), request.tenant),
-    inventoryBalances: values(inventoryBalances), generatedSearch: true,
+    inventoryBalances: plannedBalances(), generatedSearch: true,
   }));
 });
 
@@ -129,7 +143,7 @@ test("Agora Product seed satisfies the current Product required-locale policy", 
   }
 });
 
-test("Agora Apparel seed includes coupon products for digital commerce end-to-end testing", () => {
+test("Apparel coupon products match the selected promotion and its issuance instructions", () => {
   const couponProducts = values(products).filter(
     (product) => product.digitalDeliveryType === "COUPON_CODE",
   );
@@ -149,10 +163,6 @@ test("Agora Apparel seed includes coupon products for digital commerce end-to-en
     const productVariants = byOwner(variants, "productCode", product.code);
     const productPriceRows = byOwner(priceRows, "productCode", product.code);
     const binding = product.digitalCommerce;
-    const batchCoupons = values(coupons).filter(
-      (coupon) => coupon.batchCode === binding.couponBatchCode,
-    );
-
     assert.equal(product.productType, "DIGITAL");
     assert.equal(product.fulfillmentStrategy, "DIGITAL_COMMERCE");
     assert.equal(binding.inventoryStrategy, "COUPON_CODE_POOL");
@@ -169,44 +179,15 @@ test("Agora Apparel seed includes coupon products for digital commerce end-to-en
       "COUPON_CODE",
     );
     assert.equal(productPriceRows.length, 1);
-    assert.equal(
-      values(promotions).some(
-        (promotion) =>
-          promotion.code === binding.promotionCode &&
-          promotion.conditions.couponRequired === true,
-      ),
-      true,
-    );
-    assert.equal(
-      values(couponBatches).some(
-        (batch) =>
-          batch.code === binding.couponBatchCode &&
-          batch.promotionCode === binding.promotionCode,
-      ),
-      true,
-    );
-    assert.equal(
-      batchCoupons.length,
-      values(couponBatches).find(
-        (batch) => batch.code === binding.couponBatchCode,
-      ).issuedCount,
-    );
-    assert(
-      batchCoupons.every(
-        (coupon) =>
-          coupon.status === "ACTIVE" &&
-          coupon.maxUses === 1 &&
-          coupon.usedCount === 0,
-      ),
-    );
-    assert.equal(
-      values(inventoryBalances).some(
-        (balance) =>
-          balance.sku === productVariants[0].sku &&
-          balance.inventoryStrategy === "COUPON_CODE_POOL",
-      ),
-      true,
-    );
+    const promotion = promotions[binding.promotionCode];
+    assert.equal(promotion.conditions.couponRequired, true);
+    assert.equal(promotion.conditions.sourceProductCode, product.code);
+    const batch = couponBatches.find(row => row.batchCode === binding.couponBatchCode);
+    assert.equal(batch.promotionCode, promotion.code);
+    assert.deepEqual(promotion.couponOffer.supply, { mode: "LIMITED", quantity: batch.quantity });
+    assert.equal(productVariants[0].attributes.couponBatchCode, batch.batchCode);
+    assert.equal(productVariants[0].attributes.inventoryStrategy, binding.inventoryStrategy);
+    assert.ok(!receipts.some(row => row.sku === productVariants[0].sku));
   }
 });
 

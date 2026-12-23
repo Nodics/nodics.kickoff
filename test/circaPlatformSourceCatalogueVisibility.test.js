@@ -97,7 +97,10 @@ test("native receivers discover and admit Circa Init sources and their exact pre
       const guidedClosure = new Set();
       for (const step of guided.steps)
         for (const code of step.releaseCodes) check(code, undefined, guidedClosure);
-      assert.equal(guidedClosure.size, 92);
+      // Store, Axis, Profile and nConfig no longer require the two unrelated permission catalogues.
+      assert.equal(guidedClosure.size, 90);
+      for (const removed of ["catalog:permissionCatalogue", "wcmsExperience:permissionCatalogue"])
+        assert.equal(guidedClosure.has(removed), false, removed);
       assert.deepEqual(guided.steps.flatMap(step => step.releaseCodes).filter(code => !checked.has(code)),
         ["order:specialAccessGroups", "order:specialAccessRoles"]);
     } else {

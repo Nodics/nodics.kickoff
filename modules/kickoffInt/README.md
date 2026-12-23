@@ -2,6 +2,7 @@
 
 `kickoffInt` owns project integration customizations for `nodics.kickoff`.
 
-Each Native Local server selects this extension module in its package metadata.
-The project module group supplies structural discovery. The selected module
-currently contributes empty configuration and standard lifecycle hooks.
+The project module group makes this extension discoverable. None of the seven
+Native Local server manifests selects it directly. Check the effective module
+graph before adding behavior. Keep reusable functionality in its Framework
+owner and use this module only for project-specific integrations.

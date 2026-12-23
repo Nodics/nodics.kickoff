@@ -15,6 +15,10 @@ prerequisite. Keep employee and customer groups separate.
 
 ## Approved Initial Enterprise Administrator Composition
 
+The operations Sample assigns `circa-administrator` only the Waste Enterprise
+administrator group. Keep technical readiness, credentials and runtime
+administration separate. Profile owns changes to existing memberships.
+
 The [reference assignments](../examples/circa-staff-and-opening.md#enterprise-administrator-assignments)
 describe this Sample only. The operations release uses private first-use
 credentials. Apply role-based additive instructions independently of the

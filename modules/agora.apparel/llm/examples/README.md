@@ -78,4 +78,4 @@ raw stored fields.
 
 ## Apparel coupon dates
 
-The three Release 0 coupons run for 60 days from the first Sample import. A retry keeps that original date. Publish the captured Staged versions before planning budgets and issuance. The previous fixed dates, publication plan, setup and manifest are retained in `test/fixtures/beforeImportWindow` for comparison.
+The three Release 0 coupons run for 60 days from the first Sample import. A retry keeps that original date. Publish the captured Staged versions before planning budgets and issuance. Use the active Promotion setup and opening receipts for Sample quantities. Promotion creates the coupon units and Inventory records physical stock.

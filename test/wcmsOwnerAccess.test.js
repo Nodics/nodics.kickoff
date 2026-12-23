@@ -84,17 +84,17 @@ function photoCommands(tenant, customer) {
     assert.equal(input.tenant, tenant);
     assert.equal(input.ownerReference, "shopper-1");
     assert.equal(records.has(input.mediaCode), false);
-    const row = { code: input.mediaCode, ownerReference: input.ownerReference, ownerType: input.ownerType,
+    const row = { code: input.mediaCode, mimeType: input.files[0].mimeType, ownerReference: input.ownerReference, ownerType: input.ownerType,
       checksum: require("node:crypto").createHash("sha256").update(input.files[0].buffer).digest("hex") };
     records.set(input.mediaCode, row);
     return row;
   } };
-  return (service, key, text = "photo") => {
+  return (service, key, text = "photo", mimeType = "image/png") => {
     const principal = { tenant, loginId: "shopper", code: "shopper-1", principalType: "customer" };
-    const request = { tenant, authorization: "Bearer fixture", authData: { tenant, entCode: "shop",
-      ...(service ? { principalType: "service", tokenType: "service" } : { ...principal, tokenType: "access" }) },
-      payload: { owner: principal, mimeType: "image/png", idempotencyKey: key, contentBase64: Buffer.from(text).toString("base64") } };
-    return service ? customer.uploadInternalEncoded(request) : customer.uploadEncoded(request);
+    const request = { tenant, authorization: "Bearer fixture", submissionUpload: service,
+      authData: { ...principal, entCode: "shop", tokenType: "access" },
+      payload: { mimeType, idempotencyKey: key, contentBase64: Buffer.from(text).toString("base64") } };
+    return customer.uploadEncoded(request);
   };
 }
 
@@ -103,7 +103,7 @@ async function exercise(tenant, staged) {
   const customer = SERVICE.DefaultCustomerMediaService;
   const cms = SERVICE.DefaultCmsDeliveryService;
   const media = SERVICE.DefaultMediaRetainedPublicationService;
-  const permissions = ["media.folder.policy.manage", "profile.enterpriseAccess.assign", "import.sample.run"];
+  const permissions = ["media.folder.policy.manage"];
   const authData = { tenant, entCode: "shop", tokenType: "access", principalType: "human", loginId: "administrator",
     userGroups: ["adminGroup"], permissions };
   const employee = { tenant, authData };
@@ -116,8 +116,8 @@ async function exercise(tenant, staged) {
   let placement = tenant;
   NODICS.getActiveEnterprises = () => ["shop", "other"];
   NODICS.getTenantForEnterprise = () => placement;
-  const intake = (service, entCode = "shop") => customer.uploadsEnabled({ tenant, authData: { tenant, entCode,
-    tokenType: service ? "service" : "access", principalType: service ? "service" : "customer" } }, null);
+  const intake = (service, entCode = "shop") => customer.uploadsEnabled({ tenant, submissionUpload: service,
+    authData: { tenant, entCode, tokenType: "access", principalType: "customer" } }, null);
   const delivery = SERVICE.DefaultMediaDeliveryService;
   const preview = { ...employee, mediaCode: "draft", authData: { ...authData, permissions: ["media.content.read"] } };
   const asset = { code: "draft", enterpriseCode: "shop", access: "PUBLIC", mimeType: "image/png", sizeBytes: 5 };
@@ -158,10 +158,13 @@ async function exercise(tenant, staged) {
   await assert.rejects(photo(false, "first-direct"), { code: "ERR_MED_00007" });
   const initial = await read(direct);
   assert.equal(initial.revision, 0);
+  assert.equal(initial.canChange, true);
   assert.equal(initial.enabled, false);
   for (const missing of permissions) {
-    await assert.rejects(controller.inspectIntake({ ...scope(direct),
-      authData: { ...authData, permissions: permissions.filter(value => value !== missing) } }));
+    authData.permissions = permissions.filter(value => value !== missing);
+    await assert.rejects(read(direct));
+    await assert.rejects(change(initial, true));
+    authData.permissions = permissions;
   }
   await assert.rejects(controller.inspectIntake({ ...scope(delegated), authData: { ...authData, tokenType: "service" } }));
   await assert.rejects(change(initial, true, delegated));
@@ -177,12 +180,15 @@ async function exercise(tenant, staged) {
   await change(granted, false);
   await assert.rejects(proof.verify());
   assert.deepEqual(await photo(false, "first-direct"), stored);
+  await assert.rejects(photo(false, "first-direct", "photo", "image/jpeg"), { code: "ERR_MED_00007" });
   await assert.rejects(photo(false, "first-direct", "changed"), { code: "ERR_MED_00007" });
   await assert.rejects(photo(false, "second-direct"), { code: "ERR_MED_00007" });
   assert.equal(await intake(false), false);
   const enabled = await change(await read(delegated), true);
   assert.equal(await intake(true), true);
   assert.equal(await intake(false), false);
+  assert.equal(await customer.uploadsEnabled({ tenant, submissionUpload: true,
+    authData: { tenant, entCode: "shop", tokenType: "service", principalType: "service" } }, null), false);
   const delegatedPhoto = await photo(true, "first-delegated");
   placement = "moved";
   assert.equal(await intake(true), false);

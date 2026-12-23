@@ -35,7 +35,7 @@ const {
 test("Native Process inherits transport and discovers actions from their Framework owners", () => {
   const config = loadRuntime("processServer", "kickoffLocal");
   assert.deepEqual(config.runtimeRole, { code: "PROCESS", publication: "OPERATIONAL" });
-  assert.equal(config.activeModules.modules.includes("kickoffInt"), true);
+  assert.equal(activeModuleNames(config).includes("kickoffInt"), false);
   assert.equal(activeModuleNames(config).includes("workflow"), true);
   assert.equal(activeModuleNames(config).includes("editorial"), false);
   assert.deepEqual(config.process.definitionContributions.ownershipTransitions, []);
@@ -45,8 +45,14 @@ test("Native Process inherits transport and discovers actions from their Framewo
   const cms = require(path.join(frameworkRoot, "nodics.wcms/modules/cms/config/properties"));
   assert.equal(cms.process.actionAdapters.definitions["cms.applyPublicationDecision"].moduleName, "cms");
   const editorial = require(path.join(frameworkRoot, "nodics.wcms/modules/editorial/config/properties"));
+  const registry = require(path.join(frameworkRoot,
+    "nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService"));
   for (const operation of ["applyDecision", "publishApproved"]) {
-    const action = editorial.process.actionAdapters.definitions["editorial." + operation];
+    const key = "editorial." + operation;
+    const declaration = editorial.process.actionAdapters.definitions[key];
+    const action = registry.ownerDefinition(key, registry.selectedAction(key, "editorial", declaration));
+    assert.equal(action.remote.moduleName, "editorial");
+    assert.deepEqual(action.remote.targetAuthority, { publication: "STAGED" });
     assert.equal(action.moduleName, "editorial");
     assert.equal(action.operation, operation);
   }

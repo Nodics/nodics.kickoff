@@ -8,7 +8,6 @@
   "nodics": {
     "kind": "application",
     "runtimeModule": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "composition",
       "configuration",
@@ -17,93 +16,34 @@
       "documentation",
       "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "displayName": "Nodics Kickoff",
     "applicationBuilder": {
       "presets": {
         "commerce": {
-          "selected": [
-            "commerce"
-          ],
-          "composition": "commerce",
           "catalogs": [
             "mainProductCatalog",
             "mainContentCatalog"
           ],
           "storefront": "AGORA",
-          "frontends": [
-            "AGORA",
-            "AXIS"
-          ],
-          "stores": [
-            "mainStore"
-          ],
-          "backendRuntimes": [
-            "PLATFORM",
-            "WCMS_STAGED",
-            "WCMS_ONLINE",
-            "PROCESS",
-            "COMMERCE"
-          ],
-          "corsOrigins": [
-            "http://127.0.0.1:3300"
-          ],
           "packDomains": {
             "nexus.web": "content"
-          },
-          "market": {
-            "country": "AE",
-            "locale": "en-AE",
-            "currency": "AED"
           }
         },
         "apparel": {
-          "selected": [
-            "commerce",
-            "agora"
-          ],
-          "composition": "apparel",
           "catalogs": [
             "apparelProductCatalog",
             "apparelContentCatalog"
           ],
           "storefront": "AGORA",
-          "frontends": [
-            "AGORA",
-            "AXIS"
-          ],
-          "stores": [
-            "mainStore"
-          ],
-          "backendRuntimes": [
-            "PLATFORM",
-            "WCMS_STAGED",
-            "WCMS_ONLINE",
-            "PROCESS",
-            "COMMERCE"
-          ],
-          "corsOrigins": [
-            "http://127.0.0.1:3300"
-          ],
           "packDomains": {
             "agora.apparel": "apparel",
             "nexus.web": "content"
-          },
-          "market": {
-            "country": "AE",
-            "locale": "en-AE",
-            "currency": "AED"
           }
         }
       },
       "compositions": [
         {
           "code": "commerce",
-          "domains": [],
           "rendererKeys": [
             "commerce.product.card"
           ],
@@ -112,9 +52,6 @@
         },
         {
           "code": "apparel",
-          "domains": [
-            "apparel"
-          ],
           "rendererKeys": [
             "commerce.product.card",
             "agora.apparel.product-card"
@@ -128,7 +65,29 @@
       "frontends": [
         {
           "code": "AGORA",
-          "role": "Reference commerce storefront"
+          "role": "Reference commerce storefront",
+          "stores": [
+            "mainStore"
+          ],
+          "backendRuntimes": [
+            "PLATFORM",
+            "WCMS_STAGED",
+            "WCMS_ONLINE",
+            "PROCESS",
+            "COMMERCE"
+          ],
+          "corsOrigins": [
+            "http://127.0.0.1:3300"
+          ],
+          "market": {
+            "country": "AE",
+            "locale": "en-AE",
+            "currency": "AED"
+          },
+          "frontends": [
+            "AGORA",
+            "AXIS"
+          ]
         },
         {
           "code": "AXIS",
@@ -141,26 +100,15 @@
             "nexus.web"
           ]
         }
-      ],
-      "defaultPreset": "commerce"
+      ]
     }
   },
   "scripts": {
     "configure:framework": "nodics project:validate",
-    "docs:generate": "nodics project:run docs:generate",
     "docs:check": "nodics project:run docs:check",
     "domains:manifests": "nodics project:run domains:manifests",
-    "nexus:check": "npm run nexus:test",
     "nexus:test": "nodics nexus:check",
-    "start:commerce": "nodics project:run start:commerce",
-    "start:commerce:staged": "nodics project:run start:commerce:staged",
-    "start:platform": "nodics project:run start:platform",
-    "start:process": "nodics project:run start:process",
-    "start:waste": "nodics project:run start:waste",
-    "start:wcms:staged": "nodics project:run start:wcms:staged",
-    "start:wcms:online": "nodics project:run start:wcms:online",
     "topology:start": "nodics project:run topology:start",
-    "topology:start:all": "nodics project:run topology:start:all",
     "topology:preflight": "nodics project:run topology:preflight",
     "topology:status": "nodics project:run topology:status",
     "topology:stop": "nodics project:run topology:stop",
@@ -175,42 +123,33 @@
     "acceptance:circa-end-to-end": "nodics project:run acceptance:circa-end-to-end",
     "acceptance:agora-commerce-data": "nodics project:run acceptance:staged-sample-data --target-role=COMMERCE_STAGED --release-modules=agora.apparel",
     "acceptance:agora-commerce-publication": "nodics project:run acceptance:commerce-publication",
-    "acceptance:agora-commerce:ci": "npm run test:agora-commerce && npm run acceptance:agora-commerce-data -- --execute-install && npm run acceptance:agora-commerce-publication -- --execute --approve-publications && npm run acceptance:agora-commerce -- --execute",
     "qualification:agora-commerce:live": "nodics project:run qualification:commerce-live",
     "acceptance:agora-cms-media-seed": "nodics project:run acceptance:media-seed --manifest-modules=agora.apparel",
     "acceptance:nexus-cms-media-seed": "nodics project:run acceptance:media-seed --manifest-modules=nexus.web",
     "acceptance:editorial-live": "nodics project:run acceptance:editorial-live",
     "acceptance:capability-registry": "nodics project:run acceptance:capability-registry",
     "acceptance:guided-initialization": "nodics project:run acceptance:guided-initialization",
-    "acceptance:documentation:fresh-browser": "nodics project:run acceptance:documentation:fresh-browser",
     "qualification:deployment": "nodics project:run qualification:deployment",
     "qualification:deployment:local": "nodics project:run qualification:deployment:local",
+    "qualification:publishing-interruption-contracts": "nodics project:run qualification:publishing-interruption-contracts",
     "qualification:publishing-capacity": "nodics project:run qualification:publishing-capacity",
     "qualification:publishing-soak": "nodics project:run qualification:publishing-soak",
     "qualification:security-boundary": "nodics project:run qualification:security-boundary",
     "quality:ownership": "nodics quality:ownership --home=.",
-    "prepare:platform": "node test/runtime-prepare.test.js platformServer",
     "prepare:runtime": "node test/runtime-prepare.test.js",
-    "test:loyalty-runtime": "node test/loyaltyRuntimeCompositionContract.test.js",
     "test:waste-http": "node test/wasteHttpRuntimeSmoke.test.mjs",
     "test:waste-overlay": "node modules/circa.ewaste/test/circaWastePolicyContract.test.js",
     "test:waste-runtime": "node test/wasteRuntimeCompositionContract.test.js",
     "test:documentation": "npm run docs:check && node --test test/documentationContract.test.js test/documentationReaderProjection.test.js",
     "test:circa": "node --test modules/circa.ewaste/test/*.test.js modules/circa.ewaste/test/*.test.mjs",
-    "test:agora-commerce": "node --test test/acceptanceInfrastructureContract.test.mjs modules/agora.apparel/test/loyaltyCheckoutFixtures.test.mjs modules/agora.apparel/test/apparelForwardRelease.test.js modules/agora.apparel/test/apparelCatalogAndRendererContract.test.js test/agoraProductCatalogReleaseExecutionContract.test.js test/agoraProductSearchPublicationContract.test.js test/agoraCommerceSearchPublicationContract.test.js test/agoraDemoSellingContextContract.test.js test/agoraWcmsExperienceDataContract.test.js",
+    "test:agora-commerce": "node --test modules/agora.apparel/test/loyaltyCheckoutFixtures.test.mjs modules/agora.apparel/test/apparelForwardRelease.test.js modules/agora.apparel/test/apparelCatalogAndRendererContract.test.js test/agoraProductCatalogReleaseExecutionContract.test.js test/agoraProductSearchPublicationContract.test.js test/agoraCommerceSearchPublicationContract.test.js test/agoraDemoSellingContextContract.test.js test/agoraWcmsExperienceDataContract.test.js",
     "test:multi-domain": "node --test test/multiDomainKickoffContract.test.mjs test/multiDomainReleaseExecutionContract.test.js",
-    "test:qualification": "node --test --test-concurrency=2 test/cmsFreshSourceOwnership.test.js test/acceptanceInfrastructureContract.test.mjs test/circaEndToEndAcceptanceCoordinator.test.mjs test/projectAcceptanceFixtures.test.js test/configurationInheritanceContract.test.js test/publicationOwnershipAdoption.test.js test/applicationConfigurationOwnershipContract.test.js test/moduleConfigurationOwnership.test.js test/localPublishingRouteSecurityMatrix.test.js test/communicationActivationDataContract.test.js test/dedicatedReceiverCutoverContract.test.js test/loyaltyRuntimeCompositionContract.test.js test/wasteRuntimeCompositionContract.test.js test/circaPublicationPreparationPrerequisites.test.js test/localResetCoverageContract.test.js test/locationRuntimeTopologyContract.test.js test/nativeLocalProviderIsolation.test.js test/nexusAcceleratorIntegrationContract.test.js test/runtimeDeliverySchemaAdoption.test.js test/wasteManagementAcceptanceCommandContract.test.js test/wcmsExperienceRuntimeCompositionContract.test.js modules/kickoffInt/test/editorialProcessAdapterContract.test.mjs test/circaBiddingAuctionAcceptanceFixture.test.mjs test/circaCouponReminderSelection.test.js test/cmsPublicationApprovalPreparation.test.js test/localAuctionCheckoutContext.test.js test/localLoyaltyAuctionSelection.test.js test/localLoyaltyReadEvidenceSelection.test.js test/nexusLocalSetupTarget.test.js && node test/dataLifecycleClassificationContract.test.mjs && node test/guidedInitializationProfilesContract.test.js && node test/localPublishingContractFreeze.test.mjs && node test/localTopologyLifecycle.test.mjs",
+    "test:qualification": "node --test --test-concurrency=2 test/cmsFreshSourceOwnership.test.js test/acceptanceInfrastructureContract.test.mjs test/circaEndToEndAcceptanceCoordinator.test.mjs test/projectAcceptanceFixtures.test.js test/configurationInheritanceContract.test.js test/publicationOwnershipAdoption.test.js test/applicationConfigurationOwnershipContract.test.js test/moduleConfigurationOwnership.test.js test/localPublishingRouteSecurityMatrix.test.js test/communicationActivationDataContract.test.js test/dedicatedReceiverCutoverContract.test.js test/loyaltyRuntimeCompositionContract.test.js test/wasteRuntimeCompositionContract.test.js test/circaPublicationPreparationPrerequisites.test.js test/localResetCoverageContract.test.js test/locationRuntimeTopologyContract.test.js test/nativeLocalProviderIsolation.test.js test/nexusAcceleratorIntegrationContract.test.js test/runtimeDeliverySchemaAdoption.test.js test/wasteManagementAcceptanceCommandContract.test.js test/wcmsExperienceRuntimeCompositionContract.test.js modules/kickoffInt/test/editorialProcessAdapterContract.test.mjs test/circaBiddingAuctionAcceptanceFixture.test.mjs test/circaCouponReminderSelection.test.js test/cmsPublicationApprovalPreparation.test.js test/localAuctionCheckoutContext.test.js test/localLoyaltyAuctionSelection.test.js test/localLoyaltyReadEvidenceSelection.test.js test/nexusLocalSetupTarget.test.js modules/kickoffInt/test/seriesFHistoricalSources.test.js test/circaPlatformSourceCatalogueVisibility.test.js test/commerceOwnerAccess.test.js test/customerRuntimeOverrideAdoption.test.js test/kickoffLocalFreshBootstrapContract.test.js test/localOwnerAccess.test.js test/ownerDelegations.test.js test/ownerSampleReleaseReplay.test.js test/ownerSettingsRetirement.test.js test/promotionReportChannelSampleRetirement.test.js test/publisherEnterpriseDelegation.test.js test/runtimeConfigurationOwnerSelection.test.js test/storeRolloutSampleRetirement.test.js test/wcmsOwnerAccess.test.js test/workflowActionApprovalReplay.test.js && node test/dataLifecycleClassificationContract.test.mjs && node test/guidedInitializationProfilesContract.test.js && node test/localPublishingContractFreeze.test.mjs && node test/localTopologyLifecycle.test.mjs",
     "test": "npm run quality:ownership && npm run test:documentation && npm run nexus:test && npm run test:data-ownership && npm run test:qualification && npm run test:identity-authority && npm run test:agora-commerce && npm run test:multi-domain && npm run test:circa && npm run prepare:runtime",
     "test:native-local": "npm run configure:framework -- --environment=kickoffLocal && npm run quality:ownership && npm run docs:check -- --environment=kickoffLocal && node --test test/circaNativeObservationSelection.test.js test/circaPlatformSourceCatalogueVisibility.test.js test/customerRuntimeOverrideAdoption.test.js test/kickoffLocalFreshBootstrapContract.test.js test/localPublishingRouteSecurityMatrix.test.js test/localResetCoverageContract.test.js test/publicationOwnershipAdoption.test.js test/runtimeConfigurationOwnerSelection.test.js && npm run prepare:runtime",
-    "test:identity-authority": "node --test test/runtimeAssignmentDataPack.test.js test/circaNativeObservationSelection.test.js test/circaMonetaryNativeAdoption.test.js test/commerceOwnershipEvidenceAdoption.test.js test/runtimeEnterpriseResolutionAdoption.test.js modules/circa.ewaste/test/circaDeploymentPortability.test.js test/capabilityAccessActivation.test.js test/circaCouponRecipientExposureSelection.test.js test/employeeRecoverySelection.test.js test/localFileExportExposure.test.js",
+    "test:identity-authority": "node --test test/runtimeAssignmentDataPack.test.js test/circaNativeObservationSelection.test.js test/circaMonetaryNativeAdoption.test.js test/commerceOwnershipEvidenceAdoption.test.js test/runtimeEnterpriseResolutionAdoption.test.js test/capabilityAccessActivation.test.js test/circaCouponRecipientExposureSelection.test.js test/employeeRecoverySelection.test.js test/localFileExportExposure.test.js",
     "nodics:clean": "nodics clean",
     "nodics:build": "nodics build",
-    "nodics:release-check": "nodics release:check",
-    "nodics:project:validate": "nodics project:validate",
-    "nodics:security-boundary": "nodics qualification:security-boundary",
-    "nodics:publishing-capacity": "nodics qualification:publishing-capacity",
-    "nodics:publishing-soak": "nodics qualification:publishing-soak",
-    "nodics:publishing-interruption-contracts": "nodics qualification:publishing-interruption-contracts",
     "release:check": "nodics release:check",
     "test:data-ownership": "node --test test/mediaSampleUseReview.test.js test/referenceDemoOwnership.test.js test/agoraDataOwnershipContract.test.js test/agoraCommerceReleaseAdmission.test.js modules/agora.apparel/test/apparelOperationalPack.test.js test/circaCommercePublicationAcceptanceConfig.test.mjs test/circaEnterpriseTestProgram.test.js"
   },

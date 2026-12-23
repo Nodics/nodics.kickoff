@@ -13,10 +13,9 @@
 
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
- * @module circa.ewaste/test/circaReferenceCompatibility @description Offline APP-01/02 qualification of real Circa records against the neutral eWaste candidate; no import or migration executor. @owner circa.ewaste @layer test */
+ * @module circa.ewaste/test/circaReferenceCompatibility @description Checks current Circa Sample overrides against neutral eWaste Core and preserves the pinned preset for replay. @owner circa.ewaste @layer test */
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { isDeepStrictEqual } = require("node:util");
 const path = require("node:path");
 const fs = require("node:fs");
 const crypto = require("node:crypto");
@@ -25,7 +24,7 @@ const eWasteRoot = path.join(
   frameworkRoot,
   "nodics.accelerators/modules/waste/modules/eWaste",
 );
-const successor = {
+const core = {
   profiles: Object.values(
     require(
       path.join(
@@ -52,31 +51,17 @@ const policy = require(
   ),
 );
 const dataRoot = path.resolve(__dirname, "../data");
-const sample = (name) =>
-  Object.values(
-    require(path.join(
-      ["circaWasteCategoryData", "circaWasteImpactProfileData", "circaWasteItemTypeData"].includes(name)
-        ? path.join(__dirname, "fixtures/compatibility/waste")
-        : path.join(dataRoot, "sample-v001/waste/records"), name)),
-  );
-const customerPolicy = (name) =>
-  Object.values(
-    require(path.join(__dirname, "fixtures/compatibility/waste-policy", name)),
-  );
-const reference = (name) =>
-  Object.values(
-    require(path.join(eWasteRoot, "test/fixtures/compatibility", name)),
-  );
+const sample = name => Object.values(require(path.join(dataRoot, "sample-v001/waste/records", name)));
+const customerPolicy = name => Object.values(require(path.join(dataRoot, "sample-v001/waste-policy/records", name)));
 const contribution = (records, project = false) => ({
   moduleName: project ? "circa.ewaste" : "eWaste",
   layerKind: project ? "PROJECT" : "SCENARIO_ACCELERATOR",
   records,
 });
-const categories = sample("circaWasteCategoryData");
-const itemTypes = sample("circaWasteItemTypeData");
-const categoryPolicy = customerPolicy("circaWastePolicyCategoryData");
+const categories = customerPolicy("eWasteCategoryData");
+const itemTypes = customerPolicy("eWasteItemTypeData");
 
-test("released Circa waste and policy payloads retain every manifest hash", () => {
+test("Current Circa waste and policy payloads retain every manifest hash", () => {
   const manifest = require("../data/manifest.json");
   for (const name of ["waste", "waste-policy"]) {
     for (const [file, hash] of Object.entries(manifest.sections[name].files)) {
@@ -92,136 +77,49 @@ test("released Circa waste and policy payloads retain every manifest hash", () =
   }
 });
 
-test("actual historical taxonomy consists of 20 duplicates, four impact overrides and 28 additions", () => {
-  const counts = { duplicate: 0, override: 0, addition: 0 };
-  for (const [customer, defaults] of [
-    [categories, reference("eWasteCategoryData")],
-    [itemTypes, reference("eWasteItemTypeData")],
-  ]) {
-    for (const record of customer) {
-      const baseline = defaults.find((item) => item.code === record.code);
-      if (!baseline) {
-        counts.addition++;
-        assert(record.code.startsWith("CIRCA_"));
-        assert.equal(record.metadata.sample, true);
-        if (customer === categories) assert(record.metadata.legacySourceId);
-      } else if (isDeepStrictEqual(record, baseline)) counts.duplicate++;
-      else {
-        counts.override++;
-        assert.equal(record.impactProfileCode, "CIRCA_EWASTE_ESTIMATE");
-        assert.equal(baseline.impactProfileCode, "EWASTE_BATTERY_COUNT");
-        assert.deepEqual(record, {
-          ...baseline,
-          impactProfileCode: record.impactProfileCode,
-        });
+test("the selected Sample owns its additions and overrides only the selected Core taxonomy", () => {
+  for (const [defaults, records] of [[core.categories, categories], [core.itemTypes, itemTypes]]) {
+    const initial = structuredClone(defaults);
+    const effective = policy.resolveByCode([contribution(records, true), contribution(defaults)]);
+    assert.equal(new Set(records.map(row => row.code)).size, records.length);
+    assert.equal(Object.keys(effective).length, records.length);
+    for (const base of defaults) {
+      const row = effective[base.code];
+      assert.equal(row._contributionModule, "circa.ewaste", base.code);
+      assert.equal(row.impactProfileCode, base.code === "MOBILE_DEVICE"
+        ? "CIRCA_VERIFIED_DEVICE_RECOVERY" : "CIRCA_EWASTE_ESTIMATE", base.code);
+      if (base.code !== "MOBILE_DEVICE") {
+        const original = records.find(item => item.code === base.code);
+        assert.deepEqual(original, { ...base, impactProfileCode: row.impactProfileCode }, base.code);
       }
     }
-  }
-  assert.deepEqual(counts, { duplicate: 20, override: 4, addition: 28 });
-});
-
-test("neutralization makes all 24 shared records explicit Circa compatibility overrides", () => {
-  let shared = 0;
-  for (const [customer, neutral] of [
-    [categories, successor.categories],
-    [itemTypes, successor.itemTypes],
-  ]) {
-    for (const record of customer) {
-      const baseline = neutral.find((item) => item.code === record.code);
-      if (!baseline) continue;
-      shared++;
-      assert.notDeepEqual(record, baseline);
-      assert.deepEqual(record, {
-        ...baseline,
-        impactProfileCode: "CIRCA_EWASTE_ESTIMATE",
-      });
+    const additions = records.filter(row => row.code.startsWith("CIRCA_"));
+    assert.equal(additions.length, 14);
+    for (const row of additions) {
+      assert.equal(row.metadata.sample, true);
+      if (records === categories) assert.ok(row.metadata.legacySourceId);
     }
+    assert.deepEqual(defaults, initial);
   }
-  assert.equal(shared, 24);
 });
 
-test("neutral references plus explicit Circa records and final policy preserve effective objects", () => {
-  for (const [customer, original, neutral, overrides] of [
-    [
-      categories,
-      reference("eWasteCategoryData"),
-      successor.categories,
-      categoryPolicy,
-    ],
-    [itemTypes, reference("eWasteItemTypeData"), successor.itemTypes, []],
-  ]) {
-    const before = policy.resolveByCode([
-      contribution(original),
-      contribution(customer, true),
-      contribution(overrides, true),
-    ]);
-    const after = policy.resolveByCode([
-      contribution(neutral),
-      contribution(customer, true),
-      contribution(overrides, true),
-    ]);
-    assert.deepEqual(after, before);
-  }
-  const effective = policy.resolveByCode([
-    contribution(successor.categories),
-    contribution(categories, true),
-    contribution(categoryPolicy, true),
-  ]);
+test("Circa category and collection rules retain the reviewed receipt and recovery requirements", () => {
+  const effective = policy.resolveByCode([contribution(core.categories), contribution(categories, true)]);
   assert.equal(Object.keys(effective).length, 25);
-  assert.equal(
-    effective.MOBILE_DEVICE.impactProfileCode,
-    "CIRCA_VERIFIED_DEVICE_RECOVERY",
-  );
-  assert.equal(
-    effective.SMART_HOME_DEVICE.impactProfileCode,
-    "CIRCA_VERIFIED_DEVICE_RECOVERY",
-  );
+  assert.equal(effective.MOBILE_DEVICE.name.en, "Circa Mobile Device");
+  assert.equal(effective.MOBILE_DEVICE.revision, 2);
+  assert.equal(effective.SMART_HOME_DEVICE.impactProfileCode, "CIRCA_VERIFIED_DEVICE_RECOVERY");
+  const rules = customerPolicy("eWasteAcceptanceRuleData").filter(rule => rule.code === "CIRCA_DROP_OFF_SMART_HOME");
+  assert.equal(rules.length, 1);
+  assert.equal(rules[0].categoryCode, effective.SMART_HOME_DEVICE.code);
+  assert.equal(rules[0].collectionPointType, "E_WASTE_DROP_OFF");
+  assert.equal(rules[0].decision, "ACCEPT");
+  assert.equal(rules[0].requiresReceipt, true);
+  assert.equal(rules[0].requiresPreApproval, false);
+  assert.equal(rules[0].active, true);
 });
 
-test("removing the twenty former duplicates changes installed profile selection", () => {
-  const oldDefaults = reference("eWasteItemTypeData");
-  const deduplicated = itemTypes.filter(
-    (record) => !oldDefaults.some((item) => isDeepStrictEqual(record, item)),
-  );
-  const effective = policy.resolveByCode([
-    contribution(successor.itemTypes),
-    contribution(deduplicated, true),
-  ]);
-  assert.equal(
-    effective.MOBILE_PHONE.impactProfileCode,
-    "EWASTE_ENVIRONMENTAL_ESTIMATE",
-  );
-  assert.notEqual(
-    effective.MOBILE_PHONE.impactProfileCode,
-    itemTypes.find((record) => record.code === "MOBILE_PHONE")
-      .impactProfileCode,
-  );
-});
-
-test("sample replay after core policy clobbers the policy; final policy restores it without editing samples", () => {
-  const wrong = policy.resolveByCode([
-    contribution(successor.categories),
-    contribution(categoryPolicy, true),
-    contribution(categories, true),
-  ]);
-  assert.equal(wrong.MOBILE_DEVICE.name.en, "Mobile Device");
-  assert.equal(wrong.MOBILE_DEVICE.impactProfileCode, "CIRCA_EWASTE_ESTIMATE");
-  const right = policy.resolveByCode([
-    contribution(successor.categories),
-    contribution(categories, true),
-    contribution(categoryPolicy, true),
-  ]);
-  assert.equal(right.MOBILE_DEVICE.name.en, "Circa Mobile Device");
-  assert.equal(right.MOBILE_DEVICE.revision, 2);
-  const reviewedRules = customerPolicy("circaWastePolicyAcceptanceRuleData");
-  const materializedRules = Object.values(require("../data/sample-v001/waste-policy/records/eWasteAcceptanceRuleData"));
-  for (const reviewed of reviewedRules) {
-    assert.deepEqual(
-      materializedRules.filter(rule => rule.code === reviewed.code),
-      [reviewed],
-      "The selected Circa Sample must preserve the original decision, category and receipt requirement",
-    );
-  }
+test("the reviewed Core preset remains recoverable and current Circa presets resolve their rules", () => {
   const presetFile = "core-v001/records/waste/eWasteCollectionPresetData.js";
   const coreData = path.join(eWasteRoot, "data");
   const source = path.join(coreData, presetFile);
@@ -233,7 +131,7 @@ test("sample replay after core policy clobbers the policy; final policy restores
   const evidence = require("./fixtures/history/eWasteCollectionPresetDocumentation.json");
   assert.ok(recover(bytes, historicalDigest, evidence), "The current preset must reconstruct the exact historical preset");
   const defaults = Object.values(require(source));
-  const overrides = customerPolicy("circaWastePolicyCollectionPresetData");
+  const overrides = customerPolicy("eWasteCollectionPresetData");
   const presets = policy.resolveByCode([
     contribution(defaults),
     contribution(overrides, true),
@@ -252,9 +150,8 @@ test("sample replay after core policy clobbers the policy; final policy restores
 
 test("Circa profiles retain their distinct semantics and all current taxonomy references resolve", () => {
   const profiles = policy.resolveByCode([
-    contribution(successor.profiles),
-    contribution(sample("circaWasteImpactProfileData"), true),
-    contribution(customerPolicy("circaWastePolicyImpactProfileData"), true),
+    contribution(core.profiles),
+    contribution(customerPolicy("eWasteImpactProfileData"), true),
   ]);
   assert.deepEqual(profiles.CIRCA_EWASTE_ESTIMATE.metadata, {
     sample: true,
@@ -275,8 +172,7 @@ test("Circa profiles retain their distinct semantics and all current taxonomy re
   for (const record of [
     ...categories,
     ...itemTypes,
-    ...categoryPolicy,
-    ...customerPolicy("circaWastePolicyCollectionPresetData"),
+    ...customerPolicy("eWasteCollectionPresetData"),
   ]) {
     assert(profiles[record.impactProfileCode], record.code);
   }

@@ -149,7 +149,16 @@ async function verifyConsolidatedTopology() {
     const { name, requiredModules } = require(path.join(frameworkRoot, group, "package.json"));
     return [name, ...requiredModules];
   });
-  for (const moduleName of [...engagementModules, "nexus", "nexus.web"]) {
+  const nexus = path.join(frameworkRoot, "nodics.accelerators/modules/nexus");
+  const group = require(path.join(nexus, "package.json"));
+  const content = require(path.join(nexus, "modules/nexus.web/package.json"));
+  assert.equal(content.nodics.runtime.ownership, "sourceOnly");
+  assert.deepEqual(content.nodics.extends, [group.name]);
+  assert(!group.requiredModules.includes(content.name));
+  // Source packs do not declare a database. The reset projection reports the server fallback.
+  const databaseFor = name => processScope.databases.find(item => item.moduleName === name)?.name;
+  assert.equal(databaseFor(content.name), "kickoffLocalProcess");
+  for (const moduleName of [...engagementModules, group.name]) {
     assert.equal(processScope.databases.find(item => item.moduleName === moduleName)?.name,
       "kickoffLocalEngagement", moduleName);
   }

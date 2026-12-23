@@ -19,8 +19,8 @@
  * @destination COMMERCE_STAGED
  * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
-module.exports = Object.freeze({
-  record0: {
+module.exports = {
+  "agoraAeVatPolicy": {
     code: "agoraAeVatPolicy",
     tenant: "default",
     jurisdiction: "AE",
@@ -31,4 +31,4 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-});
+};

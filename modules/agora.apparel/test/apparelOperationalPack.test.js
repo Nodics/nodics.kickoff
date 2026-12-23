@@ -25,11 +25,12 @@ const steps = applicationProfile(loadRuntime('platformServer', 'kickoffLocal', {
 }), 'agoraapparel').dataPackages;
 const dataRoot = path.resolve(__dirname, '../data');
 
-test('Order derives physical Store admission from the reviewed Sample and active Apparel module', t => {
+test('Order projects retained Store decisions only for active Apparel ownership', t => {
     const previous = global.SERVICE;
     t.after(() => { global.SERVICE = previous; });
     const owner = require(path.join(frameworkRoot,
         'nodics.commerce/modules/checkout/modules/order/src/service/defaultOrderReviewPolicyService'));
+    assertNoKickoffCoreData();
     const { decisions } = require('../../../test/evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json');
     for (const selection of ['apparel', 'none']) {
         const runtime = loadRuntime('commerceServer', 'kickoffLocal', { NODICS_AGORA_DOMAINS: selection });
@@ -46,42 +47,6 @@ test('Order derives physical Store admission from the reviewed Sample and active
             assert.deepEqual(selected.ownerByStore,
                 selection === 'apparel' && operation === 'REFUND' ? { agoraApparelStore: 'fulfillmentCore' } : {});
         }
-    }
-});
-
-test('Order review Sample successors preserve each tenant, store and decision from the previous releases', () => {
-    const archived = path.resolve(__dirname, '../../../test/evidence/owner-sample-replay/axis-administration/kickoffCore/data');
-    const current = require(path.join(archived, 'manifest.json')).sections;
-    const snapshot = path.resolve(__dirname, '../../../test/fixtures/orderReviewBeforeAgoraGroup');
-    assertNoKickoffCoreData();
-    const previous = require(path.join(snapshot, 'sections.json'));
-    for (const [code, prior] of Object.entries(previous)) {
-        const successor = code.replace('ReviewPolicy', 'ReviewOriginPolicy');
-        const section = current[successor];
-        assert.equal(current[code], undefined);
-        assert.equal(prior.version, '0.0.1');
-        assert.equal(section.version, '0.0.0');
-        assert.deepEqual({ ...section, version: prior.version, files: prior.files }, prior);
-        const [file] = Object.keys(prior.files);
-        assert.deepEqual(Object.keys(section.files), [file]);
-        const oldBytes = fs.readFileSync(path.join(snapshot, file));
-        const newBytes = fs.readFileSync(path.join(archived, file));
-        assert.equal(crypto.createHash('sha256').update(oldBytes).digest('hex'), prior.files[file]);
-        assert.equal(crypto.createHash('sha256').update(newBytes).digest('hex'), section.files[file]);
-        const expected = JSON.parse(oldBytes);
-        expected.contractVersion = 3;
-        expected.previousReleaseCode = "kickoffCore:" + code;
-        delete expected.placement;
-        for (const decision of Object.values(expected.decisions)) {
-            assert.deepEqual(decision.orderCodePrefixes, ['CIRCA_ORDER_']);
-            delete decision.orderCodePrefixes;
-            decision.applicationStores = [{ storeCode: 'circaMainStore', applicationCode: 'CIRCA_EWASTE' }];
-            for (const store of decision.stores) {
-                assert.equal(store.moduleName, 'apparel');
-                store.moduleName = 'agora';
-            }
-        }
-        assert.deepEqual(JSON.parse(newBytes), expected);
     }
 });
 

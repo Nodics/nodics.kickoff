@@ -94,6 +94,18 @@ module.exports = {
   assertNoKickoffCoreData,
   reviewedReceiverApproval,
   reviewedCommunicationTemplates,
+  /**
+   * Project the selected environment without launching a receiver.
+   * @param {string} [environment] Test deployment to resolve.
+   * @returns {Object} Effective environment properties.
+   */
   loadEnvironment: (environment = "kickoffLocal") => harness.loadEnvironment(environment),
+  /**
+   * Resolve the test receiver through the shared configuration harness.
+   * @param {string} server Selected server package.
+   * @param {string} [environment] Parent deployment.
+   * @param {Object} [variables] Launch values used for this projection.
+   * @returns {Object} Effective receiver configuration.
+   */
   loadRuntime: (server, environment = "kickoffLocal", variables = {}) => harness.loadRuntime(server, environment, variables),
 };

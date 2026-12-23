@@ -212,8 +212,9 @@ const platformServerPackage = require(
     "package.json",
   ),
 );
-for (const root of ["nodics.platform","nodics.waste","nodics.loyalty","nodics.commerce","nodics.docs","nodics.accelerators/modules/nexus"])
+for (const root of ["nodics.platform","nodics.waste","nodics.loyalty","nodics.commerce","nodics.accelerators/modules/nexus"])
   assert(platformServerPackage.nodics.runtimeModuleRoots.includes(root),root);
+assert(platformServerPackage.nodics.extends.includes("docs"), "Platform inherits the Docs owner");
 assert.equal(
   platformRuntime.servers.loyalty.endpoint.httpPort,
   4350,

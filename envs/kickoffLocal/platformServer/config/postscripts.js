@@ -19,4 +19,4 @@
  * @override Customer projects may extend or replace this artifact in their own project layer.
  */
 
-module.exports = Object.freeze({});
+module.exports = {};

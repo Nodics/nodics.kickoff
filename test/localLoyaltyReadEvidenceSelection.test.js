@@ -91,7 +91,11 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
   for (const [name, rows] of Object.entries({ DefaultRewardLedgerEntryService: [ledger], DefaultLoyaltyWalletService: [wallet] })) {
     SERVICE[name] = { get: async request => {
       reads++;
-      assert.equal(request.tenant, "default"); assert.equal(request.authData.entCode, "default");
+      assert.equal(request.tenant, "default");
+      assert.equal(request.authData.tenant, authData.tenant);
+      assert.equal(request.authData.entCode, partition);
+      assert.equal(request.authData.enterpriseCode, partition);
+      assert.equal(authData.entCode, "default");
       assert.equal(request.authData.principalId, "loyaltyRewardOperationService");
       assert.equal(request.searchOptions.pageSize, 2);
       const result = rows.filter(row => Object.entries(request.query).every(([k, v]) => row[k] === v));

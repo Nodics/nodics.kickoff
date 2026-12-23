@@ -15,6 +15,9 @@
  * @owner processServer
  * @layer config
  * @override Later deployment layers may extend these receiver choices. Implementing modules supply the defaults and enforce admission.
+ * @property {Object} activeModules Selects the employee mail composition for Process.
+ * @property {Object} database Selects the local database names for this receiver while inheriting connection defaults.
+ * @property {Object} servers Sets this receiver’s HTTP and HTTPS listener ports within the local environment.
  */
 module.exports = {
   activeModules: {

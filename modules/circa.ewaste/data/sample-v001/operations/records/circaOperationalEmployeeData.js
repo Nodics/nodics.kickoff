@@ -26,10 +26,7 @@ module.exports = {
       lastName: "Enterprise administrator",
     },
     principalType: "human",
-    userGroups: [
-      "wasteEnterpriseAdministratorUserGroup",
-      "runtimeConfigAdminUserGroup",
-    ],
+    userGroups: ["wasteEnterpriseAdministratorUserGroup"],
     active: true,
     metadata: {
       sample: true,

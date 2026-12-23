@@ -71,9 +71,7 @@ test('Native publication and deployment bootstrap select only their consuming ru
     for (const server of runtimes) {
         const runtime = loadRuntime(server);
         const ownsProfile = activeModuleNames(runtime).includes('profile');
-        assert.deepEqual(runtime.publish.approvalWorkflow.runtimeEnterpriseScope, {
-            enterpriseCodes: [],
-        }, server);
+        assert.equal(runtime.publish.approvalWorkflow.runtimeEnterpriseScope, undefined, server);
         assert.equal(runtime.identityGovernance?.migration?.runtimeDeploymentBootstrapEnabled, undefined, server);
         assert.equal(runtime.profile?.tenantProvisioning?.runtimeDeploymentBootstrapEnabled,
             ownsProfile ? true : undefined, server);
@@ -89,11 +87,11 @@ test('Native publication and deployment bootstrap select only their consuming ru
     const processProperties = require('../envs/kickoffLocal/processServer/config/properties').process;
     assert.equal(processProperties?.remoteActions, undefined);
     assert.equal(processProperties?.runtime?.internalStarts, undefined);
-    assert.deepEqual(processRuntime.process.remoteActions.runtimeEnterpriseScope, { enterpriseCodes: [] });
+    assert.equal(processRuntime.process.remoteActions.runtimeEnterpriseScope, undefined);
     const ownedStarts = processRuntime.process.runtime.internalStarts;
     assert.equal(ownedStarts.enabled, undefined);
     assert.equal(ownedStarts.permission, 'process.instance.start.internal');
-    assert.deepEqual(ownedStarts.allowedDefinitions, []);
+    assert.equal(ownedStarts.allowedDefinitions, undefined);
 });
 test('Native publication receivers inherit their schema versioning and Media transport from their owners', () => {
     const stagedCommerce = loadRuntime('commerceStagedServer');

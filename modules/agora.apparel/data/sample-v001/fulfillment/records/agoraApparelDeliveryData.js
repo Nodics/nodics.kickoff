@@ -14,9 +14,9 @@
 /**
  * @module agora.apparel/records/agoraApparelDeliveryData
  * @owner agora.apparel
- * @layer records
+ * @layer data
  * @description Select Apparel delivery terms for the existing merchant Store. Fulfillment resolves its scope and currency.
- * @override Keep existing actor, revision, owner and scope checks.
+ * @override Extend the merchant delivery selection in an owner Sample and refresh its manifest. Preserve Store scope and revision checks.
  */
 module.exports = {
   catalogue: {

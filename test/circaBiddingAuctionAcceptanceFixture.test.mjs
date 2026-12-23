@@ -150,3 +150,33 @@ test("republish adapter refuses malformed evidence, remote targets and uncertain
     /PRODUCT_REPLACEMENT_PREPARATION_UNCONFIRMED/);
   assert.equal(calls, 1);
 });
+
+test("Product republish rejects unrelated cases and a different Online Store", async () => {
+  const selected = fixture.cases.cancellationRepublish;
+  const evidence = {
+    caseCode: "cancellationRepublish",
+    productCode: selected.listing.productCode,
+    previousPublicationCode: selected.listing.publicationCode,
+    replacementPublicationCode: selected.replacementPublicationCode,
+    cancelledRoundCode: "auction-cancelled",
+  };
+  const environment = {
+    NODICS_BIDDING_PRODUCT_ORIGIN: "https://localhost",
+    NODICS_BIDDING_PRODUCT_TOKEN: "isolated",
+    NODICS_BIDDING_PRODUCT_TIMEOUT_MS: "1000",
+  };
+  let calls = 0;
+  const fetch = async () => {
+    calls++;
+    return Response.json({ data: { confirmed: true, productCode: evidence.productCode,
+      publicationCode: evidence.replacementPublicationCode, status: "ONLINE", storeCode: "another-store" } });
+  };
+  for (const change of [
+    { productCode: fixture.cases.lifecycle.listing.productCode },
+    { previousPublicationCode: fixture.cases.noBid.listing.publicationCode },
+    { replacementPublicationCode: fixture.cases.manualSelection.listing.publicationCode },
+  ]) await assert.rejects(advanceRepublish({ ...evidence, ...change }, { environment, fetch }), /CIRCA_BIDDING_REPUBLISH_CASE_REQUIRED/);
+  assert.equal(calls, 0);
+  await assert.rejects(advanceRepublish(evidence, { environment, fetch }), /PRODUCT_REPLACEMENT_PUBLICATION_UNCONFIRMED/);
+  assert.equal(calls, 2);
+});

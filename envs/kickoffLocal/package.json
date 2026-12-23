@@ -7,18 +7,11 @@
   "nodics": {
     "kind": "group",
     "runtimeModule": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "composition",
       "configuration",
-      "llm",
-      "search"
+      "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "deploymentClass": "LOCAL",
     "searchIndexNaming": "ENVIRONMENT_PREFIX",
     "displayName": "Kickoff Local"

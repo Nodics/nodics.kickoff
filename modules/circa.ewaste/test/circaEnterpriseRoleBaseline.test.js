@@ -63,7 +63,7 @@ test("initial Enterprise admins compose existing capability groups after init90 
     } else {
       assert(!employee.userGroups.some(code => groupCodes.includes(code)), employee.code);
       const expected = employee.code === "circa-administrator"
-        ? ["wasteEnterpriseAdministratorUserGroup", "runtimeConfigAdminUserGroup"]
+        ? ["wasteEnterpriseAdministratorUserGroup"]
         : [employee.code === "circa-online-operator" || employee.code === "circa-retail-operator"
           || employee.code === "circa-coupon-manager" ? "wasteCouponManagerUserGroup"
           : employee.code === "circa-verifier" ? "wasteVerifierUserGroup"

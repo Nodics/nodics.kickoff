@@ -20,7 +20,6 @@
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");
-const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
@@ -36,7 +35,7 @@ test("fresh Commerce omits the channel Sample and the historical versions replay
   const { moduleName, sectionCode } = pins;
   const selector = { moduleName, sectionCode };
   const releaseCode = moduleName + ":" + sectionCode;
-  assert.throws(() => imports.discoverManifestRelease(selector, "sample"));
+  assert.throws(() => imports.discoverManifestRelease(selector, "sample"), { code: "ERR_IMP_00004" });
   assert(!imports.discoverReleases("sample").some(release => release.releaseCode === releaseCode));
 
   const [[member, digest]] = Object.entries(pins.section.files);
@@ -45,21 +44,15 @@ test("fresh Commerce omits the channel Sample and the historical versions replay
   assert.equal(imports.releaseFileChecksum(pins.section.files, []), pins.releaseChecksum);
   assert(!fs.existsSync(path.join(projectRoot, "modules/kickoffCore/data", member)));
 
-  const archive = fs.mkdtempSync(path.join(os.tmpdir(), "nodics-promotion-replay-"));
-  t.after(() => fs.rmSync(archive, { recursive: true, force: true }));
-  const getRawModule = NODICS.getRawModule;
   const catalogueService = SERVICE.DefaultPromotionReportChannelCatalogueService;
-  t.after(() => {
-    NODICS.getRawModule = getRawModule;
-    SERVICE.DefaultPromotionReportChannelCatalogueService = catalogueService;
+  t.after(() => { SERVICE.DefaultPromotionReportChannelCatalogueService = catalogueService; });
+  let receipt;
+  t.mock.method(imports, "readContributionPayload", async (contribution, installer, name) => {
+    assert.deepEqual(contribution, receipt);
+    assert.equal(installer, pins.section.installer);
+    assert.equal(name, path.basename(member));
+    return JSON.parse(bytes);
   });
-  const data = path.join(archive, "data");
-  fs.mkdirSync(path.dirname(path.join(data, member)), { recursive: true });
-  fs.writeFileSync(path.join(data, member), bytes);
-  NODICS.getRawModule = function (name, ...args) {
-    const raw = getRawModule.call(this, name, ...args);
-    return name === moduleName ? { ...raw, path: archive } : raw;
-  };
   const authData = { tenant: "default", entCode: "default", principalId: "reviewer", principalType: "human",
     tokenType: "access", userGroups: ["adminGroup"], permissions: ["import.sample.run", "commerce.promotion.manage"] };
   let retained;
@@ -75,12 +68,8 @@ test("fresh Commerce omits the channel Sample and the historical versions replay
   const versions = [pins.installedVersion, pins.section.version];
   assert.deepEqual(versions, ["0.0.1", "0.0.0"]);
   for (const version of versions) {
-    const section = { ...pins.section, version };
-    fs.writeFileSync(path.join(data, "manifest.json"),
-      JSON.stringify({ contractVersion: 2, module: moduleName, sections: { [sectionCode]: section } }));
-    const contribution = imports.discoverManifestRelease(selector, "sample");
-    assert.equal(contribution.version, version);
-    assert.equal(contribution.checksum, pins.releaseChecksum);
+    const contribution = { ...pins.section, ...selector, releaseCode, version, checksum: pins.releaseChecksum };
+    receipt = structuredClone(contribution);
     assert.equal(imports.validateDestination(contribution), true);
     const request = { tenant: "default", authData, contribution };
     const original = { tenant: "default", code: "reportChannels", channels: [{ code: "web", name: "Website" }],
@@ -89,6 +78,7 @@ test("fresh Commerce omits the channel Sample and the historical versions replay
     assert.deepEqual(await owner.installContribution(request), { data: { status: "CURRENT" } });
     for (const changed of [
       { active: false },
+      { source: { ...original.source, checksum: "a".repeat(64) } },
       { channels: [{ code: "archive", name: "Archive" }] },
       { source: { ...original.source, version: versions.find(other => other !== version) } },
     ]) {

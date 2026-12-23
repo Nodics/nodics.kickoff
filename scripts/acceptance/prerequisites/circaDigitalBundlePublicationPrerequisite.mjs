@@ -12,7 +12,7 @@
 /**
  * @override Extend the owning command through its supported project inputs and preserve the documented output contract.
  * @module scripts/acceptance/prerequisites/circaDigitalBundlePublicationPrerequisite
- * @description Verifies that a Circa Digital bundle-publication selection references existing project source records.
+ * @description Selects governed Circa certificates and delegates realized lot checks to Waste Carbon.
  * @layer test
  * @owner nodics.kickoff
  */
@@ -24,10 +24,10 @@ const require = createRequire(import.meta.url);
 const acceptanceName = "circaDigitalBundlePublication";
 
 /** Selects Circa's declared opening assets; nTooling/nImport own contained source and checksum inspection. */
-export function circaOwnerSourceRecordIndex(projectRoot, frameworkRoot = require("nodics.foundation/modules/nTooling/src/service/project/defaultProjectRuntimeStartService").resolveFrameworkRoot(projectRoot, process.env)) {
+function certificateCodes(projectRoot, frameworkRoot) {
   const source = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/src/service/project/defaultProjectDataManifestService"));
   const snapshot = source.readReleasePayloads(path.join(projectRoot, "modules/circa.ewaste"), "waste-opening-assets");
-  const records = new Map();
+  const records = new Set();
   if (snapshot.release.installer !== "WASTE_OPENING_ASSETS" || snapshot.release.owningDomain !== "wasteCore")
     throw new Error("CIRCA_CERTIFICATE_SOURCE_OWNER_REQUIRED");
   const opening = require(path.join(frameworkRoot,
@@ -36,61 +36,58 @@ export function circaOwnerSourceRecordIndex(projectRoot, frameworkRoot = require
   if (!assetFile || !Object.hasOwn(snapshot.records, assetFile))
     throw new Error("CIRCA_CERTIFICATE_SOURCE_OWNER_REQUIRED");
   for (const row of Object.values(snapshot.records[assetFile])) {
-    if (typeof row?.code === "string") records.set(`wasteCore:wasteAsset:${row.code}`, Object.freeze({ module: "wasteCore", schema: "wasteAsset", code: row.code }));
+    if (!row?.code || records.has(row.code)) throw new Error("CIRCA_CERTIFICATE_SOURCE_OWNER_REQUIRED");
+    if (row.active === true) records.add(row.code);
   }
   return records;
 }
 
-/**
- * Refuses Digital publication until the project profile is owner-valid and every
- * selected certificate/carbon component exists in Circa's governed source.
- */
-export async function inspectCircaDigitalBundlePublicationPrerequisite({ projectRoot, frameworkRoot, configuration }) {
-  const records = circaOwnerSourceRecordIndex(projectRoot, frameworkRoot);
-  const certificateRecords = [...records.values()].filter(record =>
-    record.module === "wasteCore" && record.schema === "wasteAsset");
-  const realizedCarbonRecords = [...records.values()].filter(record =>
-    record.module === "wasteCarbon" && record.schema === "wasteCarbonLot");
-  const { readProjectEnvironmentConfiguration, projectRuntimeAcceptanceContext } = await import(pathToFileURL(path.join(frameworkRoot,
+/** Source inspection alone can never attest realized Carbon. Only an approved execution may read private holdings. */
+export async function inspectCircaDigitalBundlePublicationPrerequisite({ projectRoot, frameworkRoot, configuration },
+  { execute = false, environment = process.env, fetch } = {}) {
+  const { readProjectEnvironmentConfiguration, projectRuntimeAcceptanceContext, projectEndpointUrl } = await import(pathToFileURL(path.join(frameworkRoot,
     "nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs")).href);
   const deployment = configuration ?? readProjectEnvironmentConfiguration(projectRoot, "kickoffLocal");
-  const receiver = projectRuntimeAcceptanceContext(projectRoot, deployment, { role: "COMMERCE" });
+  if (deployment.environment !== "kickoffLocal") throw new Error("CIRCA_LOCAL_DEPLOYMENT_REQUIRED");
+  const receiver = projectRuntimeAcceptanceContext(projectRoot, deployment, { role: "COMMERCE" }, environment, [acceptanceName]);
   const selection = receiver.acceptance[acceptanceName];
-  const evidence = Object.freeze({
-    acceptanceName,
-    profilePresent: Boolean(selection),
-    certificateRecordCount: certificateRecords.length,
-    realizedCarbonRecordCount: realizedCarbonRecords.length,
-  });
+  const evidence = { acceptanceName, profilePresent: Boolean(selection), certificateRecordCount: 0, realizedCarbonRecordCount: 0 };
+  const blocked = reasonCode => ({ ready: false, reasonCode, evidence });
+  if (!selection) return blocked("CIRCA_DIGITAL_BUNDLE_PUBLICATION_PROFILE_REQUIRED");
 
-  if (!selection) {
-    return Object.freeze({ ready: false, reasonCode: "CIRCA_DIGITAL_BUNDLE_PUBLICATION_PROFILE_REQUIRED", evidence });
-  }
-
-  const ownerModule = await import(pathToFileURL(path.join(
-    frameworkRoot,
-    "nodics.commerce/modules/digitalCommerce/modules/digitalCore/src/service/acceptance/defaultDigitalBundlePublicationAcceptanceService.mjs",
-  )).href);
+  const digital = await import(pathToFileURL(path.join(frameworkRoot,
+    "nodics.commerce/modules/digitalCommerce/modules/digitalCore/src/service/acceptance/defaultDigitalBundlePublicationAcceptanceService.mjs")).href);
   try {
-    ownerModule.validateDigitalBundlePublicationManifest({
-      maximumComponents: receiver.properties.digitalCore?.bundles?.maximumComponents,
-      selection,
+    digital.validateDigitalBundlePublicationManifest({
+      maximumComponents: receiver.properties.digitalCore?.bundles?.maximumComponents, selection,
     });
   } catch (error) {
-    return Object.freeze({ ready: false, reasonCode: error?.code || "CIRCA_DIGITAL_BUNDLE_PUBLICATION_PROFILE_INVALID", evidence });
+    return blocked(error.code || "CIRCA_DIGITAL_BUNDLE_PUBLICATION_PROFILE_INVALID");
   }
-
-  for (const component of selection.manifest.components) {
-    const key = `${component.reference.module}:${component.reference.schema}:${component.reference.code}`;
-    if (!records.has(key)) {
-      return Object.freeze({
-        ready: false,
-        reasonCode: component.kind === "REALIZED_CARBON"
-          ? "CIRCA_REALIZED_CARBON_OWNER_RECORD_REQUIRED"
-          : "CIRCA_CERTIFICATE_OWNER_RECORD_REQUIRED",
-        evidence,
-      });
+  const certificates = selection.manifest.components.filter(row => row.kind === "CERTIFICATE");
+  if (certificates.length) {
+    const records = certificateCodes(projectRoot, frameworkRoot);
+    evidence.certificateRecordCount = records.size;
+    if (!certificates.every(component => records.has(component.reference.code))) return blocked("CIRCA_CERTIFICATE_OWNER_RECORD_REQUIRED");
+  }
+  const carbon = selection.manifest.components.filter(row => row.kind === "REALIZED_CARBON");
+  if (carbon.length) {
+    const token = environment.NODICS_DIGITAL_BUNDLE_PUBLICATION_PARTICIPANT_TOKEN;
+    if (!execute || !token) return blocked("CIRCA_REALIZED_CARBON_OWNER_RECORD_REQUIRED");
+    const { inspectRealizedHoldings } = await import(pathToFileURL(path.join(frameworkRoot,
+      "nodics.waste/modules/wasteCarbon/src/service/acceptance/defaultWasteCarbonHttpAcceptanceService.mjs")).href);
+    try {
+      const { contractVersion, approvalReference, localDemo, isolatedPartition, tenant, runCode, owner } = selection;
+      const current = await inspectRealizedHoldings({ execute, authorization: token.startsWith("Bearer ") ? token : "Bearer " + token,
+        fetch, selection: { contractVersion, approvalReference, localDemo, isolatedPartition, tenant, runCode,
+          environmentCode: deployment.environment, enterpriseCode: owner.enterpriseCode, ownerRef: owner.ownerRef,
+          baseUrl: projectEndpointUrl(deployment, { module: "wasteCarbon" }, "backends", "secure"),
+          lots: carbon.map(row => ({ lotCode: row.reference.code, revision: row.expectedRevision,
+            unitOfMeasure: row.unitOfMeasure, quantity: row.quantity })) } });
+      Object.assign(evidence, current);
+    } catch {
+      return blocked("CIRCA_REALIZED_CARBON_OWNER_RECORD_REQUIRED");
     }
   }
-  return Object.freeze({ ready: true, reasonCode: null, evidence });
+  return { ready: true, reasonCode: null, evidence };
 }

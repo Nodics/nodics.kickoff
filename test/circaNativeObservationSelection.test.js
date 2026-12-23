@@ -25,10 +25,88 @@ const root = path.resolve(__dirname, "..");
 const receivers = ["platformServer", "processServer", "commerceServer", "commerceStagedServer",
   "wcmsStagedServer", "wasteServer"];
 const planCode = "circa-native-reviewed";
-const selectedFile = "test/evidence/setup-observation/circa-native-reviewed-revision-32.json";
+const selectedFile = "test/evidence/setup-observation/circa-native-reviewed-revision-39.json";
 const bytes = fs.readFileSync(path.join(root, "modules/circa.ewaste", selectedFile));
 const plan = JSON.parse(bytes);
 const checksum = crypto.createHash("sha256").update(bytes).digest("hex");
+test("User authority consolidation changes only access pins and preserves signed scopes", () => {
+  assert.equal(checksum, "a181a6f86f12f08f6d2c1e50f03b1afb6dbcdccc8482d2c07371dd6b13b26b6a");
+  assert.equal(plan.revision, 39);
+  assert.equal(plan.stages.length, 93);
+  assert.equal(plan.stages.filter(stage => stage.release).length, 85);
+  const read = revision => fs.readFileSync(path.join(root,
+    "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-" + revision + ".json"));
+  const previous = read(35);
+  assert.equal(crypto.createHash("sha256").update(previous).digest("hex"), "53979837101317af290593856aa502e8587c8c4e4c67ae34a9d499ddff14f01a");
+  const original = read(36);
+  assert.equal(crypto.createHash("sha256").update(original).digest("hex"), "1f8d414e0636018430a3d93c425d18fa0c5f0021aae3765a991bc6f3a9213704");
+  const retained = read(37);
+  assert.equal(crypto.createHash("sha256").update(retained).digest("hex"),
+    "09aefcef5a06b7933c9737423ebaa613f3c8946a3dfda9eb5c61dfbedc7c20b0");
+  const restored = JSON.parse(retained);
+  const expected = structuredClone(restored);
+  const store = expected.stages.find(stage => stage.code === "store:accessGroups").release;
+  const catalogue = store.prerequisites.filter(pin => pin.moduleName === "catalog" && pin.sectionCode === "permissionCatalogue");
+  assert.deepEqual(catalogue, [{ moduleName: "catalog", sectionCode: "permissionCatalogue", version: "0.0.0",
+    checksum: "85aa1657fb6ce92d185d96053cdbd8a012a2f7f3a8d2381b85457b0809cea5f1", partition: "DEFAULT" }]);
+  store.prerequisites = store.prerequisites.filter(pin => !catalogue.includes(pin));
+  const identity = read(38);
+  assert.equal(crypto.createHash("sha256").update(identity).digest("hex"), "96702360916ad876c507225c49a5e59c9021e1bc60cf9a173b17fed6143ace77");
+  compareAccessPins(plan, JSON.parse(identity), 25);
+  compareAccessPins(JSON.parse(identity), expected, 25);
+  const priorPlan = JSON.parse(original);
+  const index = restored.stages.findIndex(stage => stage.code === "circa.ewaste:operations");
+  assert(index >= 0);
+  assert.notEqual(restored.stages[index].release.checksum, priorPlan.stages[index].release.checksum);
+  restored.stages[index].release.checksum = priorPlan.stages[index].release.checksum;
+  restored.revision = priorPlan.revision;
+  assert.deepEqual(restored, priorPlan);
+  compareAccessPins(priorPlan, JSON.parse(previous), 26);
+  const baseline = read(34);
+  assert.equal(crypto.createHash("sha256").update(baseline).digest("hex"), "17f2ee65e5d4d3c2118bde8db86c914e5d4bc60679441e06c0cfd43812e457d5");
+  const prior = JSON.parse(baseline);
+  compareAccessPins(JSON.parse(previous), prior, 26);
+  compareAccessPins(prior, JSON.parse(read(33)), 25);
+});
+
+/** Verify every non-checksum field including caller, partition, subject and stage order. */
+function compareAccessPins(plan, prior, expectedChanges) {
+  const restored = structuredClone(plan);
+  restored.revision = prior.revision;
+  let changes = 0;
+  for (const [i, stage] of restored.stages.entries()) {
+    if (!stage.release) continue;
+    const before = prior.stages[i].release;
+    if (stage.release.checksum !== before.checksum) changes++;
+    stage.release.checksum = before.checksum;
+    for (const [j, pin] of stage.release.prerequisites.entries()) pin.checksum = before.prerequisites[j].checksum;
+  }
+  assert.equal(changes, expectedChanges);
+  assert.deepEqual(restored, prior);
+}
+test("Revision 33 binds the original identity data and the CMS edit group", () => {
+  const bytes = fs.readFileSync(path.join(root,
+    "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-33.json"));
+  const plan = JSON.parse(bytes);
+  assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), "dcd2e2e87568c72ed730c5aa9ad362bf84d0cc3a0001b160087c9fa5d3462e00");
+  assert.equal(plan.revision, 33);
+  const prior = require("../modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-32.json");
+  const restored = structuredClone(plan);
+  restored.revision = prior.revision;
+  for (const [i, stage] of restored.stages.entries()) {
+    if (!stage.release) continue;
+    const before = prior.stages[i].release;
+    stage.release.checksum = before.checksum;
+    if (stage.code === "cms:enterpriseRoles") {
+      const dependency = stage.release.prerequisites.pop();
+      assert.equal(dependency.moduleName, "cms");
+      assert.equal(dependency.sectionCode, "businessAccessGroups");
+      assert.equal(dependency.partition, undefined);
+    }
+    for (const [j, pin] of stage.release.prerequisites.entries()) pin.checksum = before.prerequisites[j].checksum;
+  }
+  assert.deepEqual(restored, prior);
+});
 test("historical revision 28 and the independent reviewed catalogue stay exact outside config", () => {
   const original28 = fs.readFileSync(path.join(root,
     "modules/circa.ewaste/test/evidence/setup-observation/circa-native-reviewed-revision-28.json"));
@@ -93,7 +171,7 @@ test("Circa successors change only their reviewed release pins", () => {
     assert.deepEqual(comparison, previous);
     previous = next;
   }
-  assert.equal(checksum, "b8e56983db129eab5ab035298ff526ca2cec7c70408a7c645c694ca6f194f39b");
+  const plan = read(32, "b8e56983db129eab5ab035298ff526ca2cec7c70408a7c645c694ca6f194f39b");
   assert.equal(plan.revision, 32);
   assert.equal(plan.stages.length, 93);
   const restored = structuredClone(plan);
@@ -583,22 +661,20 @@ test("Online observer selects only target read hooks without source publication 
     assert(Object.values(online.providers[key] || {}).every(value => !value), "Online has no selected source provider");
 });
 
-test("the two prior coupon selections remain reconstructable from their manifests and unchanged members", () => {
-  for (const [moduleName, count] of [["agora.apparel", 3], ["circa.ewaste", 10]]) {
-    const directory = path.join(root, "modules", moduleName);
-    const retained = path.join(directory, "test/fixtures/beforeImportWindow");
-    const { sections } = require(path.join(retained, "manifest.json"));
-    const previous = fs.readdirSync(path.join(retained, "sample-v001"), { recursive: true })
-      .map(name => "sample-v001/" + name).filter(name => fs.statSync(path.join(retained, name)).isFile());
-    assert.equal(previous.length, count);
-    for (const file of previous) {
-      const matches = Object.values(sections).filter(section => section.files?.[file]);
-      assert.equal(matches.length, 1);
-      for (const [member, hash] of Object.entries(matches[0].files)) {
-        const prior = path.join(retained, member);
-        const bytes = fs.readFileSync(fs.existsSync(prior) ? prior : path.join(directory, "data", member));
-        assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), hash, member);
-      }
+test("the prior Circa coupon selection remains reconstructable from its manifest and unchanged members", () => {
+  const directory = path.join(root, "modules/circa.ewaste");
+  const retained = path.join(directory, "test/fixtures/beforeImportWindow");
+  const { sections } = require(path.join(retained, "manifest.json"));
+  const previous = fs.readdirSync(path.join(retained, "sample-v001"), { recursive: true })
+    .map(name => "sample-v001/" + name).filter(name => fs.statSync(path.join(retained, name)).isFile());
+  assert.equal(previous.length, 10);
+  for (const file of previous) {
+    const matches = Object.values(sections).filter(section => section.files?.[file]);
+    assert.equal(matches.length, 1);
+    for (const [member, hash] of Object.entries(matches[0].files)) {
+      const prior = path.join(retained, member);
+      const bytes = fs.readFileSync(fs.existsSync(prior) ? prior : path.join(directory, "data", member));
+      assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), hash, member);
     }
   }
 });

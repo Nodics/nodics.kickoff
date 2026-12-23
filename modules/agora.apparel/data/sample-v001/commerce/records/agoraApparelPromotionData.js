@@ -19,8 +19,8 @@
  * @destination COMMERCE_STAGED
  * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
-module.exports = Object.freeze({
-  record0: {
+module.exports = {
+  "agoraStylePass5PercentRule": {
     code: "agoraStylePass5PercentRule",
     couponOffer: {
       version: 1,
@@ -55,7 +55,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record1: {
+  "agoraCapsuleEdit10PercentRule": {
     code: "agoraCapsuleEdit10PercentRule",
     couponOffer: {
       version: 1,
@@ -90,7 +90,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record2: {
+  "agoraPrivateSale20PercentRule": {
     code: "agoraPrivateSale20PercentRule",
     couponOffer: {
       version: 1,
@@ -125,4 +125,4 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-});
+};

@@ -20,7 +20,7 @@
  * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
 const products = {
-  record0: {
+  "agoraLinenWrapDress": {
     code: "agoraLinenWrapDress",
     tenant: "default",
     name: "Linen Wrap Dress",
@@ -55,7 +55,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record1: {
+  "agoraSatinMidiDress": {
     code: "agoraSatinMidiDress",
     tenant: "default",
     name: "Satin Midi Dress",
@@ -90,7 +90,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record2: {
+  "agoraRibbedKnitTop": {
     code: "agoraRibbedKnitTop",
     tenant: "default",
     name: "Ribbed Knit Top",
@@ -125,7 +125,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record3: {
+  "agoraCottonPoplinShirtWomen": {
     code: "agoraCottonPoplinShirtWomen",
     tenant: "default",
     name: "Cotton Poplin Shirt",
@@ -160,7 +160,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record4: {
+  "agoraLeatherTote": {
     code: "agoraLeatherTote",
     tenant: "default",
     name: "Soft Leather Tote",
@@ -195,7 +195,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record5: {
+  "agoraSilkScarf": {
     code: "agoraSilkScarf",
     tenant: "default",
     name: "Printed Silk Scarf",
@@ -230,7 +230,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record6: {
+  "agoraOxfordShirt": {
     code: "agoraOxfordShirt",
     tenant: "default",
     name: "Oxford Shirt",
@@ -265,7 +265,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record7: {
+  "agoraLinenCampShirt": {
     code: "agoraLinenCampShirt",
     tenant: "default",
     name: "Linen Camp Shirt",
@@ -300,7 +300,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record8: {
+  "agoraTailoredChino": {
     code: "agoraTailoredChino",
     tenant: "default",
     name: "Tailored Chino",
@@ -335,7 +335,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record9: {
+  "agoraRelaxedTrouser": {
     code: "agoraRelaxedTrouser",
     tenant: "default",
     name: "Relaxed Trouser",
@@ -370,7 +370,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record10: {
+  "agoraCanvasBelt": {
     code: "agoraCanvasBelt",
     tenant: "default",
     name: "Canvas Utility Belt",
@@ -405,7 +405,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record11: {
+  "agoraWoolCap": {
     code: "agoraWoolCap",
     tenant: "default",
     name: "Fine Wool Cap",
@@ -440,7 +440,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record12: {
+  "agoraStretchStrapTop": {
     code: "agoraStretchStrapTop",
     tenant: "default",
     name: "Stretch Strap Top",
@@ -475,7 +475,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record13: {
+  "agoraRamiePocketShirt": {
     code: "agoraRamiePocketShirt",
     tenant: "default",
     name: "Ramie Shirt With Pockets",
@@ -510,7 +510,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record14: {
+  "agoraRattanHandleBag": {
     code: "agoraRattanHandleBag",
     tenant: "default",
     name: "Rattan Bag With Handle",
@@ -545,7 +545,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record15: {
+  "agoraStripedKnitDress": {
     code: "agoraStripedKnitDress",
     tenant: "default",
     name: "Striped Knit Dress",
@@ -580,7 +580,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record16: {
+  "agoraBeltWrapDress": {
     code: "agoraBeltWrapDress",
     tenant: "default",
     name: "Belt Wrap Dress",
@@ -615,7 +615,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record17: {
+  "agoraDoubleButtonTrench": {
     code: "agoraDoubleButtonTrench",
     tenant: "default",
     name: "Double-button Trench Coat",
@@ -650,7 +650,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record18: {
+  "agoraButtonedCottonShirt": {
     code: "agoraButtonedCottonShirt",
     tenant: "default",
     name: "Buttoned Cotton Shirt",
@@ -685,7 +685,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record19: {
+  "agoraLayeredTankTop": {
     code: "agoraLayeredTankTop",
     tenant: "default",
     name: "Layered Tank Top",
@@ -720,7 +720,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record20: {
+  "agoraPleatedKnitDress": {
     code: "agoraPleatedKnitDress",
     tenant: "default",
     name: "Pleated Knit Dress",
@@ -755,7 +755,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record21: {
+  "agoraMinimalSlipDress": {
     code: "agoraMinimalSlipDress",
     tenant: "default",
     name: "Minimal Slip Dress",
@@ -790,7 +790,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record22: {
+  "agoraCollarKnitCardigan": {
     code: "agoraCollarKnitCardigan",
     tenant: "default",
     name: "Collar Knit Cardigan",
@@ -825,7 +825,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record23: {
+  "agoraSoftShoulderBag": {
     code: "agoraSoftShoulderBag",
     tenant: "default",
     name: "Soft Shoulder Bag",
@@ -860,7 +860,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record24: {
+  "agoraSummerKnitVest": {
     code: "agoraSummerKnitVest",
     tenant: "default",
     name: "Summer Knit Vest",
@@ -895,7 +895,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record25: {
+  "agoraTailoredSleevelessTop": {
     code: "agoraTailoredSleevelessTop",
     tenant: "default",
     name: "Tailored Sleeveless Top",
@@ -930,7 +930,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record26: {
+  "agoraWideLegLinenPant": {
     code: "agoraWideLegLinenPant",
     tenant: "default",
     name: "Wide-leg Linen Pant",
@@ -965,7 +965,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record27: {
+  "agoraTexturedCrossbodyBag": {
     code: "agoraTexturedCrossbodyBag",
     tenant: "default",
     name: "Textured Crossbody Bag",
@@ -1000,7 +1000,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record28: {
+  "agoraMinimalBalletFlat": {
     code: "agoraMinimalBalletFlat",
     tenant: "default",
     name: "Minimal Ballet Flat",
@@ -1035,7 +1035,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record29: {
+  "agoraOpenWeaveCardigan": {
     code: "agoraOpenWeaveCardigan",
     tenant: "default",
     name: "Open Weave Cardigan",
@@ -1070,7 +1070,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record30: {
+  "agoraRefinedShortSleeveDress": {
     code: "agoraRefinedShortSleeveDress",
     tenant: "default",
     name: "Refined Short-sleeve Dress",
@@ -1105,7 +1105,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record31: {
+  "agoraGoldFrameSunglasses": {
     code: "agoraGoldFrameSunglasses",
     tenant: "default",
     name: "Gold Frame Sunglasses",
@@ -1140,7 +1140,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record32: {
+  "agoraSoftRibbedDress": {
     code: "agoraSoftRibbedDress",
     tenant: "default",
     name: "Soft Ribbed Dress",
@@ -1175,7 +1175,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record33: {
+  "agoraRelaxedCottonTee": {
     code: "agoraRelaxedCottonTee",
     tenant: "default",
     name: "Relaxed Cotton Tee",
@@ -1210,7 +1210,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record34: {
+  "agoraCompactCrossbody": {
     code: "agoraCompactCrossbody",
     tenant: "default",
     name: "Compact Crossbody Bag",
@@ -1245,7 +1245,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record35: {
+  "agoraSculptedHoopEarrings": {
     code: "agoraSculptedHoopEarrings",
     tenant: "default",
     name: "Sculpted Hoop Earrings",
@@ -1280,7 +1280,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record36: {
+  "agoraEverydayColumnDress": {
     code: "agoraEverydayColumnDress",
     tenant: "default",
     name: "Everyday Column Dress",
@@ -1315,7 +1315,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record37: {
+  "agoraSheerRamieShirt": {
     code: "agoraSheerRamieShirt",
     tenant: "default",
     name: "Sheer Ramie Shirt",
@@ -1350,7 +1350,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record38: {
+  "agoraFineKnitPolo": {
     code: "agoraFineKnitPolo",
     tenant: "default",
     name: "Fine Knit Polo",
@@ -1385,7 +1385,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record39: {
+  "agoraNaturalCanvasTote": {
     code: "agoraNaturalCanvasTote",
     tenant: "default",
     name: "Natural Canvas Tote",
@@ -1420,7 +1420,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record40: {
+  "agoraLuxeWrapTop": {
     code: "agoraLuxeWrapTop",
     tenant: "default",
     name: "Luxe Wrap Top",
@@ -1455,7 +1455,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record41: {
+  "agoraPearlTrimCardigan": {
     code: "agoraPearlTrimCardigan",
     tenant: "default",
     name: "Pearl Trim Cardigan",
@@ -1490,7 +1490,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record42: {
+  "agoraBiasCutMidiSkirt": {
     code: "agoraBiasCutMidiSkirt",
     tenant: "default",
     name: "Bias-cut Midi Skirt",
@@ -1525,7 +1525,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record43: {
+  "agoraTexturedKnitPullover": {
     code: "agoraTexturedKnitPullover",
     tenant: "default",
     name: "Textured Knit Pullover",
@@ -1560,7 +1560,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record44: {
+  "agoraPolishedMiniBag": {
     code: "agoraPolishedMiniBag",
     tenant: "default",
     name: "Polished Mini Bag",
@@ -1595,7 +1595,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record45: {
+  "agoraCleanLineBlazer": {
     code: "agoraCleanLineBlazer",
     tenant: "default",
     name: "Clean-line Blazer",
@@ -1630,7 +1630,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record46: {
+  "agoraSoftLinenShort": {
     code: "agoraSoftLinenShort",
     tenant: "default",
     name: "Soft Linen Short",
@@ -1665,7 +1665,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record47: {
+  "agoraClassicDenimShirt": {
     code: "agoraClassicDenimShirt",
     tenant: "default",
     name: "Classic Denim Shirt",
@@ -1700,7 +1700,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record48: {
+  "agoraOvershirtJacket": {
     code: "agoraOvershirtJacket",
     tenant: "default",
     name: "Overshirt Jacket",
@@ -1735,7 +1735,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record49: {
+  "agoraSlimCottonTrouser": {
     code: "agoraSlimCottonTrouser",
     tenant: "default",
     name: "Slim Cotton Trouser",
@@ -1770,7 +1770,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record50: {
+  "agoraRelaxedPoloShirt": {
     code: "agoraRelaxedPoloShirt",
     tenant: "default",
     name: "Relaxed Polo Shirt",
@@ -1805,7 +1805,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record51: {
+  "agoraWashedChoreJacket": {
     code: "agoraWashedChoreJacket",
     tenant: "default",
     name: "Washed Chore Jacket",
@@ -1840,7 +1840,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record52: {
+  "agoraEverydayCrewNeck": {
     code: "agoraEverydayCrewNeck",
     tenant: "default",
     name: "Everyday Crew Neck",
@@ -1875,7 +1875,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record53: {
+  "agoraUtilityCargoTrouser": {
     code: "agoraUtilityCargoTrouser",
     tenant: "default",
     name: "Utility Cargo Trouser",
@@ -1910,7 +1910,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record54: {
+  "agoraLeatherCardHolder": {
     code: "agoraLeatherCardHolder",
     tenant: "default",
     name: "Leather Card Holder",
@@ -1945,7 +1945,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record55: {
+  "agoraSignatureSunglasses": {
     code: "agoraSignatureSunglasses",
     tenant: "default",
     name: "Signature Sunglasses",
@@ -1980,7 +1980,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record56: {
+  "agoraNeutralShoulderBag": {
     code: "agoraNeutralShoulderBag",
     tenant: "default",
     name: "Neutral Shoulder Bag",
@@ -2015,7 +2015,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record57: {
+  "agoraModernKnitSet": {
     code: "agoraModernKnitSet",
     tenant: "default",
     name: "Modern Knit Set",
@@ -2050,7 +2050,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record58: {
+  "agoraStylePass5Coupon": {
     code: "agoraStylePass5Coupon",
     tenant: "default",
     name: "Agora Style Pass 5 Percent Coupon",
@@ -2098,7 +2098,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record59: {
+  "agoraCapsuleEdit10Coupon": {
     code: "agoraCapsuleEdit10Coupon",
     tenant: "default",
     name: "Agora Capsule Edit 10 Percent Coupon",
@@ -2146,7 +2146,7 @@ const products = {
     },
     enterpriseCode: "default",
   },
-  record60: {
+  "agoraPrivateSale20Coupon": {
     code: "agoraPrivateSale20Coupon",
     tenant: "default",
     name: "Agora Private Sale 20 Percent Coupon",
@@ -2204,4 +2204,4 @@ for (const { media } of Object.values(products)) {
   ];
 }
 
-module.exports = Object.freeze(products);
+module.exports = products;

@@ -19,6 +19,12 @@
 const { loadRuntime } = require('../../../../test/helpers/configuration');
 const cache = new Map();
 module.exports = {
+    /**
+     * Clone a cached runtime projection so a test cannot mutate the next caller's view.
+     * @param {string} [server] Server package to inspect.
+     * @param {string} [environment] Environment containing the server.
+     * @returns {Object} Independent projection for the selected receiver.
+     */
     runtime(server = 'wasteServer', environment = 'kickoffLocal') {
         const key = environment + '/' + server;
         if (!cache.has(key)) cache.set(key, loadRuntime(server, environment));

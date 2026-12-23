@@ -17,6 +17,9 @@
  * @layer config
  * @owner kickoffCore
  * @override Later customer layers override actual project selections through normal configuration layering.
+ * @property {Object} data Points the documentation reader at the project manifest section.
+ * @property {Object} backofficeApplicationInitialization Offers project documentation as a guided Axis setup choice.
+ * @property {Object} cms Supplies the project documentation publication selection for CMS.
  */
 module.exports = {
   data: {

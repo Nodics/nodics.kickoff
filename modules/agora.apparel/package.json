@@ -9,10 +9,9 @@
   "nodics": {
     "referenceDemo": true,
     "kind": "content-pack",
-    "salesChannelApplication": {"sourceModule": "agoraCore", "applicationProfilePath": "backofficeApplicationInitialization.profiles"},
+    "salesChannelApplication": {"sourceModule": "agoraCore"},
     "displayName": "Agora Apparel",
     "runtimeModule": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "composition",
       "configuration",
@@ -21,11 +20,6 @@
       "documentation",
       "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "extends": [
       "agora",
       "agoraCore",
@@ -34,6 +28,5 @@
     "applicationBuilder": {
       "dataPack": true
     }
-  },
-  "scripts": {}
+  }
 }

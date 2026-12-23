@@ -77,6 +77,24 @@ test('project verification includes its configuration, Commerce and Circa adopti
   assert(!workflow.includes('ref: feature/'));
 });
 
+test('the full pipeline selects every offline file once and keeps the HTTP probe opt-in', () => {
+  const files = patterns => patterns.flatMap(pattern => fs.globSync(pattern, { cwd: root }))
+    .map(file => file.split(path.sep).join('/')).sort();
+  const authored = files(['test/**/*.test.{js,mjs}', 'modules/*/test/**/*.test.{js,mjs}']);
+  const probe = 'test/wasteHttpRuntimeSmoke.test.mjs';
+  const steps = scripts.test.split(' && ').filter(step => step.startsWith('npm run '));
+  const selected = files(steps.flatMap(step => scripts[step.slice(8)].split(/\s+/)
+    .filter(value => /\.test\.(m?js)$/.test(value))));
+  assert.deepEqual(selected, authored.filter(file => file !== probe));
+  assert.equal(scripts['test:waste-http'], 'node ' + probe);
+  const native = scripts['test:native-local'].split(/\s+/).filter(value => value.includes('.test.'));
+  assert(native.length > 0 && native.length < selected.length);
+  assert(native.every(file => selected.includes(file)));
+  const moduleSelection = require('../modules/kickoffInt/package.json').scripts.test.split(' ').slice(2);
+  assert.deepEqual(files(moduleSelection.map(file => 'modules/kickoffInt/' + file)),
+    selected.filter(file => file.startsWith('modules/kickoffInt/')));
+});
+
 test('reference project adopts complete owner suites without local implementations', () => {
   const aliases = {
     'acceptance:agora-commerce': 'acceptance:commerce-journey',

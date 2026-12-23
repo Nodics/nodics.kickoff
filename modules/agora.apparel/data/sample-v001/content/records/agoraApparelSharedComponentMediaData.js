@@ -42,6 +42,7 @@ const media = function (
     localeCode: "en",
     position,
     altText,
+    authoringScope: { enterpriseCode: "default", catalogCode: "agoraApparelContentCatalog" },
   };
 };
 
@@ -248,12 +249,4 @@ const entries = [
   ),
 ];
 
-module.exports = Object.freeze(
-  Object.fromEntries(entries.map((entry, index) => ["record" + index, entry])),
-);
-
-
-// Explicit fresh-source ownership; never infer ownership for installed records.
-for (const record of Object.values(module.exports)) {
-    record.authoringScope = { enterpriseCode: 'default', catalogCode: 'agoraApparelContentCatalog' };
-}
+module.exports = Object.fromEntries(entries.map(entry => [entry.code, entry]));

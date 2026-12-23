@@ -32,45 +32,29 @@
     "kind": "server",
     "extends": [
       { "functionalModule": "wcms" },
-      "discovery",
       "docs"
     ],
     "runtimeModule": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "configuration",
       "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "displayName": "WCMS Staged Server",
     "runtimeAliases": [
       "cmsStaged",
       "wcms"
     ],
     "runtimeModuleRoots": [
-      "nodics.wcms",
-      "nodics.discovery",
       "nodics.platform",
       "nodics.process",
-      "nodics.docs",
       "nodics.accelerators/modules/agora",
       "nodics.accelerators/modules/nexus"
     ],
     "runtimeIdentity": {
-      "instanceCode": "kickoff-local-wcms-staged-1",
-      "remoteModules": [
-        "profile",
-        "backoffice",
-        "workflow"
-      ]
+      "instanceCode": "kickoff-local-wcms-staged-1"
     },
     "runtimeTooling": {
       "code": "wcmsStaged",
-      "script": "start:wcms:staged",
       "order": 3
     },
     "runtimeConfigurationContributions": [

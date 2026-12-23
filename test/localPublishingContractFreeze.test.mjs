@@ -92,8 +92,7 @@ const releases = [
 
 const projection = require(path.join(frameworkRoot,
   "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-const supportedEnvironments = ["kickoffLocal", "kickoffDockerLocal"]
-  .filter(environment => environment === "kickoffLocal" || fs.existsSync(path.join(projectRoot, "envs", environment, "package.json")));
+const supportedEnvironments = ["kickoffLocal"];
 const environmentArgument = process.argv.slice(2);
 assert.ok(environmentArgument.length <= 1, "Pass at most one --environment selection");
 const selectedEnvironment = environmentArgument[0]?.replace(/^--environment=/, "");

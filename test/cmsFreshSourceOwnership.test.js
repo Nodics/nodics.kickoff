@@ -17,7 +17,6 @@
  * @layer test
  * @override Exercise project-specific behavior in the contributing module’s tests and retain the nodics.kickoff owner checks.
  */
-const fs = require("node:fs");
 const path = require("node:path");
 const { activeModuleNames, frameworkRoot, loadRuntime } = require("./helpers/configuration");
 const { registerSourceOwnershipTests } = require(
@@ -66,9 +65,8 @@ require("node:test").test(
     }
   },
 );
-for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) require("node:test").test(
-  environment + " Staged website selections use their owning immutable manifest",
-  { skip: environment === "kickoffDockerLocal" && !fs.existsSync(path.join(repoRoot, "envs", environment)) }, async () => {
+require("node:test").test("Native Staged website selections use their owning immutable manifest", async () => {
+  const environment = "kickoffLocal";
   const assert = require("node:assert/strict");
   const sourceRoots = {
     axis: path.join(frameworkRoot, "nodics.platform/modules/axis"),
@@ -90,13 +88,14 @@ for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) require("node:
     const manifest = require(path.join(sourceRoots[owner], "data/manifest.json"));
     assert.equal(selected.releaseVersion, manifest.sections[section].version, environment + "/" + site);
   }
-  if (environment !== "kickoffLocal") return;
   for (const [site, root] of [["frameworkdocs", path.join(frameworkRoot, "nodics.docs")],
     ["axisdocs", sourceRoots.axis]]) {
     const section = require(path.join(root, "data/manifest.json")).sections.documentation;
-    assert.equal(baselines[site].releaseVersion, section.version);
-    assert.equal(baselines[site].rootCode, section.sites[0]);
-    assert.equal(baselines[site].rootType, "site");
+    const selected = cms.descriptor(site);
+    assert.equal(selected.releaseVersion, section.version);
+    assert.equal(selected.rootCode, section.sites[0]);
+    assert.equal(selected.rootType, "site");
+    assert.equal(selected.sourceVersion, "0");
   }
   const kickoffRelease = require("../data/manifest.json").sections.documentation;
   const kickoffSelection = baselines.kickoffdocs;

@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module circa.ewaste/data/sample-v001/network-enterprises/records/profile/circaNetworkEnterpriseData @description Waste enterprise reference records contributed to Profile. @layer data @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/network-enterprises/records/profile/circaNetworkEnterpriseData
+ * @description Waste enterprise reference records contributed to Profile.
+ * @layer data
+ * @owner circa.ewaste
+ * @override Provide project records in a separate Sample using the same owner mapping and stable centre codes.
+ */
 module.exports = {
     record0: {
         code: 'NODICS_WASTE_MANAGEMENT_CO',

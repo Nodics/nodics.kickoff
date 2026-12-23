@@ -109,9 +109,12 @@ npm run topology:start
 
 From a second terminal run `npm run topology:status` to check all seven
 receivers. Use `npm run topology:stop` to stop this checkout's supervised
-processes. The `start:platform`, `start:commerce`, `start:commerce:staged`,
-`start:process`, `start:wcms:staged`, `start:wcms:online` and `start:waste`
-aliases start individual servers for focused development.
+processes. For an individual launch, run
+`npm exec -- nodics start --environment=kickoffLocal --server=platformServer`.
+Use the exact server directory name for another receiver. Wait for Platform
+before starting dependent servers. Use `npm run prepare:runtime -- platformServer`
+for focused preparation. The `configure:framework` command validates the
+project and selected environment.
 
 If the journey starts from an AI coding tool such as Codex, Claude Code, GitHub
 Copilot, or another repository-aware assistant, the user can provide the
@@ -121,7 +124,7 @@ data, topology, or documentation. Use `nodics.installer` only when the user
 wants to create, repair, or operate a separate local customer workspace.
 
 `topology:start` supervises the declared direct-Node `kickoffLocal` backend
-runtimes from one terminal. `topology:start:all` is a backend-only alias. Start
+runtimes from one terminal. Start
 each frontend independently with `npm run dev` in its application repository. The supervisor refuses unknown busy ports and
 stops only processes whose generated PID ownership belongs to this checkout.
 
@@ -148,8 +151,13 @@ project repository. Kickoff exposes project-local aliases such as
 `npm run release:check`, but those aliases delegate to the framework-owned
 `nTooling` bridge resolved from the declared framework package dependency. Do
 not copy framework clean, build, release, security-boundary, or framework
-publication-qualification
-implementation into customer projects.
+publication-qualification implementation into customer projects.
+
+`npm run release:check` prints the selected directories. With explicit
+`-- --execute`, the Framework runs its configured gate first. Kickoff then
+runs `npm ci`, `npm audit --omit=dev` and `npm test`. To check the Framework
+publication interruption contracts alone, run
+`npm run qualification:publishing-interruption-contracts`.
 
 The canonical project identity is `package.json.name`. Do not create
 `nodics.project.json`; project command aliases are discovered from environment
@@ -192,8 +200,8 @@ Current cleanup decisions and remaining work are tracked in the
 `npm test` includes the customer Commerce suite and the Circa module suite through
 `test:agora-commerce` and `test:circa`. Framework release suites retain the generic
 owner contracts; customer checks do not replace them. Local development can run
-these focused aliases without starting servers or Docker. The broader root test
-also performs its existing runtime preparation step.
+these focused aliases without starting servers or Docker. The full offline selection covers 128 authored test files exactly once.
+The remaining live HTTP probe has its own `npm run test:waste-http` command.
 
 When the stack is running, open Axis at <https://localhost:3100> and use the
 Documentation group to read:
@@ -209,12 +217,19 @@ Kickoff documentation should explain project setup, local bootstrap, sample
 customization, environment/server topology, and project-owned data. It should
 not document reusable framework behavior as if Kickoff owns it.
 
-You can also run the automated local acceptance gates:
+Run `npm run test:agora-commerce` for offline checks. The live Apparel
+journey installs data, approves publication and exercises checkout. Only
+after reviewing that scope and starting the required backends, run
+`npm run qualification:agora-commerce:live -- --execute --approve-publications`.
+
+Choose each Local operation separately. The first two commands below authorize
+publication and can change retained data. Only run a command with approval for
+its effects on this deployment.
 
 ```text
-npm run acceptance:local
-npm run acceptance:guided-initialization
-npm run acceptance:capability-registry
+npm run acceptance:local -- --execute --approve-publications
+npm run acceptance:guided-initialization -- --execute --approve-publications
+npm run acceptance:capability-registry -- --execute
 ```
 
 `acceptance:local` verifies the running split Local stack through Nodics APIs.
@@ -261,7 +276,16 @@ scripts use the `nodics` executable supplied by the declared
 `nodics.foundation` dependency. No `.env` configuration file and no `.nodics/`
 links are required for Kickoff runtime resolution.
 
-Do not commit `.nodics/`; it is machine-local generated scratch/setup state.
+Keep project-root `.nodics/`, `temp/` and `generated/` absent. The selected
+environment's private `generated/` tree holds runtime credentials and local
+helpers in `local-runtime/`, supervisor records in `local-topology/`, acceptance
+evidence in `acceptance/` and browser artifacts in `browser-validation/`.
+Never commit or bulk-clean these locations. Server `generated/build.json`
+is required for startup. Use the server build command to regenerate it.
+Keep generated service, facade, controller and test trees out of Git.
+For custom storage inside this checkout, add its path to `.gitignore` before
+startup. A shared environment helper or build workspace has no server owner
+and must stay outside server `runtimeData/`.
 
 Framework integration work must stabilize dependency resolution, module skeletons, formatting,
 and runtime-scoped clean/build behavior before more broad code movement.
@@ -287,16 +311,22 @@ Kickoff configuration follows the framework classification contract:
 - project, environment, server, and node config files should contain only
   intentional deltas: topology, local coordinates, secret references, active
   runtime composition, or explicit enable/disable overrides;
-- generated `temp/` files are runtime state, not authored project
-  configuration.
+- runtime files default to `<server>/runtimeData/`. Override `servers.default.storage.root`
+  only for a different shared root. Relative roots start under the server.
+  Relative module paths use that root and absolute paths select the exact
+  destination. A single writer can override only its own directory. Keep custom paths out
+  of source control. Preserve retained Media in both `runtimeData/media/`
+  and any earlier `temp/media/` location.
 
 
-Application Builder reference choices are declared in this project's
-`package.json` under `nodics.applicationBuilder`. The selected data modules opt
-in through their own package metadata. Use an explicit frontend root, or select
-`--frontend-code` when using an experience workspace with multiple storefronts.
-These choices describe intended reference wiring; generated starter checks do
-not replace Local/Docker deployment acceptance.
+Application Builder inherits Commerce and Apparel templates from their owners.
+A project without a `nodics.applicationBuilder` declaration starts with Commerce
+and can select Apparel. Kickoff's `package.json` keeps its Store, catalogs,
+AE market, frontend, renderer, backend role, proposed origin and pack choices.
+Only `agora.apparel` and `nexus.web` opt into Builder. The Circa Sample stays
+outside this catalogue. Select an explicit frontend root or `--frontend-code`
+when the experience workspace has multiple storefronts. A plan leaves runtime
+activation, import, CORS, build permission and deployment acceptance unchanged.
 
 The optional Native scheduled-review scenario uses explicit Cron owner data.
 On the Process runtime's `node0`, use the default Enterprise's authorized

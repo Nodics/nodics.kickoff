@@ -114,7 +114,7 @@ test("all Product and locale image descriptors resolve declared Media identities
   }
 });
 
-test("superseded shipped patch files are absent while historical evidence is retained", () => {
+test("only consolidated Product and Media records ship in the Sample", () => {
   for (const file of [
     "asset-classification/records/circaAssetClassificationLocalizationData.js",
     "asset-publication/records/publicationPlan.json",
@@ -126,17 +126,5 @@ test("superseded shipped patch files are absent while historical evidence is ret
     "publication/media-current-catalogue/records/publicationPlan.json",
   ])
     assert.equal(fs.existsSync(path.join(data, file)), false, file);
-  assert(
-    fs.existsSync(
-      path.join(__dirname, "fixtures/circaAssetClassificationBaseline.json"),
-    ),
-  );
-  assert(
-    fs.existsSync(
-      path.join(
-        __dirname,
-        "evidence/circa-native-publication-and-issuer-follow-through-2026-10-09.json",
-      ),
-    ),
-  );
+
 });

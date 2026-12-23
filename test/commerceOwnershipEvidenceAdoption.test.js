@@ -11,7 +11,7 @@
 
 "use strict";
 // Frozen reviewed fixture, not deployed authority or configuration-derived access.
-const runtimePermissions = require("./fixtures/kickoffNativeRuntimePermissions.json");
+const { permissions: runtimePermissions, targets: remoteTargets } = require("./helpers/runtimeAssignments");
 
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
@@ -55,6 +55,7 @@ function localRuntimeIdentity(server) {
     .nodics.runtimeIdentity;
   return {
     ...declared,
+    remoteModules: remoteTargets[server],
     projectCode: startup.resolveProjectCode(path.resolve(__dirname, "..")),
     environmentCode: "kickoffLocal",
     serverCode: server,
@@ -168,6 +169,8 @@ test("Local Commerce selects reviewed sale admission separately from financial a
   );
   assert.equal(policy.enabled, undefined);
   assert.equal(policy.runtimeRole, undefined);
+  assert.equal(policy.callers, undefined);
+  assert.equal(policy.bindingAdmission.moduleName, "eWaste");
   assert.deepEqual(p.digitalCore.digitalOwnership, {
     ...digitalOwnershipDefaults,
     enabled: null,
@@ -181,7 +184,6 @@ test("Local Commerce selects reviewed sale admission separately from financial a
   });
   assert.equal(selected.waste.eWaste.marketplace.digitalOwnership.enabled, null);
   assert.equal(selected.waste.eWaste.marketplace.digitalOwnership.qualified, null);
-  assert.deepEqual(policy.callers, []);
   const entries = reviewedReceiverApproval("commerceReceiverApprovals").policies
     .find(item => item.scopeCode === "ownershipEvidence").entries;
   assert.equal(entries.length, 2);
@@ -220,81 +222,45 @@ test("Local Commerce selects reviewed sale admission separately from financial a
   });
 });
 
-test("Local deployment grants retain original scope while adding only required remote owner permissions/modules", () => {
-  const inherited = runtimePermissions.loyaltyServer;
+test("Local deployment requests retain exact remote owner and permission scopes", () => {
   const commercePermissions = runtimePermissions.commerceServer;
   const wastePermissions = runtimePermissions.wasteServer;
-  assert.deepEqual(
-    new Set(commercePermissions),
-    new Set([
-      ...inherited,
-      "loyalty.rewards.reserve",
-      "loyalty.rewards.capture",
-      "loyalty.rewards.release",
-      "loyalty.rewards.reverse",
-      "waste.asset.marketplace.project",
-      "waste.asset.sale.transfer",
-      "commerce.pricing.merchant.evidence",
-      "commerce.product.read",
-      "commerce.store.read",
-      "commerce.promotion.analytics",
-      "loyalty.rewards.earn",
-      "carbon.holdings.read",
-      "carbon.holdings.reserve",
-      "carbon.holdings.release",
-      "carbon.holdings.transfer",
-      "carbon.holdings.finalize",
-      "profile.commerce.notification.recipient.resolve",
-      "communication.request",
-    ]),
-  );
-  // envs/kickoffLocal/wasteServer explicitly selects the bounded Profile customer
-  // evidence permission; Platform admits only this Waste deployment/business.
-  assert.deepEqual(
-    new Set(wastePermissions),
-    new Set([
-      ...inherited,
-      "profile.externalIdentity.prepare",
-      "commerce.digital.own.read",
-      "profile.customer.reference.read",
-      "loyalty.rewards.earn",
-      "loyalty.rewards.reverse",
-      "communication.request",
-      "commerce.product.read",
-      "waste.impact.calculate",
-    ]),
-  );
+  for (const duty of ["waste.asset.marketplace.project", "waste.asset.sale.transfer",
+    "carbon.holdings.finalize", "profile.commerce.notification.recipient.resolve"]) {
+    assert(commercePermissions.includes(duty), duty);
+    assert(!wastePermissions.includes(duty), duty);
+  }
+  for (const duty of ["profile.customer.reference.read", "commerce.digital.own.read",
+    "loyalty.wallet.read", "loyalty.rewards.earn"]) {
+    assert(wastePermissions.includes(duty), duty);
+    assert(!commercePermissions.includes(duty), duty);
+  }
+  for (const duties of [commercePermissions, wastePermissions]) {
+    assert(duties.includes("communication.request"));
+    for (const absent of ["commerce.promotion.analytics", "commerce.pricing.merchant.evidence",
+      "loyalty.rewards.reverse", "profile.externalIdentity.prepare"]) assert(!duties.includes(absent), absent);
+  }
   for (const permissions of [commercePermissions, wastePermissions])
     assert.equal(new Set(permissions).size, permissions.length);
-  assert.deepEqual(selected.commerce.runtimeIdentity.remoteModules, [
+  assert.deepEqual(new Set(selected.commerce.runtimeIdentity.remoteModules), new Set([
     "profile",
     "backoffice",
-    "loyaltyCore",
-    "loyaltyApi",
-    "wasteCore",
-    "media",
     "eWaste",
     "wasteCarbon",
     "workflow",
     "commsApi",
-  ]);
+  ]));
   assert.deepEqual(
     new Set(selected.waste.runtimeIdentity.remoteModules),
     new Set([
       "profile",
       "backoffice",
       "media",
-      "cms",
-      "editorial",
-      "locationCore",
-      "loyaltyCore",
       "loyaltyApi",
-      "commerceCore",
-      "engagementCore",
       "commsApi",
       "workflow",
       "digitalCore",
-      "product",
+      "bidding",
       "pricing",
     ]),
   );
@@ -390,7 +356,7 @@ test("native asset sale grants preserve signed deployment identities with receiv
     [
       "wasteServer",
       selected.waste,
-      ["loyalty.rewards.earn", "loyalty.rewards.reverse"],
+      ["loyalty.rewards.earn", "loyalty.wallet.read"],
     ],
   ]) {
     assert.deepEqual(runtime.runtimeIdentity, localRuntimeIdentity(server));
@@ -403,7 +369,7 @@ test("native asset sale grants preserve signed deployment identities with receiv
   }
   assert.equal(
     runtimePermissions.commerceServer.includes("loyalty.rewards.earn"),
-    true,
+    false,
   );
   assert.equal(
     runtimePermissions.wasteServer.includes("waste.asset.sale.transfer"),
@@ -438,17 +404,11 @@ test("native asset sale grants preserve signed deployment identities with receiv
   }
 });
 
-test("Local Staged listing proof adds only selected intent, store and bundle publication authority", () => {
+test("Local Staged listing proof adds intent read alone to the startup duties", () => {
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal");
-  const baseline = runtimePermissions.loyaltyServer;
   assert.deepEqual(
-    new Set(runtimePermissions.commerceStagedServer),
-    new Set([
-      ...baseline,
-      "waste.asset.listing.intent.read",
-      "commerce.store.read",
-      "commerce.digital.bundle.publish",
-    ]),
+    runtimePermissions.commerceStagedServer,
+    ["auth.internal.token.read", "profile.enterprise.search", "waste.asset.listing.intent.read"],
   );
   assert.equal(
     runtimePermissions.commerceStagedServer.includes(
@@ -457,15 +417,12 @@ test("Local Staged listing proof adds only selected intent, store and bundle pub
     false,
   );
   assert.equal(activeModuleNames(staged).includes("eWaste"), false);
-  assert.deepEqual(staged.runtimeIdentity.remoteModules, [
+  assert.deepEqual(new Set(staged.runtimeIdentity.remoteModules), new Set([
     "profile",
     "backoffice",
-    "loyaltyCore",
-    "wasteCore",
     "eWaste",
-    "media",
     "workflow",
-  ]);
+  ]));
   assert.equal(
     staged.runtimeIdentity.instanceCode,
     "kickoff-local-commerce-staged-1",
@@ -542,15 +499,9 @@ test("Local Staged Product intent reads reuse Waste with the exact selected Stag
     staged.profile.tenantProvisioning.runtimeRemoteModuleExtensions,
     undefined,
   );
-  const baseline = runtimePermissions.loyaltyServer;
   assert.deepEqual(
-    new Set(runtimePermissions.commerceStagedServer),
-    new Set([
-      ...baseline,
-      "waste.asset.listing.intent.read",
-      "commerce.store.read",
-      "commerce.digital.bundle.publish",
-    ]),
+    runtimePermissions.commerceStagedServer,
+    ["auth.internal.token.read", "profile.enterprise.search", "waste.asset.listing.intent.read"],
   );
   for (const server of ["commerceServer", "platformServer", "wasteServer"]) {
     const runtime = loadRuntime(server, "kickoffLocal");
@@ -594,7 +545,7 @@ test("Local Staged and operational Commerce read only their approved Store place
   const permissions = runtimePermissions.commerceStagedServer;
   assert.equal(
     permissions.filter((p) => p === "commerce.store.read").length,
-    1,
+    0,
   );
   for (const permission of [
     "system.schema.view",
@@ -604,7 +555,7 @@ test("Local Staged and operational Commerce read only their approved Store place
     assert.equal(permissions.includes(permission), false, permission);
   assert.equal(online.apiExposure.categories.storePlacementRead.receiverSelected, true);
   assert.equal(online.runtimeRole.publication, "OPERATIONAL");
-  assert.deepEqual(online.store.placementRead, { callers: [] });
+  assert.equal(online.store?.placementRead, undefined);
   assert.deepEqual(historicalStore().policies[0].entries, [
       {
         tenant: staged.defaultTenant,
@@ -668,8 +619,8 @@ test("Local Staged and operational Commerce read only their approved Store place
   }
   assert.equal(
     runtimePermissions.commerceServer.includes("commerce.store.read"),
-    true,
-    "Cart uses the local Store owner through the exact reviewed runtime grant",
+    false,
+    "A local Store does not grant remote service access",
   );
 });
 
@@ -683,7 +634,7 @@ test("the canonical Store owner enforces the exact Local placement binding befor
     ),
   );
   const entries = historicalStore().policies[0].entries;
-  assert.deepEqual(online.store.placementRead.callers, []);
+  assert.equal(online.store?.placementRead, undefined);
   const pin = entries.find(
     caller => caller.serverCode === "commerceStagedServer",
   );
@@ -723,6 +674,14 @@ test("the canonical Store owner enforces the exact Local placement binding befor
     DefaultModuleService: { isLocalModuleActive: (name) => name === "store" },
     DefaultServiceTokenService: { requireRuntimePrincipal: (r) => r.authData },
     DefaultRuntimeReceiverApprovalService: {
+      /** Pin the separate merchant decision to the selected Store before generated reads. */
+      operationControl: async (_request, moduleName, scopeCode, target) => {
+        assert.equal(moduleName, "store");
+        assert.equal(scopeCode, "placementRead");
+        assert.equal(target.enterpriseCode, "GREENPERKS_ONLINE");
+        assert.equal(target.storeCode, "circaMainStore");
+        return { revision: 0 };
+      },
       /** Simulate the existing receiver decision before any individual change. */
       selectionDecision: async function (...args) {
         const proof = await this.open(...args);
@@ -798,6 +757,12 @@ test("the canonical Store owner enforces the exact Local placement binding befor
         "Foreign caller/placement must reject before generated reads",
       );
     }
+    const approvals = SERVICE.DefaultRuntimeReceiverApprovalService;
+    const originalControl = approvals.operationControl;
+    approvals.operationControl = async () => ({ enabled: false, revision: 1, selection: "GREENPERKS_ONLINE" });
+    await assert.rejects(owner.placement(request()), { code: "ERR_AUTH_00003" });
+    assert.equal(reads, 2);
+    approvals.operationControl = originalControl;
     readCode = "SUC_DBS_00000";
     await assert.rejects(owner.placement(request()), {
       code: "ERR_AUTH_00003", message: "Exact active Store placement is unavailable",
@@ -830,23 +795,11 @@ test("Local Waste and Commerce Product reads preserve business pins and grant no
     programCode: "circa", rewardTypeCode: "points", active: true });
   for (const key of ["priceBookCode", "warehouseCode", "catalogVersion", "transferPolicyCode", "saleMode", "listingPresentation", "autoPublishListings"])
     assert.equal(Object.hasOwn(waste.eWaste.marketplace, key), false, key);
-  assert.deepEqual(
-    waste.publish.approvalWorkflow.runtimeEnterpriseScope,
-    { enterpriseCodes: [] },
-  );
+  assert.equal(waste.publish.approvalWorkflow.runtimeEnterpriseScope, undefined);
   assert.equal(Object.hasOwn(authoredMarketplace, "listingHandoff"), false);
   assert.equal(waste.eWaste.marketplace.listingHandoff.enabled, null);
-  assert.equal(
-    runtimePermissions.wasteServer.filter((p) => p === "commerce.product.read")
-      .length,
-    1,
-  );
-  assert.equal(
-    runtimePermissions.commerceServer.filter((p) => p === "commerce.product.read")
-      .length,
-    1,
-    "Digital listing composition has read-only Product Store placement authority",
-  );
+  for (const server of ["wasteServer", "commerceServer"])
+    assert(!runtimePermissions[server].includes("commerce.product.read"), server);
   for (const server of ["commerceStagedServer", "platformServer"]) {
     const runtime = loadRuntime(server, "kickoffLocal");
     assert.equal(runtimePermissions[server].includes("commerce.product.read"), false);
@@ -1063,7 +1016,7 @@ test("Local Pricing writer approvals retain exact qualified Staged/Online identi
       assert.equal(Object.hasOwn(binding, "connectionType"), false);
       assert.equal(binding.nodeId, undefined);
       assert.equal(binding.publication, publication);
-      assert.deepEqual(binding.callers, []);
+      assert.equal(binding.callers, undefined);
       let settings = structuredClone(runtime);
       let retained = entries;
       global.CONFIG = { get: (key) => settings[key] };
@@ -1174,9 +1127,23 @@ test("Bidding negotiation Sample augments the exact approved Store without repla
   const sourceModule = NODICS.getRawModule("kickoffCore");
   const releases = historicalKeys.map(key => importer.inspectManifest({ ...sourceModule, path: folder }, "sample",
     file, require(file).sections[key], key, true));
-  const getRawModule = NODICS.getRawModule.bind(NODICS);
-  t.mock.method(NODICS, "getRawModule", name => name === "kickoffCore" ? { ...sourceModule, path: folder } : getRawModule(name));
-  t.mock.method(importer, "discoverReleases", () => releases);
+  // Inspect both archived receipts without presenting either as an active import source.
+  for (const release of releases) {
+    assert.equal(importer.validateDestination(release), true);
+    assert.throws(() => importer.discoverManifestRelease(release, "sample"), { code: "ERR_IMP_00004" });
+  }
+  t.mock.method(importer, "readContributionPayload", async (contribution, installer, name) => {
+    const pinned = releases.find(item => item.releaseCode === contribution.releaseCode);
+    assert.deepEqual(contribution, pinned);
+    assert.equal(installer, pinned.installer);
+    const section = require(file).sections[pinned.sectionCode];
+    const [[member, digest]] = Object.entries(section.files);
+    assert.equal(path.basename(member), name);
+    const bytes = readFileSync(path.join(folder, "data", member));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), digest);
+    assert.equal(importer.releaseFileChecksum(section.files, section.prerequisites || []), pinned.checksum);
+    return JSON.parse(bytes);
+  });
   const original = releases.find(release => release.releaseCode === "kickoffCore:auctionStorePolicy");
   const addition = releases.find(release => release.releaseCode === "kickoffCore:auctionNegotiationTerms");
   assert.equal(addition.destinationRole, "COMMERCE");
@@ -1189,6 +1156,9 @@ test("Bidding negotiation Sample augments the exact approved Store without repla
     DefaultIdentityGovernanceService: { getSystemAuthData: () => ({ principalType: "service", isSystem: true }) },
     DefaultSecuredRequestPipelineService: {
       hasPlatformFullAccess: input => input.authData.loginId === "reviewer",
+      getAuthorizationView(request) {
+          return { permissions: this.getGrantedPermissions(request), platform: this.hasPlatformFullAccess(request) };
+      },
       getGrantedPermissions: input => input.authData.permissions,
       isPermissionGranted: (permission, granted) => granted.includes(permission),
     },

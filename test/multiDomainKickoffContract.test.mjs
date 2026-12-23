@@ -24,7 +24,7 @@ import test from "node:test";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const root = path.resolve(import.meta.dirname, "..");
-const { frameworkRoot, loadRuntime } = require("./helpers/configuration");
+const { frameworkRoot, loadRuntime, applicationProfile } = require("./helpers/configuration");
 const { resolveDomainComposition } = require(
   path.join(
     frameworkRoot,
@@ -74,7 +74,9 @@ test("project configuration stays minimal while metadata, domains, and data pack
   assert.equal(projectPackage.nodics.kind, "application");
   assert.deepEqual(composition.domains, ["apparel"]);
   assert.equal(manifest.module, "agora.apparel");
-  assert.deepEqual(composition.projectPacks, [manifest.module]);
+  assert.deepEqual(composition.projectPacks, []);
+  const runtime = loadRuntime("platformServer", "kickoffLocal", { NODICS_AGORA_DOMAINS: "all" });
+  assert.equal(applicationProfile(runtime, "agoraapparel").owner, manifest.module);
 });
 
 test("the Apparel customer pack extends Agora without installing runtime source", () => {
@@ -212,11 +214,11 @@ test("domain manifests isolate Commerce and WCMS releases and verify every immut
   const releases = sections.filter((section) => section.kind === "DATA_RELEASE");
   const [recipe] = sections.filter((section) => section.kind === "SOURCE_CONTRIBUTION");
   assert.equal(sections.length, releases.length + 1);
-  const { profiles } = require(path.join(packRoot, "config", "properties.js")).backofficeApplicationInitialization;
-  const [profileCode] = Object.keys(profiles);
-  assert.equal(Object.keys(profiles).length, 1);
+  const platform = loadRuntime("platformServer", "kickoffLocal", { NODICS_AGORA_DOMAINS: "apparel" });
+  const profile = applicationProfile(platform, "agoraapparel");
+  assert.equal(profile.owner, manifest.module);
   assert(recipe);
-  assert.equal(recipe, manifest.sections[profileCode + "PreparationRecipe"]);
+  assert.equal(recipe, manifest.sections[profile.code + "PreparationRecipe"]);
   assert.equal(recipe.destinationRole, undefined);
   assert.equal(recipe.selectionPolicy, undefined);
   assert.deepEqual(Object.keys(recipe.files), [recipe.sourceRoot + "/application-preparation/recipe.json"]);
@@ -341,7 +343,7 @@ test("Native composition selects Apparel or Commerce alone and inherits the empt
     domains: ["apparel"],
     frameworkGroups: ["agora"],
     sharedModules: [],
-    projectPacks: ["agora.apparel"],
+    projectPacks: [],
   });
   assert.deepEqual(resolveDomainComposition(composition, "commerce"), {
     domains: [],
@@ -355,43 +357,37 @@ test("Native composition selects Apparel or Commerce alone and inherits the empt
   assert.deepEqual(resolveDomainComposition(composition, "all").sharedModules, []);
 });
 
-for (const environment of ["kickoffLocal", "kickoffDockerLocal"]) {
-  const servers = ["commerceStagedServer", "wcmsStagedServer"];
-  test(environment + " staged runtimes consume the selected domain packs", {
-    skip: environment === "kickoffDockerLocal" &&
-      !servers.every((server) => fs.existsSync(path.join(root, "envs", environment, server, "package.json"))) &&
-      "Docker Local Staged is deferred",
-  }, () => {
-    for (const server of servers) {
-      const selected = loadRuntime(server, environment, {
-        NODICS_AGORA_DOMAINS: "apparel",
-      });
-      assert.deepEqual(
-        selected.activeModules.modules.filter(
-          (code) => typeof code === "string" && code.startsWith("agora."),
-        ),
-        ["agora.apparel"],
+test("Native staged runtimes consume the selected domain packs", () => {
+  const environment = "kickoffLocal";
+  for (const server of ["commerceStagedServer", "wcmsStagedServer"]) {
+    const selected = loadRuntime(server, environment, {
+      NODICS_AGORA_DOMAINS: "apparel",
+    });
+    assert.deepEqual(
+      selected.activeModules.modules.filter(
+        (code) => typeof code === "string" && code.startsWith("agora."),
+      ),
+      ["agora.apparel"],
+    );
+    if (server === "commerceStagedServer") {
+      const contributors =
+        selected.product.publication.searchEnrichment.domains.contributors;
+      assert.equal(
+        contributors.apparel.serviceName,
+        "DefaultApparelProductSearchEnrichmentService",
       );
-      if (server === "commerceStagedServer") {
-        const contributors =
-          selected.product.publication.searchEnrichment.domains.contributors;
-        assert.equal(
-          contributors.apparel.serviceName,
-          "DefaultApparelProductSearchEnrichmentService",
-        );
-        assert.equal(contributors.apparel.required, true);
-      }
-      const empty = loadRuntime(server, environment, {
-        NODICS_AGORA_DOMAINS: "none",
-      });
-      assert(
-        !empty.activeModules.modules.some(
-          (code) => typeof code === "string" && code.startsWith("agora."),
-        ),
-      );
+      assert.equal(contributors.apparel.required, true);
     }
-  });
-}
+    const empty = loadRuntime(server, environment, {
+      NODICS_AGORA_DOMAINS: "none",
+    });
+    assert(
+      !empty.activeModules.modules.some(
+        (code) => typeof code === "string" && code.startsWith("agora."),
+      ),
+    );
+  }
+});
 
 test("Commerce server packages declare the accelerator package used by configured groups", () => {
   for (const serverCode of ["commerce", "commerceStaged"]) {

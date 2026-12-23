@@ -75,9 +75,9 @@ module's existing import-manifest and content ownership rules; Builder metadata
 does not import, publish or validate this module's live data.
 
 
-Dashboard artwork remains customer-owned in the consumed application profile's
-`presentation.visual`. No unused top-level visual property is exported; Media
-identity and asset ownership checks read the actual profile contribution.
+The selected content pack supplies dashboard artwork through the sealed
+preparation recipe. BackOffice and Store discover it without a profile
+marker. Selecting a pack grants no permission to install or publish it.
 
 Acceptance scenarios now use the existing project testing scope:
 `test/fixtures/acceptance.json` contains common reference inputs, and

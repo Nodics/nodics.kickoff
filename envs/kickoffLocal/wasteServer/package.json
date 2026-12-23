@@ -33,60 +33,28 @@
       "location"
     ],
     "runtimeModuleRoots": [
-      "nodics.waste",
-      "nodics.rulesEngine",
       "nodics.accelerators/modules/waste",
       "nodics.copilot/modules/copilotProviders/modules/copilotProvider",
       "nodics.copilot/modules/copilotProviders/modules/ollamaProvider",
       "nodics.copilot/modules/copilotProviders/modules/openAiProvider",
       "nodics.copilot/modules/copilotPolicy",
       "nodics.copilot/modules/copilotKnowledge",
-      "nodics.copilot/modules/copilotConversation",
-      "nodics.discovery",
-      "nodics.location"
+      "nodics.copilot/modules/copilotConversation"
     ],
     "runtimeModule": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "configuration",
       "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "displayName": "Waste Server",
     "runtimeAliases": [
-      "rulesApi",
       "location"
     ],
     "runtimeIdentity": {
-      "instanceCode": "kickoff-local-waste-1",
-      "remoteModules": [
-        "profile",
-        "backoffice",
-        "media",
-        "cms",
-        "editorial",
-        "locationCore",
-        "loyaltyCore",
-        "loyaltyApi",
-        "commerceCore",
-        "digitalCore",
-        "product",
-        "pricing",
-        "engagementCore",
-        "commsApi",
-        "workflow"
-      ]
+      "instanceCode": "kickoff-local-waste-1"
     },
     "runtimeTooling": {
       "code": "waste",
-      "script": "start:waste",
-      "dependsOn": [
-        "platform"
-      ],
       "order": 7,
       "readinessTimeoutMs": 180000
     }

@@ -15,6 +15,8 @@
  * @layer config
  * @owner commerceStagedServer
  * @override Later deployment layers may extend these receiver choices. Implementing modules supply the defaults and enforce admission.
+ * @property {Object} database Selects the local database names for this receiver while inheriting connection defaults.
+ * @property {Object} servers Sets this receiver’s HTTP and HTTPS listener ports within the local environment.
  */
 module.exports = {
   database: {

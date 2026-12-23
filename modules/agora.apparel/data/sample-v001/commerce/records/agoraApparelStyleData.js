@@ -19,8 +19,8 @@
  * @destination COMMERCE_STAGED
  * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
-module.exports = Object.freeze({
-  record0: {
+module.exports = {
+  "agoraLinenWrapDressStyle": {
     code: "agoraLinenWrapDressStyle",
     tenant: "default",
     productCode: "agoraLinenWrapDress",
@@ -46,7 +46,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record1: {
+  "agoraSatinMidiDressStyle": {
     code: "agoraSatinMidiDressStyle",
     tenant: "default",
     productCode: "agoraSatinMidiDress",
@@ -72,7 +72,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record2: {
+  "agoraRibbedKnitTopStyle": {
     code: "agoraRibbedKnitTopStyle",
     tenant: "default",
     productCode: "agoraRibbedKnitTop",
@@ -98,7 +98,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record3: {
+  "agoraCottonPoplinShirtWomenStyle": {
     code: "agoraCottonPoplinShirtWomenStyle",
     tenant: "default",
     productCode: "agoraCottonPoplinShirtWomen",
@@ -124,7 +124,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record4: {
+  "agoraLeatherToteStyle": {
     code: "agoraLeatherToteStyle",
     tenant: "default",
     productCode: "agoraLeatherTote",
@@ -150,7 +150,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record5: {
+  "agoraSilkScarfStyle": {
     code: "agoraSilkScarfStyle",
     tenant: "default",
     productCode: "agoraSilkScarf",
@@ -176,7 +176,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record6: {
+  "agoraOxfordShirtStyle": {
     code: "agoraOxfordShirtStyle",
     tenant: "default",
     productCode: "agoraOxfordShirt",
@@ -202,7 +202,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record7: {
+  "agoraLinenCampShirtStyle": {
     code: "agoraLinenCampShirtStyle",
     tenant: "default",
     productCode: "agoraLinenCampShirt",
@@ -228,7 +228,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record8: {
+  "agoraTailoredChinoStyle": {
     code: "agoraTailoredChinoStyle",
     tenant: "default",
     productCode: "agoraTailoredChino",
@@ -254,7 +254,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record9: {
+  "agoraRelaxedTrouserStyle": {
     code: "agoraRelaxedTrouserStyle",
     tenant: "default",
     productCode: "agoraRelaxedTrouser",
@@ -280,7 +280,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record10: {
+  "agoraCanvasBeltStyle": {
     code: "agoraCanvasBeltStyle",
     tenant: "default",
     productCode: "agoraCanvasBelt",
@@ -306,7 +306,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record11: {
+  "agoraWoolCapStyle": {
     code: "agoraWoolCapStyle",
     tenant: "default",
     productCode: "agoraWoolCap",
@@ -332,7 +332,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record12: {
+  "agoraStretchStrapTopStyle": {
     code: "agoraStretchStrapTopStyle",
     tenant: "default",
     productCode: "agoraStretchStrapTop",
@@ -358,7 +358,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record13: {
+  "agoraRamiePocketShirtStyle": {
     code: "agoraRamiePocketShirtStyle",
     tenant: "default",
     productCode: "agoraRamiePocketShirt",
@@ -384,7 +384,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record14: {
+  "agoraRattanHandleBagStyle": {
     code: "agoraRattanHandleBagStyle",
     tenant: "default",
     productCode: "agoraRattanHandleBag",
@@ -410,7 +410,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record15: {
+  "agoraStripedKnitDressStyle": {
     code: "agoraStripedKnitDressStyle",
     tenant: "default",
     productCode: "agoraStripedKnitDress",
@@ -436,7 +436,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record16: {
+  "agoraBeltWrapDressStyle": {
     code: "agoraBeltWrapDressStyle",
     tenant: "default",
     productCode: "agoraBeltWrapDress",
@@ -462,7 +462,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record17: {
+  "agoraDoubleButtonTrenchStyle": {
     code: "agoraDoubleButtonTrenchStyle",
     tenant: "default",
     productCode: "agoraDoubleButtonTrench",
@@ -488,7 +488,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record18: {
+  "agoraButtonedCottonShirtStyle": {
     code: "agoraButtonedCottonShirtStyle",
     tenant: "default",
     productCode: "agoraButtonedCottonShirt",
@@ -514,7 +514,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record19: {
+  "agoraLayeredTankTopStyle": {
     code: "agoraLayeredTankTopStyle",
     tenant: "default",
     productCode: "agoraLayeredTankTop",
@@ -540,7 +540,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record20: {
+  "agoraPleatedKnitDressStyle": {
     code: "agoraPleatedKnitDressStyle",
     tenant: "default",
     productCode: "agoraPleatedKnitDress",
@@ -566,7 +566,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record21: {
+  "agoraMinimalSlipDressStyle": {
     code: "agoraMinimalSlipDressStyle",
     tenant: "default",
     productCode: "agoraMinimalSlipDress",
@@ -592,7 +592,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record22: {
+  "agoraCollarKnitCardiganStyle": {
     code: "agoraCollarKnitCardiganStyle",
     tenant: "default",
     productCode: "agoraCollarKnitCardigan",
@@ -618,7 +618,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record23: {
+  "agoraSoftShoulderBagStyle": {
     code: "agoraSoftShoulderBagStyle",
     tenant: "default",
     productCode: "agoraSoftShoulderBag",
@@ -644,7 +644,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record24: {
+  "agoraSummerKnitVestStyle": {
     code: "agoraSummerKnitVestStyle",
     tenant: "default",
     productCode: "agoraSummerKnitVest",
@@ -670,7 +670,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record25: {
+  "agoraTailoredSleevelessTopStyle": {
     code: "agoraTailoredSleevelessTopStyle",
     tenant: "default",
     productCode: "agoraTailoredSleevelessTop",
@@ -696,7 +696,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record26: {
+  "agoraWideLegLinenPantStyle": {
     code: "agoraWideLegLinenPantStyle",
     tenant: "default",
     productCode: "agoraWideLegLinenPant",
@@ -722,7 +722,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record27: {
+  "agoraTexturedCrossbodyBagStyle": {
     code: "agoraTexturedCrossbodyBagStyle",
     tenant: "default",
     productCode: "agoraTexturedCrossbodyBag",
@@ -748,7 +748,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record28: {
+  "agoraMinimalBalletFlatStyle": {
     code: "agoraMinimalBalletFlatStyle",
     tenant: "default",
     productCode: "agoraMinimalBalletFlat",
@@ -774,7 +774,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record29: {
+  "agoraOpenWeaveCardiganStyle": {
     code: "agoraOpenWeaveCardiganStyle",
     tenant: "default",
     productCode: "agoraOpenWeaveCardigan",
@@ -800,7 +800,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record30: {
+  "agoraRefinedShortSleeveDressStyle": {
     code: "agoraRefinedShortSleeveDressStyle",
     tenant: "default",
     productCode: "agoraRefinedShortSleeveDress",
@@ -826,7 +826,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record31: {
+  "agoraGoldFrameSunglassesStyle": {
     code: "agoraGoldFrameSunglassesStyle",
     tenant: "default",
     productCode: "agoraGoldFrameSunglasses",
@@ -852,7 +852,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record32: {
+  "agoraSoftRibbedDressStyle": {
     code: "agoraSoftRibbedDressStyle",
     tenant: "default",
     productCode: "agoraSoftRibbedDress",
@@ -878,7 +878,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record33: {
+  "agoraRelaxedCottonTeeStyle": {
     code: "agoraRelaxedCottonTeeStyle",
     tenant: "default",
     productCode: "agoraRelaxedCottonTee",
@@ -904,7 +904,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record34: {
+  "agoraCompactCrossbodyStyle": {
     code: "agoraCompactCrossbodyStyle",
     tenant: "default",
     productCode: "agoraCompactCrossbody",
@@ -930,7 +930,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record35: {
+  "agoraSculptedHoopEarringsStyle": {
     code: "agoraSculptedHoopEarringsStyle",
     tenant: "default",
     productCode: "agoraSculptedHoopEarrings",
@@ -956,7 +956,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record36: {
+  "agoraEverydayColumnDressStyle": {
     code: "agoraEverydayColumnDressStyle",
     tenant: "default",
     productCode: "agoraEverydayColumnDress",
@@ -982,7 +982,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record37: {
+  "agoraSheerRamieShirtStyle": {
     code: "agoraSheerRamieShirtStyle",
     tenant: "default",
     productCode: "agoraSheerRamieShirt",
@@ -1008,7 +1008,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record38: {
+  "agoraFineKnitPoloStyle": {
     code: "agoraFineKnitPoloStyle",
     tenant: "default",
     productCode: "agoraFineKnitPolo",
@@ -1034,7 +1034,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record39: {
+  "agoraNaturalCanvasToteStyle": {
     code: "agoraNaturalCanvasToteStyle",
     tenant: "default",
     productCode: "agoraNaturalCanvasTote",
@@ -1060,7 +1060,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record40: {
+  "agoraLuxeWrapTopStyle": {
     code: "agoraLuxeWrapTopStyle",
     tenant: "default",
     productCode: "agoraLuxeWrapTop",
@@ -1086,7 +1086,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record41: {
+  "agoraPearlTrimCardiganStyle": {
     code: "agoraPearlTrimCardiganStyle",
     tenant: "default",
     productCode: "agoraPearlTrimCardigan",
@@ -1112,7 +1112,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record42: {
+  "agoraBiasCutMidiSkirtStyle": {
     code: "agoraBiasCutMidiSkirtStyle",
     tenant: "default",
     productCode: "agoraBiasCutMidiSkirt",
@@ -1138,7 +1138,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record43: {
+  "agoraTexturedKnitPulloverStyle": {
     code: "agoraTexturedKnitPulloverStyle",
     tenant: "default",
     productCode: "agoraTexturedKnitPullover",
@@ -1164,7 +1164,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record44: {
+  "agoraPolishedMiniBagStyle": {
     code: "agoraPolishedMiniBagStyle",
     tenant: "default",
     productCode: "agoraPolishedMiniBag",
@@ -1190,7 +1190,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record45: {
+  "agoraCleanLineBlazerStyle": {
     code: "agoraCleanLineBlazerStyle",
     tenant: "default",
     productCode: "agoraCleanLineBlazer",
@@ -1216,7 +1216,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record46: {
+  "agoraSoftLinenShortStyle": {
     code: "agoraSoftLinenShortStyle",
     tenant: "default",
     productCode: "agoraSoftLinenShort",
@@ -1242,7 +1242,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record47: {
+  "agoraClassicDenimShirtStyle": {
     code: "agoraClassicDenimShirtStyle",
     tenant: "default",
     productCode: "agoraClassicDenimShirt",
@@ -1268,7 +1268,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record48: {
+  "agoraOvershirtJacketStyle": {
     code: "agoraOvershirtJacketStyle",
     tenant: "default",
     productCode: "agoraOvershirtJacket",
@@ -1294,7 +1294,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record49: {
+  "agoraSlimCottonTrouserStyle": {
     code: "agoraSlimCottonTrouserStyle",
     tenant: "default",
     productCode: "agoraSlimCottonTrouser",
@@ -1320,7 +1320,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record50: {
+  "agoraRelaxedPoloShirtStyle": {
     code: "agoraRelaxedPoloShirtStyle",
     tenant: "default",
     productCode: "agoraRelaxedPoloShirt",
@@ -1346,7 +1346,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record51: {
+  "agoraWashedChoreJacketStyle": {
     code: "agoraWashedChoreJacketStyle",
     tenant: "default",
     productCode: "agoraWashedChoreJacket",
@@ -1372,7 +1372,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record52: {
+  "agoraEverydayCrewNeckStyle": {
     code: "agoraEverydayCrewNeckStyle",
     tenant: "default",
     productCode: "agoraEverydayCrewNeck",
@@ -1398,7 +1398,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record53: {
+  "agoraUtilityCargoTrouserStyle": {
     code: "agoraUtilityCargoTrouserStyle",
     tenant: "default",
     productCode: "agoraUtilityCargoTrouser",
@@ -1424,7 +1424,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record54: {
+  "agoraLeatherCardHolderStyle": {
     code: "agoraLeatherCardHolderStyle",
     tenant: "default",
     productCode: "agoraLeatherCardHolder",
@@ -1450,7 +1450,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record55: {
+  "agoraSignatureSunglassesStyle": {
     code: "agoraSignatureSunglassesStyle",
     tenant: "default",
     productCode: "agoraSignatureSunglasses",
@@ -1476,7 +1476,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record56: {
+  "agoraNeutralShoulderBagStyle": {
     code: "agoraNeutralShoulderBagStyle",
     tenant: "default",
     productCode: "agoraNeutralShoulderBag",
@@ -1502,7 +1502,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record57: {
+  "agoraModernKnitSetStyle": {
     code: "agoraModernKnitSetStyle",
     tenant: "default",
     productCode: "agoraModernKnitSet",
@@ -1528,4 +1528,4 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-});
+};

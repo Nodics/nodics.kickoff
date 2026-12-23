@@ -15,6 +15,10 @@
  * @layer config
  * @owner commerceServer
  * @override Later deployment layers may extend these receiver choices. Implementing modules supply the defaults and enforce admission.
+ * @property {Object} database Selects the local database names for this receiver while inheriting connection defaults.
+ * @property {Object} servers Sets this receiver’s HTTP and HTTPS listener ports within the local environment.
+ * @property {Object} cart Selects the initial jurisdiction and currency for a new customer basket.
+ * @property {Object} commerce Selects the provider for card payments on this Commerce receiver.
  */
 module.exports = {
   database: {

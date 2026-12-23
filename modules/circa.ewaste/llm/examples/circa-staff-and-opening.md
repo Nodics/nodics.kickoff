@@ -96,8 +96,9 @@ in `sample-v001/operations/records/circaOperationalEmployeeData.js`:
 - `loyaltyEnterpriseSettingsUserGroup`: transfer settings.
 - `loyaltyEnterprisePartnerConversionUserGroup`: conversion read and execution.
 
-Retain their existing Waste administrator group. All other employee groups,
-including the separate Circa administrator and bounded operators, remain unchanged.
+Retain their existing Waste administrator group. The separate Circa administrator
+receives only the Waste Enterprise administrator group. Keep bounded operators
+on their own assignments.
 No new role/profile, `adminGroup`, wildcard, customer-group inheritance, credential,
 Enterprise binding or scope is introduced. Existing role-based staff instructions
 remain exact unions of their selected roles; these direct groups are not added to

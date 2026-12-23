@@ -11,7 +11,7 @@
 
 "use strict";
 // Frozen reviewed fixture, not deployed authority or configuration-derived access.
-const runtimePermissions = require("./fixtures/kickoffNativeRuntimePermissions.json");
+const { permissions: runtimePermissions } = require("./helpers/runtimeAssignments");
 
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.

@@ -24,12 +24,13 @@ applicable current Profile approval for the tenant, Enterprise, deployment and
 action. Optional Sample data can prepare first-install assignments. Profile
 reviews later changes. Startup preserves revocations and disabled assignments.
 
-Reward checkout declares remote `loyaltyApi`; its governed Profile assignment
-requires the owner-defined `loyalty.rewards.reserve`, `capture`, `release` and
-`reverse` permissions plus wallet-read access. These rights belong in the
-implementing owners' Profile-managed packs, not this server's migration policy.
-These grants preserve the existing scope and do not select hosting. The Native
-Commerce package separately selects Loyalty's local composition.
+Commerce loads `loyaltyCore` and `loyaltyApi` through the Loyalty group.
+Both enter the signed module request once through active ownership. Reward
+checkout still uses the Operational Loyalty API over HTTPS. The deployment
+must retain wallet-read access and the `loyalty.rewards.reserve`, `capture`,
+`release` and `reverse` permissions through the owners' Profile-managed packs.
+A deployment that moves Loyalty to a peer needs an explicit remote request for
+the API and the corresponding Profile scope.
 Profile governs each exact deployment assignment separately. Coordinated runtime
 validation must inspect the retained Commerce grant and test a customer purchase;
 source configuration alone proves neither. Do not repair this through acceptance

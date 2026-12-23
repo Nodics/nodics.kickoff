@@ -12,7 +12,6 @@
     "displayName": "Circa eWaste sample data",
     "runtimeModule": true,
     "initializationProfiles": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "configuration",
       "data",
@@ -20,11 +19,6 @@
       "documentation",
       "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "referenceDemo": true
   }
 }

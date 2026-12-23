@@ -371,8 +371,8 @@ module.exports = {
     ],
     "sourceRepository": "nodics.kickoff",
     "sourcePath": "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
-    "sourceChecksum": "336765e7792adad02b4b40908ae8a0a8a0f6d3be3c9d4e6da2613e732efb02f6",
-    "sourceWordCount": 5360,
+    "sourceChecksum": "ec33d03e8129e6ba675c6617b95a07d217cd21053a3c4c37d26c2cd0b1d792b6",
+    "sourceWordCount": 5408,
     "audience": [
       "business-user",
       "administrator",
@@ -397,7 +397,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "maturityState": "IMPLEMENTED",
     "active": true,
-    "wordCount": 5360,
+    "wordCount": 5408,
     "sourceEvidence": [
       "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
       "envs/kickoffLocal/config/properties.js",
@@ -644,8 +644,8 @@ module.exports = {
     ],
     "sourceRepository": "nodics.kickoff",
     "sourcePath": "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
-    "sourceChecksum": "8bc7814daed0f74f4c36df159cc50a7de32cee23e99be4c50e647861571abe76",
-    "sourceWordCount": 3463,
+    "sourceChecksum": "cd437477b0df6c6681df5c5d2e546c6f27597bbf754be676643f0ae5271dd952",
+    "sourceWordCount": 3464,
     "audience": [
       "business-user",
       "administrator",
@@ -670,7 +670,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "maturityState": "IMPLEMENTED",
     "active": true,
-    "wordCount": 3463,
+    "wordCount": 3464,
     "sourceEvidence": [
       "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
       "data/docs-v001/assets/documentation/files/images/local-setup/",
@@ -804,8 +804,8 @@ module.exports = {
     ],
     "sourceRepository": "nodics.kickoff",
     "sourcePath": "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
-    "sourceChecksum": "292a07c21a97569f218dd258c45d8565e2ad55652da2357a8e00265c89c70481",
-    "sourceWordCount": 2550,
+    "sourceChecksum": "fb990d1e4005394749c0105ec03f30a9826f0e99c509ed62a223a58317daa65b",
+    "sourceWordCount": 2589,
     "audience": [
       "business-user",
       "administrator",
@@ -830,7 +830,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "maturityState": "IMPLEMENTED",
     "active": true,
-    "wordCount": 2550,
+    "wordCount": 2589,
     "sourceEvidence": [
       "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
       "package.json",
@@ -925,8 +925,8 @@ module.exports = {
     ],
     "sourceRepository": "nodics.kickoff",
     "sourcePath": "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
-    "sourceChecksum": "8179ad642512ffde93256897a0d9f8a47238a527035c6d027cdf08e37da8a211",
-    "sourceWordCount": 1553,
+    "sourceChecksum": "7161bfbaffdb75b611e5aeb67ac348165ee45ee79aa9b02c90e0acf5005a74c9",
+    "sourceWordCount": 1557,
     "audience": [
       "business-user",
       "administrator",
@@ -951,7 +951,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "maturityState": "IMPLEMENTED",
     "active": true,
-    "wordCount": 1553,
+    "wordCount": 1557,
     "sourceEvidence": [
       "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
       "package.json",
@@ -1409,8 +1409,8 @@ module.exports = {
     ],
     "sourceRepository": "nodics.kickoff",
     "sourcePath": "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
-    "sourceChecksum": "379034fd29b7523f1ed8110b83e1de21dadf2adae1ee8d60434114c8aa3517f0",
-    "sourceWordCount": 1569,
+    "sourceChecksum": "902a0839ee832d189ac51d22429fda633462ee35ac8301ba3c03869ed2e6d323",
+    "sourceWordCount": 1570,
     "audience": [
       "business-user",
       "administrator",
@@ -1435,7 +1435,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "maturityState": "IMPLEMENTED",
     "active": true,
-    "wordCount": 1569,
+    "wordCount": 1570,
     "sourceEvidence": [
       "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
       "modules/kickoffCore/config/properties.js",
@@ -1564,8 +1564,8 @@ module.exports = {
     ],
     "sourceRepository": "nodics.kickoff",
     "sourcePath": "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
-    "sourceChecksum": "c7f806d41c9233b650b6697160ea02ec5ee10bb21c509d4c041162d50f69d457",
-    "sourceWordCount": 2097,
+    "sourceChecksum": "074ee8258b595948538ee0b5ba2e9aea8d12df490029106e6f4e4626ecedc943",
+    "sourceWordCount": 2091,
     "audience": [
       "business-user",
       "administrator",
@@ -1590,7 +1590,7 @@ module.exports = {
     "lifecycleState": "STAGED",
     "maturityState": "IMPLEMENTED",
     "active": true,
-    "wordCount": 2097,
+    "wordCount": 2091,
     "sourceEvidence": [
       "data/docs-v001/records/documentation/kickoffDocumentationRelease002ComponentData.js",
       "package.json",

@@ -35,15 +35,23 @@ test("Local Nexus setup targets co-hosted Engagement through its actual Process 
   assert.equal(selected.properties.backofficeApplicationInitialization.preparationReleases?.media, undefined);
   const workflow = SERVICE.DefaultBackofficeApplicationInitializationService.preparationRelease({}, workflowCode);
   const importer = SERVICE.DefaultDataReleaseService;
-  const release = importer.discoverPrerequisite({ moduleName: "media", sectionCode: "mediaPublicationWorkflow" }, workflow.dataType);
+  assert.equal(workflow.dataType, undefined);
+  const { dataType } = importer.preparationReleaseMetadata(workflowCode);
+  assert.equal(dataType, "init");
+  const release = importer.discoverPrerequisite({ moduleName: "media", sectionCode: "mediaPublicationWorkflow" }, dataType);
   const receiver = importer.releaseInstallerReceiver(release);
   assert.equal(receiver.server, process.runtimeIdentity.serverCode);
-  assert.deepEqual(prepared.find(step => step.code === workflowCode), { code: workflowCode, ...workflow,
+  assert.deepEqual(prepared.find(step => step.code === workflowCode), { code: workflowCode, ...workflow, dataType,
     targetServer: receiver.connectionName, targetRuntimeRole: process.runtimeRole.code });
   const passthrough = step => step.code !== code && step.code !== workflowCode;
-  assert.deepEqual(prepared.filter(passthrough), source.filter(passthrough));
+  assert.deepEqual(prepared.filter(passthrough), source.filter(passthrough).map(item => {
+    if (item.type === "MEDIA_ASSET_MANIFEST") return item;
+    assert.equal(item.dataType, undefined);
+    assert.equal(item.targetRuntimeRole, undefined);
+    return { ...item, dataType: "sample", targetRuntimeRole: "WCMS_STAGED" };
+  }));
   const { targetAuthority, ...step } = source.find(step => step.code === code);
   assert.deepEqual(targetAuthority, { publication: "OPERATIONAL" });
-  assert.deepEqual(prepared.find(step => step.code === code), { ...step,
+  assert.deepEqual(prepared.find(step => step.code === code), { ...step, dataType: "sample",
     targetServer: process.runtimeIdentity.serverCode, targetRuntimeRole: process.runtimeRole.code });
 });

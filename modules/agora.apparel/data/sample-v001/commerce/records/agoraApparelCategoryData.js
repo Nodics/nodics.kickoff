@@ -19,8 +19,8 @@
  * @destination COMMERCE_STAGED
  * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
-module.exports = Object.freeze({
-  record0: {
+module.exports = {
+  "agoraNewArrivals": {
     code: "agoraNewArrivals",
     tenant: "default",
     name: "New Arrivals",
@@ -29,7 +29,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record1: {
+  "agoraWomen": {
     code: "agoraWomen",
     tenant: "default",
     name: "Women",
@@ -38,7 +38,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record2: {
+  "agoraMen": {
     code: "agoraMen",
     tenant: "default",
     name: "Men",
@@ -47,7 +47,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record3: {
+  "agoraWomenDresses": {
     code: "agoraWomenDresses",
     tenant: "default",
     name: "Women Dresses",
@@ -57,7 +57,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record4: {
+  "agoraWomenTops": {
     code: "agoraWomenTops",
     tenant: "default",
     name: "Women Tops",
@@ -67,7 +67,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record5: {
+  "agoraWomenAccessories": {
     code: "agoraWomenAccessories",
     tenant: "default",
     name: "Women Accessories",
@@ -77,7 +77,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record6: {
+  "agoraWomenBags": {
     code: "agoraWomenBags",
     tenant: "default",
     name: "Women Bags",
@@ -87,7 +87,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record7: {
+  "agoraSale": {
     code: "agoraSale",
     tenant: "default",
     name: "Sale",
@@ -96,7 +96,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record8: {
+  "agoraMenShirts": {
     code: "agoraMenShirts",
     tenant: "default",
     name: "Men Shirts",
@@ -106,7 +106,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record9: {
+  "agoraMenTrousers": {
     code: "agoraMenTrousers",
     tenant: "default",
     name: "Men Trousers",
@@ -116,7 +116,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record10: {
+  "agoraMenAccessories": {
     code: "agoraMenAccessories",
     tenant: "default",
     name: "Men Accessories",
@@ -126,7 +126,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record11: {
+  "agoraDigitalCoupons": {
     code: "agoraDigitalCoupons",
     tenant: "default",
     name: "Digital Coupons",
@@ -136,4 +136,4 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-});
+};

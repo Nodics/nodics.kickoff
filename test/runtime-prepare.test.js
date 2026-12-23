@@ -93,7 +93,8 @@ const scenarios = Object.freeze([
             assert.equal(NODICS.isModuleActive('elastic'), true);
             const selected = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(
         CONFIG.get('activeModules').compositions?.agora ??
-        require(path.join(coreRoot, '../nodics.accelerators/modules/agora/config/properties')).activeModules.compositions.agora).domains;
+        require(path.join(coreRoot, 'modules/nConfig/src/service/DefaultFrameworkInitializerService'))
+          .modulePropertySource(path.join(coreRoot, '../nodics.accelerators/modules/agora/config/properties.js')).activeModules.compositions.agora).domains;
             assert.equal(NODICS.isModuleActive('agora.apparel'), selected.includes('apparel'));
             assert.equal(NODICS.isModuleActive('agoraCatalog'), selected.includes('apparel'));
             assert.equal(NODICS.isModuleActive('commerceServer'), false);
@@ -376,7 +377,8 @@ async function prepareScenario(scenario) {
 
     const selectedDomains = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(
         CONFIG.get('activeModules').compositions?.agora ??
-        require(path.join(coreRoot, '../nodics.accelerators/modules/agora/config/properties')).activeModules.compositions.agora).domains;
+        require(path.join(coreRoot, 'modules/nConfig/src/service/DefaultFrameworkInitializerService'))
+          .modulePropertySource(path.join(coreRoot, '../nodics.accelerators/modules/agora/config/properties.js')).activeModules.compositions.agora).domains;
     const apparelSelected = selectedDomains.includes('apparel');
     const disabledModules = apparelSelected ? [] : ['agoraCore', 'agoraCatalog', 'agoraWeb', 'agora'];
     if (scenario.server === 'platformServer') assert.equal(Boolean(apparel), apparelSelected);

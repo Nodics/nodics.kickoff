@@ -194,6 +194,14 @@ to read the revision and SHA-256 from the [selection](config/properties.js).
 nPublish resolves that envelope through the existing module reference. The 93 ordered stages
 use documented owner release sources. The independent catalogue retains its original checksum.
 
+Revision 39 refreshes the Release 0 access checksums after retirement of the
+unused CMS designer permission. It retains the 93 stages, the 85 release
+selections and the separate catalogue. Compare the
+[current selection](test/evidence/setup-observation/circa-native-reviewed-revision-39.json)
+with the [previous observation](test/evidence/setup-observation/circa-native-reviewed-revision-38.json)
+using `test/circaNativeObservationSelection.test.js` at the project root.
+The revision identifies the observation. Module data stays at `0.0.0`.
+
 Revision 32 selects the import-relative issuer plans for the three publication, three budget and three issuance stages. It keeps all other 84 stages and the independent catalogue unchanged. The previous [source inputs](test/fixtures/beforeImportWindow/manifest.json) are available for replay.
 
 Revision 31 selects the 60-day [Sample window](llm/contracts/circa-promotion-setup.md#fresh-sample-window) for the 38 base offers. Only the Commerce release checksum changed. The original [revision 30 sources](test/fixtures/history/revision-30/commerce.json) preserve the previous fixed dates for historical checks.

@@ -19,8 +19,8 @@
  * @destination COMMERCE_STAGED
  * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
-module.exports = Object.freeze({
-  record0: {
+module.exports = {
+  "agoraLinenWrapDressPrice": {
     code: "agoraLinenWrapDressPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraLinenWrapDress",
@@ -31,7 +31,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record1: {
+  "agoraSatinMidiDressPrice": {
     code: "agoraSatinMidiDressPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSatinMidiDress",
@@ -42,7 +42,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record2: {
+  "agoraRibbedKnitTopPrice": {
     code: "agoraRibbedKnitTopPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraRibbedKnitTop",
@@ -53,7 +53,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record3: {
+  "agoraCottonPoplinShirtWomenPrice": {
     code: "agoraCottonPoplinShirtWomenPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraCottonPoplinShirtWomen",
@@ -64,7 +64,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record4: {
+  "agoraLeatherTotePrice": {
     code: "agoraLeatherTotePrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraLeatherTote",
@@ -75,7 +75,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record5: {
+  "agoraSilkScarfPrice": {
     code: "agoraSilkScarfPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSilkScarf",
@@ -86,7 +86,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record6: {
+  "agoraOxfordShirtPrice": {
     code: "agoraOxfordShirtPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraOxfordShirt",
@@ -97,7 +97,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record7: {
+  "agoraLinenCampShirtPrice": {
     code: "agoraLinenCampShirtPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraLinenCampShirt",
@@ -108,7 +108,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record8: {
+  "agoraTailoredChinoPrice": {
     code: "agoraTailoredChinoPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraTailoredChino",
@@ -119,7 +119,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record9: {
+  "agoraRelaxedTrouserPrice": {
     code: "agoraRelaxedTrouserPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraRelaxedTrouser",
@@ -130,7 +130,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record10: {
+  "agoraCanvasBeltPrice": {
     code: "agoraCanvasBeltPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraCanvasBelt",
@@ -141,7 +141,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record11: {
+  "agoraWoolCapPrice": {
     code: "agoraWoolCapPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraWoolCap",
@@ -152,7 +152,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record12: {
+  "agoraStretchStrapTopPrice": {
     code: "agoraStretchStrapTopPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraStretchStrapTop",
@@ -163,7 +163,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record13: {
+  "agoraRamiePocketShirtPrice": {
     code: "agoraRamiePocketShirtPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraRamiePocketShirt",
@@ -174,7 +174,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record14: {
+  "agoraRattanHandleBagPrice": {
     code: "agoraRattanHandleBagPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraRattanHandleBag",
@@ -185,7 +185,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record15: {
+  "agoraStripedKnitDressPrice": {
     code: "agoraStripedKnitDressPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraStripedKnitDress",
@@ -196,7 +196,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record16: {
+  "agoraBeltWrapDressPrice": {
     code: "agoraBeltWrapDressPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraBeltWrapDress",
@@ -207,7 +207,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record17: {
+  "agoraDoubleButtonTrenchPrice": {
     code: "agoraDoubleButtonTrenchPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraDoubleButtonTrench",
@@ -218,7 +218,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record18: {
+  "agoraButtonedCottonShirtPrice": {
     code: "agoraButtonedCottonShirtPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraButtonedCottonShirt",
@@ -229,7 +229,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record19: {
+  "agoraLayeredTankTopPrice": {
     code: "agoraLayeredTankTopPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraLayeredTankTop",
@@ -240,7 +240,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record20: {
+  "agoraPleatedKnitDressPrice": {
     code: "agoraPleatedKnitDressPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraPleatedKnitDress",
@@ -251,7 +251,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record21: {
+  "agoraMinimalSlipDressPrice": {
     code: "agoraMinimalSlipDressPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraMinimalSlipDress",
@@ -262,7 +262,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record22: {
+  "agoraCollarKnitCardiganPrice": {
     code: "agoraCollarKnitCardiganPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraCollarKnitCardigan",
@@ -273,7 +273,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record23: {
+  "agoraSoftShoulderBagPrice": {
     code: "agoraSoftShoulderBagPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSoftShoulderBag",
@@ -284,7 +284,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record24: {
+  "agoraSummerKnitVestPrice": {
     code: "agoraSummerKnitVestPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSummerKnitVest",
@@ -295,7 +295,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record25: {
+  "agoraTailoredSleevelessTopPrice": {
     code: "agoraTailoredSleevelessTopPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraTailoredSleevelessTop",
@@ -306,7 +306,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record26: {
+  "agoraWideLegLinenPantPrice": {
     code: "agoraWideLegLinenPantPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraWideLegLinenPant",
@@ -317,7 +317,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record27: {
+  "agoraTexturedCrossbodyBagPrice": {
     code: "agoraTexturedCrossbodyBagPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraTexturedCrossbodyBag",
@@ -328,7 +328,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record28: {
+  "agoraMinimalBalletFlatPrice": {
     code: "agoraMinimalBalletFlatPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraMinimalBalletFlat",
@@ -339,7 +339,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record29: {
+  "agoraOpenWeaveCardiganPrice": {
     code: "agoraOpenWeaveCardiganPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraOpenWeaveCardigan",
@@ -350,7 +350,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record30: {
+  "agoraRefinedShortSleeveDressPrice": {
     code: "agoraRefinedShortSleeveDressPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraRefinedShortSleeveDress",
@@ -361,7 +361,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record31: {
+  "agoraGoldFrameSunglassesPrice": {
     code: "agoraGoldFrameSunglassesPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraGoldFrameSunglasses",
@@ -372,7 +372,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record32: {
+  "agoraSoftRibbedDressPrice": {
     code: "agoraSoftRibbedDressPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSoftRibbedDress",
@@ -383,7 +383,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record33: {
+  "agoraRelaxedCottonTeePrice": {
     code: "agoraRelaxedCottonTeePrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraRelaxedCottonTee",
@@ -394,7 +394,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record34: {
+  "agoraCompactCrossbodyPrice": {
     code: "agoraCompactCrossbodyPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraCompactCrossbody",
@@ -405,7 +405,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record35: {
+  "agoraSculptedHoopEarringsPrice": {
     code: "agoraSculptedHoopEarringsPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSculptedHoopEarrings",
@@ -416,7 +416,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record36: {
+  "agoraEverydayColumnDressPrice": {
     code: "agoraEverydayColumnDressPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraEverydayColumnDress",
@@ -427,7 +427,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record37: {
+  "agoraSheerRamieShirtPrice": {
     code: "agoraSheerRamieShirtPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSheerRamieShirt",
@@ -438,7 +438,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record38: {
+  "agoraFineKnitPoloPrice": {
     code: "agoraFineKnitPoloPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraFineKnitPolo",
@@ -449,7 +449,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record39: {
+  "agoraNaturalCanvasTotePrice": {
     code: "agoraNaturalCanvasTotePrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraNaturalCanvasTote",
@@ -460,7 +460,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record40: {
+  "agoraLuxeWrapTopPrice": {
     code: "agoraLuxeWrapTopPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraLuxeWrapTop",
@@ -471,7 +471,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record41: {
+  "agoraPearlTrimCardiganPrice": {
     code: "agoraPearlTrimCardiganPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraPearlTrimCardigan",
@@ -482,7 +482,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record42: {
+  "agoraBiasCutMidiSkirtPrice": {
     code: "agoraBiasCutMidiSkirtPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraBiasCutMidiSkirt",
@@ -493,7 +493,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record43: {
+  "agoraTexturedKnitPulloverPrice": {
     code: "agoraTexturedKnitPulloverPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraTexturedKnitPullover",
@@ -504,7 +504,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record44: {
+  "agoraPolishedMiniBagPrice": {
     code: "agoraPolishedMiniBagPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraPolishedMiniBag",
@@ -515,7 +515,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record45: {
+  "agoraCleanLineBlazerPrice": {
     code: "agoraCleanLineBlazerPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraCleanLineBlazer",
@@ -526,7 +526,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record46: {
+  "agoraSoftLinenShortPrice": {
     code: "agoraSoftLinenShortPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSoftLinenShort",
@@ -537,7 +537,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record47: {
+  "agoraClassicDenimShirtPrice": {
     code: "agoraClassicDenimShirtPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraClassicDenimShirt",
@@ -548,7 +548,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record48: {
+  "agoraOvershirtJacketPrice": {
     code: "agoraOvershirtJacketPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraOvershirtJacket",
@@ -559,7 +559,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record49: {
+  "agoraSlimCottonTrouserPrice": {
     code: "agoraSlimCottonTrouserPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSlimCottonTrouser",
@@ -570,7 +570,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record50: {
+  "agoraRelaxedPoloShirtPrice": {
     code: "agoraRelaxedPoloShirtPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraRelaxedPoloShirt",
@@ -581,7 +581,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record51: {
+  "agoraWashedChoreJacketPrice": {
     code: "agoraWashedChoreJacketPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraWashedChoreJacket",
@@ -592,7 +592,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record52: {
+  "agoraEverydayCrewNeckPrice": {
     code: "agoraEverydayCrewNeckPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraEverydayCrewNeck",
@@ -603,7 +603,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record53: {
+  "agoraUtilityCargoTrouserPrice": {
     code: "agoraUtilityCargoTrouserPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraUtilityCargoTrouser",
@@ -614,7 +614,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record54: {
+  "agoraLeatherCardHolderPrice": {
     code: "agoraLeatherCardHolderPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraLeatherCardHolder",
@@ -625,7 +625,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record55: {
+  "agoraSignatureSunglassesPrice": {
     code: "agoraSignatureSunglassesPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraSignatureSunglasses",
@@ -636,7 +636,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record56: {
+  "agoraNeutralShoulderBagPrice": {
     code: "agoraNeutralShoulderBagPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraNeutralShoulderBag",
@@ -647,7 +647,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record57: {
+  "agoraModernKnitSetPrice": {
     code: "agoraModernKnitSetPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraModernKnitSet",
@@ -658,7 +658,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record58: {
+  "agoraStylePass5CouponPrice": {
     code: "agoraStylePass5CouponPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraStylePass5Coupon",
@@ -669,7 +669,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record59: {
+  "agoraCapsuleEdit10CouponPrice": {
     code: "agoraCapsuleEdit10CouponPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraCapsuleEdit10Coupon",
@@ -680,7 +680,7 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-  record60: {
+  "agoraPrivateSale20CouponPrice": {
     code: "agoraPrivateSale20CouponPrice",
     priceBookCode: "agoraApparelRetailUsd",
     productCode: "agoraPrivateSale20Coupon",
@@ -691,4 +691,4 @@ module.exports = Object.freeze({
     revision: 1,
     active: true,
   },
-});
+};

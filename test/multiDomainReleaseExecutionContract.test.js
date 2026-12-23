@@ -17,15 +17,13 @@
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  */
 'use strict';
-const assert = require('node:assert/strict'); const fs = require('node:fs');
+const assert = require('node:assert/strict');
 const path = require('node:path'); const test = require('node:test');
 const projectRoot = path.resolve(__dirname, '..');
 const { frameworkRoot, loadEnvironment } = require('./helpers/configuration');
 const releaseExecution = require(path.join(frameworkRoot, 'nodics.foundation/modules/nData/nImport/import/test/helpers/releaseExecution'));
 const projection = require(path.join(frameworkRoot,
   'nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
-const preparationTemplates = require(path.join(frameworkRoot,
-  'nodics.accelerators/modules/domainCommerceCore/config/properties')).backofficeApplicationInitialization.preparationTemplates;
 const apparel = require('../modules/agora.apparel/package.json').name;
 const modules = [apparel];
 const environment = 'kickoffLocal';
@@ -127,6 +125,8 @@ for (const role of ['COMMERCE_STAGED', 'WCMS_STAGED']) test(`all domain ${role} 
 });
 
 test('each application imports an independent operational Store before its Staged catalogue', async t => {
+  const selected = projection.read({ projectRoot, frameworkRoot, environment, server: 'platformServer',
+    variables: { NODICS_AGORA_DOMAINS: 'all' }, includeApplicationProfiles: true });
   const { imports, installations } = releaseExecution({ modules: {}, environment });
   const { DefaultDataInstallationService, DefaultImportService } = SERVICE;
   const previousSelection = process.env.NODICS_AGORA_DOMAINS;
@@ -188,13 +188,11 @@ test('each application imports an independent operational Store before its Stage
     assert.deepEqual(records.store.enterpriseRef, { moduleName: 'profile', schemaName: 'enterprise', code: 'default' });
     assert.equal(records.salesChannel.storeCode, records.store.code);
     assert.equal(records.pointOfService.storeCode, records.store.code);
-    const recipe = require(path.join(data, 'sample-v001/application-preparation/recipe.json'));
-    const steps = recipe.dataPackages;
+    const steps = selected.applicationProfiles.agoraapparel.dataPackages;
     const index = steps.findIndex(step => step.code === release.releaseCode);
     assert(index >= 0 && index < steps.findIndex(step => step.code === 'agora.apparel:agoraApparelCommerceCatalog'));
-    const template = preparationTemplates[steps[index].preparationTemplate];
-    assert.equal(template.targetRuntimeRole, 'COMMERCE');
-    assert.equal(template.trigger, 'USER');
+    assert.equal(steps[index].targetRuntimeRole, 'COMMERCE');
+    assert.equal(steps[index].trigger, 'USER');
     const request = { tenant: 'default', releaseRequest: { dataType: 'sample',
       releaseCodes: [release.releaseCode], expectedReleases: { [release.releaseCode]: release.version } } };
     const previous = [imports.length, installations.length];
@@ -268,36 +266,34 @@ test('Native Commerce discovers only the exact explicit operational Samples for 
 });
 
 test('selected Staged receivers admit Agora and Circa sources through their actual materialized owners', async () => {
-  for (const environment of ['kickoffLocal', 'kickoffDockerLocal']) {
-    if (environment === 'kickoffDockerLocal' && !fs.existsSync(path.join(projectRoot, 'envs', environment))) continue;
-    for (const server of ['wcmsStagedServer', 'commerceStagedServer']) {
-      await projection.resolve({ projectRoot, frameworkRoot, environment, server });
-      const imports = SERVICE.DefaultDataReleaseService;
-      const codes = server === 'commerceStagedServer' ? ['circa.ewaste:commerce'] : [
-        'circa.ewaste:content', 'circa.ewaste:customer-workspace',
-        'agora.apparel:agoraApparelContentCatalog',
-      ];
-      const catalogue = imports.discoverReleases('sample');
-      for (const code of codes) {
-        const matches = catalogue.filter(item => item.releaseCode === code);
-        assert.equal(matches.length, 1, environment + '/' + code);
-        const [release] = matches;
-        assert.equal(release.invalidManifest, undefined);
-        assert.equal(imports.validateDestination(release), true, code);
-        assert.equal(await imports.validateReleaseTargets(release, 'default'), true, code);
-        if (code === 'circa.ewaste:content') {
-          assert(NODICS.getActiveModules().includes('catalog'));
-          assert.equal(NODICS.getModule('catalog').rawSchema.catalog.model, true);
-          const targets = imports.releaseDestinationTargets(release);
-          assert(targets.some(target => target.moduleName === 'catalog' && target.schemaName === 'catalog'));
-        }
+  const environment = 'kickoffLocal';
+  for (const server of ['wcmsStagedServer', 'commerceStagedServer']) {
+    await projection.resolve({ projectRoot, frameworkRoot, environment, server });
+    const imports = SERVICE.DefaultDataReleaseService;
+    const codes = server === 'commerceStagedServer' ? ['circa.ewaste:commerce'] : [
+      'circa.ewaste:content', 'circa.ewaste:customer-workspace',
+      'agora.apparel:agoraApparelContentCatalog',
+    ];
+    const catalogue = imports.discoverReleases('sample');
+    for (const code of codes) {
+      const matches = catalogue.filter(item => item.releaseCode === code);
+      assert.equal(matches.length, 1, environment + '/' + code);
+      const [release] = matches;
+      assert.equal(release.invalidManifest, undefined);
+      assert.equal(imports.validateDestination(release), true, code);
+      assert.equal(await imports.validateReleaseTargets(release, 'default'), true, code);
+      if (code === 'circa.ewaste:content') {
+        assert(NODICS.getActiveModules().includes('catalog'));
+        assert.equal(NODICS.getModule('catalog').rawSchema.catalog.model, true);
+        const targets = imports.releaseDestinationTargets(release);
+        assert(targets.some(target => target.moduleName === 'catalog' && target.schemaName === 'catalog'));
       }
-      if (server === 'wcmsStagedServer') {
-        const cms = NODICS.getModule('cms').rawSchema;
-        assert.equal(SERVICE.DefaultSchemaAuthoringPolicyService.describe(cms.cmsPage).authoringAllowed, false);
-        for (const name of ['cmsPublicationManifest', 'cmsOnlinePublicationPointer', 'cmsPublicationDeploymentReceipt'])
-          assert.equal(cms[name].dataRelease?.stagedSourceOperation, undefined);
-      }
+    }
+    if (server === 'wcmsStagedServer') {
+      const cms = NODICS.getModule('cms').rawSchema;
+      assert.equal(SERVICE.DefaultSchemaAuthoringPolicyService.describe(cms.cmsPage).authoringAllowed, false);
+      for (const name of ['cmsPublicationManifest', 'cmsOnlinePublicationPointer', 'cmsPublicationDeploymentReceipt'])
+        assert.equal(cms[name].dataRelease?.stagedSourceOperation, undefined);
     }
   }
 });

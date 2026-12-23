@@ -20,6 +20,12 @@ demo, never a parallel server-property permission catalogue. Existing assignment
 change only through authorized Profile operations; startup cannot restore or
 expand retained grants. Preserve independent tenant, approval and financial gates.
 
+Declare only the runtime instance and actual deployment differences. Do not
+add service, Workflow or integration lists to package metadata. Use the existing
+project validation command with `--remote-modules` to inspect technical candidates.
+Profile alone approves exact module and permission scopes in Axis. A new
+receiver or successful connection never creates a grant.
+
 Do not copy framework or shared project defaults into environment/server/node
 properties. Keep only composition, deployment values and intentional differences;
 validate the active owner and index order. Preserve explicit reset, secret,

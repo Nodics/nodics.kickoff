@@ -15,6 +15,9 @@
  * @layer config
  * @owner platformServer
  * @override Later deployment layers may extend these receiver choices. Implementing modules supply the defaults and enforce admission.
+ * @property {Object} database Selects the local database names for this receiver while inheriting connection defaults.
+ * @property {Object} servers Sets this receiver’s HTTP and HTTPS listener ports within the local environment.
+ * @property {Object} copilot Enables the assistant API on Platform. Provider settings remain with the provider modules.
  */
 
 module.exports = {

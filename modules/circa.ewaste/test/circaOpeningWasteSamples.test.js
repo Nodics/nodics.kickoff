@@ -130,6 +130,7 @@ test("native Waste admits the real source and owner-specific opening installers 
   };
   NODICS.getModels = owner => Object.fromEntries(Object.entries(NODICS.getModule(owner).rawSchema).map(([key, rawSchema]) =>
     [UTILS.createModelName(key), { primaryKey: "code", compareAndSetItem() {}, rawSchema }]));
+  NODICS.getActiveEnterprises = () => [CONFIG.get("defaultEnterprise")];
   NODICS.getTenantForEnterprise = code => code === CONFIG.get("defaultEnterprise") ? "default" : undefined;
   releases.confirmedContribution = input => input.releaseRequest.expectedChecksums[input.contribution.releaseCode] === input.contribution.checksum;
   const request = contribution => ({ contribution, tenant: "default",
@@ -138,18 +139,33 @@ test("native Waste admits the real source and owner-specific opening installers 
   const impactOwner = SERVICE.DefaultWasteOpeningImpactContributionService;
   const assetOwner = SERVICE.DefaultWasteOpeningAssetContributionService;
   assert.equal(CONFIG.get("wasteOpeningSamples")?.reviewed, undefined);
-  assert.deepEqual(CONFIG.get("eWaste").marketplace.digitalOwnership.allowedServicePrincipals, []);
+  assert.equal(CONFIG.get("eWaste").marketplace.digitalOwnership.allowedServicePrincipals, undefined);
   for (const name of ["storeCode", "programCode", "rewardTypeCode"]) assert.equal(CONFIG.get("eWaste").marketplace[name], null);
   assert.equal((await assetOwner.preflightContribution(request(assets))).ready, true);
   assert.equal((await impactOwner.preflightContribution(request(impact))).ready, true);
   const selection = request(impact);
   selection.authData.userGroups = ["adminGroup"];
-  selection.authData.permissions.push("profile.enterpriseAccess.assign");
+  selection.authData.permissions = ["waste.review.approve"];
   assert.deepEqual((await approvalOwner.open(selection, "wasteCore", "openingSamples")).entries, []);
   const control = SERVICE.DefaultWasteOpeningSampleContributionService;
   const change = (enabled, expectedRevision) => control.openingControl({ ...selection, payload: {
     releaseCode: impact.releaseCode, checksum: impact.checksum, enabled, expectedRevision, reason: "Maintenance",
   } }, true);
+  const peek = () => control.openingControl({ ...selection, payload: { releaseCode: impact.releaseCode, checksum: impact.checksum } });
+  assert.equal((await peek()).suspended, false);
+  await assert.rejects(impactOwner.preflightContribution(selection), /import.sample.run/);
+  const human = selection.authData;
+  for (const changed of [{ permissions: [] }, { entCode: "sibling" }, { userGroups: ["wasteApproverUserGroup"] },
+    { tokenType: "service" }, { tenant: "another" }]) {
+    selection.authData = { ...human, ...changed };
+    await assert.rejects(change(false, 0));
+  }
+  selection.authData = human;
+  assert.equal((await peek()).canChange, true);
+  await assert.rejects(control.openingControl({ ...selection, payload: { releaseCode: impact.releaseCode,
+    checksum: impact.checksum, enabled: false, expectedRevision: 0, reason: "Maintenance", enterpriseCode: "sibling" } }, true));
+  await assert.rejects(control.openingControl({ ...selection, payload: {
+    releaseCode: impact.releaseCode, checksum: "0".repeat(64) } }));
   assert.equal((await change(false, 0)).suspended, true);
   await assert.rejects(impactOwner.preflightContribution(request(impact)), /suspended/);
   assert.equal((await assetOwner.preflightContribution(request(assets))).ready, true);

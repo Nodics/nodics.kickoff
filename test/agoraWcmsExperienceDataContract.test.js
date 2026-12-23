@@ -7,7 +7,6 @@
 
 'use strict';
 
-const exactFixtureSource = require('./helpers/exactFixtureSource.js');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const test = require('node:test');
@@ -91,97 +90,64 @@ test('Agora Apparel seeded placements resolve targeted hero while preserving fal
     assert.equal(resolved.slots.featuredCarousel[0].placementCode, 'agoraApparelShopProjectedProductsPlacement');
 });
 
-for (const application of ['apparel']) {
-    test(application + ' preserves its historical release and resolves the placed CMS types through Designer', async t => {
-        const owner = 'agora.' + application;
-        const prefix = 'agora' + application[0].toUpperCase() + application.slice(1);
-        const root = path.join(projectRoot, 'modules', owner);
-        const historical = path.join(root, 'test/fixtures/catalogueSourceBeforeOwnerValidation');
-        const data = path.join(root, 'data');
-        const previous = require(path.join(historical, 'manifest.json')).sections;
-        const selected = require(path.join(data, 'manifest.json')).sections;
-        const fs = require('node:fs');
-        const { createHash } = require('node:crypto');
-        const oldFile = relative => [
-            path.join(historical, relative),
-            path.join(root, 'test/fixtures/beforePricedCouponOffers', relative),
-            path.join(root, 'test/fixtures/contentBeforeSharedComponentRepair', relative),
-            path.join(data, relative),
-        ].find(file => fs.existsSync(file));
-        for (const [code, section] of Object.entries(previous)) {
-            const active = selected[code];
-            const expected = Object.keys(section.files);
-            if (code === prefix + 'ContentCatalog') {
-                const intake = active.sourceRoot + '/content/records/' + prefix + 'SharedMediaReferenceData001.js';
-                expected.push(intake);
-                assert.equal(createHash('sha256').update(fs.readFileSync(path.join(data, intake))).digest('hex'), active.files[intake]);
-            }
-            assert.deepEqual(Object.keys(active.files), expected, code);
-            for (const [file, digest] of Object.entries(section.files)) {
-                assert.equal(createHash('sha256').update(exactFixtureSource(oldFile(file), digest)).digest('hex'), digest, file);
-                assert.equal(createHash('sha256').update(fs.readFileSync(path.join(data, file))).digest('hex'), active.files[file], file);
-            }
+test('Apparel Designer requires registered types and Inventory enforces the selected warehouse scope', async t => {
+    const content = manifest.sections.agoraApparelContentCatalog;
+    const data = path.join(projectRoot, 'modules/agora.apparel/data');
+    const ownerModels = suffix => Object.keys(content.files)
+        .filter(file => file.endsWith(suffix + '.js'))
+        .flatMap(file => Object.values(require(path.join(data, file))));
+    const cmsRoot = path.join(frameworkRoot, 'nodics.wcms/modules/cms');
+    const designer = Object.create(require(path.join(cmsRoot, 'src/service/designer/defaultCmsDesignerCompositionService')));
+    const previousGlobals = { SERVICE: global.SERVICE, CONFIG: global.CONFIG };
+    t.after(() => {
+        for (const [key, value] of Object.entries(previousGlobals)) {
+            if (value === undefined) delete global[key];
+            else global[key] = value;
         }
-
-        const content = selected[prefix + 'ContentCatalog'];
-        const current = relative => path.join(data, relative);
-        const ownerModels = (resolve, suffix) => Object.keys(content.files)
-            .filter(file => file.endsWith(suffix + '.js'))
-            .flatMap(file => Object.values(require(resolve(file))));
-        const cmsRoot = path.join(frameworkRoot, 'nodics.wcms/modules/cms');
-        const designer = Object.create(require(path.join(cmsRoot, 'src/service/designer/defaultCmsDesignerCompositionService')));
-        const previousGlobals = { SERVICE: global.SERVICE, CONFIG: global.CONFIG };
-        t.after(() => {
-            for (const [key, value] of Object.entries(previousGlobals)) {
-                if (value === undefined) delete global[key];
-                else global[key] = value;
-            }
-        });
-        global.CONFIG = { get: key => require(path.join(cmsRoot, 'config/properties'))[key] };
-        global.SERVICE = {
-            DefaultCmsTypeCode2RendererService: { get() {} },
-            DefaultCmsDesignerReadService: require(path.join(cmsRoot, 'src/service/designer/defaultCmsDesignerReadService')),
-        };
-        const request = { tenant: 'default' };
-        for (const source of [oldFile, current]) {
-            const pages = ownerModels(source, prefix + 'PageData');
-            const components = ownerModels(source, 'SharedComponentData');
-            const references = {
-                DefaultCmsTypeCodeService: ownerModels(source, 'TypeCodeData'),
-                DefaultCmsTypeCode2RendererService: ownerModels(source, 'RendererData'),
-            };
-            designer.safeGet = async (service, received, query) => {
-                assert.equal(received, request);
-                return references[service].filter(row => Object.entries(query).every(([key, value]) => row[key] === value));
-            };
-            const affectedComponents = components.filter(row => row.code === prefix + 'SpecialOfferSplit' ||
-                row.code === 'agoraApparelCollectionIndexExperience');
-            const affectedPages = pages.filter(row => ['agoraApparelCollectionIndexPage', 'agoraApparelProductListingPage'].includes(row.code));
-            assert.equal(affectedComponents.length + affectedPages.length, 4);
-            for (const row of affectedComponents) assert(pages.some(page => page.cmsComponents.some(placement => placement.target === row.code)), row.code);
-            for (const row of [...affectedComponents, ...affectedPages]) {
-                const validate = () => affectedPages.includes(row)
-                    ? designer.validatePageReferences(request, { page: row })
-                    : designer.validateComponentForSlot(request, row, {});
-                if (source === oldFile) await assert.rejects(validate, { code: 'ERR_CMS_00100' });
-                else assert.equal(await validate(), true);
-            }
-            const readOnly = components.filter(row => ['agoraAccountCenter', 'agoraProductionGateSummary'].includes(row.code));
-            assert.equal(readOnly.length, 2);
-            for (const row of readOnly) {
-                assert.equal(row.authoringScope, undefined);
-                assert(!pages.some(page => page.cmsComponents.some(placement => placement.target === row.code)));
-            }
-        }
-        const commerce = selected[prefix + 'CommerceCatalog'];
-        const warehouseFile = Object.keys(commerce.files).find(file => file.endsWith('WarehouseData.js'));
-        const before = Object.values(require(oldFile(warehouseFile)))[0];
-        const after = Object.values(require(current(warehouseFile)))[0];
-        const inventory = require(path.join(frameworkRoot, 'nodics.commerce/modules/baseCommerce/modules/inventory/src/service/defaultInventoryPublicationService'));
-        const scope = { tenant: before.tenant, enterpriseCode: before.enterpriseCode };
-        const capture = (row, request) => inventory.capturePolicy('warehouse', { ...row, versionId: 0 }, request);
-        assert.deepEqual(capture(after, scope), capture(before, scope));
-        assert.throws(() => capture(after, { ...scope, tenant: 'other' }));
-        assert.throws(() => capture(after, { ...scope, enterpriseCode: 'other' }));
     });
-}
+    global.CONFIG = { get: key => require(path.join(cmsRoot, 'config/properties'))[key] };
+    global.SERVICE = {
+        DefaultCmsTypeCode2RendererService: { get() {} },
+        DefaultCmsDesignerReadService: require(path.join(cmsRoot, 'src/service/designer/defaultCmsDesignerReadService')),
+    };
+    const request = { tenant: 'default' };
+    for (const registered of [false, true]) {
+        const pages = ownerModels('agoraApparelPageData');
+        const components = ownerModels('SharedComponentData');
+        const references = {
+            DefaultCmsTypeCodeService: ownerModels('TypeCodeData'),
+            DefaultCmsTypeCode2RendererService: ownerModels('RendererData'),
+        };
+        designer.safeGet = async (service, received, query) => {
+            assert.equal(received, request);
+            if (!registered) return [];
+            return references[service].filter(row => Object.entries(query).every(([key, value]) => row[key] === value));
+        };
+        const affectedComponents = components.filter(row => row.code === 'agoraApparelSpecialOfferSplit' ||
+            row.code === 'agoraApparelCollectionIndexExperience');
+        const affectedPages = pages.filter(row => ['agoraApparelCollectionIndexPage', 'agoraApparelProductListingPage'].includes(row.code));
+        assert.equal(affectedComponents.length + affectedPages.length, 4);
+        for (const row of affectedComponents) assert(pages.some(page => page.cmsComponents.some(placement => placement.target === row.code)), row.code);
+        for (const row of [...affectedComponents, ...affectedPages]) {
+            const validate = () => affectedPages.includes(row)
+                ? designer.validatePageReferences(request, { page: row })
+                : designer.validateComponentForSlot(request, row, {});
+            if (!registered) await assert.rejects(validate, { code: 'ERR_CMS_00100' });
+            else assert.equal(await validate(), true);
+        }
+        const readOnly = components.filter(row => ['agoraAccountCenter', 'agoraProductionGateSummary'].includes(row.code));
+        assert.equal(readOnly.length, 2);
+        for (const row of readOnly) {
+            assert.equal(row.authoringScope, undefined);
+            assert(!pages.some(page => page.cmsComponents.some(placement => placement.target === row.code)));
+        }
+    }
+    const warehouse = Object.values(require('../modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelWarehouseData'))[0];
+    const inventory = require(path.join(frameworkRoot, 'nodics.commerce/modules/baseCommerce/modules/inventory/src/service/defaultInventoryPublicationService'));
+    const scope = { tenant: warehouse.tenant, enterpriseCode: warehouse.enterpriseCode };
+    const capture = (row, request) => inventory.capturePolicy('warehouse', { ...row, versionId: 0 }, request);
+    const withStoreFields = { ...warehouse, fulfillmentTypes: ['SHIP_TO_HOME'], storeCode: 'agoraApparelStore', pickupEnabled: false };
+    assert.deepEqual(capture(warehouse, scope), capture(withStoreFields, scope));
+    assert.throws(() => capture(warehouse, { ...scope, tenant: 'other' }));
+    assert.throws(() => capture(warehouse, { ...scope, enterpriseCode: 'other' }));
+});

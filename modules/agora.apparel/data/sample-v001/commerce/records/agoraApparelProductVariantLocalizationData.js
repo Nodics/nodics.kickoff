@@ -19,8 +19,8 @@
  * @destination COMMERCE_STAGED
  * @override Select a separately reviewed agora.apparel release to change the authored values while preserving previous installation receipts.
  */
-module.exports = Object.freeze({
-  record0: {
+module.exports = {
+  "agoraLinenWrapDressIvoryS-en": {
     code: "agoraLinenWrapDressIvoryS-en",
     tenant: "default",
     variantCode: "agoraLinenWrapDressIvoryS",
@@ -37,7 +37,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record1: {
+  "agoraLinenWrapDressIvoryS-ar": {
     code: "agoraLinenWrapDressIvoryS-ar",
     tenant: "default",
     variantCode: "agoraLinenWrapDressIvoryS",
@@ -54,7 +54,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record2: {
+  "agoraLinenWrapDressIvoryM-en": {
     code: "agoraLinenWrapDressIvoryM-en",
     tenant: "default",
     variantCode: "agoraLinenWrapDressIvoryM",
@@ -71,7 +71,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record3: {
+  "agoraLinenWrapDressIvoryM-ar": {
     code: "agoraLinenWrapDressIvoryM-ar",
     tenant: "default",
     variantCode: "agoraLinenWrapDressIvoryM",
@@ -88,7 +88,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record4: {
+  "agoraLinenWrapDressIvoryL-en": {
     code: "agoraLinenWrapDressIvoryL-en",
     tenant: "default",
     variantCode: "agoraLinenWrapDressIvoryL",
@@ -105,7 +105,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record5: {
+  "agoraLinenWrapDressIvoryL-ar": {
     code: "agoraLinenWrapDressIvoryL-ar",
     tenant: "default",
     variantCode: "agoraLinenWrapDressIvoryL",
@@ -122,7 +122,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record6: {
+  "agoraLinenWrapDressIvoryXL-en": {
     code: "agoraLinenWrapDressIvoryXL-en",
     tenant: "default",
     variantCode: "agoraLinenWrapDressIvoryXL",
@@ -139,7 +139,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record7: {
+  "agoraLinenWrapDressIvoryXL-ar": {
     code: "agoraLinenWrapDressIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraLinenWrapDressIvoryXL",
@@ -156,7 +156,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record8: {
+  "agoraLinenWrapDressBlackS-en": {
     code: "agoraLinenWrapDressBlackS-en",
     tenant: "default",
     variantCode: "agoraLinenWrapDressBlackS",
@@ -173,7 +173,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record9: {
+  "agoraLinenWrapDressBlackS-ar": {
     code: "agoraLinenWrapDressBlackS-ar",
     tenant: "default",
     variantCode: "agoraLinenWrapDressBlackS",
@@ -190,7 +190,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record10: {
+  "agoraLinenWrapDressBlackM-en": {
     code: "agoraLinenWrapDressBlackM-en",
     tenant: "default",
     variantCode: "agoraLinenWrapDressBlackM",
@@ -207,7 +207,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record11: {
+  "agoraLinenWrapDressBlackM-ar": {
     code: "agoraLinenWrapDressBlackM-ar",
     tenant: "default",
     variantCode: "agoraLinenWrapDressBlackM",
@@ -224,7 +224,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record12: {
+  "agoraLinenWrapDressBlackL-en": {
     code: "agoraLinenWrapDressBlackL-en",
     tenant: "default",
     variantCode: "agoraLinenWrapDressBlackL",
@@ -241,7 +241,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record13: {
+  "agoraLinenWrapDressBlackL-ar": {
     code: "agoraLinenWrapDressBlackL-ar",
     tenant: "default",
     variantCode: "agoraLinenWrapDressBlackL",
@@ -258,7 +258,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record14: {
+  "agoraLinenWrapDressBlackXL-en": {
     code: "agoraLinenWrapDressBlackXL-en",
     tenant: "default",
     variantCode: "agoraLinenWrapDressBlackXL",
@@ -275,7 +275,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record15: {
+  "agoraLinenWrapDressBlackXL-ar": {
     code: "agoraLinenWrapDressBlackXL-ar",
     tenant: "default",
     variantCode: "agoraLinenWrapDressBlackXL",
@@ -292,7 +292,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record16: {
+  "agoraSatinMidiDressSandS-en": {
     code: "agoraSatinMidiDressSandS-en",
     tenant: "default",
     variantCode: "agoraSatinMidiDressSandS",
@@ -309,7 +309,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record17: {
+  "agoraSatinMidiDressSandS-ar": {
     code: "agoraSatinMidiDressSandS-ar",
     tenant: "default",
     variantCode: "agoraSatinMidiDressSandS",
@@ -326,7 +326,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record18: {
+  "agoraSatinMidiDressSandM-en": {
     code: "agoraSatinMidiDressSandM-en",
     tenant: "default",
     variantCode: "agoraSatinMidiDressSandM",
@@ -343,7 +343,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record19: {
+  "agoraSatinMidiDressSandM-ar": {
     code: "agoraSatinMidiDressSandM-ar",
     tenant: "default",
     variantCode: "agoraSatinMidiDressSandM",
@@ -360,7 +360,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record20: {
+  "agoraSatinMidiDressSandL-en": {
     code: "agoraSatinMidiDressSandL-en",
     tenant: "default",
     variantCode: "agoraSatinMidiDressSandL",
@@ -377,7 +377,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record21: {
+  "agoraSatinMidiDressSandL-ar": {
     code: "agoraSatinMidiDressSandL-ar",
     tenant: "default",
     variantCode: "agoraSatinMidiDressSandL",
@@ -394,7 +394,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record22: {
+  "agoraSatinMidiDressSandXL-en": {
     code: "agoraSatinMidiDressSandXL-en",
     tenant: "default",
     variantCode: "agoraSatinMidiDressSandXL",
@@ -411,7 +411,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record23: {
+  "agoraSatinMidiDressSandXL-ar": {
     code: "agoraSatinMidiDressSandXL-ar",
     tenant: "default",
     variantCode: "agoraSatinMidiDressSandXL",
@@ -428,7 +428,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record24: {
+  "agoraSatinMidiDressCocoaS-en": {
     code: "agoraSatinMidiDressCocoaS-en",
     tenant: "default",
     variantCode: "agoraSatinMidiDressCocoaS",
@@ -445,7 +445,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record25: {
+  "agoraSatinMidiDressCocoaS-ar": {
     code: "agoraSatinMidiDressCocoaS-ar",
     tenant: "default",
     variantCode: "agoraSatinMidiDressCocoaS",
@@ -462,7 +462,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record26: {
+  "agoraSatinMidiDressCocoaM-en": {
     code: "agoraSatinMidiDressCocoaM-en",
     tenant: "default",
     variantCode: "agoraSatinMidiDressCocoaM",
@@ -479,7 +479,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record27: {
+  "agoraSatinMidiDressCocoaM-ar": {
     code: "agoraSatinMidiDressCocoaM-ar",
     tenant: "default",
     variantCode: "agoraSatinMidiDressCocoaM",
@@ -496,7 +496,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record28: {
+  "agoraSatinMidiDressCocoaL-en": {
     code: "agoraSatinMidiDressCocoaL-en",
     tenant: "default",
     variantCode: "agoraSatinMidiDressCocoaL",
@@ -513,7 +513,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record29: {
+  "agoraSatinMidiDressCocoaL-ar": {
     code: "agoraSatinMidiDressCocoaL-ar",
     tenant: "default",
     variantCode: "agoraSatinMidiDressCocoaL",
@@ -530,7 +530,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record30: {
+  "agoraSatinMidiDressCocoaXL-en": {
     code: "agoraSatinMidiDressCocoaXL-en",
     tenant: "default",
     variantCode: "agoraSatinMidiDressCocoaXL",
@@ -547,7 +547,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record31: {
+  "agoraSatinMidiDressCocoaXL-ar": {
     code: "agoraSatinMidiDressCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraSatinMidiDressCocoaXL",
@@ -564,7 +564,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record32: {
+  "agoraRibbedKnitTopOliveS-en": {
     code: "agoraRibbedKnitTopOliveS-en",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopOliveS",
@@ -581,7 +581,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record33: {
+  "agoraRibbedKnitTopOliveS-ar": {
     code: "agoraRibbedKnitTopOliveS-ar",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopOliveS",
@@ -598,7 +598,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record34: {
+  "agoraRibbedKnitTopOliveM-en": {
     code: "agoraRibbedKnitTopOliveM-en",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopOliveM",
@@ -615,7 +615,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record35: {
+  "agoraRibbedKnitTopOliveM-ar": {
     code: "agoraRibbedKnitTopOliveM-ar",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopOliveM",
@@ -632,7 +632,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record36: {
+  "agoraRibbedKnitTopOliveL-en": {
     code: "agoraRibbedKnitTopOliveL-en",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopOliveL",
@@ -649,7 +649,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record37: {
+  "agoraRibbedKnitTopOliveL-ar": {
     code: "agoraRibbedKnitTopOliveL-ar",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopOliveL",
@@ -666,7 +666,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record38: {
+  "agoraRibbedKnitTopOliveXL-en": {
     code: "agoraRibbedKnitTopOliveXL-en",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopOliveXL",
@@ -683,7 +683,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record39: {
+  "agoraRibbedKnitTopOliveXL-ar": {
     code: "agoraRibbedKnitTopOliveXL-ar",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopOliveXL",
@@ -700,7 +700,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record40: {
+  "agoraRibbedKnitTopCreamS-en": {
     code: "agoraRibbedKnitTopCreamS-en",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopCreamS",
@@ -717,7 +717,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record41: {
+  "agoraRibbedKnitTopCreamS-ar": {
     code: "agoraRibbedKnitTopCreamS-ar",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopCreamS",
@@ -734,7 +734,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record42: {
+  "agoraRibbedKnitTopCreamM-en": {
     code: "agoraRibbedKnitTopCreamM-en",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopCreamM",
@@ -751,7 +751,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record43: {
+  "agoraRibbedKnitTopCreamM-ar": {
     code: "agoraRibbedKnitTopCreamM-ar",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopCreamM",
@@ -768,7 +768,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record44: {
+  "agoraRibbedKnitTopCreamL-en": {
     code: "agoraRibbedKnitTopCreamL-en",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopCreamL",
@@ -785,7 +785,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record45: {
+  "agoraRibbedKnitTopCreamL-ar": {
     code: "agoraRibbedKnitTopCreamL-ar",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopCreamL",
@@ -802,7 +802,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record46: {
+  "agoraRibbedKnitTopCreamXL-en": {
     code: "agoraRibbedKnitTopCreamXL-en",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopCreamXL",
@@ -819,7 +819,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record47: {
+  "agoraRibbedKnitTopCreamXL-ar": {
     code: "agoraRibbedKnitTopCreamXL-ar",
     tenant: "default",
     variantCode: "agoraRibbedKnitTopCreamXL",
@@ -836,7 +836,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record48: {
+  "agoraCottonPoplinShirtWomenAmberS-en": {
     code: "agoraCottonPoplinShirtWomenAmberS-en",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenAmberS",
@@ -853,7 +853,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record49: {
+  "agoraCottonPoplinShirtWomenAmberS-ar": {
     code: "agoraCottonPoplinShirtWomenAmberS-ar",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenAmberS",
@@ -870,7 +870,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record50: {
+  "agoraCottonPoplinShirtWomenAmberM-en": {
     code: "agoraCottonPoplinShirtWomenAmberM-en",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenAmberM",
@@ -887,7 +887,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record51: {
+  "agoraCottonPoplinShirtWomenAmberM-ar": {
     code: "agoraCottonPoplinShirtWomenAmberM-ar",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenAmberM",
@@ -904,7 +904,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record52: {
+  "agoraCottonPoplinShirtWomenAmberL-en": {
     code: "agoraCottonPoplinShirtWomenAmberL-en",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenAmberL",
@@ -921,7 +921,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record53: {
+  "agoraCottonPoplinShirtWomenAmberL-ar": {
     code: "agoraCottonPoplinShirtWomenAmberL-ar",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenAmberL",
@@ -938,7 +938,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record54: {
+  "agoraCottonPoplinShirtWomenAmberXL-en": {
     code: "agoraCottonPoplinShirtWomenAmberXL-en",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenAmberXL",
@@ -955,7 +955,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record55: {
+  "agoraCottonPoplinShirtWomenAmberXL-ar": {
     code: "agoraCottonPoplinShirtWomenAmberXL-ar",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenAmberXL",
@@ -972,7 +972,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record56: {
+  "agoraCottonPoplinShirtWomenClayS-en": {
     code: "agoraCottonPoplinShirtWomenClayS-en",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenClayS",
@@ -989,7 +989,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record57: {
+  "agoraCottonPoplinShirtWomenClayS-ar": {
     code: "agoraCottonPoplinShirtWomenClayS-ar",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenClayS",
@@ -1006,7 +1006,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record58: {
+  "agoraCottonPoplinShirtWomenClayM-en": {
     code: "agoraCottonPoplinShirtWomenClayM-en",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenClayM",
@@ -1023,7 +1023,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record59: {
+  "agoraCottonPoplinShirtWomenClayM-ar": {
     code: "agoraCottonPoplinShirtWomenClayM-ar",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenClayM",
@@ -1040,7 +1040,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record60: {
+  "agoraCottonPoplinShirtWomenClayL-en": {
     code: "agoraCottonPoplinShirtWomenClayL-en",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenClayL",
@@ -1057,7 +1057,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record61: {
+  "agoraCottonPoplinShirtWomenClayL-ar": {
     code: "agoraCottonPoplinShirtWomenClayL-ar",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenClayL",
@@ -1074,7 +1074,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record62: {
+  "agoraCottonPoplinShirtWomenClayXL-en": {
     code: "agoraCottonPoplinShirtWomenClayXL-en",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenClayXL",
@@ -1091,7 +1091,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record63: {
+  "agoraCottonPoplinShirtWomenClayXL-ar": {
     code: "agoraCottonPoplinShirtWomenClayXL-ar",
     tenant: "default",
     variantCode: "agoraCottonPoplinShirtWomenClayXL",
@@ -1108,7 +1108,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record64: {
+  "agoraLeatherToteMistS-en": {
     code: "agoraLeatherToteMistS-en",
     tenant: "default",
     variantCode: "agoraLeatherToteMistS",
@@ -1125,7 +1125,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record65: {
+  "agoraLeatherToteMistS-ar": {
     code: "agoraLeatherToteMistS-ar",
     tenant: "default",
     variantCode: "agoraLeatherToteMistS",
@@ -1142,7 +1142,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record66: {
+  "agoraLeatherToteMistM-en": {
     code: "agoraLeatherToteMistM-en",
     tenant: "default",
     variantCode: "agoraLeatherToteMistM",
@@ -1159,7 +1159,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record67: {
+  "agoraLeatherToteMistM-ar": {
     code: "agoraLeatherToteMistM-ar",
     tenant: "default",
     variantCode: "agoraLeatherToteMistM",
@@ -1176,7 +1176,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record68: {
+  "agoraLeatherToteMistL-en": {
     code: "agoraLeatherToteMistL-en",
     tenant: "default",
     variantCode: "agoraLeatherToteMistL",
@@ -1193,7 +1193,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record69: {
+  "agoraLeatherToteMistL-ar": {
     code: "agoraLeatherToteMistL-ar",
     tenant: "default",
     variantCode: "agoraLeatherToteMistL",
@@ -1210,7 +1210,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record70: {
+  "agoraLeatherToteMistXL-en": {
     code: "agoraLeatherToteMistXL-en",
     tenant: "default",
     variantCode: "agoraLeatherToteMistXL",
@@ -1227,7 +1227,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record71: {
+  "agoraLeatherToteMistXL-ar": {
     code: "agoraLeatherToteMistXL-ar",
     tenant: "default",
     variantCode: "agoraLeatherToteMistXL",
@@ -1244,7 +1244,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record72: {
+  "agoraLeatherToteNavyS-en": {
     code: "agoraLeatherToteNavyS-en",
     tenant: "default",
     variantCode: "agoraLeatherToteNavyS",
@@ -1261,7 +1261,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record73: {
+  "agoraLeatherToteNavyS-ar": {
     code: "agoraLeatherToteNavyS-ar",
     tenant: "default",
     variantCode: "agoraLeatherToteNavyS",
@@ -1278,7 +1278,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record74: {
+  "agoraLeatherToteNavyM-en": {
     code: "agoraLeatherToteNavyM-en",
     tenant: "default",
     variantCode: "agoraLeatherToteNavyM",
@@ -1295,7 +1295,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record75: {
+  "agoraLeatherToteNavyM-ar": {
     code: "agoraLeatherToteNavyM-ar",
     tenant: "default",
     variantCode: "agoraLeatherToteNavyM",
@@ -1312,7 +1312,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record76: {
+  "agoraLeatherToteNavyL-en": {
     code: "agoraLeatherToteNavyL-en",
     tenant: "default",
     variantCode: "agoraLeatherToteNavyL",
@@ -1329,7 +1329,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record77: {
+  "agoraLeatherToteNavyL-ar": {
     code: "agoraLeatherToteNavyL-ar",
     tenant: "default",
     variantCode: "agoraLeatherToteNavyL",
@@ -1346,7 +1346,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record78: {
+  "agoraLeatherToteNavyXL-en": {
     code: "agoraLeatherToteNavyXL-en",
     tenant: "default",
     variantCode: "agoraLeatherToteNavyXL",
@@ -1363,7 +1363,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record79: {
+  "agoraLeatherToteNavyXL-ar": {
     code: "agoraLeatherToteNavyXL-ar",
     tenant: "default",
     variantCode: "agoraLeatherToteNavyXL",
@@ -1380,7 +1380,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record80: {
+  "agoraSilkScarfRoseS-en": {
     code: "agoraSilkScarfRoseS-en",
     tenant: "default",
     variantCode: "agoraSilkScarfRoseS",
@@ -1397,7 +1397,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record81: {
+  "agoraSilkScarfRoseS-ar": {
     code: "agoraSilkScarfRoseS-ar",
     tenant: "default",
     variantCode: "agoraSilkScarfRoseS",
@@ -1414,7 +1414,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record82: {
+  "agoraSilkScarfRoseM-en": {
     code: "agoraSilkScarfRoseM-en",
     tenant: "default",
     variantCode: "agoraSilkScarfRoseM",
@@ -1431,7 +1431,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record83: {
+  "agoraSilkScarfRoseM-ar": {
     code: "agoraSilkScarfRoseM-ar",
     tenant: "default",
     variantCode: "agoraSilkScarfRoseM",
@@ -1448,7 +1448,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record84: {
+  "agoraSilkScarfRoseL-en": {
     code: "agoraSilkScarfRoseL-en",
     tenant: "default",
     variantCode: "agoraSilkScarfRoseL",
@@ -1465,7 +1465,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record85: {
+  "agoraSilkScarfRoseL-ar": {
     code: "agoraSilkScarfRoseL-ar",
     tenant: "default",
     variantCode: "agoraSilkScarfRoseL",
@@ -1482,7 +1482,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record86: {
+  "agoraSilkScarfRoseXL-en": {
     code: "agoraSilkScarfRoseXL-en",
     tenant: "default",
     variantCode: "agoraSilkScarfRoseXL",
@@ -1499,7 +1499,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record87: {
+  "agoraSilkScarfRoseXL-ar": {
     code: "agoraSilkScarfRoseXL-ar",
     tenant: "default",
     variantCode: "agoraSilkScarfRoseXL",
@@ -1516,7 +1516,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record88: {
+  "agoraSilkScarfOatS-en": {
     code: "agoraSilkScarfOatS-en",
     tenant: "default",
     variantCode: "agoraSilkScarfOatS",
@@ -1533,7 +1533,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record89: {
+  "agoraSilkScarfOatS-ar": {
     code: "agoraSilkScarfOatS-ar",
     tenant: "default",
     variantCode: "agoraSilkScarfOatS",
@@ -1550,7 +1550,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record90: {
+  "agoraSilkScarfOatM-en": {
     code: "agoraSilkScarfOatM-en",
     tenant: "default",
     variantCode: "agoraSilkScarfOatM",
@@ -1567,7 +1567,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record91: {
+  "agoraSilkScarfOatM-ar": {
     code: "agoraSilkScarfOatM-ar",
     tenant: "default",
     variantCode: "agoraSilkScarfOatM",
@@ -1584,7 +1584,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record92: {
+  "agoraSilkScarfOatL-en": {
     code: "agoraSilkScarfOatL-en",
     tenant: "default",
     variantCode: "agoraSilkScarfOatL",
@@ -1601,7 +1601,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record93: {
+  "agoraSilkScarfOatL-ar": {
     code: "agoraSilkScarfOatL-ar",
     tenant: "default",
     variantCode: "agoraSilkScarfOatL",
@@ -1618,7 +1618,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record94: {
+  "agoraSilkScarfOatXL-en": {
     code: "agoraSilkScarfOatXL-en",
     tenant: "default",
     variantCode: "agoraSilkScarfOatXL",
@@ -1635,7 +1635,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record95: {
+  "agoraSilkScarfOatXL-ar": {
     code: "agoraSilkScarfOatXL-ar",
     tenant: "default",
     variantCode: "agoraSilkScarfOatXL",
@@ -1652,7 +1652,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record96: {
+  "agoraOxfordShirtIvoryS-en": {
     code: "agoraOxfordShirtIvoryS-en",
     tenant: "default",
     variantCode: "agoraOxfordShirtIvoryS",
@@ -1669,7 +1669,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record97: {
+  "agoraOxfordShirtIvoryS-ar": {
     code: "agoraOxfordShirtIvoryS-ar",
     tenant: "default",
     variantCode: "agoraOxfordShirtIvoryS",
@@ -1686,7 +1686,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record98: {
+  "agoraOxfordShirtIvoryM-en": {
     code: "agoraOxfordShirtIvoryM-en",
     tenant: "default",
     variantCode: "agoraOxfordShirtIvoryM",
@@ -1703,7 +1703,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record99: {
+  "agoraOxfordShirtIvoryM-ar": {
     code: "agoraOxfordShirtIvoryM-ar",
     tenant: "default",
     variantCode: "agoraOxfordShirtIvoryM",
@@ -1720,7 +1720,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record100: {
+  "agoraOxfordShirtIvoryL-en": {
     code: "agoraOxfordShirtIvoryL-en",
     tenant: "default",
     variantCode: "agoraOxfordShirtIvoryL",
@@ -1737,7 +1737,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record101: {
+  "agoraOxfordShirtIvoryL-ar": {
     code: "agoraOxfordShirtIvoryL-ar",
     tenant: "default",
     variantCode: "agoraOxfordShirtIvoryL",
@@ -1754,7 +1754,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record102: {
+  "agoraOxfordShirtIvoryXL-en": {
     code: "agoraOxfordShirtIvoryXL-en",
     tenant: "default",
     variantCode: "agoraOxfordShirtIvoryXL",
@@ -1771,7 +1771,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record103: {
+  "agoraOxfordShirtIvoryXL-ar": {
     code: "agoraOxfordShirtIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraOxfordShirtIvoryXL",
@@ -1788,7 +1788,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record104: {
+  "agoraOxfordShirtBlackS-en": {
     code: "agoraOxfordShirtBlackS-en",
     tenant: "default",
     variantCode: "agoraOxfordShirtBlackS",
@@ -1805,7 +1805,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record105: {
+  "agoraOxfordShirtBlackS-ar": {
     code: "agoraOxfordShirtBlackS-ar",
     tenant: "default",
     variantCode: "agoraOxfordShirtBlackS",
@@ -1822,7 +1822,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record106: {
+  "agoraOxfordShirtBlackM-en": {
     code: "agoraOxfordShirtBlackM-en",
     tenant: "default",
     variantCode: "agoraOxfordShirtBlackM",
@@ -1839,7 +1839,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record107: {
+  "agoraOxfordShirtBlackM-ar": {
     code: "agoraOxfordShirtBlackM-ar",
     tenant: "default",
     variantCode: "agoraOxfordShirtBlackM",
@@ -1856,7 +1856,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record108: {
+  "agoraOxfordShirtBlackL-en": {
     code: "agoraOxfordShirtBlackL-en",
     tenant: "default",
     variantCode: "agoraOxfordShirtBlackL",
@@ -1873,7 +1873,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record109: {
+  "agoraOxfordShirtBlackL-ar": {
     code: "agoraOxfordShirtBlackL-ar",
     tenant: "default",
     variantCode: "agoraOxfordShirtBlackL",
@@ -1890,7 +1890,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record110: {
+  "agoraOxfordShirtBlackXL-en": {
     code: "agoraOxfordShirtBlackXL-en",
     tenant: "default",
     variantCode: "agoraOxfordShirtBlackXL",
@@ -1907,7 +1907,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record111: {
+  "agoraOxfordShirtBlackXL-ar": {
     code: "agoraOxfordShirtBlackXL-ar",
     tenant: "default",
     variantCode: "agoraOxfordShirtBlackXL",
@@ -1924,7 +1924,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record112: {
+  "agoraLinenCampShirtSandS-en": {
     code: "agoraLinenCampShirtSandS-en",
     tenant: "default",
     variantCode: "agoraLinenCampShirtSandS",
@@ -1941,7 +1941,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record113: {
+  "agoraLinenCampShirtSandS-ar": {
     code: "agoraLinenCampShirtSandS-ar",
     tenant: "default",
     variantCode: "agoraLinenCampShirtSandS",
@@ -1958,7 +1958,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record114: {
+  "agoraLinenCampShirtSandM-en": {
     code: "agoraLinenCampShirtSandM-en",
     tenant: "default",
     variantCode: "agoraLinenCampShirtSandM",
@@ -1975,7 +1975,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record115: {
+  "agoraLinenCampShirtSandM-ar": {
     code: "agoraLinenCampShirtSandM-ar",
     tenant: "default",
     variantCode: "agoraLinenCampShirtSandM",
@@ -1992,7 +1992,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record116: {
+  "agoraLinenCampShirtSandL-en": {
     code: "agoraLinenCampShirtSandL-en",
     tenant: "default",
     variantCode: "agoraLinenCampShirtSandL",
@@ -2009,7 +2009,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record117: {
+  "agoraLinenCampShirtSandL-ar": {
     code: "agoraLinenCampShirtSandL-ar",
     tenant: "default",
     variantCode: "agoraLinenCampShirtSandL",
@@ -2026,7 +2026,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record118: {
+  "agoraLinenCampShirtSandXL-en": {
     code: "agoraLinenCampShirtSandXL-en",
     tenant: "default",
     variantCode: "agoraLinenCampShirtSandXL",
@@ -2043,7 +2043,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record119: {
+  "agoraLinenCampShirtSandXL-ar": {
     code: "agoraLinenCampShirtSandXL-ar",
     tenant: "default",
     variantCode: "agoraLinenCampShirtSandXL",
@@ -2060,7 +2060,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record120: {
+  "agoraLinenCampShirtCocoaS-en": {
     code: "agoraLinenCampShirtCocoaS-en",
     tenant: "default",
     variantCode: "agoraLinenCampShirtCocoaS",
@@ -2077,7 +2077,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record121: {
+  "agoraLinenCampShirtCocoaS-ar": {
     code: "agoraLinenCampShirtCocoaS-ar",
     tenant: "default",
     variantCode: "agoraLinenCampShirtCocoaS",
@@ -2094,7 +2094,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record122: {
+  "agoraLinenCampShirtCocoaM-en": {
     code: "agoraLinenCampShirtCocoaM-en",
     tenant: "default",
     variantCode: "agoraLinenCampShirtCocoaM",
@@ -2111,7 +2111,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record123: {
+  "agoraLinenCampShirtCocoaM-ar": {
     code: "agoraLinenCampShirtCocoaM-ar",
     tenant: "default",
     variantCode: "agoraLinenCampShirtCocoaM",
@@ -2128,7 +2128,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record124: {
+  "agoraLinenCampShirtCocoaL-en": {
     code: "agoraLinenCampShirtCocoaL-en",
     tenant: "default",
     variantCode: "agoraLinenCampShirtCocoaL",
@@ -2145,7 +2145,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record125: {
+  "agoraLinenCampShirtCocoaL-ar": {
     code: "agoraLinenCampShirtCocoaL-ar",
     tenant: "default",
     variantCode: "agoraLinenCampShirtCocoaL",
@@ -2162,7 +2162,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record126: {
+  "agoraLinenCampShirtCocoaXL-en": {
     code: "agoraLinenCampShirtCocoaXL-en",
     tenant: "default",
     variantCode: "agoraLinenCampShirtCocoaXL",
@@ -2179,7 +2179,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record127: {
+  "agoraLinenCampShirtCocoaXL-ar": {
     code: "agoraLinenCampShirtCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraLinenCampShirtCocoaXL",
@@ -2196,7 +2196,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record128: {
+  "agoraTailoredChinoOliveS-en": {
     code: "agoraTailoredChinoOliveS-en",
     tenant: "default",
     variantCode: "agoraTailoredChinoOliveS",
@@ -2213,7 +2213,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record129: {
+  "agoraTailoredChinoOliveS-ar": {
     code: "agoraTailoredChinoOliveS-ar",
     tenant: "default",
     variantCode: "agoraTailoredChinoOliveS",
@@ -2230,7 +2230,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record130: {
+  "agoraTailoredChinoOliveM-en": {
     code: "agoraTailoredChinoOliveM-en",
     tenant: "default",
     variantCode: "agoraTailoredChinoOliveM",
@@ -2247,7 +2247,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record131: {
+  "agoraTailoredChinoOliveM-ar": {
     code: "agoraTailoredChinoOliveM-ar",
     tenant: "default",
     variantCode: "agoraTailoredChinoOliveM",
@@ -2264,7 +2264,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record132: {
+  "agoraTailoredChinoOliveL-en": {
     code: "agoraTailoredChinoOliveL-en",
     tenant: "default",
     variantCode: "agoraTailoredChinoOliveL",
@@ -2281,7 +2281,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record133: {
+  "agoraTailoredChinoOliveL-ar": {
     code: "agoraTailoredChinoOliveL-ar",
     tenant: "default",
     variantCode: "agoraTailoredChinoOliveL",
@@ -2298,7 +2298,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record134: {
+  "agoraTailoredChinoOliveXL-en": {
     code: "agoraTailoredChinoOliveXL-en",
     tenant: "default",
     variantCode: "agoraTailoredChinoOliveXL",
@@ -2315,7 +2315,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record135: {
+  "agoraTailoredChinoOliveXL-ar": {
     code: "agoraTailoredChinoOliveXL-ar",
     tenant: "default",
     variantCode: "agoraTailoredChinoOliveXL",
@@ -2332,7 +2332,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record136: {
+  "agoraTailoredChinoCreamS-en": {
     code: "agoraTailoredChinoCreamS-en",
     tenant: "default",
     variantCode: "agoraTailoredChinoCreamS",
@@ -2349,7 +2349,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record137: {
+  "agoraTailoredChinoCreamS-ar": {
     code: "agoraTailoredChinoCreamS-ar",
     tenant: "default",
     variantCode: "agoraTailoredChinoCreamS",
@@ -2366,7 +2366,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record138: {
+  "agoraTailoredChinoCreamM-en": {
     code: "agoraTailoredChinoCreamM-en",
     tenant: "default",
     variantCode: "agoraTailoredChinoCreamM",
@@ -2383,7 +2383,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record139: {
+  "agoraTailoredChinoCreamM-ar": {
     code: "agoraTailoredChinoCreamM-ar",
     tenant: "default",
     variantCode: "agoraTailoredChinoCreamM",
@@ -2400,7 +2400,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record140: {
+  "agoraTailoredChinoCreamL-en": {
     code: "agoraTailoredChinoCreamL-en",
     tenant: "default",
     variantCode: "agoraTailoredChinoCreamL",
@@ -2417,7 +2417,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record141: {
+  "agoraTailoredChinoCreamL-ar": {
     code: "agoraTailoredChinoCreamL-ar",
     tenant: "default",
     variantCode: "agoraTailoredChinoCreamL",
@@ -2434,7 +2434,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record142: {
+  "agoraTailoredChinoCreamXL-en": {
     code: "agoraTailoredChinoCreamXL-en",
     tenant: "default",
     variantCode: "agoraTailoredChinoCreamXL",
@@ -2451,7 +2451,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record143: {
+  "agoraTailoredChinoCreamXL-ar": {
     code: "agoraTailoredChinoCreamXL-ar",
     tenant: "default",
     variantCode: "agoraTailoredChinoCreamXL",
@@ -2468,7 +2468,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record144: {
+  "agoraRelaxedTrouserAmberS-en": {
     code: "agoraRelaxedTrouserAmberS-en",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserAmberS",
@@ -2485,7 +2485,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record145: {
+  "agoraRelaxedTrouserAmberS-ar": {
     code: "agoraRelaxedTrouserAmberS-ar",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserAmberS",
@@ -2502,7 +2502,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record146: {
+  "agoraRelaxedTrouserAmberM-en": {
     code: "agoraRelaxedTrouserAmberM-en",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserAmberM",
@@ -2519,7 +2519,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record147: {
+  "agoraRelaxedTrouserAmberM-ar": {
     code: "agoraRelaxedTrouserAmberM-ar",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserAmberM",
@@ -2536,7 +2536,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record148: {
+  "agoraRelaxedTrouserAmberL-en": {
     code: "agoraRelaxedTrouserAmberL-en",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserAmberL",
@@ -2553,7 +2553,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record149: {
+  "agoraRelaxedTrouserAmberL-ar": {
     code: "agoraRelaxedTrouserAmberL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserAmberL",
@@ -2570,7 +2570,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record150: {
+  "agoraRelaxedTrouserAmberXL-en": {
     code: "agoraRelaxedTrouserAmberXL-en",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserAmberXL",
@@ -2587,7 +2587,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record151: {
+  "agoraRelaxedTrouserAmberXL-ar": {
     code: "agoraRelaxedTrouserAmberXL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserAmberXL",
@@ -2604,7 +2604,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record152: {
+  "agoraRelaxedTrouserClayS-en": {
     code: "agoraRelaxedTrouserClayS-en",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserClayS",
@@ -2621,7 +2621,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record153: {
+  "agoraRelaxedTrouserClayS-ar": {
     code: "agoraRelaxedTrouserClayS-ar",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserClayS",
@@ -2638,7 +2638,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record154: {
+  "agoraRelaxedTrouserClayM-en": {
     code: "agoraRelaxedTrouserClayM-en",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserClayM",
@@ -2655,7 +2655,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record155: {
+  "agoraRelaxedTrouserClayM-ar": {
     code: "agoraRelaxedTrouserClayM-ar",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserClayM",
@@ -2672,7 +2672,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record156: {
+  "agoraRelaxedTrouserClayL-en": {
     code: "agoraRelaxedTrouserClayL-en",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserClayL",
@@ -2689,7 +2689,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record157: {
+  "agoraRelaxedTrouserClayL-ar": {
     code: "agoraRelaxedTrouserClayL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserClayL",
@@ -2706,7 +2706,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record158: {
+  "agoraRelaxedTrouserClayXL-en": {
     code: "agoraRelaxedTrouserClayXL-en",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserClayXL",
@@ -2723,7 +2723,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record159: {
+  "agoraRelaxedTrouserClayXL-ar": {
     code: "agoraRelaxedTrouserClayXL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedTrouserClayXL",
@@ -2740,7 +2740,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record160: {
+  "agoraCanvasBeltMistS-en": {
     code: "agoraCanvasBeltMistS-en",
     tenant: "default",
     variantCode: "agoraCanvasBeltMistS",
@@ -2757,7 +2757,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record161: {
+  "agoraCanvasBeltMistS-ar": {
     code: "agoraCanvasBeltMistS-ar",
     tenant: "default",
     variantCode: "agoraCanvasBeltMistS",
@@ -2774,7 +2774,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record162: {
+  "agoraCanvasBeltMistM-en": {
     code: "agoraCanvasBeltMistM-en",
     tenant: "default",
     variantCode: "agoraCanvasBeltMistM",
@@ -2791,7 +2791,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record163: {
+  "agoraCanvasBeltMistM-ar": {
     code: "agoraCanvasBeltMistM-ar",
     tenant: "default",
     variantCode: "agoraCanvasBeltMistM",
@@ -2808,7 +2808,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record164: {
+  "agoraCanvasBeltMistL-en": {
     code: "agoraCanvasBeltMistL-en",
     tenant: "default",
     variantCode: "agoraCanvasBeltMistL",
@@ -2825,7 +2825,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record165: {
+  "agoraCanvasBeltMistL-ar": {
     code: "agoraCanvasBeltMistL-ar",
     tenant: "default",
     variantCode: "agoraCanvasBeltMistL",
@@ -2842,7 +2842,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record166: {
+  "agoraCanvasBeltMistXL-en": {
     code: "agoraCanvasBeltMistXL-en",
     tenant: "default",
     variantCode: "agoraCanvasBeltMistXL",
@@ -2859,7 +2859,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record167: {
+  "agoraCanvasBeltMistXL-ar": {
     code: "agoraCanvasBeltMistXL-ar",
     tenant: "default",
     variantCode: "agoraCanvasBeltMistXL",
@@ -2876,7 +2876,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record168: {
+  "agoraCanvasBeltNavyS-en": {
     code: "agoraCanvasBeltNavyS-en",
     tenant: "default",
     variantCode: "agoraCanvasBeltNavyS",
@@ -2893,7 +2893,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record169: {
+  "agoraCanvasBeltNavyS-ar": {
     code: "agoraCanvasBeltNavyS-ar",
     tenant: "default",
     variantCode: "agoraCanvasBeltNavyS",
@@ -2910,7 +2910,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record170: {
+  "agoraCanvasBeltNavyM-en": {
     code: "agoraCanvasBeltNavyM-en",
     tenant: "default",
     variantCode: "agoraCanvasBeltNavyM",
@@ -2927,7 +2927,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record171: {
+  "agoraCanvasBeltNavyM-ar": {
     code: "agoraCanvasBeltNavyM-ar",
     tenant: "default",
     variantCode: "agoraCanvasBeltNavyM",
@@ -2944,7 +2944,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record172: {
+  "agoraCanvasBeltNavyL-en": {
     code: "agoraCanvasBeltNavyL-en",
     tenant: "default",
     variantCode: "agoraCanvasBeltNavyL",
@@ -2961,7 +2961,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record173: {
+  "agoraCanvasBeltNavyL-ar": {
     code: "agoraCanvasBeltNavyL-ar",
     tenant: "default",
     variantCode: "agoraCanvasBeltNavyL",
@@ -2978,7 +2978,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record174: {
+  "agoraCanvasBeltNavyXL-en": {
     code: "agoraCanvasBeltNavyXL-en",
     tenant: "default",
     variantCode: "agoraCanvasBeltNavyXL",
@@ -2995,7 +2995,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record175: {
+  "agoraCanvasBeltNavyXL-ar": {
     code: "agoraCanvasBeltNavyXL-ar",
     tenant: "default",
     variantCode: "agoraCanvasBeltNavyXL",
@@ -3012,7 +3012,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record176: {
+  "agoraWoolCapRoseS-en": {
     code: "agoraWoolCapRoseS-en",
     tenant: "default",
     variantCode: "agoraWoolCapRoseS",
@@ -3029,7 +3029,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record177: {
+  "agoraWoolCapRoseS-ar": {
     code: "agoraWoolCapRoseS-ar",
     tenant: "default",
     variantCode: "agoraWoolCapRoseS",
@@ -3046,7 +3046,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record178: {
+  "agoraWoolCapRoseM-en": {
     code: "agoraWoolCapRoseM-en",
     tenant: "default",
     variantCode: "agoraWoolCapRoseM",
@@ -3063,7 +3063,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record179: {
+  "agoraWoolCapRoseM-ar": {
     code: "agoraWoolCapRoseM-ar",
     tenant: "default",
     variantCode: "agoraWoolCapRoseM",
@@ -3080,7 +3080,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record180: {
+  "agoraWoolCapRoseL-en": {
     code: "agoraWoolCapRoseL-en",
     tenant: "default",
     variantCode: "agoraWoolCapRoseL",
@@ -3097,7 +3097,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record181: {
+  "agoraWoolCapRoseL-ar": {
     code: "agoraWoolCapRoseL-ar",
     tenant: "default",
     variantCode: "agoraWoolCapRoseL",
@@ -3114,7 +3114,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record182: {
+  "agoraWoolCapRoseXL-en": {
     code: "agoraWoolCapRoseXL-en",
     tenant: "default",
     variantCode: "agoraWoolCapRoseXL",
@@ -3131,7 +3131,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record183: {
+  "agoraWoolCapRoseXL-ar": {
     code: "agoraWoolCapRoseXL-ar",
     tenant: "default",
     variantCode: "agoraWoolCapRoseXL",
@@ -3148,7 +3148,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record184: {
+  "agoraWoolCapOatS-en": {
     code: "agoraWoolCapOatS-en",
     tenant: "default",
     variantCode: "agoraWoolCapOatS",
@@ -3165,7 +3165,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record185: {
+  "agoraWoolCapOatS-ar": {
     code: "agoraWoolCapOatS-ar",
     tenant: "default",
     variantCode: "agoraWoolCapOatS",
@@ -3182,7 +3182,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record186: {
+  "agoraWoolCapOatM-en": {
     code: "agoraWoolCapOatM-en",
     tenant: "default",
     variantCode: "agoraWoolCapOatM",
@@ -3199,7 +3199,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record187: {
+  "agoraWoolCapOatM-ar": {
     code: "agoraWoolCapOatM-ar",
     tenant: "default",
     variantCode: "agoraWoolCapOatM",
@@ -3216,7 +3216,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record188: {
+  "agoraWoolCapOatL-en": {
     code: "agoraWoolCapOatL-en",
     tenant: "default",
     variantCode: "agoraWoolCapOatL",
@@ -3233,7 +3233,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record189: {
+  "agoraWoolCapOatL-ar": {
     code: "agoraWoolCapOatL-ar",
     tenant: "default",
     variantCode: "agoraWoolCapOatL",
@@ -3250,7 +3250,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record190: {
+  "agoraWoolCapOatXL-en": {
     code: "agoraWoolCapOatXL-en",
     tenant: "default",
     variantCode: "agoraWoolCapOatXL",
@@ -3267,7 +3267,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record191: {
+  "agoraWoolCapOatXL-ar": {
     code: "agoraWoolCapOatXL-ar",
     tenant: "default",
     variantCode: "agoraWoolCapOatXL",
@@ -3284,7 +3284,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record192: {
+  "agoraStretchStrapTopIvoryS-en": {
     code: "agoraStretchStrapTopIvoryS-en",
     tenant: "default",
     variantCode: "agoraStretchStrapTopIvoryS",
@@ -3301,7 +3301,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record193: {
+  "agoraStretchStrapTopIvoryS-ar": {
     code: "agoraStretchStrapTopIvoryS-ar",
     tenant: "default",
     variantCode: "agoraStretchStrapTopIvoryS",
@@ -3318,7 +3318,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record194: {
+  "agoraStretchStrapTopIvoryM-en": {
     code: "agoraStretchStrapTopIvoryM-en",
     tenant: "default",
     variantCode: "agoraStretchStrapTopIvoryM",
@@ -3335,7 +3335,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record195: {
+  "agoraStretchStrapTopIvoryM-ar": {
     code: "agoraStretchStrapTopIvoryM-ar",
     tenant: "default",
     variantCode: "agoraStretchStrapTopIvoryM",
@@ -3352,7 +3352,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record196: {
+  "agoraStretchStrapTopIvoryL-en": {
     code: "agoraStretchStrapTopIvoryL-en",
     tenant: "default",
     variantCode: "agoraStretchStrapTopIvoryL",
@@ -3369,7 +3369,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record197: {
+  "agoraStretchStrapTopIvoryL-ar": {
     code: "agoraStretchStrapTopIvoryL-ar",
     tenant: "default",
     variantCode: "agoraStretchStrapTopIvoryL",
@@ -3386,7 +3386,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record198: {
+  "agoraStretchStrapTopIvoryXL-en": {
     code: "agoraStretchStrapTopIvoryXL-en",
     tenant: "default",
     variantCode: "agoraStretchStrapTopIvoryXL",
@@ -3403,7 +3403,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record199: {
+  "agoraStretchStrapTopIvoryXL-ar": {
     code: "agoraStretchStrapTopIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraStretchStrapTopIvoryXL",
@@ -3420,7 +3420,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record200: {
+  "agoraStretchStrapTopBlackS-en": {
     code: "agoraStretchStrapTopBlackS-en",
     tenant: "default",
     variantCode: "agoraStretchStrapTopBlackS",
@@ -3437,7 +3437,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record201: {
+  "agoraStretchStrapTopBlackS-ar": {
     code: "agoraStretchStrapTopBlackS-ar",
     tenant: "default",
     variantCode: "agoraStretchStrapTopBlackS",
@@ -3454,7 +3454,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record202: {
+  "agoraStretchStrapTopBlackM-en": {
     code: "agoraStretchStrapTopBlackM-en",
     tenant: "default",
     variantCode: "agoraStretchStrapTopBlackM",
@@ -3471,7 +3471,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record203: {
+  "agoraStretchStrapTopBlackM-ar": {
     code: "agoraStretchStrapTopBlackM-ar",
     tenant: "default",
     variantCode: "agoraStretchStrapTopBlackM",
@@ -3488,7 +3488,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record204: {
+  "agoraStretchStrapTopBlackL-en": {
     code: "agoraStretchStrapTopBlackL-en",
     tenant: "default",
     variantCode: "agoraStretchStrapTopBlackL",
@@ -3505,7 +3505,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record205: {
+  "agoraStretchStrapTopBlackL-ar": {
     code: "agoraStretchStrapTopBlackL-ar",
     tenant: "default",
     variantCode: "agoraStretchStrapTopBlackL",
@@ -3522,7 +3522,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record206: {
+  "agoraStretchStrapTopBlackXL-en": {
     code: "agoraStretchStrapTopBlackXL-en",
     tenant: "default",
     variantCode: "agoraStretchStrapTopBlackXL",
@@ -3539,7 +3539,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record207: {
+  "agoraStretchStrapTopBlackXL-ar": {
     code: "agoraStretchStrapTopBlackXL-ar",
     tenant: "default",
     variantCode: "agoraStretchStrapTopBlackXL",
@@ -3556,7 +3556,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record208: {
+  "agoraRamiePocketShirtSandS-en": {
     code: "agoraRamiePocketShirtSandS-en",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtSandS",
@@ -3573,7 +3573,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record209: {
+  "agoraRamiePocketShirtSandS-ar": {
     code: "agoraRamiePocketShirtSandS-ar",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtSandS",
@@ -3590,7 +3590,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record210: {
+  "agoraRamiePocketShirtSandM-en": {
     code: "agoraRamiePocketShirtSandM-en",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtSandM",
@@ -3607,7 +3607,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record211: {
+  "agoraRamiePocketShirtSandM-ar": {
     code: "agoraRamiePocketShirtSandM-ar",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtSandM",
@@ -3624,7 +3624,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record212: {
+  "agoraRamiePocketShirtSandL-en": {
     code: "agoraRamiePocketShirtSandL-en",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtSandL",
@@ -3641,7 +3641,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record213: {
+  "agoraRamiePocketShirtSandL-ar": {
     code: "agoraRamiePocketShirtSandL-ar",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtSandL",
@@ -3658,7 +3658,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record214: {
+  "agoraRamiePocketShirtSandXL-en": {
     code: "agoraRamiePocketShirtSandXL-en",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtSandXL",
@@ -3675,7 +3675,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record215: {
+  "agoraRamiePocketShirtSandXL-ar": {
     code: "agoraRamiePocketShirtSandXL-ar",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtSandXL",
@@ -3692,7 +3692,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record216: {
+  "agoraRamiePocketShirtCocoaS-en": {
     code: "agoraRamiePocketShirtCocoaS-en",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtCocoaS",
@@ -3709,7 +3709,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record217: {
+  "agoraRamiePocketShirtCocoaS-ar": {
     code: "agoraRamiePocketShirtCocoaS-ar",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtCocoaS",
@@ -3726,7 +3726,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record218: {
+  "agoraRamiePocketShirtCocoaM-en": {
     code: "agoraRamiePocketShirtCocoaM-en",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtCocoaM",
@@ -3743,7 +3743,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record219: {
+  "agoraRamiePocketShirtCocoaM-ar": {
     code: "agoraRamiePocketShirtCocoaM-ar",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtCocoaM",
@@ -3760,7 +3760,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record220: {
+  "agoraRamiePocketShirtCocoaL-en": {
     code: "agoraRamiePocketShirtCocoaL-en",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtCocoaL",
@@ -3777,7 +3777,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record221: {
+  "agoraRamiePocketShirtCocoaL-ar": {
     code: "agoraRamiePocketShirtCocoaL-ar",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtCocoaL",
@@ -3794,7 +3794,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record222: {
+  "agoraRamiePocketShirtCocoaXL-en": {
     code: "agoraRamiePocketShirtCocoaXL-en",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtCocoaXL",
@@ -3811,7 +3811,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record223: {
+  "agoraRamiePocketShirtCocoaXL-ar": {
     code: "agoraRamiePocketShirtCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraRamiePocketShirtCocoaXL",
@@ -3828,7 +3828,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record224: {
+  "agoraRattanHandleBagOliveS-en": {
     code: "agoraRattanHandleBagOliveS-en",
     tenant: "default",
     variantCode: "agoraRattanHandleBagOliveS",
@@ -3845,7 +3845,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record225: {
+  "agoraRattanHandleBagOliveS-ar": {
     code: "agoraRattanHandleBagOliveS-ar",
     tenant: "default",
     variantCode: "agoraRattanHandleBagOliveS",
@@ -3862,7 +3862,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record226: {
+  "agoraRattanHandleBagOliveM-en": {
     code: "agoraRattanHandleBagOliveM-en",
     tenant: "default",
     variantCode: "agoraRattanHandleBagOliveM",
@@ -3879,7 +3879,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record227: {
+  "agoraRattanHandleBagOliveM-ar": {
     code: "agoraRattanHandleBagOliveM-ar",
     tenant: "default",
     variantCode: "agoraRattanHandleBagOliveM",
@@ -3896,7 +3896,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record228: {
+  "agoraRattanHandleBagOliveL-en": {
     code: "agoraRattanHandleBagOliveL-en",
     tenant: "default",
     variantCode: "agoraRattanHandleBagOliveL",
@@ -3913,7 +3913,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record229: {
+  "agoraRattanHandleBagOliveL-ar": {
     code: "agoraRattanHandleBagOliveL-ar",
     tenant: "default",
     variantCode: "agoraRattanHandleBagOliveL",
@@ -3930,7 +3930,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record230: {
+  "agoraRattanHandleBagOliveXL-en": {
     code: "agoraRattanHandleBagOliveXL-en",
     tenant: "default",
     variantCode: "agoraRattanHandleBagOliveXL",
@@ -3947,7 +3947,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record231: {
+  "agoraRattanHandleBagOliveXL-ar": {
     code: "agoraRattanHandleBagOliveXL-ar",
     tenant: "default",
     variantCode: "agoraRattanHandleBagOliveXL",
@@ -3964,7 +3964,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record232: {
+  "agoraRattanHandleBagCreamS-en": {
     code: "agoraRattanHandleBagCreamS-en",
     tenant: "default",
     variantCode: "agoraRattanHandleBagCreamS",
@@ -3981,7 +3981,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record233: {
+  "agoraRattanHandleBagCreamS-ar": {
     code: "agoraRattanHandleBagCreamS-ar",
     tenant: "default",
     variantCode: "agoraRattanHandleBagCreamS",
@@ -3998,7 +3998,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record234: {
+  "agoraRattanHandleBagCreamM-en": {
     code: "agoraRattanHandleBagCreamM-en",
     tenant: "default",
     variantCode: "agoraRattanHandleBagCreamM",
@@ -4015,7 +4015,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record235: {
+  "agoraRattanHandleBagCreamM-ar": {
     code: "agoraRattanHandleBagCreamM-ar",
     tenant: "default",
     variantCode: "agoraRattanHandleBagCreamM",
@@ -4032,7 +4032,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record236: {
+  "agoraRattanHandleBagCreamL-en": {
     code: "agoraRattanHandleBagCreamL-en",
     tenant: "default",
     variantCode: "agoraRattanHandleBagCreamL",
@@ -4049,7 +4049,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record237: {
+  "agoraRattanHandleBagCreamL-ar": {
     code: "agoraRattanHandleBagCreamL-ar",
     tenant: "default",
     variantCode: "agoraRattanHandleBagCreamL",
@@ -4066,7 +4066,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record238: {
+  "agoraRattanHandleBagCreamXL-en": {
     code: "agoraRattanHandleBagCreamXL-en",
     tenant: "default",
     variantCode: "agoraRattanHandleBagCreamXL",
@@ -4083,7 +4083,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record239: {
+  "agoraRattanHandleBagCreamXL-ar": {
     code: "agoraRattanHandleBagCreamXL-ar",
     tenant: "default",
     variantCode: "agoraRattanHandleBagCreamXL",
@@ -4100,7 +4100,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record240: {
+  "agoraStripedKnitDressAmberS-en": {
     code: "agoraStripedKnitDressAmberS-en",
     tenant: "default",
     variantCode: "agoraStripedKnitDressAmberS",
@@ -4117,7 +4117,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record241: {
+  "agoraStripedKnitDressAmberS-ar": {
     code: "agoraStripedKnitDressAmberS-ar",
     tenant: "default",
     variantCode: "agoraStripedKnitDressAmberS",
@@ -4134,7 +4134,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record242: {
+  "agoraStripedKnitDressAmberM-en": {
     code: "agoraStripedKnitDressAmberM-en",
     tenant: "default",
     variantCode: "agoraStripedKnitDressAmberM",
@@ -4151,7 +4151,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record243: {
+  "agoraStripedKnitDressAmberM-ar": {
     code: "agoraStripedKnitDressAmberM-ar",
     tenant: "default",
     variantCode: "agoraStripedKnitDressAmberM",
@@ -4168,7 +4168,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record244: {
+  "agoraStripedKnitDressAmberL-en": {
     code: "agoraStripedKnitDressAmberL-en",
     tenant: "default",
     variantCode: "agoraStripedKnitDressAmberL",
@@ -4185,7 +4185,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record245: {
+  "agoraStripedKnitDressAmberL-ar": {
     code: "agoraStripedKnitDressAmberL-ar",
     tenant: "default",
     variantCode: "agoraStripedKnitDressAmberL",
@@ -4202,7 +4202,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record246: {
+  "agoraStripedKnitDressAmberXL-en": {
     code: "agoraStripedKnitDressAmberXL-en",
     tenant: "default",
     variantCode: "agoraStripedKnitDressAmberXL",
@@ -4219,7 +4219,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record247: {
+  "agoraStripedKnitDressAmberXL-ar": {
     code: "agoraStripedKnitDressAmberXL-ar",
     tenant: "default",
     variantCode: "agoraStripedKnitDressAmberXL",
@@ -4236,7 +4236,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record248: {
+  "agoraStripedKnitDressClayS-en": {
     code: "agoraStripedKnitDressClayS-en",
     tenant: "default",
     variantCode: "agoraStripedKnitDressClayS",
@@ -4253,7 +4253,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record249: {
+  "agoraStripedKnitDressClayS-ar": {
     code: "agoraStripedKnitDressClayS-ar",
     tenant: "default",
     variantCode: "agoraStripedKnitDressClayS",
@@ -4270,7 +4270,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record250: {
+  "agoraStripedKnitDressClayM-en": {
     code: "agoraStripedKnitDressClayM-en",
     tenant: "default",
     variantCode: "agoraStripedKnitDressClayM",
@@ -4287,7 +4287,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record251: {
+  "agoraStripedKnitDressClayM-ar": {
     code: "agoraStripedKnitDressClayM-ar",
     tenant: "default",
     variantCode: "agoraStripedKnitDressClayM",
@@ -4304,7 +4304,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record252: {
+  "agoraStripedKnitDressClayL-en": {
     code: "agoraStripedKnitDressClayL-en",
     tenant: "default",
     variantCode: "agoraStripedKnitDressClayL",
@@ -4321,7 +4321,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record253: {
+  "agoraStripedKnitDressClayL-ar": {
     code: "agoraStripedKnitDressClayL-ar",
     tenant: "default",
     variantCode: "agoraStripedKnitDressClayL",
@@ -4338,7 +4338,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record254: {
+  "agoraStripedKnitDressClayXL-en": {
     code: "agoraStripedKnitDressClayXL-en",
     tenant: "default",
     variantCode: "agoraStripedKnitDressClayXL",
@@ -4355,7 +4355,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record255: {
+  "agoraStripedKnitDressClayXL-ar": {
     code: "agoraStripedKnitDressClayXL-ar",
     tenant: "default",
     variantCode: "agoraStripedKnitDressClayXL",
@@ -4372,7 +4372,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record256: {
+  "agoraBeltWrapDressMistS-en": {
     code: "agoraBeltWrapDressMistS-en",
     tenant: "default",
     variantCode: "agoraBeltWrapDressMistS",
@@ -4389,7 +4389,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record257: {
+  "agoraBeltWrapDressMistS-ar": {
     code: "agoraBeltWrapDressMistS-ar",
     tenant: "default",
     variantCode: "agoraBeltWrapDressMistS",
@@ -4406,7 +4406,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record258: {
+  "agoraBeltWrapDressMistM-en": {
     code: "agoraBeltWrapDressMistM-en",
     tenant: "default",
     variantCode: "agoraBeltWrapDressMistM",
@@ -4423,7 +4423,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record259: {
+  "agoraBeltWrapDressMistM-ar": {
     code: "agoraBeltWrapDressMistM-ar",
     tenant: "default",
     variantCode: "agoraBeltWrapDressMistM",
@@ -4440,7 +4440,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record260: {
+  "agoraBeltWrapDressMistL-en": {
     code: "agoraBeltWrapDressMistL-en",
     tenant: "default",
     variantCode: "agoraBeltWrapDressMistL",
@@ -4457,7 +4457,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record261: {
+  "agoraBeltWrapDressMistL-ar": {
     code: "agoraBeltWrapDressMistL-ar",
     tenant: "default",
     variantCode: "agoraBeltWrapDressMistL",
@@ -4474,7 +4474,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record262: {
+  "agoraBeltWrapDressMistXL-en": {
     code: "agoraBeltWrapDressMistXL-en",
     tenant: "default",
     variantCode: "agoraBeltWrapDressMistXL",
@@ -4491,7 +4491,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record263: {
+  "agoraBeltWrapDressMistXL-ar": {
     code: "agoraBeltWrapDressMistXL-ar",
     tenant: "default",
     variantCode: "agoraBeltWrapDressMistXL",
@@ -4508,7 +4508,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record264: {
+  "agoraBeltWrapDressNavyS-en": {
     code: "agoraBeltWrapDressNavyS-en",
     tenant: "default",
     variantCode: "agoraBeltWrapDressNavyS",
@@ -4525,7 +4525,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record265: {
+  "agoraBeltWrapDressNavyS-ar": {
     code: "agoraBeltWrapDressNavyS-ar",
     tenant: "default",
     variantCode: "agoraBeltWrapDressNavyS",
@@ -4542,7 +4542,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record266: {
+  "agoraBeltWrapDressNavyM-en": {
     code: "agoraBeltWrapDressNavyM-en",
     tenant: "default",
     variantCode: "agoraBeltWrapDressNavyM",
@@ -4559,7 +4559,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record267: {
+  "agoraBeltWrapDressNavyM-ar": {
     code: "agoraBeltWrapDressNavyM-ar",
     tenant: "default",
     variantCode: "agoraBeltWrapDressNavyM",
@@ -4576,7 +4576,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record268: {
+  "agoraBeltWrapDressNavyL-en": {
     code: "agoraBeltWrapDressNavyL-en",
     tenant: "default",
     variantCode: "agoraBeltWrapDressNavyL",
@@ -4593,7 +4593,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record269: {
+  "agoraBeltWrapDressNavyL-ar": {
     code: "agoraBeltWrapDressNavyL-ar",
     tenant: "default",
     variantCode: "agoraBeltWrapDressNavyL",
@@ -4610,7 +4610,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record270: {
+  "agoraBeltWrapDressNavyXL-en": {
     code: "agoraBeltWrapDressNavyXL-en",
     tenant: "default",
     variantCode: "agoraBeltWrapDressNavyXL",
@@ -4627,7 +4627,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record271: {
+  "agoraBeltWrapDressNavyXL-ar": {
     code: "agoraBeltWrapDressNavyXL-ar",
     tenant: "default",
     variantCode: "agoraBeltWrapDressNavyXL",
@@ -4644,7 +4644,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record272: {
+  "agoraDoubleButtonTrenchRoseS-en": {
     code: "agoraDoubleButtonTrenchRoseS-en",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchRoseS",
@@ -4661,7 +4661,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record273: {
+  "agoraDoubleButtonTrenchRoseS-ar": {
     code: "agoraDoubleButtonTrenchRoseS-ar",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchRoseS",
@@ -4678,7 +4678,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record274: {
+  "agoraDoubleButtonTrenchRoseM-en": {
     code: "agoraDoubleButtonTrenchRoseM-en",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchRoseM",
@@ -4695,7 +4695,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record275: {
+  "agoraDoubleButtonTrenchRoseM-ar": {
     code: "agoraDoubleButtonTrenchRoseM-ar",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchRoseM",
@@ -4712,7 +4712,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record276: {
+  "agoraDoubleButtonTrenchRoseL-en": {
     code: "agoraDoubleButtonTrenchRoseL-en",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchRoseL",
@@ -4729,7 +4729,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record277: {
+  "agoraDoubleButtonTrenchRoseL-ar": {
     code: "agoraDoubleButtonTrenchRoseL-ar",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchRoseL",
@@ -4746,7 +4746,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record278: {
+  "agoraDoubleButtonTrenchRoseXL-en": {
     code: "agoraDoubleButtonTrenchRoseXL-en",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchRoseXL",
@@ -4763,7 +4763,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record279: {
+  "agoraDoubleButtonTrenchRoseXL-ar": {
     code: "agoraDoubleButtonTrenchRoseXL-ar",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchRoseXL",
@@ -4780,7 +4780,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record280: {
+  "agoraDoubleButtonTrenchOatS-en": {
     code: "agoraDoubleButtonTrenchOatS-en",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchOatS",
@@ -4797,7 +4797,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record281: {
+  "agoraDoubleButtonTrenchOatS-ar": {
     code: "agoraDoubleButtonTrenchOatS-ar",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchOatS",
@@ -4814,7 +4814,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record282: {
+  "agoraDoubleButtonTrenchOatM-en": {
     code: "agoraDoubleButtonTrenchOatM-en",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchOatM",
@@ -4831,7 +4831,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record283: {
+  "agoraDoubleButtonTrenchOatM-ar": {
     code: "agoraDoubleButtonTrenchOatM-ar",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchOatM",
@@ -4848,7 +4848,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record284: {
+  "agoraDoubleButtonTrenchOatL-en": {
     code: "agoraDoubleButtonTrenchOatL-en",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchOatL",
@@ -4865,7 +4865,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record285: {
+  "agoraDoubleButtonTrenchOatL-ar": {
     code: "agoraDoubleButtonTrenchOatL-ar",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchOatL",
@@ -4882,7 +4882,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record286: {
+  "agoraDoubleButtonTrenchOatXL-en": {
     code: "agoraDoubleButtonTrenchOatXL-en",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchOatXL",
@@ -4899,7 +4899,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record287: {
+  "agoraDoubleButtonTrenchOatXL-ar": {
     code: "agoraDoubleButtonTrenchOatXL-ar",
     tenant: "default",
     variantCode: "agoraDoubleButtonTrenchOatXL",
@@ -4916,7 +4916,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record288: {
+  "agoraButtonedCottonShirtIvoryS-en": {
     code: "agoraButtonedCottonShirtIvoryS-en",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtIvoryS",
@@ -4933,7 +4933,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record289: {
+  "agoraButtonedCottonShirtIvoryS-ar": {
     code: "agoraButtonedCottonShirtIvoryS-ar",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtIvoryS",
@@ -4950,7 +4950,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record290: {
+  "agoraButtonedCottonShirtIvoryM-en": {
     code: "agoraButtonedCottonShirtIvoryM-en",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtIvoryM",
@@ -4967,7 +4967,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record291: {
+  "agoraButtonedCottonShirtIvoryM-ar": {
     code: "agoraButtonedCottonShirtIvoryM-ar",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtIvoryM",
@@ -4984,7 +4984,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record292: {
+  "agoraButtonedCottonShirtIvoryL-en": {
     code: "agoraButtonedCottonShirtIvoryL-en",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtIvoryL",
@@ -5001,7 +5001,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record293: {
+  "agoraButtonedCottonShirtIvoryL-ar": {
     code: "agoraButtonedCottonShirtIvoryL-ar",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtIvoryL",
@@ -5018,7 +5018,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record294: {
+  "agoraButtonedCottonShirtIvoryXL-en": {
     code: "agoraButtonedCottonShirtIvoryXL-en",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtIvoryXL",
@@ -5035,7 +5035,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record295: {
+  "agoraButtonedCottonShirtIvoryXL-ar": {
     code: "agoraButtonedCottonShirtIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtIvoryXL",
@@ -5052,7 +5052,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record296: {
+  "agoraButtonedCottonShirtBlackS-en": {
     code: "agoraButtonedCottonShirtBlackS-en",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtBlackS",
@@ -5069,7 +5069,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record297: {
+  "agoraButtonedCottonShirtBlackS-ar": {
     code: "agoraButtonedCottonShirtBlackS-ar",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtBlackS",
@@ -5086,7 +5086,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record298: {
+  "agoraButtonedCottonShirtBlackM-en": {
     code: "agoraButtonedCottonShirtBlackM-en",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtBlackM",
@@ -5103,7 +5103,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record299: {
+  "agoraButtonedCottonShirtBlackM-ar": {
     code: "agoraButtonedCottonShirtBlackM-ar",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtBlackM",
@@ -5120,7 +5120,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record300: {
+  "agoraButtonedCottonShirtBlackL-en": {
     code: "agoraButtonedCottonShirtBlackL-en",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtBlackL",
@@ -5137,7 +5137,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record301: {
+  "agoraButtonedCottonShirtBlackL-ar": {
     code: "agoraButtonedCottonShirtBlackL-ar",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtBlackL",
@@ -5154,7 +5154,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record302: {
+  "agoraButtonedCottonShirtBlackXL-en": {
     code: "agoraButtonedCottonShirtBlackXL-en",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtBlackXL",
@@ -5171,7 +5171,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record303: {
+  "agoraButtonedCottonShirtBlackXL-ar": {
     code: "agoraButtonedCottonShirtBlackXL-ar",
     tenant: "default",
     variantCode: "agoraButtonedCottonShirtBlackXL",
@@ -5188,7 +5188,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record304: {
+  "agoraLayeredTankTopSandS-en": {
     code: "agoraLayeredTankTopSandS-en",
     tenant: "default",
     variantCode: "agoraLayeredTankTopSandS",
@@ -5205,7 +5205,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record305: {
+  "agoraLayeredTankTopSandS-ar": {
     code: "agoraLayeredTankTopSandS-ar",
     tenant: "default",
     variantCode: "agoraLayeredTankTopSandS",
@@ -5222,7 +5222,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record306: {
+  "agoraLayeredTankTopSandM-en": {
     code: "agoraLayeredTankTopSandM-en",
     tenant: "default",
     variantCode: "agoraLayeredTankTopSandM",
@@ -5239,7 +5239,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record307: {
+  "agoraLayeredTankTopSandM-ar": {
     code: "agoraLayeredTankTopSandM-ar",
     tenant: "default",
     variantCode: "agoraLayeredTankTopSandM",
@@ -5256,7 +5256,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record308: {
+  "agoraLayeredTankTopSandL-en": {
     code: "agoraLayeredTankTopSandL-en",
     tenant: "default",
     variantCode: "agoraLayeredTankTopSandL",
@@ -5273,7 +5273,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record309: {
+  "agoraLayeredTankTopSandL-ar": {
     code: "agoraLayeredTankTopSandL-ar",
     tenant: "default",
     variantCode: "agoraLayeredTankTopSandL",
@@ -5290,7 +5290,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record310: {
+  "agoraLayeredTankTopSandXL-en": {
     code: "agoraLayeredTankTopSandXL-en",
     tenant: "default",
     variantCode: "agoraLayeredTankTopSandXL",
@@ -5307,7 +5307,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record311: {
+  "agoraLayeredTankTopSandXL-ar": {
     code: "agoraLayeredTankTopSandXL-ar",
     tenant: "default",
     variantCode: "agoraLayeredTankTopSandXL",
@@ -5324,7 +5324,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record312: {
+  "agoraLayeredTankTopCocoaS-en": {
     code: "agoraLayeredTankTopCocoaS-en",
     tenant: "default",
     variantCode: "agoraLayeredTankTopCocoaS",
@@ -5341,7 +5341,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record313: {
+  "agoraLayeredTankTopCocoaS-ar": {
     code: "agoraLayeredTankTopCocoaS-ar",
     tenant: "default",
     variantCode: "agoraLayeredTankTopCocoaS",
@@ -5358,7 +5358,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record314: {
+  "agoraLayeredTankTopCocoaM-en": {
     code: "agoraLayeredTankTopCocoaM-en",
     tenant: "default",
     variantCode: "agoraLayeredTankTopCocoaM",
@@ -5375,7 +5375,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record315: {
+  "agoraLayeredTankTopCocoaM-ar": {
     code: "agoraLayeredTankTopCocoaM-ar",
     tenant: "default",
     variantCode: "agoraLayeredTankTopCocoaM",
@@ -5392,7 +5392,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record316: {
+  "agoraLayeredTankTopCocoaL-en": {
     code: "agoraLayeredTankTopCocoaL-en",
     tenant: "default",
     variantCode: "agoraLayeredTankTopCocoaL",
@@ -5409,7 +5409,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record317: {
+  "agoraLayeredTankTopCocoaL-ar": {
     code: "agoraLayeredTankTopCocoaL-ar",
     tenant: "default",
     variantCode: "agoraLayeredTankTopCocoaL",
@@ -5426,7 +5426,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record318: {
+  "agoraLayeredTankTopCocoaXL-en": {
     code: "agoraLayeredTankTopCocoaXL-en",
     tenant: "default",
     variantCode: "agoraLayeredTankTopCocoaXL",
@@ -5443,7 +5443,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record319: {
+  "agoraLayeredTankTopCocoaXL-ar": {
     code: "agoraLayeredTankTopCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraLayeredTankTopCocoaXL",
@@ -5460,7 +5460,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record320: {
+  "agoraPleatedKnitDressOliveS-en": {
     code: "agoraPleatedKnitDressOliveS-en",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressOliveS",
@@ -5477,7 +5477,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record321: {
+  "agoraPleatedKnitDressOliveS-ar": {
     code: "agoraPleatedKnitDressOliveS-ar",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressOliveS",
@@ -5494,7 +5494,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record322: {
+  "agoraPleatedKnitDressOliveM-en": {
     code: "agoraPleatedKnitDressOliveM-en",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressOliveM",
@@ -5511,7 +5511,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record323: {
+  "agoraPleatedKnitDressOliveM-ar": {
     code: "agoraPleatedKnitDressOliveM-ar",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressOliveM",
@@ -5528,7 +5528,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record324: {
+  "agoraPleatedKnitDressOliveL-en": {
     code: "agoraPleatedKnitDressOliveL-en",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressOliveL",
@@ -5545,7 +5545,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record325: {
+  "agoraPleatedKnitDressOliveL-ar": {
     code: "agoraPleatedKnitDressOliveL-ar",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressOliveL",
@@ -5562,7 +5562,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record326: {
+  "agoraPleatedKnitDressOliveXL-en": {
     code: "agoraPleatedKnitDressOliveXL-en",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressOliveXL",
@@ -5579,7 +5579,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record327: {
+  "agoraPleatedKnitDressOliveXL-ar": {
     code: "agoraPleatedKnitDressOliveXL-ar",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressOliveXL",
@@ -5596,7 +5596,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record328: {
+  "agoraPleatedKnitDressCreamS-en": {
     code: "agoraPleatedKnitDressCreamS-en",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressCreamS",
@@ -5613,7 +5613,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record329: {
+  "agoraPleatedKnitDressCreamS-ar": {
     code: "agoraPleatedKnitDressCreamS-ar",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressCreamS",
@@ -5630,7 +5630,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record330: {
+  "agoraPleatedKnitDressCreamM-en": {
     code: "agoraPleatedKnitDressCreamM-en",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressCreamM",
@@ -5647,7 +5647,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record331: {
+  "agoraPleatedKnitDressCreamM-ar": {
     code: "agoraPleatedKnitDressCreamM-ar",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressCreamM",
@@ -5664,7 +5664,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record332: {
+  "agoraPleatedKnitDressCreamL-en": {
     code: "agoraPleatedKnitDressCreamL-en",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressCreamL",
@@ -5681,7 +5681,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record333: {
+  "agoraPleatedKnitDressCreamL-ar": {
     code: "agoraPleatedKnitDressCreamL-ar",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressCreamL",
@@ -5698,7 +5698,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record334: {
+  "agoraPleatedKnitDressCreamXL-en": {
     code: "agoraPleatedKnitDressCreamXL-en",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressCreamXL",
@@ -5715,7 +5715,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record335: {
+  "agoraPleatedKnitDressCreamXL-ar": {
     code: "agoraPleatedKnitDressCreamXL-ar",
     tenant: "default",
     variantCode: "agoraPleatedKnitDressCreamXL",
@@ -5732,7 +5732,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record336: {
+  "agoraMinimalSlipDressAmberS-en": {
     code: "agoraMinimalSlipDressAmberS-en",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressAmberS",
@@ -5749,7 +5749,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record337: {
+  "agoraMinimalSlipDressAmberS-ar": {
     code: "agoraMinimalSlipDressAmberS-ar",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressAmberS",
@@ -5766,7 +5766,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record338: {
+  "agoraMinimalSlipDressAmberM-en": {
     code: "agoraMinimalSlipDressAmberM-en",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressAmberM",
@@ -5783,7 +5783,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record339: {
+  "agoraMinimalSlipDressAmberM-ar": {
     code: "agoraMinimalSlipDressAmberM-ar",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressAmberM",
@@ -5800,7 +5800,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record340: {
+  "agoraMinimalSlipDressAmberL-en": {
     code: "agoraMinimalSlipDressAmberL-en",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressAmberL",
@@ -5817,7 +5817,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record341: {
+  "agoraMinimalSlipDressAmberL-ar": {
     code: "agoraMinimalSlipDressAmberL-ar",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressAmberL",
@@ -5834,7 +5834,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record342: {
+  "agoraMinimalSlipDressAmberXL-en": {
     code: "agoraMinimalSlipDressAmberXL-en",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressAmberXL",
@@ -5851,7 +5851,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record343: {
+  "agoraMinimalSlipDressAmberXL-ar": {
     code: "agoraMinimalSlipDressAmberXL-ar",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressAmberXL",
@@ -5868,7 +5868,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record344: {
+  "agoraMinimalSlipDressClayS-en": {
     code: "agoraMinimalSlipDressClayS-en",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressClayS",
@@ -5885,7 +5885,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record345: {
+  "agoraMinimalSlipDressClayS-ar": {
     code: "agoraMinimalSlipDressClayS-ar",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressClayS",
@@ -5902,7 +5902,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record346: {
+  "agoraMinimalSlipDressClayM-en": {
     code: "agoraMinimalSlipDressClayM-en",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressClayM",
@@ -5919,7 +5919,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record347: {
+  "agoraMinimalSlipDressClayM-ar": {
     code: "agoraMinimalSlipDressClayM-ar",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressClayM",
@@ -5936,7 +5936,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record348: {
+  "agoraMinimalSlipDressClayL-en": {
     code: "agoraMinimalSlipDressClayL-en",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressClayL",
@@ -5953,7 +5953,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record349: {
+  "agoraMinimalSlipDressClayL-ar": {
     code: "agoraMinimalSlipDressClayL-ar",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressClayL",
@@ -5970,7 +5970,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record350: {
+  "agoraMinimalSlipDressClayXL-en": {
     code: "agoraMinimalSlipDressClayXL-en",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressClayXL",
@@ -5987,7 +5987,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record351: {
+  "agoraMinimalSlipDressClayXL-ar": {
     code: "agoraMinimalSlipDressClayXL-ar",
     tenant: "default",
     variantCode: "agoraMinimalSlipDressClayXL",
@@ -6004,7 +6004,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record352: {
+  "agoraCollarKnitCardiganMistS-en": {
     code: "agoraCollarKnitCardiganMistS-en",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganMistS",
@@ -6021,7 +6021,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record353: {
+  "agoraCollarKnitCardiganMistS-ar": {
     code: "agoraCollarKnitCardiganMistS-ar",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganMistS",
@@ -6038,7 +6038,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record354: {
+  "agoraCollarKnitCardiganMistM-en": {
     code: "agoraCollarKnitCardiganMistM-en",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganMistM",
@@ -6055,7 +6055,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record355: {
+  "agoraCollarKnitCardiganMistM-ar": {
     code: "agoraCollarKnitCardiganMistM-ar",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganMistM",
@@ -6072,7 +6072,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record356: {
+  "agoraCollarKnitCardiganMistL-en": {
     code: "agoraCollarKnitCardiganMistL-en",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganMistL",
@@ -6089,7 +6089,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record357: {
+  "agoraCollarKnitCardiganMistL-ar": {
     code: "agoraCollarKnitCardiganMistL-ar",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganMistL",
@@ -6106,7 +6106,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record358: {
+  "agoraCollarKnitCardiganMistXL-en": {
     code: "agoraCollarKnitCardiganMistXL-en",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganMistXL",
@@ -6123,7 +6123,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record359: {
+  "agoraCollarKnitCardiganMistXL-ar": {
     code: "agoraCollarKnitCardiganMistXL-ar",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganMistXL",
@@ -6140,7 +6140,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record360: {
+  "agoraCollarKnitCardiganNavyS-en": {
     code: "agoraCollarKnitCardiganNavyS-en",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganNavyS",
@@ -6157,7 +6157,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record361: {
+  "agoraCollarKnitCardiganNavyS-ar": {
     code: "agoraCollarKnitCardiganNavyS-ar",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganNavyS",
@@ -6174,7 +6174,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record362: {
+  "agoraCollarKnitCardiganNavyM-en": {
     code: "agoraCollarKnitCardiganNavyM-en",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganNavyM",
@@ -6191,7 +6191,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record363: {
+  "agoraCollarKnitCardiganNavyM-ar": {
     code: "agoraCollarKnitCardiganNavyM-ar",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganNavyM",
@@ -6208,7 +6208,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record364: {
+  "agoraCollarKnitCardiganNavyL-en": {
     code: "agoraCollarKnitCardiganNavyL-en",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganNavyL",
@@ -6225,7 +6225,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record365: {
+  "agoraCollarKnitCardiganNavyL-ar": {
     code: "agoraCollarKnitCardiganNavyL-ar",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganNavyL",
@@ -6242,7 +6242,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record366: {
+  "agoraCollarKnitCardiganNavyXL-en": {
     code: "agoraCollarKnitCardiganNavyXL-en",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganNavyXL",
@@ -6259,7 +6259,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record367: {
+  "agoraCollarKnitCardiganNavyXL-ar": {
     code: "agoraCollarKnitCardiganNavyXL-ar",
     tenant: "default",
     variantCode: "agoraCollarKnitCardiganNavyXL",
@@ -6276,7 +6276,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record368: {
+  "agoraSoftShoulderBagRoseS-en": {
     code: "agoraSoftShoulderBagRoseS-en",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagRoseS",
@@ -6293,7 +6293,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record369: {
+  "agoraSoftShoulderBagRoseS-ar": {
     code: "agoraSoftShoulderBagRoseS-ar",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagRoseS",
@@ -6310,7 +6310,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record370: {
+  "agoraSoftShoulderBagRoseM-en": {
     code: "agoraSoftShoulderBagRoseM-en",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagRoseM",
@@ -6327,7 +6327,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record371: {
+  "agoraSoftShoulderBagRoseM-ar": {
     code: "agoraSoftShoulderBagRoseM-ar",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagRoseM",
@@ -6344,7 +6344,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record372: {
+  "agoraSoftShoulderBagRoseL-en": {
     code: "agoraSoftShoulderBagRoseL-en",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagRoseL",
@@ -6361,7 +6361,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record373: {
+  "agoraSoftShoulderBagRoseL-ar": {
     code: "agoraSoftShoulderBagRoseL-ar",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagRoseL",
@@ -6378,7 +6378,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record374: {
+  "agoraSoftShoulderBagRoseXL-en": {
     code: "agoraSoftShoulderBagRoseXL-en",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagRoseXL",
@@ -6395,7 +6395,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record375: {
+  "agoraSoftShoulderBagRoseXL-ar": {
     code: "agoraSoftShoulderBagRoseXL-ar",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagRoseXL",
@@ -6412,7 +6412,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record376: {
+  "agoraSoftShoulderBagOatS-en": {
     code: "agoraSoftShoulderBagOatS-en",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagOatS",
@@ -6429,7 +6429,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record377: {
+  "agoraSoftShoulderBagOatS-ar": {
     code: "agoraSoftShoulderBagOatS-ar",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagOatS",
@@ -6446,7 +6446,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record378: {
+  "agoraSoftShoulderBagOatM-en": {
     code: "agoraSoftShoulderBagOatM-en",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagOatM",
@@ -6463,7 +6463,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record379: {
+  "agoraSoftShoulderBagOatM-ar": {
     code: "agoraSoftShoulderBagOatM-ar",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagOatM",
@@ -6480,7 +6480,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record380: {
+  "agoraSoftShoulderBagOatL-en": {
     code: "agoraSoftShoulderBagOatL-en",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagOatL",
@@ -6497,7 +6497,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record381: {
+  "agoraSoftShoulderBagOatL-ar": {
     code: "agoraSoftShoulderBagOatL-ar",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagOatL",
@@ -6514,7 +6514,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record382: {
+  "agoraSoftShoulderBagOatXL-en": {
     code: "agoraSoftShoulderBagOatXL-en",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagOatXL",
@@ -6531,7 +6531,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record383: {
+  "agoraSoftShoulderBagOatXL-ar": {
     code: "agoraSoftShoulderBagOatXL-ar",
     tenant: "default",
     variantCode: "agoraSoftShoulderBagOatXL",
@@ -6548,7 +6548,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record384: {
+  "agoraSummerKnitVestIvoryS-en": {
     code: "agoraSummerKnitVestIvoryS-en",
     tenant: "default",
     variantCode: "agoraSummerKnitVestIvoryS",
@@ -6565,7 +6565,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record385: {
+  "agoraSummerKnitVestIvoryS-ar": {
     code: "agoraSummerKnitVestIvoryS-ar",
     tenant: "default",
     variantCode: "agoraSummerKnitVestIvoryS",
@@ -6582,7 +6582,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record386: {
+  "agoraSummerKnitVestIvoryM-en": {
     code: "agoraSummerKnitVestIvoryM-en",
     tenant: "default",
     variantCode: "agoraSummerKnitVestIvoryM",
@@ -6599,7 +6599,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record387: {
+  "agoraSummerKnitVestIvoryM-ar": {
     code: "agoraSummerKnitVestIvoryM-ar",
     tenant: "default",
     variantCode: "agoraSummerKnitVestIvoryM",
@@ -6616,7 +6616,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record388: {
+  "agoraSummerKnitVestIvoryL-en": {
     code: "agoraSummerKnitVestIvoryL-en",
     tenant: "default",
     variantCode: "agoraSummerKnitVestIvoryL",
@@ -6633,7 +6633,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record389: {
+  "agoraSummerKnitVestIvoryL-ar": {
     code: "agoraSummerKnitVestIvoryL-ar",
     tenant: "default",
     variantCode: "agoraSummerKnitVestIvoryL",
@@ -6650,7 +6650,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record390: {
+  "agoraSummerKnitVestIvoryXL-en": {
     code: "agoraSummerKnitVestIvoryXL-en",
     tenant: "default",
     variantCode: "agoraSummerKnitVestIvoryXL",
@@ -6667,7 +6667,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record391: {
+  "agoraSummerKnitVestIvoryXL-ar": {
     code: "agoraSummerKnitVestIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraSummerKnitVestIvoryXL",
@@ -6684,7 +6684,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record392: {
+  "agoraSummerKnitVestBlackS-en": {
     code: "agoraSummerKnitVestBlackS-en",
     tenant: "default",
     variantCode: "agoraSummerKnitVestBlackS",
@@ -6701,7 +6701,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record393: {
+  "agoraSummerKnitVestBlackS-ar": {
     code: "agoraSummerKnitVestBlackS-ar",
     tenant: "default",
     variantCode: "agoraSummerKnitVestBlackS",
@@ -6718,7 +6718,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record394: {
+  "agoraSummerKnitVestBlackM-en": {
     code: "agoraSummerKnitVestBlackM-en",
     tenant: "default",
     variantCode: "agoraSummerKnitVestBlackM",
@@ -6735,7 +6735,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record395: {
+  "agoraSummerKnitVestBlackM-ar": {
     code: "agoraSummerKnitVestBlackM-ar",
     tenant: "default",
     variantCode: "agoraSummerKnitVestBlackM",
@@ -6752,7 +6752,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record396: {
+  "agoraSummerKnitVestBlackL-en": {
     code: "agoraSummerKnitVestBlackL-en",
     tenant: "default",
     variantCode: "agoraSummerKnitVestBlackL",
@@ -6769,7 +6769,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record397: {
+  "agoraSummerKnitVestBlackL-ar": {
     code: "agoraSummerKnitVestBlackL-ar",
     tenant: "default",
     variantCode: "agoraSummerKnitVestBlackL",
@@ -6786,7 +6786,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record398: {
+  "agoraSummerKnitVestBlackXL-en": {
     code: "agoraSummerKnitVestBlackXL-en",
     tenant: "default",
     variantCode: "agoraSummerKnitVestBlackXL",
@@ -6803,7 +6803,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record399: {
+  "agoraSummerKnitVestBlackXL-ar": {
     code: "agoraSummerKnitVestBlackXL-ar",
     tenant: "default",
     variantCode: "agoraSummerKnitVestBlackXL",
@@ -6820,7 +6820,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record400: {
+  "agoraTailoredSleevelessTopSandS-en": {
     code: "agoraTailoredSleevelessTopSandS-en",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopSandS",
@@ -6837,7 +6837,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record401: {
+  "agoraTailoredSleevelessTopSandS-ar": {
     code: "agoraTailoredSleevelessTopSandS-ar",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopSandS",
@@ -6854,7 +6854,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record402: {
+  "agoraTailoredSleevelessTopSandM-en": {
     code: "agoraTailoredSleevelessTopSandM-en",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopSandM",
@@ -6871,7 +6871,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record403: {
+  "agoraTailoredSleevelessTopSandM-ar": {
     code: "agoraTailoredSleevelessTopSandM-ar",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopSandM",
@@ -6888,7 +6888,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record404: {
+  "agoraTailoredSleevelessTopSandL-en": {
     code: "agoraTailoredSleevelessTopSandL-en",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopSandL",
@@ -6905,7 +6905,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record405: {
+  "agoraTailoredSleevelessTopSandL-ar": {
     code: "agoraTailoredSleevelessTopSandL-ar",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopSandL",
@@ -6922,7 +6922,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record406: {
+  "agoraTailoredSleevelessTopSandXL-en": {
     code: "agoraTailoredSleevelessTopSandXL-en",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopSandXL",
@@ -6939,7 +6939,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record407: {
+  "agoraTailoredSleevelessTopSandXL-ar": {
     code: "agoraTailoredSleevelessTopSandXL-ar",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopSandXL",
@@ -6956,7 +6956,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record408: {
+  "agoraTailoredSleevelessTopCocoaS-en": {
     code: "agoraTailoredSleevelessTopCocoaS-en",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopCocoaS",
@@ -6973,7 +6973,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record409: {
+  "agoraTailoredSleevelessTopCocoaS-ar": {
     code: "agoraTailoredSleevelessTopCocoaS-ar",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopCocoaS",
@@ -6990,7 +6990,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record410: {
+  "agoraTailoredSleevelessTopCocoaM-en": {
     code: "agoraTailoredSleevelessTopCocoaM-en",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopCocoaM",
@@ -7007,7 +7007,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record411: {
+  "agoraTailoredSleevelessTopCocoaM-ar": {
     code: "agoraTailoredSleevelessTopCocoaM-ar",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopCocoaM",
@@ -7024,7 +7024,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record412: {
+  "agoraTailoredSleevelessTopCocoaL-en": {
     code: "agoraTailoredSleevelessTopCocoaL-en",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopCocoaL",
@@ -7041,7 +7041,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record413: {
+  "agoraTailoredSleevelessTopCocoaL-ar": {
     code: "agoraTailoredSleevelessTopCocoaL-ar",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopCocoaL",
@@ -7058,7 +7058,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record414: {
+  "agoraTailoredSleevelessTopCocoaXL-en": {
     code: "agoraTailoredSleevelessTopCocoaXL-en",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopCocoaXL",
@@ -7075,7 +7075,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record415: {
+  "agoraTailoredSleevelessTopCocoaXL-ar": {
     code: "agoraTailoredSleevelessTopCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraTailoredSleevelessTopCocoaXL",
@@ -7092,7 +7092,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record416: {
+  "agoraWideLegLinenPantOliveS-en": {
     code: "agoraWideLegLinenPantOliveS-en",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantOliveS",
@@ -7109,7 +7109,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record417: {
+  "agoraWideLegLinenPantOliveS-ar": {
     code: "agoraWideLegLinenPantOliveS-ar",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantOliveS",
@@ -7126,7 +7126,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record418: {
+  "agoraWideLegLinenPantOliveM-en": {
     code: "agoraWideLegLinenPantOliveM-en",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantOliveM",
@@ -7143,7 +7143,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record419: {
+  "agoraWideLegLinenPantOliveM-ar": {
     code: "agoraWideLegLinenPantOliveM-ar",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantOliveM",
@@ -7160,7 +7160,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record420: {
+  "agoraWideLegLinenPantOliveL-en": {
     code: "agoraWideLegLinenPantOliveL-en",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantOliveL",
@@ -7177,7 +7177,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record421: {
+  "agoraWideLegLinenPantOliveL-ar": {
     code: "agoraWideLegLinenPantOliveL-ar",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantOliveL",
@@ -7194,7 +7194,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record422: {
+  "agoraWideLegLinenPantOliveXL-en": {
     code: "agoraWideLegLinenPantOliveXL-en",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantOliveXL",
@@ -7211,7 +7211,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record423: {
+  "agoraWideLegLinenPantOliveXL-ar": {
     code: "agoraWideLegLinenPantOliveXL-ar",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantOliveXL",
@@ -7228,7 +7228,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record424: {
+  "agoraWideLegLinenPantCreamS-en": {
     code: "agoraWideLegLinenPantCreamS-en",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantCreamS",
@@ -7245,7 +7245,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record425: {
+  "agoraWideLegLinenPantCreamS-ar": {
     code: "agoraWideLegLinenPantCreamS-ar",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantCreamS",
@@ -7262,7 +7262,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record426: {
+  "agoraWideLegLinenPantCreamM-en": {
     code: "agoraWideLegLinenPantCreamM-en",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantCreamM",
@@ -7279,7 +7279,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record427: {
+  "agoraWideLegLinenPantCreamM-ar": {
     code: "agoraWideLegLinenPantCreamM-ar",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantCreamM",
@@ -7296,7 +7296,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record428: {
+  "agoraWideLegLinenPantCreamL-en": {
     code: "agoraWideLegLinenPantCreamL-en",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantCreamL",
@@ -7313,7 +7313,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record429: {
+  "agoraWideLegLinenPantCreamL-ar": {
     code: "agoraWideLegLinenPantCreamL-ar",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantCreamL",
@@ -7330,7 +7330,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record430: {
+  "agoraWideLegLinenPantCreamXL-en": {
     code: "agoraWideLegLinenPantCreamXL-en",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantCreamXL",
@@ -7347,7 +7347,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record431: {
+  "agoraWideLegLinenPantCreamXL-ar": {
     code: "agoraWideLegLinenPantCreamXL-ar",
     tenant: "default",
     variantCode: "agoraWideLegLinenPantCreamXL",
@@ -7364,7 +7364,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record432: {
+  "agoraTexturedCrossbodyBagAmberS-en": {
     code: "agoraTexturedCrossbodyBagAmberS-en",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagAmberS",
@@ -7381,7 +7381,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record433: {
+  "agoraTexturedCrossbodyBagAmberS-ar": {
     code: "agoraTexturedCrossbodyBagAmberS-ar",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagAmberS",
@@ -7398,7 +7398,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record434: {
+  "agoraTexturedCrossbodyBagAmberM-en": {
     code: "agoraTexturedCrossbodyBagAmberM-en",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagAmberM",
@@ -7415,7 +7415,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record435: {
+  "agoraTexturedCrossbodyBagAmberM-ar": {
     code: "agoraTexturedCrossbodyBagAmberM-ar",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagAmberM",
@@ -7432,7 +7432,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record436: {
+  "agoraTexturedCrossbodyBagAmberL-en": {
     code: "agoraTexturedCrossbodyBagAmberL-en",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagAmberL",
@@ -7449,7 +7449,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record437: {
+  "agoraTexturedCrossbodyBagAmberL-ar": {
     code: "agoraTexturedCrossbodyBagAmberL-ar",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagAmberL",
@@ -7466,7 +7466,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record438: {
+  "agoraTexturedCrossbodyBagAmberXL-en": {
     code: "agoraTexturedCrossbodyBagAmberXL-en",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagAmberXL",
@@ -7483,7 +7483,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record439: {
+  "agoraTexturedCrossbodyBagAmberXL-ar": {
     code: "agoraTexturedCrossbodyBagAmberXL-ar",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagAmberXL",
@@ -7500,7 +7500,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record440: {
+  "agoraTexturedCrossbodyBagClayS-en": {
     code: "agoraTexturedCrossbodyBagClayS-en",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagClayS",
@@ -7517,7 +7517,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record441: {
+  "agoraTexturedCrossbodyBagClayS-ar": {
     code: "agoraTexturedCrossbodyBagClayS-ar",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagClayS",
@@ -7534,7 +7534,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record442: {
+  "agoraTexturedCrossbodyBagClayM-en": {
     code: "agoraTexturedCrossbodyBagClayM-en",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagClayM",
@@ -7551,7 +7551,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record443: {
+  "agoraTexturedCrossbodyBagClayM-ar": {
     code: "agoraTexturedCrossbodyBagClayM-ar",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagClayM",
@@ -7568,7 +7568,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record444: {
+  "agoraTexturedCrossbodyBagClayL-en": {
     code: "agoraTexturedCrossbodyBagClayL-en",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagClayL",
@@ -7585,7 +7585,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record445: {
+  "agoraTexturedCrossbodyBagClayL-ar": {
     code: "agoraTexturedCrossbodyBagClayL-ar",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagClayL",
@@ -7602,7 +7602,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record446: {
+  "agoraTexturedCrossbodyBagClayXL-en": {
     code: "agoraTexturedCrossbodyBagClayXL-en",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagClayXL",
@@ -7619,7 +7619,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record447: {
+  "agoraTexturedCrossbodyBagClayXL-ar": {
     code: "agoraTexturedCrossbodyBagClayXL-ar",
     tenant: "default",
     variantCode: "agoraTexturedCrossbodyBagClayXL",
@@ -7636,7 +7636,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record448: {
+  "agoraMinimalBalletFlatMistS-en": {
     code: "agoraMinimalBalletFlatMistS-en",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatMistS",
@@ -7653,7 +7653,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record449: {
+  "agoraMinimalBalletFlatMistS-ar": {
     code: "agoraMinimalBalletFlatMistS-ar",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatMistS",
@@ -7670,7 +7670,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record450: {
+  "agoraMinimalBalletFlatMistM-en": {
     code: "agoraMinimalBalletFlatMistM-en",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatMistM",
@@ -7687,7 +7687,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record451: {
+  "agoraMinimalBalletFlatMistM-ar": {
     code: "agoraMinimalBalletFlatMistM-ar",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatMistM",
@@ -7704,7 +7704,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record452: {
+  "agoraMinimalBalletFlatMistL-en": {
     code: "agoraMinimalBalletFlatMistL-en",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatMistL",
@@ -7721,7 +7721,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record453: {
+  "agoraMinimalBalletFlatMistL-ar": {
     code: "agoraMinimalBalletFlatMistL-ar",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatMistL",
@@ -7738,7 +7738,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record454: {
+  "agoraMinimalBalletFlatMistXL-en": {
     code: "agoraMinimalBalletFlatMistXL-en",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatMistXL",
@@ -7755,7 +7755,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record455: {
+  "agoraMinimalBalletFlatMistXL-ar": {
     code: "agoraMinimalBalletFlatMistXL-ar",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatMistXL",
@@ -7772,7 +7772,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record456: {
+  "agoraMinimalBalletFlatNavyS-en": {
     code: "agoraMinimalBalletFlatNavyS-en",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatNavyS",
@@ -7789,7 +7789,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record457: {
+  "agoraMinimalBalletFlatNavyS-ar": {
     code: "agoraMinimalBalletFlatNavyS-ar",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatNavyS",
@@ -7806,7 +7806,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record458: {
+  "agoraMinimalBalletFlatNavyM-en": {
     code: "agoraMinimalBalletFlatNavyM-en",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatNavyM",
@@ -7823,7 +7823,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record459: {
+  "agoraMinimalBalletFlatNavyM-ar": {
     code: "agoraMinimalBalletFlatNavyM-ar",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatNavyM",
@@ -7840,7 +7840,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record460: {
+  "agoraMinimalBalletFlatNavyL-en": {
     code: "agoraMinimalBalletFlatNavyL-en",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatNavyL",
@@ -7857,7 +7857,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record461: {
+  "agoraMinimalBalletFlatNavyL-ar": {
     code: "agoraMinimalBalletFlatNavyL-ar",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatNavyL",
@@ -7874,7 +7874,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record462: {
+  "agoraMinimalBalletFlatNavyXL-en": {
     code: "agoraMinimalBalletFlatNavyXL-en",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatNavyXL",
@@ -7891,7 +7891,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record463: {
+  "agoraMinimalBalletFlatNavyXL-ar": {
     code: "agoraMinimalBalletFlatNavyXL-ar",
     tenant: "default",
     variantCode: "agoraMinimalBalletFlatNavyXL",
@@ -7908,7 +7908,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record464: {
+  "agoraOpenWeaveCardiganRoseS-en": {
     code: "agoraOpenWeaveCardiganRoseS-en",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganRoseS",
@@ -7925,7 +7925,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record465: {
+  "agoraOpenWeaveCardiganRoseS-ar": {
     code: "agoraOpenWeaveCardiganRoseS-ar",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganRoseS",
@@ -7942,7 +7942,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record466: {
+  "agoraOpenWeaveCardiganRoseM-en": {
     code: "agoraOpenWeaveCardiganRoseM-en",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganRoseM",
@@ -7959,7 +7959,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record467: {
+  "agoraOpenWeaveCardiganRoseM-ar": {
     code: "agoraOpenWeaveCardiganRoseM-ar",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganRoseM",
@@ -7976,7 +7976,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record468: {
+  "agoraOpenWeaveCardiganRoseL-en": {
     code: "agoraOpenWeaveCardiganRoseL-en",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganRoseL",
@@ -7993,7 +7993,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record469: {
+  "agoraOpenWeaveCardiganRoseL-ar": {
     code: "agoraOpenWeaveCardiganRoseL-ar",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganRoseL",
@@ -8010,7 +8010,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record470: {
+  "agoraOpenWeaveCardiganRoseXL-en": {
     code: "agoraOpenWeaveCardiganRoseXL-en",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganRoseXL",
@@ -8027,7 +8027,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record471: {
+  "agoraOpenWeaveCardiganRoseXL-ar": {
     code: "agoraOpenWeaveCardiganRoseXL-ar",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganRoseXL",
@@ -8044,7 +8044,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record472: {
+  "agoraOpenWeaveCardiganOatS-en": {
     code: "agoraOpenWeaveCardiganOatS-en",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganOatS",
@@ -8061,7 +8061,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record473: {
+  "agoraOpenWeaveCardiganOatS-ar": {
     code: "agoraOpenWeaveCardiganOatS-ar",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganOatS",
@@ -8078,7 +8078,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record474: {
+  "agoraOpenWeaveCardiganOatM-en": {
     code: "agoraOpenWeaveCardiganOatM-en",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganOatM",
@@ -8095,7 +8095,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record475: {
+  "agoraOpenWeaveCardiganOatM-ar": {
     code: "agoraOpenWeaveCardiganOatM-ar",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganOatM",
@@ -8112,7 +8112,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record476: {
+  "agoraOpenWeaveCardiganOatL-en": {
     code: "agoraOpenWeaveCardiganOatL-en",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganOatL",
@@ -8129,7 +8129,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record477: {
+  "agoraOpenWeaveCardiganOatL-ar": {
     code: "agoraOpenWeaveCardiganOatL-ar",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganOatL",
@@ -8146,7 +8146,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record478: {
+  "agoraOpenWeaveCardiganOatXL-en": {
     code: "agoraOpenWeaveCardiganOatXL-en",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganOatXL",
@@ -8163,7 +8163,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record479: {
+  "agoraOpenWeaveCardiganOatXL-ar": {
     code: "agoraOpenWeaveCardiganOatXL-ar",
     tenant: "default",
     variantCode: "agoraOpenWeaveCardiganOatXL",
@@ -8180,7 +8180,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record480: {
+  "agoraRefinedShortSleeveDressIvoryS-en": {
     code: "agoraRefinedShortSleeveDressIvoryS-en",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressIvoryS",
@@ -8197,7 +8197,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record481: {
+  "agoraRefinedShortSleeveDressIvoryS-ar": {
     code: "agoraRefinedShortSleeveDressIvoryS-ar",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressIvoryS",
@@ -8214,7 +8214,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record482: {
+  "agoraRefinedShortSleeveDressIvoryM-en": {
     code: "agoraRefinedShortSleeveDressIvoryM-en",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressIvoryM",
@@ -8231,7 +8231,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record483: {
+  "agoraRefinedShortSleeveDressIvoryM-ar": {
     code: "agoraRefinedShortSleeveDressIvoryM-ar",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressIvoryM",
@@ -8248,7 +8248,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record484: {
+  "agoraRefinedShortSleeveDressIvoryL-en": {
     code: "agoraRefinedShortSleeveDressIvoryL-en",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressIvoryL",
@@ -8265,7 +8265,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record485: {
+  "agoraRefinedShortSleeveDressIvoryL-ar": {
     code: "agoraRefinedShortSleeveDressIvoryL-ar",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressIvoryL",
@@ -8282,7 +8282,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record486: {
+  "agoraRefinedShortSleeveDressIvoryXL-en": {
     code: "agoraRefinedShortSleeveDressIvoryXL-en",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressIvoryXL",
@@ -8299,7 +8299,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record487: {
+  "agoraRefinedShortSleeveDressIvoryXL-ar": {
     code: "agoraRefinedShortSleeveDressIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressIvoryXL",
@@ -8316,7 +8316,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record488: {
+  "agoraRefinedShortSleeveDressBlackS-en": {
     code: "agoraRefinedShortSleeveDressBlackS-en",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressBlackS",
@@ -8333,7 +8333,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record489: {
+  "agoraRefinedShortSleeveDressBlackS-ar": {
     code: "agoraRefinedShortSleeveDressBlackS-ar",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressBlackS",
@@ -8350,7 +8350,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record490: {
+  "agoraRefinedShortSleeveDressBlackM-en": {
     code: "agoraRefinedShortSleeveDressBlackM-en",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressBlackM",
@@ -8367,7 +8367,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record491: {
+  "agoraRefinedShortSleeveDressBlackM-ar": {
     code: "agoraRefinedShortSleeveDressBlackM-ar",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressBlackM",
@@ -8384,7 +8384,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record492: {
+  "agoraRefinedShortSleeveDressBlackL-en": {
     code: "agoraRefinedShortSleeveDressBlackL-en",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressBlackL",
@@ -8401,7 +8401,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record493: {
+  "agoraRefinedShortSleeveDressBlackL-ar": {
     code: "agoraRefinedShortSleeveDressBlackL-ar",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressBlackL",
@@ -8418,7 +8418,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record494: {
+  "agoraRefinedShortSleeveDressBlackXL-en": {
     code: "agoraRefinedShortSleeveDressBlackXL-en",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressBlackXL",
@@ -8435,7 +8435,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record495: {
+  "agoraRefinedShortSleeveDressBlackXL-ar": {
     code: "agoraRefinedShortSleeveDressBlackXL-ar",
     tenant: "default",
     variantCode: "agoraRefinedShortSleeveDressBlackXL",
@@ -8452,7 +8452,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record496: {
+  "agoraGoldFrameSunglassesSandS-en": {
     code: "agoraGoldFrameSunglassesSandS-en",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesSandS",
@@ -8469,7 +8469,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record497: {
+  "agoraGoldFrameSunglassesSandS-ar": {
     code: "agoraGoldFrameSunglassesSandS-ar",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesSandS",
@@ -8486,7 +8486,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record498: {
+  "agoraGoldFrameSunglassesSandM-en": {
     code: "agoraGoldFrameSunglassesSandM-en",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesSandM",
@@ -8503,7 +8503,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record499: {
+  "agoraGoldFrameSunglassesSandM-ar": {
     code: "agoraGoldFrameSunglassesSandM-ar",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesSandM",
@@ -8520,7 +8520,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record500: {
+  "agoraGoldFrameSunglassesSandL-en": {
     code: "agoraGoldFrameSunglassesSandL-en",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesSandL",
@@ -8537,7 +8537,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record501: {
+  "agoraGoldFrameSunglassesSandL-ar": {
     code: "agoraGoldFrameSunglassesSandL-ar",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesSandL",
@@ -8554,7 +8554,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record502: {
+  "agoraGoldFrameSunglassesSandXL-en": {
     code: "agoraGoldFrameSunglassesSandXL-en",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesSandXL",
@@ -8571,7 +8571,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record503: {
+  "agoraGoldFrameSunglassesSandXL-ar": {
     code: "agoraGoldFrameSunglassesSandXL-ar",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesSandXL",
@@ -8588,7 +8588,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record504: {
+  "agoraGoldFrameSunglassesCocoaS-en": {
     code: "agoraGoldFrameSunglassesCocoaS-en",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesCocoaS",
@@ -8605,7 +8605,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record505: {
+  "agoraGoldFrameSunglassesCocoaS-ar": {
     code: "agoraGoldFrameSunglassesCocoaS-ar",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesCocoaS",
@@ -8622,7 +8622,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record506: {
+  "agoraGoldFrameSunglassesCocoaM-en": {
     code: "agoraGoldFrameSunglassesCocoaM-en",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesCocoaM",
@@ -8639,7 +8639,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record507: {
+  "agoraGoldFrameSunglassesCocoaM-ar": {
     code: "agoraGoldFrameSunglassesCocoaM-ar",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesCocoaM",
@@ -8656,7 +8656,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record508: {
+  "agoraGoldFrameSunglassesCocoaL-en": {
     code: "agoraGoldFrameSunglassesCocoaL-en",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesCocoaL",
@@ -8673,7 +8673,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record509: {
+  "agoraGoldFrameSunglassesCocoaL-ar": {
     code: "agoraGoldFrameSunglassesCocoaL-ar",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesCocoaL",
@@ -8690,7 +8690,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record510: {
+  "agoraGoldFrameSunglassesCocoaXL-en": {
     code: "agoraGoldFrameSunglassesCocoaXL-en",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesCocoaXL",
@@ -8707,7 +8707,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record511: {
+  "agoraGoldFrameSunglassesCocoaXL-ar": {
     code: "agoraGoldFrameSunglassesCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraGoldFrameSunglassesCocoaXL",
@@ -8724,7 +8724,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record512: {
+  "agoraSoftRibbedDressOliveS-en": {
     code: "agoraSoftRibbedDressOliveS-en",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressOliveS",
@@ -8741,7 +8741,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record513: {
+  "agoraSoftRibbedDressOliveS-ar": {
     code: "agoraSoftRibbedDressOliveS-ar",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressOliveS",
@@ -8758,7 +8758,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record514: {
+  "agoraSoftRibbedDressOliveM-en": {
     code: "agoraSoftRibbedDressOliveM-en",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressOliveM",
@@ -8775,7 +8775,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record515: {
+  "agoraSoftRibbedDressOliveM-ar": {
     code: "agoraSoftRibbedDressOliveM-ar",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressOliveM",
@@ -8792,7 +8792,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record516: {
+  "agoraSoftRibbedDressOliveL-en": {
     code: "agoraSoftRibbedDressOliveL-en",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressOliveL",
@@ -8809,7 +8809,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record517: {
+  "agoraSoftRibbedDressOliveL-ar": {
     code: "agoraSoftRibbedDressOliveL-ar",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressOliveL",
@@ -8826,7 +8826,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record518: {
+  "agoraSoftRibbedDressOliveXL-en": {
     code: "agoraSoftRibbedDressOliveXL-en",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressOliveXL",
@@ -8843,7 +8843,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record519: {
+  "agoraSoftRibbedDressOliveXL-ar": {
     code: "agoraSoftRibbedDressOliveXL-ar",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressOliveXL",
@@ -8860,7 +8860,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record520: {
+  "agoraSoftRibbedDressCreamS-en": {
     code: "agoraSoftRibbedDressCreamS-en",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressCreamS",
@@ -8877,7 +8877,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record521: {
+  "agoraSoftRibbedDressCreamS-ar": {
     code: "agoraSoftRibbedDressCreamS-ar",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressCreamS",
@@ -8894,7 +8894,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record522: {
+  "agoraSoftRibbedDressCreamM-en": {
     code: "agoraSoftRibbedDressCreamM-en",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressCreamM",
@@ -8911,7 +8911,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record523: {
+  "agoraSoftRibbedDressCreamM-ar": {
     code: "agoraSoftRibbedDressCreamM-ar",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressCreamM",
@@ -8928,7 +8928,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record524: {
+  "agoraSoftRibbedDressCreamL-en": {
     code: "agoraSoftRibbedDressCreamL-en",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressCreamL",
@@ -8945,7 +8945,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record525: {
+  "agoraSoftRibbedDressCreamL-ar": {
     code: "agoraSoftRibbedDressCreamL-ar",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressCreamL",
@@ -8962,7 +8962,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record526: {
+  "agoraSoftRibbedDressCreamXL-en": {
     code: "agoraSoftRibbedDressCreamXL-en",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressCreamXL",
@@ -8979,7 +8979,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record527: {
+  "agoraSoftRibbedDressCreamXL-ar": {
     code: "agoraSoftRibbedDressCreamXL-ar",
     tenant: "default",
     variantCode: "agoraSoftRibbedDressCreamXL",
@@ -8996,7 +8996,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record528: {
+  "agoraRelaxedCottonTeeAmberS-en": {
     code: "agoraRelaxedCottonTeeAmberS-en",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeAmberS",
@@ -9013,7 +9013,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record529: {
+  "agoraRelaxedCottonTeeAmberS-ar": {
     code: "agoraRelaxedCottonTeeAmberS-ar",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeAmberS",
@@ -9030,7 +9030,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record530: {
+  "agoraRelaxedCottonTeeAmberM-en": {
     code: "agoraRelaxedCottonTeeAmberM-en",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeAmberM",
@@ -9047,7 +9047,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record531: {
+  "agoraRelaxedCottonTeeAmberM-ar": {
     code: "agoraRelaxedCottonTeeAmberM-ar",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeAmberM",
@@ -9064,7 +9064,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record532: {
+  "agoraRelaxedCottonTeeAmberL-en": {
     code: "agoraRelaxedCottonTeeAmberL-en",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeAmberL",
@@ -9081,7 +9081,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record533: {
+  "agoraRelaxedCottonTeeAmberL-ar": {
     code: "agoraRelaxedCottonTeeAmberL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeAmberL",
@@ -9098,7 +9098,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record534: {
+  "agoraRelaxedCottonTeeAmberXL-en": {
     code: "agoraRelaxedCottonTeeAmberXL-en",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeAmberXL",
@@ -9115,7 +9115,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record535: {
+  "agoraRelaxedCottonTeeAmberXL-ar": {
     code: "agoraRelaxedCottonTeeAmberXL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeAmberXL",
@@ -9132,7 +9132,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record536: {
+  "agoraRelaxedCottonTeeClayS-en": {
     code: "agoraRelaxedCottonTeeClayS-en",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeClayS",
@@ -9149,7 +9149,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record537: {
+  "agoraRelaxedCottonTeeClayS-ar": {
     code: "agoraRelaxedCottonTeeClayS-ar",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeClayS",
@@ -9166,7 +9166,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record538: {
+  "agoraRelaxedCottonTeeClayM-en": {
     code: "agoraRelaxedCottonTeeClayM-en",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeClayM",
@@ -9183,7 +9183,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record539: {
+  "agoraRelaxedCottonTeeClayM-ar": {
     code: "agoraRelaxedCottonTeeClayM-ar",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeClayM",
@@ -9200,7 +9200,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record540: {
+  "agoraRelaxedCottonTeeClayL-en": {
     code: "agoraRelaxedCottonTeeClayL-en",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeClayL",
@@ -9217,7 +9217,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record541: {
+  "agoraRelaxedCottonTeeClayL-ar": {
     code: "agoraRelaxedCottonTeeClayL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeClayL",
@@ -9234,7 +9234,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record542: {
+  "agoraRelaxedCottonTeeClayXL-en": {
     code: "agoraRelaxedCottonTeeClayXL-en",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeClayXL",
@@ -9251,7 +9251,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record543: {
+  "agoraRelaxedCottonTeeClayXL-ar": {
     code: "agoraRelaxedCottonTeeClayXL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedCottonTeeClayXL",
@@ -9268,7 +9268,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record544: {
+  "agoraCompactCrossbodyMistS-en": {
     code: "agoraCompactCrossbodyMistS-en",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyMistS",
@@ -9285,7 +9285,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record545: {
+  "agoraCompactCrossbodyMistS-ar": {
     code: "agoraCompactCrossbodyMistS-ar",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyMistS",
@@ -9302,7 +9302,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record546: {
+  "agoraCompactCrossbodyMistM-en": {
     code: "agoraCompactCrossbodyMistM-en",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyMistM",
@@ -9319,7 +9319,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record547: {
+  "agoraCompactCrossbodyMistM-ar": {
     code: "agoraCompactCrossbodyMistM-ar",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyMistM",
@@ -9336,7 +9336,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record548: {
+  "agoraCompactCrossbodyMistL-en": {
     code: "agoraCompactCrossbodyMistL-en",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyMistL",
@@ -9353,7 +9353,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record549: {
+  "agoraCompactCrossbodyMistL-ar": {
     code: "agoraCompactCrossbodyMistL-ar",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyMistL",
@@ -9370,7 +9370,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record550: {
+  "agoraCompactCrossbodyMistXL-en": {
     code: "agoraCompactCrossbodyMistXL-en",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyMistXL",
@@ -9387,7 +9387,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record551: {
+  "agoraCompactCrossbodyMistXL-ar": {
     code: "agoraCompactCrossbodyMistXL-ar",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyMistXL",
@@ -9404,7 +9404,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record552: {
+  "agoraCompactCrossbodyNavyS-en": {
     code: "agoraCompactCrossbodyNavyS-en",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyNavyS",
@@ -9421,7 +9421,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record553: {
+  "agoraCompactCrossbodyNavyS-ar": {
     code: "agoraCompactCrossbodyNavyS-ar",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyNavyS",
@@ -9438,7 +9438,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record554: {
+  "agoraCompactCrossbodyNavyM-en": {
     code: "agoraCompactCrossbodyNavyM-en",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyNavyM",
@@ -9455,7 +9455,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record555: {
+  "agoraCompactCrossbodyNavyM-ar": {
     code: "agoraCompactCrossbodyNavyM-ar",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyNavyM",
@@ -9472,7 +9472,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record556: {
+  "agoraCompactCrossbodyNavyL-en": {
     code: "agoraCompactCrossbodyNavyL-en",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyNavyL",
@@ -9489,7 +9489,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record557: {
+  "agoraCompactCrossbodyNavyL-ar": {
     code: "agoraCompactCrossbodyNavyL-ar",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyNavyL",
@@ -9506,7 +9506,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record558: {
+  "agoraCompactCrossbodyNavyXL-en": {
     code: "agoraCompactCrossbodyNavyXL-en",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyNavyXL",
@@ -9523,7 +9523,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record559: {
+  "agoraCompactCrossbodyNavyXL-ar": {
     code: "agoraCompactCrossbodyNavyXL-ar",
     tenant: "default",
     variantCode: "agoraCompactCrossbodyNavyXL",
@@ -9540,7 +9540,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record560: {
+  "agoraSculptedHoopEarringsRoseS-en": {
     code: "agoraSculptedHoopEarringsRoseS-en",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsRoseS",
@@ -9557,7 +9557,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record561: {
+  "agoraSculptedHoopEarringsRoseS-ar": {
     code: "agoraSculptedHoopEarringsRoseS-ar",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsRoseS",
@@ -9574,7 +9574,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record562: {
+  "agoraSculptedHoopEarringsRoseM-en": {
     code: "agoraSculptedHoopEarringsRoseM-en",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsRoseM",
@@ -9591,7 +9591,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record563: {
+  "agoraSculptedHoopEarringsRoseM-ar": {
     code: "agoraSculptedHoopEarringsRoseM-ar",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsRoseM",
@@ -9608,7 +9608,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record564: {
+  "agoraSculptedHoopEarringsRoseL-en": {
     code: "agoraSculptedHoopEarringsRoseL-en",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsRoseL",
@@ -9625,7 +9625,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record565: {
+  "agoraSculptedHoopEarringsRoseL-ar": {
     code: "agoraSculptedHoopEarringsRoseL-ar",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsRoseL",
@@ -9642,7 +9642,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record566: {
+  "agoraSculptedHoopEarringsRoseXL-en": {
     code: "agoraSculptedHoopEarringsRoseXL-en",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsRoseXL",
@@ -9659,7 +9659,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record567: {
+  "agoraSculptedHoopEarringsRoseXL-ar": {
     code: "agoraSculptedHoopEarringsRoseXL-ar",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsRoseXL",
@@ -9676,7 +9676,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record568: {
+  "agoraSculptedHoopEarringsOatS-en": {
     code: "agoraSculptedHoopEarringsOatS-en",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsOatS",
@@ -9693,7 +9693,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record569: {
+  "agoraSculptedHoopEarringsOatS-ar": {
     code: "agoraSculptedHoopEarringsOatS-ar",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsOatS",
@@ -9710,7 +9710,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record570: {
+  "agoraSculptedHoopEarringsOatM-en": {
     code: "agoraSculptedHoopEarringsOatM-en",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsOatM",
@@ -9727,7 +9727,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record571: {
+  "agoraSculptedHoopEarringsOatM-ar": {
     code: "agoraSculptedHoopEarringsOatM-ar",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsOatM",
@@ -9744,7 +9744,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record572: {
+  "agoraSculptedHoopEarringsOatL-en": {
     code: "agoraSculptedHoopEarringsOatL-en",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsOatL",
@@ -9761,7 +9761,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record573: {
+  "agoraSculptedHoopEarringsOatL-ar": {
     code: "agoraSculptedHoopEarringsOatL-ar",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsOatL",
@@ -9778,7 +9778,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record574: {
+  "agoraSculptedHoopEarringsOatXL-en": {
     code: "agoraSculptedHoopEarringsOatXL-en",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsOatXL",
@@ -9795,7 +9795,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record575: {
+  "agoraSculptedHoopEarringsOatXL-ar": {
     code: "agoraSculptedHoopEarringsOatXL-ar",
     tenant: "default",
     variantCode: "agoraSculptedHoopEarringsOatXL",
@@ -9812,7 +9812,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record576: {
+  "agoraEverydayColumnDressIvoryS-en": {
     code: "agoraEverydayColumnDressIvoryS-en",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressIvoryS",
@@ -9829,7 +9829,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record577: {
+  "agoraEverydayColumnDressIvoryS-ar": {
     code: "agoraEverydayColumnDressIvoryS-ar",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressIvoryS",
@@ -9846,7 +9846,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record578: {
+  "agoraEverydayColumnDressIvoryM-en": {
     code: "agoraEverydayColumnDressIvoryM-en",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressIvoryM",
@@ -9863,7 +9863,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record579: {
+  "agoraEverydayColumnDressIvoryM-ar": {
     code: "agoraEverydayColumnDressIvoryM-ar",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressIvoryM",
@@ -9880,7 +9880,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record580: {
+  "agoraEverydayColumnDressIvoryL-en": {
     code: "agoraEverydayColumnDressIvoryL-en",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressIvoryL",
@@ -9897,7 +9897,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record581: {
+  "agoraEverydayColumnDressIvoryL-ar": {
     code: "agoraEverydayColumnDressIvoryL-ar",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressIvoryL",
@@ -9914,7 +9914,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record582: {
+  "agoraEverydayColumnDressIvoryXL-en": {
     code: "agoraEverydayColumnDressIvoryXL-en",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressIvoryXL",
@@ -9931,7 +9931,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record583: {
+  "agoraEverydayColumnDressIvoryXL-ar": {
     code: "agoraEverydayColumnDressIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressIvoryXL",
@@ -9948,7 +9948,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record584: {
+  "agoraEverydayColumnDressBlackS-en": {
     code: "agoraEverydayColumnDressBlackS-en",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressBlackS",
@@ -9965,7 +9965,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record585: {
+  "agoraEverydayColumnDressBlackS-ar": {
     code: "agoraEverydayColumnDressBlackS-ar",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressBlackS",
@@ -9982,7 +9982,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record586: {
+  "agoraEverydayColumnDressBlackM-en": {
     code: "agoraEverydayColumnDressBlackM-en",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressBlackM",
@@ -9999,7 +9999,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record587: {
+  "agoraEverydayColumnDressBlackM-ar": {
     code: "agoraEverydayColumnDressBlackM-ar",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressBlackM",
@@ -10016,7 +10016,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record588: {
+  "agoraEverydayColumnDressBlackL-en": {
     code: "agoraEverydayColumnDressBlackL-en",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressBlackL",
@@ -10033,7 +10033,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record589: {
+  "agoraEverydayColumnDressBlackL-ar": {
     code: "agoraEverydayColumnDressBlackL-ar",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressBlackL",
@@ -10050,7 +10050,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record590: {
+  "agoraEverydayColumnDressBlackXL-en": {
     code: "agoraEverydayColumnDressBlackXL-en",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressBlackXL",
@@ -10067,7 +10067,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record591: {
+  "agoraEverydayColumnDressBlackXL-ar": {
     code: "agoraEverydayColumnDressBlackXL-ar",
     tenant: "default",
     variantCode: "agoraEverydayColumnDressBlackXL",
@@ -10084,7 +10084,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record592: {
+  "agoraSheerRamieShirtSandS-en": {
     code: "agoraSheerRamieShirtSandS-en",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtSandS",
@@ -10101,7 +10101,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record593: {
+  "agoraSheerRamieShirtSandS-ar": {
     code: "agoraSheerRamieShirtSandS-ar",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtSandS",
@@ -10118,7 +10118,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record594: {
+  "agoraSheerRamieShirtSandM-en": {
     code: "agoraSheerRamieShirtSandM-en",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtSandM",
@@ -10135,7 +10135,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record595: {
+  "agoraSheerRamieShirtSandM-ar": {
     code: "agoraSheerRamieShirtSandM-ar",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtSandM",
@@ -10152,7 +10152,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record596: {
+  "agoraSheerRamieShirtSandL-en": {
     code: "agoraSheerRamieShirtSandL-en",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtSandL",
@@ -10169,7 +10169,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record597: {
+  "agoraSheerRamieShirtSandL-ar": {
     code: "agoraSheerRamieShirtSandL-ar",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtSandL",
@@ -10186,7 +10186,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record598: {
+  "agoraSheerRamieShirtSandXL-en": {
     code: "agoraSheerRamieShirtSandXL-en",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtSandXL",
@@ -10203,7 +10203,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record599: {
+  "agoraSheerRamieShirtSandXL-ar": {
     code: "agoraSheerRamieShirtSandXL-ar",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtSandXL",
@@ -10220,7 +10220,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record600: {
+  "agoraSheerRamieShirtCocoaS-en": {
     code: "agoraSheerRamieShirtCocoaS-en",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtCocoaS",
@@ -10237,7 +10237,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record601: {
+  "agoraSheerRamieShirtCocoaS-ar": {
     code: "agoraSheerRamieShirtCocoaS-ar",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtCocoaS",
@@ -10254,7 +10254,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record602: {
+  "agoraSheerRamieShirtCocoaM-en": {
     code: "agoraSheerRamieShirtCocoaM-en",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtCocoaM",
@@ -10271,7 +10271,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record603: {
+  "agoraSheerRamieShirtCocoaM-ar": {
     code: "agoraSheerRamieShirtCocoaM-ar",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtCocoaM",
@@ -10288,7 +10288,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record604: {
+  "agoraSheerRamieShirtCocoaL-en": {
     code: "agoraSheerRamieShirtCocoaL-en",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtCocoaL",
@@ -10305,7 +10305,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record605: {
+  "agoraSheerRamieShirtCocoaL-ar": {
     code: "agoraSheerRamieShirtCocoaL-ar",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtCocoaL",
@@ -10322,7 +10322,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record606: {
+  "agoraSheerRamieShirtCocoaXL-en": {
     code: "agoraSheerRamieShirtCocoaXL-en",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtCocoaXL",
@@ -10339,7 +10339,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record607: {
+  "agoraSheerRamieShirtCocoaXL-ar": {
     code: "agoraSheerRamieShirtCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraSheerRamieShirtCocoaXL",
@@ -10356,7 +10356,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record608: {
+  "agoraFineKnitPoloOliveS-en": {
     code: "agoraFineKnitPoloOliveS-en",
     tenant: "default",
     variantCode: "agoraFineKnitPoloOliveS",
@@ -10373,7 +10373,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record609: {
+  "agoraFineKnitPoloOliveS-ar": {
     code: "agoraFineKnitPoloOliveS-ar",
     tenant: "default",
     variantCode: "agoraFineKnitPoloOliveS",
@@ -10390,7 +10390,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record610: {
+  "agoraFineKnitPoloOliveM-en": {
     code: "agoraFineKnitPoloOliveM-en",
     tenant: "default",
     variantCode: "agoraFineKnitPoloOliveM",
@@ -10407,7 +10407,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record611: {
+  "agoraFineKnitPoloOliveM-ar": {
     code: "agoraFineKnitPoloOliveM-ar",
     tenant: "default",
     variantCode: "agoraFineKnitPoloOliveM",
@@ -10424,7 +10424,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record612: {
+  "agoraFineKnitPoloOliveL-en": {
     code: "agoraFineKnitPoloOliveL-en",
     tenant: "default",
     variantCode: "agoraFineKnitPoloOliveL",
@@ -10441,7 +10441,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record613: {
+  "agoraFineKnitPoloOliveL-ar": {
     code: "agoraFineKnitPoloOliveL-ar",
     tenant: "default",
     variantCode: "agoraFineKnitPoloOliveL",
@@ -10458,7 +10458,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record614: {
+  "agoraFineKnitPoloOliveXL-en": {
     code: "agoraFineKnitPoloOliveXL-en",
     tenant: "default",
     variantCode: "agoraFineKnitPoloOliveXL",
@@ -10475,7 +10475,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record615: {
+  "agoraFineKnitPoloOliveXL-ar": {
     code: "agoraFineKnitPoloOliveXL-ar",
     tenant: "default",
     variantCode: "agoraFineKnitPoloOliveXL",
@@ -10492,7 +10492,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record616: {
+  "agoraFineKnitPoloCreamS-en": {
     code: "agoraFineKnitPoloCreamS-en",
     tenant: "default",
     variantCode: "agoraFineKnitPoloCreamS",
@@ -10509,7 +10509,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record617: {
+  "agoraFineKnitPoloCreamS-ar": {
     code: "agoraFineKnitPoloCreamS-ar",
     tenant: "default",
     variantCode: "agoraFineKnitPoloCreamS",
@@ -10526,7 +10526,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record618: {
+  "agoraFineKnitPoloCreamM-en": {
     code: "agoraFineKnitPoloCreamM-en",
     tenant: "default",
     variantCode: "agoraFineKnitPoloCreamM",
@@ -10543,7 +10543,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record619: {
+  "agoraFineKnitPoloCreamM-ar": {
     code: "agoraFineKnitPoloCreamM-ar",
     tenant: "default",
     variantCode: "agoraFineKnitPoloCreamM",
@@ -10560,7 +10560,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record620: {
+  "agoraFineKnitPoloCreamL-en": {
     code: "agoraFineKnitPoloCreamL-en",
     tenant: "default",
     variantCode: "agoraFineKnitPoloCreamL",
@@ -10577,7 +10577,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record621: {
+  "agoraFineKnitPoloCreamL-ar": {
     code: "agoraFineKnitPoloCreamL-ar",
     tenant: "default",
     variantCode: "agoraFineKnitPoloCreamL",
@@ -10594,7 +10594,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record622: {
+  "agoraFineKnitPoloCreamXL-en": {
     code: "agoraFineKnitPoloCreamXL-en",
     tenant: "default",
     variantCode: "agoraFineKnitPoloCreamXL",
@@ -10611,7 +10611,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record623: {
+  "agoraFineKnitPoloCreamXL-ar": {
     code: "agoraFineKnitPoloCreamXL-ar",
     tenant: "default",
     variantCode: "agoraFineKnitPoloCreamXL",
@@ -10628,7 +10628,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record624: {
+  "agoraNaturalCanvasToteAmberS-en": {
     code: "agoraNaturalCanvasToteAmberS-en",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteAmberS",
@@ -10645,7 +10645,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record625: {
+  "agoraNaturalCanvasToteAmberS-ar": {
     code: "agoraNaturalCanvasToteAmberS-ar",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteAmberS",
@@ -10662,7 +10662,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record626: {
+  "agoraNaturalCanvasToteAmberM-en": {
     code: "agoraNaturalCanvasToteAmberM-en",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteAmberM",
@@ -10679,7 +10679,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record627: {
+  "agoraNaturalCanvasToteAmberM-ar": {
     code: "agoraNaturalCanvasToteAmberM-ar",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteAmberM",
@@ -10696,7 +10696,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record628: {
+  "agoraNaturalCanvasToteAmberL-en": {
     code: "agoraNaturalCanvasToteAmberL-en",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteAmberL",
@@ -10713,7 +10713,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record629: {
+  "agoraNaturalCanvasToteAmberL-ar": {
     code: "agoraNaturalCanvasToteAmberL-ar",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteAmberL",
@@ -10730,7 +10730,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record630: {
+  "agoraNaturalCanvasToteAmberXL-en": {
     code: "agoraNaturalCanvasToteAmberXL-en",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteAmberXL",
@@ -10747,7 +10747,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record631: {
+  "agoraNaturalCanvasToteAmberXL-ar": {
     code: "agoraNaturalCanvasToteAmberXL-ar",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteAmberXL",
@@ -10764,7 +10764,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record632: {
+  "agoraNaturalCanvasToteClayS-en": {
     code: "agoraNaturalCanvasToteClayS-en",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteClayS",
@@ -10781,7 +10781,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record633: {
+  "agoraNaturalCanvasToteClayS-ar": {
     code: "agoraNaturalCanvasToteClayS-ar",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteClayS",
@@ -10798,7 +10798,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record634: {
+  "agoraNaturalCanvasToteClayM-en": {
     code: "agoraNaturalCanvasToteClayM-en",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteClayM",
@@ -10815,7 +10815,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record635: {
+  "agoraNaturalCanvasToteClayM-ar": {
     code: "agoraNaturalCanvasToteClayM-ar",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteClayM",
@@ -10832,7 +10832,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record636: {
+  "agoraNaturalCanvasToteClayL-en": {
     code: "agoraNaturalCanvasToteClayL-en",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteClayL",
@@ -10849,7 +10849,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record637: {
+  "agoraNaturalCanvasToteClayL-ar": {
     code: "agoraNaturalCanvasToteClayL-ar",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteClayL",
@@ -10866,7 +10866,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record638: {
+  "agoraNaturalCanvasToteClayXL-en": {
     code: "agoraNaturalCanvasToteClayXL-en",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteClayXL",
@@ -10883,7 +10883,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record639: {
+  "agoraNaturalCanvasToteClayXL-ar": {
     code: "agoraNaturalCanvasToteClayXL-ar",
     tenant: "default",
     variantCode: "agoraNaturalCanvasToteClayXL",
@@ -10900,7 +10900,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record640: {
+  "agoraLuxeWrapTopMistS-en": {
     code: "agoraLuxeWrapTopMistS-en",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopMistS",
@@ -10917,7 +10917,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record641: {
+  "agoraLuxeWrapTopMistS-ar": {
     code: "agoraLuxeWrapTopMistS-ar",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopMistS",
@@ -10934,7 +10934,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record642: {
+  "agoraLuxeWrapTopMistM-en": {
     code: "agoraLuxeWrapTopMistM-en",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopMistM",
@@ -10951,7 +10951,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record643: {
+  "agoraLuxeWrapTopMistM-ar": {
     code: "agoraLuxeWrapTopMistM-ar",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopMistM",
@@ -10968,7 +10968,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record644: {
+  "agoraLuxeWrapTopMistL-en": {
     code: "agoraLuxeWrapTopMistL-en",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopMistL",
@@ -10985,7 +10985,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record645: {
+  "agoraLuxeWrapTopMistL-ar": {
     code: "agoraLuxeWrapTopMistL-ar",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopMistL",
@@ -11002,7 +11002,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record646: {
+  "agoraLuxeWrapTopMistXL-en": {
     code: "agoraLuxeWrapTopMistXL-en",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopMistXL",
@@ -11019,7 +11019,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record647: {
+  "agoraLuxeWrapTopMistXL-ar": {
     code: "agoraLuxeWrapTopMistXL-ar",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopMistXL",
@@ -11036,7 +11036,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record648: {
+  "agoraLuxeWrapTopNavyS-en": {
     code: "agoraLuxeWrapTopNavyS-en",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopNavyS",
@@ -11053,7 +11053,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record649: {
+  "agoraLuxeWrapTopNavyS-ar": {
     code: "agoraLuxeWrapTopNavyS-ar",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopNavyS",
@@ -11070,7 +11070,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record650: {
+  "agoraLuxeWrapTopNavyM-en": {
     code: "agoraLuxeWrapTopNavyM-en",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopNavyM",
@@ -11087,7 +11087,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record651: {
+  "agoraLuxeWrapTopNavyM-ar": {
     code: "agoraLuxeWrapTopNavyM-ar",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopNavyM",
@@ -11104,7 +11104,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record652: {
+  "agoraLuxeWrapTopNavyL-en": {
     code: "agoraLuxeWrapTopNavyL-en",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopNavyL",
@@ -11121,7 +11121,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record653: {
+  "agoraLuxeWrapTopNavyL-ar": {
     code: "agoraLuxeWrapTopNavyL-ar",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopNavyL",
@@ -11138,7 +11138,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record654: {
+  "agoraLuxeWrapTopNavyXL-en": {
     code: "agoraLuxeWrapTopNavyXL-en",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopNavyXL",
@@ -11155,7 +11155,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record655: {
+  "agoraLuxeWrapTopNavyXL-ar": {
     code: "agoraLuxeWrapTopNavyXL-ar",
     tenant: "default",
     variantCode: "agoraLuxeWrapTopNavyXL",
@@ -11172,7 +11172,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record656: {
+  "agoraPearlTrimCardiganRoseS-en": {
     code: "agoraPearlTrimCardiganRoseS-en",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganRoseS",
@@ -11189,7 +11189,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record657: {
+  "agoraPearlTrimCardiganRoseS-ar": {
     code: "agoraPearlTrimCardiganRoseS-ar",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganRoseS",
@@ -11206,7 +11206,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record658: {
+  "agoraPearlTrimCardiganRoseM-en": {
     code: "agoraPearlTrimCardiganRoseM-en",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganRoseM",
@@ -11223,7 +11223,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record659: {
+  "agoraPearlTrimCardiganRoseM-ar": {
     code: "agoraPearlTrimCardiganRoseM-ar",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganRoseM",
@@ -11240,7 +11240,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record660: {
+  "agoraPearlTrimCardiganRoseL-en": {
     code: "agoraPearlTrimCardiganRoseL-en",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganRoseL",
@@ -11257,7 +11257,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record661: {
+  "agoraPearlTrimCardiganRoseL-ar": {
     code: "agoraPearlTrimCardiganRoseL-ar",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganRoseL",
@@ -11274,7 +11274,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record662: {
+  "agoraPearlTrimCardiganRoseXL-en": {
     code: "agoraPearlTrimCardiganRoseXL-en",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganRoseXL",
@@ -11291,7 +11291,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record663: {
+  "agoraPearlTrimCardiganRoseXL-ar": {
     code: "agoraPearlTrimCardiganRoseXL-ar",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganRoseXL",
@@ -11308,7 +11308,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record664: {
+  "agoraPearlTrimCardiganOatS-en": {
     code: "agoraPearlTrimCardiganOatS-en",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganOatS",
@@ -11325,7 +11325,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record665: {
+  "agoraPearlTrimCardiganOatS-ar": {
     code: "agoraPearlTrimCardiganOatS-ar",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganOatS",
@@ -11342,7 +11342,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record666: {
+  "agoraPearlTrimCardiganOatM-en": {
     code: "agoraPearlTrimCardiganOatM-en",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganOatM",
@@ -11359,7 +11359,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record667: {
+  "agoraPearlTrimCardiganOatM-ar": {
     code: "agoraPearlTrimCardiganOatM-ar",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganOatM",
@@ -11376,7 +11376,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record668: {
+  "agoraPearlTrimCardiganOatL-en": {
     code: "agoraPearlTrimCardiganOatL-en",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganOatL",
@@ -11393,7 +11393,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record669: {
+  "agoraPearlTrimCardiganOatL-ar": {
     code: "agoraPearlTrimCardiganOatL-ar",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganOatL",
@@ -11410,7 +11410,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record670: {
+  "agoraPearlTrimCardiganOatXL-en": {
     code: "agoraPearlTrimCardiganOatXL-en",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganOatXL",
@@ -11427,7 +11427,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record671: {
+  "agoraPearlTrimCardiganOatXL-ar": {
     code: "agoraPearlTrimCardiganOatXL-ar",
     tenant: "default",
     variantCode: "agoraPearlTrimCardiganOatXL",
@@ -11444,7 +11444,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record672: {
+  "agoraBiasCutMidiSkirtIvoryS-en": {
     code: "agoraBiasCutMidiSkirtIvoryS-en",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtIvoryS",
@@ -11461,7 +11461,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record673: {
+  "agoraBiasCutMidiSkirtIvoryS-ar": {
     code: "agoraBiasCutMidiSkirtIvoryS-ar",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtIvoryS",
@@ -11478,7 +11478,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record674: {
+  "agoraBiasCutMidiSkirtIvoryM-en": {
     code: "agoraBiasCutMidiSkirtIvoryM-en",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtIvoryM",
@@ -11495,7 +11495,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record675: {
+  "agoraBiasCutMidiSkirtIvoryM-ar": {
     code: "agoraBiasCutMidiSkirtIvoryM-ar",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtIvoryM",
@@ -11512,7 +11512,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record676: {
+  "agoraBiasCutMidiSkirtIvoryL-en": {
     code: "agoraBiasCutMidiSkirtIvoryL-en",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtIvoryL",
@@ -11529,7 +11529,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record677: {
+  "agoraBiasCutMidiSkirtIvoryL-ar": {
     code: "agoraBiasCutMidiSkirtIvoryL-ar",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtIvoryL",
@@ -11546,7 +11546,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record678: {
+  "agoraBiasCutMidiSkirtIvoryXL-en": {
     code: "agoraBiasCutMidiSkirtIvoryXL-en",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtIvoryXL",
@@ -11563,7 +11563,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record679: {
+  "agoraBiasCutMidiSkirtIvoryXL-ar": {
     code: "agoraBiasCutMidiSkirtIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtIvoryXL",
@@ -11580,7 +11580,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record680: {
+  "agoraBiasCutMidiSkirtBlackS-en": {
     code: "agoraBiasCutMidiSkirtBlackS-en",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtBlackS",
@@ -11597,7 +11597,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record681: {
+  "agoraBiasCutMidiSkirtBlackS-ar": {
     code: "agoraBiasCutMidiSkirtBlackS-ar",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtBlackS",
@@ -11614,7 +11614,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record682: {
+  "agoraBiasCutMidiSkirtBlackM-en": {
     code: "agoraBiasCutMidiSkirtBlackM-en",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtBlackM",
@@ -11631,7 +11631,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record683: {
+  "agoraBiasCutMidiSkirtBlackM-ar": {
     code: "agoraBiasCutMidiSkirtBlackM-ar",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtBlackM",
@@ -11648,7 +11648,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record684: {
+  "agoraBiasCutMidiSkirtBlackL-en": {
     code: "agoraBiasCutMidiSkirtBlackL-en",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtBlackL",
@@ -11665,7 +11665,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record685: {
+  "agoraBiasCutMidiSkirtBlackL-ar": {
     code: "agoraBiasCutMidiSkirtBlackL-ar",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtBlackL",
@@ -11682,7 +11682,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record686: {
+  "agoraBiasCutMidiSkirtBlackXL-en": {
     code: "agoraBiasCutMidiSkirtBlackXL-en",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtBlackXL",
@@ -11699,7 +11699,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record687: {
+  "agoraBiasCutMidiSkirtBlackXL-ar": {
     code: "agoraBiasCutMidiSkirtBlackXL-ar",
     tenant: "default",
     variantCode: "agoraBiasCutMidiSkirtBlackXL",
@@ -11716,7 +11716,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record688: {
+  "agoraTexturedKnitPulloverSandS-en": {
     code: "agoraTexturedKnitPulloverSandS-en",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverSandS",
@@ -11733,7 +11733,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record689: {
+  "agoraTexturedKnitPulloverSandS-ar": {
     code: "agoraTexturedKnitPulloverSandS-ar",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverSandS",
@@ -11750,7 +11750,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record690: {
+  "agoraTexturedKnitPulloverSandM-en": {
     code: "agoraTexturedKnitPulloverSandM-en",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverSandM",
@@ -11767,7 +11767,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record691: {
+  "agoraTexturedKnitPulloverSandM-ar": {
     code: "agoraTexturedKnitPulloverSandM-ar",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverSandM",
@@ -11784,7 +11784,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record692: {
+  "agoraTexturedKnitPulloverSandL-en": {
     code: "agoraTexturedKnitPulloverSandL-en",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverSandL",
@@ -11801,7 +11801,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record693: {
+  "agoraTexturedKnitPulloverSandL-ar": {
     code: "agoraTexturedKnitPulloverSandL-ar",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverSandL",
@@ -11818,7 +11818,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record694: {
+  "agoraTexturedKnitPulloverSandXL-en": {
     code: "agoraTexturedKnitPulloverSandXL-en",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverSandXL",
@@ -11835,7 +11835,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record695: {
+  "agoraTexturedKnitPulloverSandXL-ar": {
     code: "agoraTexturedKnitPulloverSandXL-ar",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverSandXL",
@@ -11852,7 +11852,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record696: {
+  "agoraTexturedKnitPulloverCocoaS-en": {
     code: "agoraTexturedKnitPulloverCocoaS-en",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverCocoaS",
@@ -11869,7 +11869,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record697: {
+  "agoraTexturedKnitPulloverCocoaS-ar": {
     code: "agoraTexturedKnitPulloverCocoaS-ar",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverCocoaS",
@@ -11886,7 +11886,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record698: {
+  "agoraTexturedKnitPulloverCocoaM-en": {
     code: "agoraTexturedKnitPulloverCocoaM-en",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverCocoaM",
@@ -11903,7 +11903,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record699: {
+  "agoraTexturedKnitPulloverCocoaM-ar": {
     code: "agoraTexturedKnitPulloverCocoaM-ar",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverCocoaM",
@@ -11920,7 +11920,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record700: {
+  "agoraTexturedKnitPulloverCocoaL-en": {
     code: "agoraTexturedKnitPulloverCocoaL-en",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverCocoaL",
@@ -11937,7 +11937,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record701: {
+  "agoraTexturedKnitPulloverCocoaL-ar": {
     code: "agoraTexturedKnitPulloverCocoaL-ar",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverCocoaL",
@@ -11954,7 +11954,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record702: {
+  "agoraTexturedKnitPulloverCocoaXL-en": {
     code: "agoraTexturedKnitPulloverCocoaXL-en",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverCocoaXL",
@@ -11971,7 +11971,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record703: {
+  "agoraTexturedKnitPulloverCocoaXL-ar": {
     code: "agoraTexturedKnitPulloverCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraTexturedKnitPulloverCocoaXL",
@@ -11988,7 +11988,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record704: {
+  "agoraPolishedMiniBagOliveS-en": {
     code: "agoraPolishedMiniBagOliveS-en",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagOliveS",
@@ -12005,7 +12005,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record705: {
+  "agoraPolishedMiniBagOliveS-ar": {
     code: "agoraPolishedMiniBagOliveS-ar",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagOliveS",
@@ -12022,7 +12022,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record706: {
+  "agoraPolishedMiniBagOliveM-en": {
     code: "agoraPolishedMiniBagOliveM-en",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagOliveM",
@@ -12039,7 +12039,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record707: {
+  "agoraPolishedMiniBagOliveM-ar": {
     code: "agoraPolishedMiniBagOliveM-ar",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagOliveM",
@@ -12056,7 +12056,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record708: {
+  "agoraPolishedMiniBagOliveL-en": {
     code: "agoraPolishedMiniBagOliveL-en",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagOliveL",
@@ -12073,7 +12073,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record709: {
+  "agoraPolishedMiniBagOliveL-ar": {
     code: "agoraPolishedMiniBagOliveL-ar",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagOliveL",
@@ -12090,7 +12090,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record710: {
+  "agoraPolishedMiniBagOliveXL-en": {
     code: "agoraPolishedMiniBagOliveXL-en",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagOliveXL",
@@ -12107,7 +12107,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record711: {
+  "agoraPolishedMiniBagOliveXL-ar": {
     code: "agoraPolishedMiniBagOliveXL-ar",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagOliveXL",
@@ -12124,7 +12124,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record712: {
+  "agoraPolishedMiniBagCreamS-en": {
     code: "agoraPolishedMiniBagCreamS-en",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagCreamS",
@@ -12141,7 +12141,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record713: {
+  "agoraPolishedMiniBagCreamS-ar": {
     code: "agoraPolishedMiniBagCreamS-ar",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagCreamS",
@@ -12158,7 +12158,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record714: {
+  "agoraPolishedMiniBagCreamM-en": {
     code: "agoraPolishedMiniBagCreamM-en",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagCreamM",
@@ -12175,7 +12175,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record715: {
+  "agoraPolishedMiniBagCreamM-ar": {
     code: "agoraPolishedMiniBagCreamM-ar",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagCreamM",
@@ -12192,7 +12192,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record716: {
+  "agoraPolishedMiniBagCreamL-en": {
     code: "agoraPolishedMiniBagCreamL-en",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagCreamL",
@@ -12209,7 +12209,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record717: {
+  "agoraPolishedMiniBagCreamL-ar": {
     code: "agoraPolishedMiniBagCreamL-ar",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagCreamL",
@@ -12226,7 +12226,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record718: {
+  "agoraPolishedMiniBagCreamXL-en": {
     code: "agoraPolishedMiniBagCreamXL-en",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagCreamXL",
@@ -12243,7 +12243,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record719: {
+  "agoraPolishedMiniBagCreamXL-ar": {
     code: "agoraPolishedMiniBagCreamXL-ar",
     tenant: "default",
     variantCode: "agoraPolishedMiniBagCreamXL",
@@ -12260,7 +12260,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record720: {
+  "agoraCleanLineBlazerAmberS-en": {
     code: "agoraCleanLineBlazerAmberS-en",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerAmberS",
@@ -12277,7 +12277,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record721: {
+  "agoraCleanLineBlazerAmberS-ar": {
     code: "agoraCleanLineBlazerAmberS-ar",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerAmberS",
@@ -12294,7 +12294,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record722: {
+  "agoraCleanLineBlazerAmberM-en": {
     code: "agoraCleanLineBlazerAmberM-en",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerAmberM",
@@ -12311,7 +12311,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record723: {
+  "agoraCleanLineBlazerAmberM-ar": {
     code: "agoraCleanLineBlazerAmberM-ar",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerAmberM",
@@ -12328,7 +12328,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record724: {
+  "agoraCleanLineBlazerAmberL-en": {
     code: "agoraCleanLineBlazerAmberL-en",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerAmberL",
@@ -12345,7 +12345,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record725: {
+  "agoraCleanLineBlazerAmberL-ar": {
     code: "agoraCleanLineBlazerAmberL-ar",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerAmberL",
@@ -12362,7 +12362,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record726: {
+  "agoraCleanLineBlazerAmberXL-en": {
     code: "agoraCleanLineBlazerAmberXL-en",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerAmberXL",
@@ -12379,7 +12379,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record727: {
+  "agoraCleanLineBlazerAmberXL-ar": {
     code: "agoraCleanLineBlazerAmberXL-ar",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerAmberXL",
@@ -12396,7 +12396,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record728: {
+  "agoraCleanLineBlazerClayS-en": {
     code: "agoraCleanLineBlazerClayS-en",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerClayS",
@@ -12413,7 +12413,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record729: {
+  "agoraCleanLineBlazerClayS-ar": {
     code: "agoraCleanLineBlazerClayS-ar",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerClayS",
@@ -12430,7 +12430,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record730: {
+  "agoraCleanLineBlazerClayM-en": {
     code: "agoraCleanLineBlazerClayM-en",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerClayM",
@@ -12447,7 +12447,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record731: {
+  "agoraCleanLineBlazerClayM-ar": {
     code: "agoraCleanLineBlazerClayM-ar",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerClayM",
@@ -12464,7 +12464,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record732: {
+  "agoraCleanLineBlazerClayL-en": {
     code: "agoraCleanLineBlazerClayL-en",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerClayL",
@@ -12481,7 +12481,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record733: {
+  "agoraCleanLineBlazerClayL-ar": {
     code: "agoraCleanLineBlazerClayL-ar",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerClayL",
@@ -12498,7 +12498,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record734: {
+  "agoraCleanLineBlazerClayXL-en": {
     code: "agoraCleanLineBlazerClayXL-en",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerClayXL",
@@ -12515,7 +12515,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record735: {
+  "agoraCleanLineBlazerClayXL-ar": {
     code: "agoraCleanLineBlazerClayXL-ar",
     tenant: "default",
     variantCode: "agoraCleanLineBlazerClayXL",
@@ -12532,7 +12532,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record736: {
+  "agoraSoftLinenShortMistS-en": {
     code: "agoraSoftLinenShortMistS-en",
     tenant: "default",
     variantCode: "agoraSoftLinenShortMistS",
@@ -12549,7 +12549,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record737: {
+  "agoraSoftLinenShortMistS-ar": {
     code: "agoraSoftLinenShortMistS-ar",
     tenant: "default",
     variantCode: "agoraSoftLinenShortMistS",
@@ -12566,7 +12566,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record738: {
+  "agoraSoftLinenShortMistM-en": {
     code: "agoraSoftLinenShortMistM-en",
     tenant: "default",
     variantCode: "agoraSoftLinenShortMistM",
@@ -12583,7 +12583,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record739: {
+  "agoraSoftLinenShortMistM-ar": {
     code: "agoraSoftLinenShortMistM-ar",
     tenant: "default",
     variantCode: "agoraSoftLinenShortMistM",
@@ -12600,7 +12600,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record740: {
+  "agoraSoftLinenShortMistL-en": {
     code: "agoraSoftLinenShortMistL-en",
     tenant: "default",
     variantCode: "agoraSoftLinenShortMistL",
@@ -12617,7 +12617,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record741: {
+  "agoraSoftLinenShortMistL-ar": {
     code: "agoraSoftLinenShortMistL-ar",
     tenant: "default",
     variantCode: "agoraSoftLinenShortMistL",
@@ -12634,7 +12634,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record742: {
+  "agoraSoftLinenShortMistXL-en": {
     code: "agoraSoftLinenShortMistXL-en",
     tenant: "default",
     variantCode: "agoraSoftLinenShortMistXL",
@@ -12651,7 +12651,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record743: {
+  "agoraSoftLinenShortMistXL-ar": {
     code: "agoraSoftLinenShortMistXL-ar",
     tenant: "default",
     variantCode: "agoraSoftLinenShortMistXL",
@@ -12668,7 +12668,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record744: {
+  "agoraSoftLinenShortNavyS-en": {
     code: "agoraSoftLinenShortNavyS-en",
     tenant: "default",
     variantCode: "agoraSoftLinenShortNavyS",
@@ -12685,7 +12685,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record745: {
+  "agoraSoftLinenShortNavyS-ar": {
     code: "agoraSoftLinenShortNavyS-ar",
     tenant: "default",
     variantCode: "agoraSoftLinenShortNavyS",
@@ -12702,7 +12702,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record746: {
+  "agoraSoftLinenShortNavyM-en": {
     code: "agoraSoftLinenShortNavyM-en",
     tenant: "default",
     variantCode: "agoraSoftLinenShortNavyM",
@@ -12719,7 +12719,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record747: {
+  "agoraSoftLinenShortNavyM-ar": {
     code: "agoraSoftLinenShortNavyM-ar",
     tenant: "default",
     variantCode: "agoraSoftLinenShortNavyM",
@@ -12736,7 +12736,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record748: {
+  "agoraSoftLinenShortNavyL-en": {
     code: "agoraSoftLinenShortNavyL-en",
     tenant: "default",
     variantCode: "agoraSoftLinenShortNavyL",
@@ -12753,7 +12753,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record749: {
+  "agoraSoftLinenShortNavyL-ar": {
     code: "agoraSoftLinenShortNavyL-ar",
     tenant: "default",
     variantCode: "agoraSoftLinenShortNavyL",
@@ -12770,7 +12770,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record750: {
+  "agoraSoftLinenShortNavyXL-en": {
     code: "agoraSoftLinenShortNavyXL-en",
     tenant: "default",
     variantCode: "agoraSoftLinenShortNavyXL",
@@ -12787,7 +12787,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record751: {
+  "agoraSoftLinenShortNavyXL-ar": {
     code: "agoraSoftLinenShortNavyXL-ar",
     tenant: "default",
     variantCode: "agoraSoftLinenShortNavyXL",
@@ -12804,7 +12804,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record752: {
+  "agoraClassicDenimShirtRoseS-en": {
     code: "agoraClassicDenimShirtRoseS-en",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtRoseS",
@@ -12821,7 +12821,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record753: {
+  "agoraClassicDenimShirtRoseS-ar": {
     code: "agoraClassicDenimShirtRoseS-ar",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtRoseS",
@@ -12838,7 +12838,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record754: {
+  "agoraClassicDenimShirtRoseM-en": {
     code: "agoraClassicDenimShirtRoseM-en",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtRoseM",
@@ -12855,7 +12855,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record755: {
+  "agoraClassicDenimShirtRoseM-ar": {
     code: "agoraClassicDenimShirtRoseM-ar",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtRoseM",
@@ -12872,7 +12872,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record756: {
+  "agoraClassicDenimShirtRoseL-en": {
     code: "agoraClassicDenimShirtRoseL-en",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtRoseL",
@@ -12889,7 +12889,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record757: {
+  "agoraClassicDenimShirtRoseL-ar": {
     code: "agoraClassicDenimShirtRoseL-ar",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtRoseL",
@@ -12906,7 +12906,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record758: {
+  "agoraClassicDenimShirtRoseXL-en": {
     code: "agoraClassicDenimShirtRoseXL-en",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtRoseXL",
@@ -12923,7 +12923,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record759: {
+  "agoraClassicDenimShirtRoseXL-ar": {
     code: "agoraClassicDenimShirtRoseXL-ar",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtRoseXL",
@@ -12940,7 +12940,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record760: {
+  "agoraClassicDenimShirtOatS-en": {
     code: "agoraClassicDenimShirtOatS-en",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtOatS",
@@ -12957,7 +12957,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record761: {
+  "agoraClassicDenimShirtOatS-ar": {
     code: "agoraClassicDenimShirtOatS-ar",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtOatS",
@@ -12974,7 +12974,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record762: {
+  "agoraClassicDenimShirtOatM-en": {
     code: "agoraClassicDenimShirtOatM-en",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtOatM",
@@ -12991,7 +12991,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record763: {
+  "agoraClassicDenimShirtOatM-ar": {
     code: "agoraClassicDenimShirtOatM-ar",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtOatM",
@@ -13008,7 +13008,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record764: {
+  "agoraClassicDenimShirtOatL-en": {
     code: "agoraClassicDenimShirtOatL-en",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtOatL",
@@ -13025,7 +13025,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record765: {
+  "agoraClassicDenimShirtOatL-ar": {
     code: "agoraClassicDenimShirtOatL-ar",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtOatL",
@@ -13042,7 +13042,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record766: {
+  "agoraClassicDenimShirtOatXL-en": {
     code: "agoraClassicDenimShirtOatXL-en",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtOatXL",
@@ -13059,7 +13059,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record767: {
+  "agoraClassicDenimShirtOatXL-ar": {
     code: "agoraClassicDenimShirtOatXL-ar",
     tenant: "default",
     variantCode: "agoraClassicDenimShirtOatXL",
@@ -13076,7 +13076,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record768: {
+  "agoraOvershirtJacketIvoryS-en": {
     code: "agoraOvershirtJacketIvoryS-en",
     tenant: "default",
     variantCode: "agoraOvershirtJacketIvoryS",
@@ -13093,7 +13093,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record769: {
+  "agoraOvershirtJacketIvoryS-ar": {
     code: "agoraOvershirtJacketIvoryS-ar",
     tenant: "default",
     variantCode: "agoraOvershirtJacketIvoryS",
@@ -13110,7 +13110,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record770: {
+  "agoraOvershirtJacketIvoryM-en": {
     code: "agoraOvershirtJacketIvoryM-en",
     tenant: "default",
     variantCode: "agoraOvershirtJacketIvoryM",
@@ -13127,7 +13127,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record771: {
+  "agoraOvershirtJacketIvoryM-ar": {
     code: "agoraOvershirtJacketIvoryM-ar",
     tenant: "default",
     variantCode: "agoraOvershirtJacketIvoryM",
@@ -13144,7 +13144,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record772: {
+  "agoraOvershirtJacketIvoryL-en": {
     code: "agoraOvershirtJacketIvoryL-en",
     tenant: "default",
     variantCode: "agoraOvershirtJacketIvoryL",
@@ -13161,7 +13161,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record773: {
+  "agoraOvershirtJacketIvoryL-ar": {
     code: "agoraOvershirtJacketIvoryL-ar",
     tenant: "default",
     variantCode: "agoraOvershirtJacketIvoryL",
@@ -13178,7 +13178,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record774: {
+  "agoraOvershirtJacketIvoryXL-en": {
     code: "agoraOvershirtJacketIvoryXL-en",
     tenant: "default",
     variantCode: "agoraOvershirtJacketIvoryXL",
@@ -13195,7 +13195,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record775: {
+  "agoraOvershirtJacketIvoryXL-ar": {
     code: "agoraOvershirtJacketIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraOvershirtJacketIvoryXL",
@@ -13212,7 +13212,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record776: {
+  "agoraOvershirtJacketBlackS-en": {
     code: "agoraOvershirtJacketBlackS-en",
     tenant: "default",
     variantCode: "agoraOvershirtJacketBlackS",
@@ -13229,7 +13229,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record777: {
+  "agoraOvershirtJacketBlackS-ar": {
     code: "agoraOvershirtJacketBlackS-ar",
     tenant: "default",
     variantCode: "agoraOvershirtJacketBlackS",
@@ -13246,7 +13246,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record778: {
+  "agoraOvershirtJacketBlackM-en": {
     code: "agoraOvershirtJacketBlackM-en",
     tenant: "default",
     variantCode: "agoraOvershirtJacketBlackM",
@@ -13263,7 +13263,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record779: {
+  "agoraOvershirtJacketBlackM-ar": {
     code: "agoraOvershirtJacketBlackM-ar",
     tenant: "default",
     variantCode: "agoraOvershirtJacketBlackM",
@@ -13280,7 +13280,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record780: {
+  "agoraOvershirtJacketBlackL-en": {
     code: "agoraOvershirtJacketBlackL-en",
     tenant: "default",
     variantCode: "agoraOvershirtJacketBlackL",
@@ -13297,7 +13297,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record781: {
+  "agoraOvershirtJacketBlackL-ar": {
     code: "agoraOvershirtJacketBlackL-ar",
     tenant: "default",
     variantCode: "agoraOvershirtJacketBlackL",
@@ -13314,7 +13314,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record782: {
+  "agoraOvershirtJacketBlackXL-en": {
     code: "agoraOvershirtJacketBlackXL-en",
     tenant: "default",
     variantCode: "agoraOvershirtJacketBlackXL",
@@ -13331,7 +13331,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record783: {
+  "agoraOvershirtJacketBlackXL-ar": {
     code: "agoraOvershirtJacketBlackXL-ar",
     tenant: "default",
     variantCode: "agoraOvershirtJacketBlackXL",
@@ -13348,7 +13348,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record784: {
+  "agoraSlimCottonTrouserSandS-en": {
     code: "agoraSlimCottonTrouserSandS-en",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserSandS",
@@ -13365,7 +13365,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record785: {
+  "agoraSlimCottonTrouserSandS-ar": {
     code: "agoraSlimCottonTrouserSandS-ar",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserSandS",
@@ -13382,7 +13382,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record786: {
+  "agoraSlimCottonTrouserSandM-en": {
     code: "agoraSlimCottonTrouserSandM-en",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserSandM",
@@ -13399,7 +13399,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record787: {
+  "agoraSlimCottonTrouserSandM-ar": {
     code: "agoraSlimCottonTrouserSandM-ar",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserSandM",
@@ -13416,7 +13416,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record788: {
+  "agoraSlimCottonTrouserSandL-en": {
     code: "agoraSlimCottonTrouserSandL-en",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserSandL",
@@ -13433,7 +13433,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record789: {
+  "agoraSlimCottonTrouserSandL-ar": {
     code: "agoraSlimCottonTrouserSandL-ar",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserSandL",
@@ -13450,7 +13450,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record790: {
+  "agoraSlimCottonTrouserSandXL-en": {
     code: "agoraSlimCottonTrouserSandXL-en",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserSandXL",
@@ -13467,7 +13467,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record791: {
+  "agoraSlimCottonTrouserSandXL-ar": {
     code: "agoraSlimCottonTrouserSandXL-ar",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserSandXL",
@@ -13484,7 +13484,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record792: {
+  "agoraSlimCottonTrouserCocoaS-en": {
     code: "agoraSlimCottonTrouserCocoaS-en",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserCocoaS",
@@ -13501,7 +13501,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record793: {
+  "agoraSlimCottonTrouserCocoaS-ar": {
     code: "agoraSlimCottonTrouserCocoaS-ar",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserCocoaS",
@@ -13518,7 +13518,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record794: {
+  "agoraSlimCottonTrouserCocoaM-en": {
     code: "agoraSlimCottonTrouserCocoaM-en",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserCocoaM",
@@ -13535,7 +13535,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record795: {
+  "agoraSlimCottonTrouserCocoaM-ar": {
     code: "agoraSlimCottonTrouserCocoaM-ar",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserCocoaM",
@@ -13552,7 +13552,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record796: {
+  "agoraSlimCottonTrouserCocoaL-en": {
     code: "agoraSlimCottonTrouserCocoaL-en",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserCocoaL",
@@ -13569,7 +13569,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record797: {
+  "agoraSlimCottonTrouserCocoaL-ar": {
     code: "agoraSlimCottonTrouserCocoaL-ar",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserCocoaL",
@@ -13586,7 +13586,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record798: {
+  "agoraSlimCottonTrouserCocoaXL-en": {
     code: "agoraSlimCottonTrouserCocoaXL-en",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserCocoaXL",
@@ -13603,7 +13603,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record799: {
+  "agoraSlimCottonTrouserCocoaXL-ar": {
     code: "agoraSlimCottonTrouserCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraSlimCottonTrouserCocoaXL",
@@ -13620,7 +13620,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record800: {
+  "agoraRelaxedPoloShirtOliveS-en": {
     code: "agoraRelaxedPoloShirtOliveS-en",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtOliveS",
@@ -13637,7 +13637,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record801: {
+  "agoraRelaxedPoloShirtOliveS-ar": {
     code: "agoraRelaxedPoloShirtOliveS-ar",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtOliveS",
@@ -13654,7 +13654,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record802: {
+  "agoraRelaxedPoloShirtOliveM-en": {
     code: "agoraRelaxedPoloShirtOliveM-en",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtOliveM",
@@ -13671,7 +13671,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record803: {
+  "agoraRelaxedPoloShirtOliveM-ar": {
     code: "agoraRelaxedPoloShirtOliveM-ar",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtOliveM",
@@ -13688,7 +13688,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record804: {
+  "agoraRelaxedPoloShirtOliveL-en": {
     code: "agoraRelaxedPoloShirtOliveL-en",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtOliveL",
@@ -13705,7 +13705,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record805: {
+  "agoraRelaxedPoloShirtOliveL-ar": {
     code: "agoraRelaxedPoloShirtOliveL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtOliveL",
@@ -13722,7 +13722,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record806: {
+  "agoraRelaxedPoloShirtOliveXL-en": {
     code: "agoraRelaxedPoloShirtOliveXL-en",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtOliveXL",
@@ -13739,7 +13739,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record807: {
+  "agoraRelaxedPoloShirtOliveXL-ar": {
     code: "agoraRelaxedPoloShirtOliveXL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtOliveXL",
@@ -13756,7 +13756,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record808: {
+  "agoraRelaxedPoloShirtCreamS-en": {
     code: "agoraRelaxedPoloShirtCreamS-en",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtCreamS",
@@ -13773,7 +13773,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record809: {
+  "agoraRelaxedPoloShirtCreamS-ar": {
     code: "agoraRelaxedPoloShirtCreamS-ar",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtCreamS",
@@ -13790,7 +13790,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record810: {
+  "agoraRelaxedPoloShirtCreamM-en": {
     code: "agoraRelaxedPoloShirtCreamM-en",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtCreamM",
@@ -13807,7 +13807,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record811: {
+  "agoraRelaxedPoloShirtCreamM-ar": {
     code: "agoraRelaxedPoloShirtCreamM-ar",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtCreamM",
@@ -13824,7 +13824,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record812: {
+  "agoraRelaxedPoloShirtCreamL-en": {
     code: "agoraRelaxedPoloShirtCreamL-en",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtCreamL",
@@ -13841,7 +13841,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record813: {
+  "agoraRelaxedPoloShirtCreamL-ar": {
     code: "agoraRelaxedPoloShirtCreamL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtCreamL",
@@ -13858,7 +13858,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record814: {
+  "agoraRelaxedPoloShirtCreamXL-en": {
     code: "agoraRelaxedPoloShirtCreamXL-en",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtCreamXL",
@@ -13875,7 +13875,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record815: {
+  "agoraRelaxedPoloShirtCreamXL-ar": {
     code: "agoraRelaxedPoloShirtCreamXL-ar",
     tenant: "default",
     variantCode: "agoraRelaxedPoloShirtCreamXL",
@@ -13892,7 +13892,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record816: {
+  "agoraWashedChoreJacketAmberS-en": {
     code: "agoraWashedChoreJacketAmberS-en",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketAmberS",
@@ -13909,7 +13909,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record817: {
+  "agoraWashedChoreJacketAmberS-ar": {
     code: "agoraWashedChoreJacketAmberS-ar",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketAmberS",
@@ -13926,7 +13926,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record818: {
+  "agoraWashedChoreJacketAmberM-en": {
     code: "agoraWashedChoreJacketAmberM-en",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketAmberM",
@@ -13943,7 +13943,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record819: {
+  "agoraWashedChoreJacketAmberM-ar": {
     code: "agoraWashedChoreJacketAmberM-ar",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketAmberM",
@@ -13960,7 +13960,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record820: {
+  "agoraWashedChoreJacketAmberL-en": {
     code: "agoraWashedChoreJacketAmberL-en",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketAmberL",
@@ -13977,7 +13977,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record821: {
+  "agoraWashedChoreJacketAmberL-ar": {
     code: "agoraWashedChoreJacketAmberL-ar",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketAmberL",
@@ -13994,7 +13994,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record822: {
+  "agoraWashedChoreJacketAmberXL-en": {
     code: "agoraWashedChoreJacketAmberXL-en",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketAmberXL",
@@ -14011,7 +14011,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record823: {
+  "agoraWashedChoreJacketAmberXL-ar": {
     code: "agoraWashedChoreJacketAmberXL-ar",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketAmberXL",
@@ -14028,7 +14028,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record824: {
+  "agoraWashedChoreJacketClayS-en": {
     code: "agoraWashedChoreJacketClayS-en",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketClayS",
@@ -14045,7 +14045,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record825: {
+  "agoraWashedChoreJacketClayS-ar": {
     code: "agoraWashedChoreJacketClayS-ar",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketClayS",
@@ -14062,7 +14062,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record826: {
+  "agoraWashedChoreJacketClayM-en": {
     code: "agoraWashedChoreJacketClayM-en",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketClayM",
@@ -14079,7 +14079,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record827: {
+  "agoraWashedChoreJacketClayM-ar": {
     code: "agoraWashedChoreJacketClayM-ar",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketClayM",
@@ -14096,7 +14096,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record828: {
+  "agoraWashedChoreJacketClayL-en": {
     code: "agoraWashedChoreJacketClayL-en",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketClayL",
@@ -14113,7 +14113,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record829: {
+  "agoraWashedChoreJacketClayL-ar": {
     code: "agoraWashedChoreJacketClayL-ar",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketClayL",
@@ -14130,7 +14130,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record830: {
+  "agoraWashedChoreJacketClayXL-en": {
     code: "agoraWashedChoreJacketClayXL-en",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketClayXL",
@@ -14147,7 +14147,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record831: {
+  "agoraWashedChoreJacketClayXL-ar": {
     code: "agoraWashedChoreJacketClayXL-ar",
     tenant: "default",
     variantCode: "agoraWashedChoreJacketClayXL",
@@ -14164,7 +14164,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record832: {
+  "agoraEverydayCrewNeckMistS-en": {
     code: "agoraEverydayCrewNeckMistS-en",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckMistS",
@@ -14181,7 +14181,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record833: {
+  "agoraEverydayCrewNeckMistS-ar": {
     code: "agoraEverydayCrewNeckMistS-ar",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckMistS",
@@ -14198,7 +14198,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record834: {
+  "agoraEverydayCrewNeckMistM-en": {
     code: "agoraEverydayCrewNeckMistM-en",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckMistM",
@@ -14215,7 +14215,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record835: {
+  "agoraEverydayCrewNeckMistM-ar": {
     code: "agoraEverydayCrewNeckMistM-ar",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckMistM",
@@ -14232,7 +14232,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record836: {
+  "agoraEverydayCrewNeckMistL-en": {
     code: "agoraEverydayCrewNeckMistL-en",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckMistL",
@@ -14249,7 +14249,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record837: {
+  "agoraEverydayCrewNeckMistL-ar": {
     code: "agoraEverydayCrewNeckMistL-ar",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckMistL",
@@ -14266,7 +14266,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record838: {
+  "agoraEverydayCrewNeckMistXL-en": {
     code: "agoraEverydayCrewNeckMistXL-en",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckMistXL",
@@ -14283,7 +14283,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record839: {
+  "agoraEverydayCrewNeckMistXL-ar": {
     code: "agoraEverydayCrewNeckMistXL-ar",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckMistXL",
@@ -14300,7 +14300,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record840: {
+  "agoraEverydayCrewNeckNavyS-en": {
     code: "agoraEverydayCrewNeckNavyS-en",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckNavyS",
@@ -14317,7 +14317,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record841: {
+  "agoraEverydayCrewNeckNavyS-ar": {
     code: "agoraEverydayCrewNeckNavyS-ar",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckNavyS",
@@ -14334,7 +14334,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record842: {
+  "agoraEverydayCrewNeckNavyM-en": {
     code: "agoraEverydayCrewNeckNavyM-en",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckNavyM",
@@ -14351,7 +14351,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record843: {
+  "agoraEverydayCrewNeckNavyM-ar": {
     code: "agoraEverydayCrewNeckNavyM-ar",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckNavyM",
@@ -14368,7 +14368,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record844: {
+  "agoraEverydayCrewNeckNavyL-en": {
     code: "agoraEverydayCrewNeckNavyL-en",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckNavyL",
@@ -14385,7 +14385,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record845: {
+  "agoraEverydayCrewNeckNavyL-ar": {
     code: "agoraEverydayCrewNeckNavyL-ar",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckNavyL",
@@ -14402,7 +14402,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record846: {
+  "agoraEverydayCrewNeckNavyXL-en": {
     code: "agoraEverydayCrewNeckNavyXL-en",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckNavyXL",
@@ -14419,7 +14419,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record847: {
+  "agoraEverydayCrewNeckNavyXL-ar": {
     code: "agoraEverydayCrewNeckNavyXL-ar",
     tenant: "default",
     variantCode: "agoraEverydayCrewNeckNavyXL",
@@ -14436,7 +14436,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record848: {
+  "agoraUtilityCargoTrouserRoseS-en": {
     code: "agoraUtilityCargoTrouserRoseS-en",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserRoseS",
@@ -14453,7 +14453,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record849: {
+  "agoraUtilityCargoTrouserRoseS-ar": {
     code: "agoraUtilityCargoTrouserRoseS-ar",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserRoseS",
@@ -14470,7 +14470,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record850: {
+  "agoraUtilityCargoTrouserRoseM-en": {
     code: "agoraUtilityCargoTrouserRoseM-en",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserRoseM",
@@ -14487,7 +14487,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record851: {
+  "agoraUtilityCargoTrouserRoseM-ar": {
     code: "agoraUtilityCargoTrouserRoseM-ar",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserRoseM",
@@ -14504,7 +14504,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record852: {
+  "agoraUtilityCargoTrouserRoseL-en": {
     code: "agoraUtilityCargoTrouserRoseL-en",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserRoseL",
@@ -14521,7 +14521,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record853: {
+  "agoraUtilityCargoTrouserRoseL-ar": {
     code: "agoraUtilityCargoTrouserRoseL-ar",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserRoseL",
@@ -14538,7 +14538,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record854: {
+  "agoraUtilityCargoTrouserRoseXL-en": {
     code: "agoraUtilityCargoTrouserRoseXL-en",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserRoseXL",
@@ -14555,7 +14555,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record855: {
+  "agoraUtilityCargoTrouserRoseXL-ar": {
     code: "agoraUtilityCargoTrouserRoseXL-ar",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserRoseXL",
@@ -14572,7 +14572,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record856: {
+  "agoraUtilityCargoTrouserOatS-en": {
     code: "agoraUtilityCargoTrouserOatS-en",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserOatS",
@@ -14589,7 +14589,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record857: {
+  "agoraUtilityCargoTrouserOatS-ar": {
     code: "agoraUtilityCargoTrouserOatS-ar",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserOatS",
@@ -14606,7 +14606,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record858: {
+  "agoraUtilityCargoTrouserOatM-en": {
     code: "agoraUtilityCargoTrouserOatM-en",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserOatM",
@@ -14623,7 +14623,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record859: {
+  "agoraUtilityCargoTrouserOatM-ar": {
     code: "agoraUtilityCargoTrouserOatM-ar",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserOatM",
@@ -14640,7 +14640,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record860: {
+  "agoraUtilityCargoTrouserOatL-en": {
     code: "agoraUtilityCargoTrouserOatL-en",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserOatL",
@@ -14657,7 +14657,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record861: {
+  "agoraUtilityCargoTrouserOatL-ar": {
     code: "agoraUtilityCargoTrouserOatL-ar",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserOatL",
@@ -14674,7 +14674,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record862: {
+  "agoraUtilityCargoTrouserOatXL-en": {
     code: "agoraUtilityCargoTrouserOatXL-en",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserOatXL",
@@ -14691,7 +14691,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record863: {
+  "agoraUtilityCargoTrouserOatXL-ar": {
     code: "agoraUtilityCargoTrouserOatXL-ar",
     tenant: "default",
     variantCode: "agoraUtilityCargoTrouserOatXL",
@@ -14708,7 +14708,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record864: {
+  "agoraLeatherCardHolderIvoryS-en": {
     code: "agoraLeatherCardHolderIvoryS-en",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderIvoryS",
@@ -14725,7 +14725,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record865: {
+  "agoraLeatherCardHolderIvoryS-ar": {
     code: "agoraLeatherCardHolderIvoryS-ar",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderIvoryS",
@@ -14742,7 +14742,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record866: {
+  "agoraLeatherCardHolderIvoryM-en": {
     code: "agoraLeatherCardHolderIvoryM-en",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderIvoryM",
@@ -14759,7 +14759,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record867: {
+  "agoraLeatherCardHolderIvoryM-ar": {
     code: "agoraLeatherCardHolderIvoryM-ar",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderIvoryM",
@@ -14776,7 +14776,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record868: {
+  "agoraLeatherCardHolderIvoryL-en": {
     code: "agoraLeatherCardHolderIvoryL-en",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderIvoryL",
@@ -14793,7 +14793,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record869: {
+  "agoraLeatherCardHolderIvoryL-ar": {
     code: "agoraLeatherCardHolderIvoryL-ar",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderIvoryL",
@@ -14810,7 +14810,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record870: {
+  "agoraLeatherCardHolderIvoryXL-en": {
     code: "agoraLeatherCardHolderIvoryXL-en",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderIvoryXL",
@@ -14827,7 +14827,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record871: {
+  "agoraLeatherCardHolderIvoryXL-ar": {
     code: "agoraLeatherCardHolderIvoryXL-ar",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderIvoryXL",
@@ -14844,7 +14844,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record872: {
+  "agoraLeatherCardHolderBlackS-en": {
     code: "agoraLeatherCardHolderBlackS-en",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderBlackS",
@@ -14861,7 +14861,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record873: {
+  "agoraLeatherCardHolderBlackS-ar": {
     code: "agoraLeatherCardHolderBlackS-ar",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderBlackS",
@@ -14878,7 +14878,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record874: {
+  "agoraLeatherCardHolderBlackM-en": {
     code: "agoraLeatherCardHolderBlackM-en",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderBlackM",
@@ -14895,7 +14895,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record875: {
+  "agoraLeatherCardHolderBlackM-ar": {
     code: "agoraLeatherCardHolderBlackM-ar",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderBlackM",
@@ -14912,7 +14912,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record876: {
+  "agoraLeatherCardHolderBlackL-en": {
     code: "agoraLeatherCardHolderBlackL-en",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderBlackL",
@@ -14929,7 +14929,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record877: {
+  "agoraLeatherCardHolderBlackL-ar": {
     code: "agoraLeatherCardHolderBlackL-ar",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderBlackL",
@@ -14946,7 +14946,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record878: {
+  "agoraLeatherCardHolderBlackXL-en": {
     code: "agoraLeatherCardHolderBlackXL-en",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderBlackXL",
@@ -14963,7 +14963,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record879: {
+  "agoraLeatherCardHolderBlackXL-ar": {
     code: "agoraLeatherCardHolderBlackXL-ar",
     tenant: "default",
     variantCode: "agoraLeatherCardHolderBlackXL",
@@ -14980,7 +14980,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record880: {
+  "agoraSignatureSunglassesSandS-en": {
     code: "agoraSignatureSunglassesSandS-en",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesSandS",
@@ -14997,7 +14997,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record881: {
+  "agoraSignatureSunglassesSandS-ar": {
     code: "agoraSignatureSunglassesSandS-ar",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesSandS",
@@ -15014,7 +15014,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record882: {
+  "agoraSignatureSunglassesSandM-en": {
     code: "agoraSignatureSunglassesSandM-en",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesSandM",
@@ -15031,7 +15031,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record883: {
+  "agoraSignatureSunglassesSandM-ar": {
     code: "agoraSignatureSunglassesSandM-ar",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesSandM",
@@ -15048,7 +15048,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record884: {
+  "agoraSignatureSunglassesSandL-en": {
     code: "agoraSignatureSunglassesSandL-en",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesSandL",
@@ -15065,7 +15065,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record885: {
+  "agoraSignatureSunglassesSandL-ar": {
     code: "agoraSignatureSunglassesSandL-ar",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesSandL",
@@ -15082,7 +15082,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record886: {
+  "agoraSignatureSunglassesSandXL-en": {
     code: "agoraSignatureSunglassesSandXL-en",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesSandXL",
@@ -15099,7 +15099,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record887: {
+  "agoraSignatureSunglassesSandXL-ar": {
     code: "agoraSignatureSunglassesSandXL-ar",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesSandXL",
@@ -15116,7 +15116,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record888: {
+  "agoraSignatureSunglassesCocoaS-en": {
     code: "agoraSignatureSunglassesCocoaS-en",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesCocoaS",
@@ -15133,7 +15133,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record889: {
+  "agoraSignatureSunglassesCocoaS-ar": {
     code: "agoraSignatureSunglassesCocoaS-ar",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesCocoaS",
@@ -15150,7 +15150,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record890: {
+  "agoraSignatureSunglassesCocoaM-en": {
     code: "agoraSignatureSunglassesCocoaM-en",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesCocoaM",
@@ -15167,7 +15167,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record891: {
+  "agoraSignatureSunglassesCocoaM-ar": {
     code: "agoraSignatureSunglassesCocoaM-ar",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesCocoaM",
@@ -15184,7 +15184,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record892: {
+  "agoraSignatureSunglassesCocoaL-en": {
     code: "agoraSignatureSunglassesCocoaL-en",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesCocoaL",
@@ -15201,7 +15201,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record893: {
+  "agoraSignatureSunglassesCocoaL-ar": {
     code: "agoraSignatureSunglassesCocoaL-ar",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesCocoaL",
@@ -15218,7 +15218,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record894: {
+  "agoraSignatureSunglassesCocoaXL-en": {
     code: "agoraSignatureSunglassesCocoaXL-en",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesCocoaXL",
@@ -15235,7 +15235,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record895: {
+  "agoraSignatureSunglassesCocoaXL-ar": {
     code: "agoraSignatureSunglassesCocoaXL-ar",
     tenant: "default",
     variantCode: "agoraSignatureSunglassesCocoaXL",
@@ -15252,7 +15252,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record896: {
+  "agoraNeutralShoulderBagOliveS-en": {
     code: "agoraNeutralShoulderBagOliveS-en",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagOliveS",
@@ -15269,7 +15269,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record897: {
+  "agoraNeutralShoulderBagOliveS-ar": {
     code: "agoraNeutralShoulderBagOliveS-ar",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagOliveS",
@@ -15286,7 +15286,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record898: {
+  "agoraNeutralShoulderBagOliveM-en": {
     code: "agoraNeutralShoulderBagOliveM-en",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagOliveM",
@@ -15303,7 +15303,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record899: {
+  "agoraNeutralShoulderBagOliveM-ar": {
     code: "agoraNeutralShoulderBagOliveM-ar",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagOliveM",
@@ -15320,7 +15320,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record900: {
+  "agoraNeutralShoulderBagOliveL-en": {
     code: "agoraNeutralShoulderBagOliveL-en",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagOliveL",
@@ -15337,7 +15337,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record901: {
+  "agoraNeutralShoulderBagOliveL-ar": {
     code: "agoraNeutralShoulderBagOliveL-ar",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagOliveL",
@@ -15354,7 +15354,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record902: {
+  "agoraNeutralShoulderBagOliveXL-en": {
     code: "agoraNeutralShoulderBagOliveXL-en",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagOliveXL",
@@ -15371,7 +15371,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record903: {
+  "agoraNeutralShoulderBagOliveXL-ar": {
     code: "agoraNeutralShoulderBagOliveXL-ar",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagOliveXL",
@@ -15388,7 +15388,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record904: {
+  "agoraNeutralShoulderBagCreamS-en": {
     code: "agoraNeutralShoulderBagCreamS-en",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagCreamS",
@@ -15405,7 +15405,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record905: {
+  "agoraNeutralShoulderBagCreamS-ar": {
     code: "agoraNeutralShoulderBagCreamS-ar",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagCreamS",
@@ -15422,7 +15422,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record906: {
+  "agoraNeutralShoulderBagCreamM-en": {
     code: "agoraNeutralShoulderBagCreamM-en",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagCreamM",
@@ -15439,7 +15439,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record907: {
+  "agoraNeutralShoulderBagCreamM-ar": {
     code: "agoraNeutralShoulderBagCreamM-ar",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagCreamM",
@@ -15456,7 +15456,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record908: {
+  "agoraNeutralShoulderBagCreamL-en": {
     code: "agoraNeutralShoulderBagCreamL-en",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagCreamL",
@@ -15473,7 +15473,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record909: {
+  "agoraNeutralShoulderBagCreamL-ar": {
     code: "agoraNeutralShoulderBagCreamL-ar",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagCreamL",
@@ -15490,7 +15490,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record910: {
+  "agoraNeutralShoulderBagCreamXL-en": {
     code: "agoraNeutralShoulderBagCreamXL-en",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagCreamXL",
@@ -15507,7 +15507,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record911: {
+  "agoraNeutralShoulderBagCreamXL-ar": {
     code: "agoraNeutralShoulderBagCreamXL-ar",
     tenant: "default",
     variantCode: "agoraNeutralShoulderBagCreamXL",
@@ -15524,7 +15524,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record912: {
+  "agoraModernKnitSetAmberS-en": {
     code: "agoraModernKnitSetAmberS-en",
     tenant: "default",
     variantCode: "agoraModernKnitSetAmberS",
@@ -15541,7 +15541,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record913: {
+  "agoraModernKnitSetAmberS-ar": {
     code: "agoraModernKnitSetAmberS-ar",
     tenant: "default",
     variantCode: "agoraModernKnitSetAmberS",
@@ -15558,7 +15558,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record914: {
+  "agoraModernKnitSetAmberM-en": {
     code: "agoraModernKnitSetAmberM-en",
     tenant: "default",
     variantCode: "agoraModernKnitSetAmberM",
@@ -15575,7 +15575,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record915: {
+  "agoraModernKnitSetAmberM-ar": {
     code: "agoraModernKnitSetAmberM-ar",
     tenant: "default",
     variantCode: "agoraModernKnitSetAmberM",
@@ -15592,7 +15592,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record916: {
+  "agoraModernKnitSetAmberL-en": {
     code: "agoraModernKnitSetAmberL-en",
     tenant: "default",
     variantCode: "agoraModernKnitSetAmberL",
@@ -15609,7 +15609,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record917: {
+  "agoraModernKnitSetAmberL-ar": {
     code: "agoraModernKnitSetAmberL-ar",
     tenant: "default",
     variantCode: "agoraModernKnitSetAmberL",
@@ -15626,7 +15626,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record918: {
+  "agoraModernKnitSetAmberXL-en": {
     code: "agoraModernKnitSetAmberXL-en",
     tenant: "default",
     variantCode: "agoraModernKnitSetAmberXL",
@@ -15643,7 +15643,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record919: {
+  "agoraModernKnitSetAmberXL-ar": {
     code: "agoraModernKnitSetAmberXL-ar",
     tenant: "default",
     variantCode: "agoraModernKnitSetAmberXL",
@@ -15660,7 +15660,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record920: {
+  "agoraModernKnitSetClayS-en": {
     code: "agoraModernKnitSetClayS-en",
     tenant: "default",
     variantCode: "agoraModernKnitSetClayS",
@@ -15677,7 +15677,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record921: {
+  "agoraModernKnitSetClayS-ar": {
     code: "agoraModernKnitSetClayS-ar",
     tenant: "default",
     variantCode: "agoraModernKnitSetClayS",
@@ -15694,7 +15694,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record922: {
+  "agoraModernKnitSetClayM-en": {
     code: "agoraModernKnitSetClayM-en",
     tenant: "default",
     variantCode: "agoraModernKnitSetClayM",
@@ -15711,7 +15711,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record923: {
+  "agoraModernKnitSetClayM-ar": {
     code: "agoraModernKnitSetClayM-ar",
     tenant: "default",
     variantCode: "agoraModernKnitSetClayM",
@@ -15728,7 +15728,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record924: {
+  "agoraModernKnitSetClayL-en": {
     code: "agoraModernKnitSetClayL-en",
     tenant: "default",
     variantCode: "agoraModernKnitSetClayL",
@@ -15745,7 +15745,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record925: {
+  "agoraModernKnitSetClayL-ar": {
     code: "agoraModernKnitSetClayL-ar",
     tenant: "default",
     variantCode: "agoraModernKnitSetClayL",
@@ -15762,7 +15762,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record926: {
+  "agoraModernKnitSetClayXL-en": {
     code: "agoraModernKnitSetClayXL-en",
     tenant: "default",
     variantCode: "agoraModernKnitSetClayXL",
@@ -15779,7 +15779,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record927: {
+  "agoraModernKnitSetClayXL-ar": {
     code: "agoraModernKnitSetClayXL-ar",
     tenant: "default",
     variantCode: "agoraModernKnitSetClayXL",
@@ -15796,7 +15796,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record928: {
+  "agoraStylePass5CouponDigital-en": {
     code: "agoraStylePass5CouponDigital-en",
     tenant: "default",
     variantCode: "agoraStylePass5CouponDigital",
@@ -15816,7 +15816,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record929: {
+  "agoraStylePass5CouponDigital-ar": {
     code: "agoraStylePass5CouponDigital-ar",
     tenant: "default",
     variantCode: "agoraStylePass5CouponDigital",
@@ -15836,7 +15836,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record930: {
+  "agoraCapsuleEdit10CouponDigital-en": {
     code: "agoraCapsuleEdit10CouponDigital-en",
     tenant: "default",
     variantCode: "agoraCapsuleEdit10CouponDigital",
@@ -15856,7 +15856,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record931: {
+  "agoraCapsuleEdit10CouponDigital-ar": {
     code: "agoraCapsuleEdit10CouponDigital-ar",
     tenant: "default",
     variantCode: "agoraCapsuleEdit10CouponDigital",
@@ -15876,7 +15876,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record932: {
+  "agoraPrivateSale20CouponDigital-en": {
     code: "agoraPrivateSale20CouponDigital-en",
     tenant: "default",
     variantCode: "agoraPrivateSale20CouponDigital",
@@ -15896,7 +15896,7 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-  record933: {
+  "agoraPrivateSale20CouponDigital-ar": {
     code: "agoraPrivateSale20CouponDigital-ar",
     tenant: "default",
     variantCode: "agoraPrivateSale20CouponDigital",
@@ -15916,4 +15916,4 @@ module.exports = Object.freeze({
     active: true,
     enterpriseCode: "default",
   },
-});
+};

@@ -254,12 +254,7 @@ const importDefaults = require(
     "nodics.foundation/modules/nData/nImport/import/config/properties",
   ),
 );
-const contentPackService = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/contentPack/defaultContentPackService",
-  ),
-);
+const contentPackService = documentationContract.documentationSourceService(root);
 const documentationService = require(
   path.join(
     frameworkRoot,
@@ -279,18 +274,15 @@ const effective = configuration.merge(
   kickoffCoreProperties,
 );
 let contentPack, release;
-const previousConfig = global.CONFIG,
-  previousNodics = global.NODICS;
+const previousConfig = global.CONFIG;
 try {
   global.CONFIG = { get: (key) => effective[key] };
-  global.NODICS = { getEnvironmentPath: () => root };
   effective.data.contentPacks.enabled = true; // Isolated authorized-runtime selection for read-only inspection.
   const context = contentPackService.resolvePackContext("kickoffDocumentation");
   contentPack = context.pack;
   release = contentPackService.inspectRelease(context);
 } finally {
   global.CONFIG = previousConfig;
-  global.NODICS = previousNodics;
 }
 
 documentationContract.validateCatalogue({
@@ -454,7 +446,11 @@ for (const record of selectedRecords("PublicationState")) {
 const inlineReplay = require("./fixtures/kickoffDocumentationInlineReplay.json");
 const recoverSource = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/test/helpers/readFrozenFixtureSource"));
 function verifiedOriginal(file, checksum) {
-  const member = fs.readFileSync(path.join(root, file));
+  const prior = path.join(__dirname, "fixtures/preproductionDocumentationReview", path.basename(file) + ".gz");
+  const member = fs.existsSync(prior)
+    ? require("node:zlib").gunzipSync(fs.readFileSync(prior)) : fs.readFileSync(path.join(root, file));
+  if (inlineReplay.members[file])
+    assert.equal(documentationContract.sha256(member), inlineReplay.members[file].documentedSha256, file);
   const recovered = recoverSource(member, checksum, inlineReplay.members[file]);
   assert.ok(recovered, file + " must retain the original release bytes");
   return recovered;
@@ -467,7 +463,17 @@ for (const [file, current] of Object.entries(manifest.generatedHashes)) {
   originalMembers[file] = documentationContract.sha256(verifiedOriginal(member, original));
 }
 assert.equal(documentationContract.releaseChecksum(originalMembers), inlineReplay.originalReleaseChecksum);
-assert.equal(manifest.releaseChecksum, inlineReplay.currentReleaseChecksum);
+const priorHashes = Object.fromEntries(Object.entries(manifest.generatedHashes)
+  .map(([file, hash]) => [file, inlineReplay.members["data/" + file]?.documentedSha256 || hash]));
+assert.equal(documentationContract.releaseChecksum(priorHashes), inlineReplay.currentReleaseChecksum);
+assert.equal(manifest.releaseChecksum, "195595de7856dbcfb1b5600d982bdb9a7255d945de137841bf971f78dcc9aa0c");
+const scripts = require("../package.json").scripts;
+for (const document of catalogue.documents) {
+  for (const match of document.body.matchAll(/npm run ([a-z][a-z0-9-]*:[a-z0-9:-]+)/gu))
+    assert.ok(Object.hasOwn(scripts, match[1]), document.id + " must reference an available project script: " + match[1]);
+}
+assert.ok(checklist.body.includes("npm run qualification:agora-commerce:live -- --execute --approve-publications"));
+assert.ok(documentsById.get("kickoff.functional-journeys").body.includes("npm run acceptance:functional -- --execute"));
 const predecessor = require("./fixtures/kickoffDocumentationRelease001.json").sections.documentation;
 const oldCleanup = "docs-v001/records/documentation/kickoffDocumentationLegacyNavigationCleanupData.js";
 assert.equal(
@@ -541,7 +547,7 @@ projection.pages.forEach((page) => {
       profile.type === "DOCUMENTATION_BUNDLE"));
     global.CONFIG = { get: key => key === "backofficeApplicationInitialization"
       ? { ...initialization, profiles: documentation } : runtime[key] };
-    global.NODICS = { getEnvironmentPath: () => root };
+    global.NODICS = { getEnvironmentPath: () => root, getNodicsHome: () => frameworkRoot };
     global.SERVICE = { ...savedServices, DefaultContentPackService: contentPackService };
     const profiles = initializationService
       .profiles()

@@ -17,6 +17,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const {
   frameworkRoot,
+  activeModuleNames,
   loadRuntime,
   loadEnvironment,
 } = require("./helpers/configuration");
@@ -45,8 +46,6 @@ const outletProposal = require("../modules/circa.ewaste/test/fixtures/circaMonet
 const outletStores = outletProposal.outletGoods.map((row) => row.storeCode);
 // Compare the historical rollout with the retained demo inputs. Axis owns no implicit selection.
 const { policies, tenant: rolloutTenant } = require("./evidence/owner-sample-replay/publicationDeliveryPolicies-v2.json");
-const bindings = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
 function outletRoots(domain) {
   if (domain === "promotion") return {};
   return Object.fromEntries(
@@ -123,10 +122,14 @@ for (const [selection, apparelSelected] of [
 ]) {
   const variables = { NODICS_AGORA_DOMAINS: selection };
   const runtime = loadRuntime("commerceServer", "kickoffLocal", variables);
+  const catalogActive = activeModuleNames(runtime).includes("agoraCatalog");
+  assert.equal(catalogActive, apparelSelected);
   const storesFor = (domain) => policies.find(policy => policy.ownerModule === domain && rolloutTenant === "default")
-    .stores.filter(({ composition }) => !composition ||
-      bindings.resolveDomainComposition(runtime.activeModules.compositions[composition.name], "", variables)
-        .domains.includes(composition.member));
+    .stores.filter(({ composition }) => {
+      if (!composition) return true;
+      assert.deepEqual(composition, { name: "agora", member: "apparel" });
+      return catalogActive;
+    });
   for (const [domain, circaRoots, apparelRoots] of policyRoots) {
     const stores = storesFor(domain);
     const roots = outletRoots(domain);

@@ -54,11 +54,16 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
       const globals = { CONFIG: global.CONFIG, SERVICE: global.SERVICE, NODICS: global.NODICS };
       t.after(() => Object.assign(global, globals));
       global.CONFIG = { get: key => runtime[key] };
+      const packages = [
+        framework("nodics.accelerators/modules/waste/modules/eWaste/package.json"),
+        require("../package.json"),
+      ];
       global.NODICS = {
         getActiveModules: () => modules,
-        getRawModule: name => name === "eWaste" && modules.includes(name) ? {
-          metaData: framework("nodics.accelerators/modules/waste/modules/eWaste/package.json"),
-        } : undefined,
+        getRawModule(name) {
+          const metaData = packages.find(pack => pack.name === name);
+          return metaData && modules.includes(name) ? { name, metaData } : undefined;
+        },
       };
       for (const [selector, original] of Object.entries(snapshot.expected)) {
         // Profile enrollment supplies the application now. Its legacy compatibility

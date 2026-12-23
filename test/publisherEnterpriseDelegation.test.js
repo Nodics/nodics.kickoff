@@ -66,8 +66,8 @@ async function exercise(tenant, server, prior) {
   const publisher = SERVICE.DefaultPublicationApprovalWorkflowService;
   const owner = SERVICE.DefaultRuntimeReceiverApprovalService;
   const enterpriseCode = "shop", principal = "deployment";
-  const authData = { tenant, entCode: principal, tokenType: "access", principalType: "human", loginId: "administrator",
-    userGroups: ["adminGroup"], permissions: ["publish.lifecycle.withdraw", "profile.enterpriseAccess.assign", "import.sample.run"] };
+  const authData = { tenant, entCode: enterpriseCode, tokenType: "access", principalType: "human", loginId: "administrator",
+    userGroups: ["adminGroup"], permissions: ["publish.lifecycle.withdraw", "publish.lifecycle.activate"] };
   const employee = { tenant, authData, httpRequest: { params: { enterpriseCode } } };
   const peer = { tenant, authData: { tenant, entCode: principal, tokenType: "service", principalType: "service",
     runtimeScope: { serverCode: "source" } } };
@@ -77,18 +77,41 @@ async function exercise(tenant, server, prior) {
   let placement = tenant;
   NODICS.getActiveEnterprises = () => ["shop", "foreign", "second"];
   NODICS.getTenantForEnterprise = code => code === "foreign" ? "other" : placement;
-  const same = await publisher.openRuntimeEnterprise(employee, principal);
+  const same = await publisher.openRuntimeEnterprise(employee, enterpriseCode);
   await same();
-  await assert.rejects(publisher.openRuntimeEnterprise(employee, enterpriseCode));
+  await assert.rejects(publisher.openRuntimeEnterprise(employee, principal));
   await assert.rejects(open());
-  assert.deepEqual(await controller.listEnterpriseDelegations(employee), ["second", "shop"]);
+  const reader = { ...employee, authData: { ...authData, userGroups: ["adminGroup"], permissions: ["publish.lifecycle.withdraw"] } };
+  assert.deepEqual(await controller.listEnterpriseDelegations(reader), ["shop"]);
+  assert.equal((await controller.inspectEnterpriseDelegation(reader)).canChange, false);
+  assert.deepEqual(await controller.listEnterpriseDelegations(employee), ["shop"]);
+  for (const code of ["second", "foreign"]) {
+    await assert.rejects(controller.inspectEnterpriseDelegation({ ...employee, httpRequest: { params: { enterpriseCode: code } } }));
+  }
   const initial = await read();
+  assert.equal(initial.canChange, true);
   assert.equal(initial.enabled, false);
   assert.equal(initial.revision, 0);
   const allow = { enabled: true, expectedCode: initial.expectedCode, expectedRevision: 0, reason: "Allow service" };
   for (const remove of authData.permissions) {
     await assert.rejects(controller.changeEnterpriseDelegation({ ...employee, authData: { ...authData,
       permissions: authData.permissions.filter(p => p !== remove) }, httpRequest: { ...employee.httpRequest, body: allow } }));
+  }
+  // Withdrawing a user permission during the owner read must cancel this write.
+  const storage = SERVICE.DefaultPublishOperationControlService;
+  const originalRead = storage.get;
+  const originalRights = authData.permissions;
+  storage.get = input => {
+    const result = originalRead(input);
+    authData.permissions = ["publish.lifecycle.withdraw"];
+    return result;
+  };
+  try {
+    await assert.rejects(change(allow));
+    assert.equal(controls.has(initial.expectedCode), false);
+  } finally {
+    authData.permissions = originalRights;
+    storage.get = originalRead;
   }
   await assert.rejects(change({ ...allow, server }));
   await assert.rejects(change({ ...allow, expectedCode: prior || "foreign" }));

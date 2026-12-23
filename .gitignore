@@ -1,10 +1,18 @@
 node_modules/
 coverage/
+dist/
+build/
+tmp/
+logs/
+runtimeData/
+*.pid
+*.tmp
 temp/
 envs/**/generated/
 *.log
 .DS_Store
 .env
+.env.local
 .nodics/
 
 # Generated process outputs. Keep these reproducible from framework/project source definitions.
@@ -13,10 +21,12 @@ envs/**/generated/
 **/src/controller/gen/
 **/src/facade/gen/
 **/src/service/gen/
+**/test/gen/
 
 # Environment/server runtime outputs. These may contain logs, uploaded media,
 # import/export work files, process state, cache files, and local runtime data.
 envs/**/temp/
+envs/**/runtimeData/
 envs/**/logs/
 envs/**/runtime/
 envs/**/state/

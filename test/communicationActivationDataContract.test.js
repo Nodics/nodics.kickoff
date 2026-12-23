@@ -235,7 +235,7 @@ test("Approved Local capture uses the existing SMTP owner with only approved tes
 test("Local stored verification selects only Profile without granting qualification or sending", () => {
   const local = loadRuntime("processServer", "kickoffLocal", {});
   assert.equal(local.communicationVerification.stored.enabled, false);
-  assert.deepEqual(local.communicationVerification.stored.trustedSourceModules, []);
+  assert.equal(local.communicationVerification.stored.trustedSourceModules, undefined);
   const { policies } = reviewedReceiverApproval("processCommunicationApprovals");
   const approved = policies.find(policy => policy.scopeCode === "verificationSources");
   assert.equal(approved.moduleName, "commsSchema");
@@ -354,7 +354,7 @@ test("Local deployment adopts Profile resource defaults without activating Profi
       assert.ok(template.htmlTemplate.includes("<html"));
     }
     const policy = runtime.properties.communication;
-    assert.deepEqual(policy.trustedSourceModules, []);
+    assert.equal(policy.trustedSourceModules, undefined);
     assert.equal(
       policy.templates.WASTE_REVIEW_OUTCOME_V1,
       undefined,
@@ -461,7 +461,14 @@ test("Local resources retain source/purpose/channel authorization before any int
           assert.equal(request.tenant, "fixture");
           assert.equal(moduleName, "commsSchema");
           assert.equal(scopeCode, "intentSources");
-          return { entries: admittedSources };
+          return { entries: [...admittedSources] };
+        },
+        assertCurrent: async (proof, request, moduleName, scopeCode) => {
+          assert.equal(request.tenant, "fixture");
+          assert.equal(moduleName, "commsSchema");
+          assert.equal(scopeCode, "intentSources");
+          assert.deepEqual(proof.entries, admittedSources);
+          return true;
         },
       },
       DefaultCommunicationCoreService: require(
@@ -524,7 +531,7 @@ test("Employee resource adoption remains explicit and isolated from other deploy
   assert.equal(require("../config/properties").activeModules, undefined);
   const project = require("../modules/kickoffCore/config/properties");
   assert.equal(project.communication, undefined);
-  assert.equal(project.activeModules.compositions.employeeMail, undefined);
+  assert.equal(project.activeModules?.compositions?.employeeMail, undefined);
   const selected = loadRuntime("processServer", "kickoffLocal", {});
   assert.equal(selected.communication.templateResources.modules.profile, true);
   const runtime = loadRuntime("platformServer", "kickoffLocal", {});

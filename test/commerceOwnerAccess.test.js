@@ -63,7 +63,7 @@ const folders = { store: "baseCommerce/modules/store", product: "baseCommerce/mo
 const services = { store: "Store", product: "Product", digitalCore: "DigitalCommerce" };
 const routes = name => require(path.join(frameworkRoot, "nodics.commerce/modules", folders[name], "src/router/routers"))[name].ownerAccess;
 const principal = (tenant, entCode, permission) => ({ tenant, authData: { tenant, entCode, principalType: "human", loginId: "operator",
-  userGroups: ["adminGroup"], tokenType: "access", permissions: [permission, "profile.enterpriseAccess.assign", "import.sample.run"] } });
+  userGroups: ["adminGroup"], tokenType: "access", permissions: [permission] } });
 
 /** Exercise both callback and direct calls to the same registered controller. */
 function commands(name, tenant, enterprise, params = {}) {
@@ -83,7 +83,7 @@ function commands(name, tenant, enterprise, params = {}) {
   global.CONTROLLER[inspect.controller] = controller;
   const read = (authData = actor.authData) => new Promise((resolve, reject) =>
     dispatcher.handleRequest.call({ ...dispatcher, LOG: { debug() {} } },
-      { tenant, authData, router: inspect, httpRequest: { params } }, {}, {
+      { tenant, authData, authToken: actor.authToken, router: inspect, httpRequest: { params } }, {}, {
         nextSuccess: (_request, result) => resolve(result.success.data),
         error: (_request, _response, error) => reject(error),
       }));
@@ -96,6 +96,8 @@ function commands(name, tenant, enterprise, params = {}) {
 const placements = new Map();
 const stores = new Map();
 function installDoubles() {
+  NODICS.getActiveEnterprises = () => [...placements.keys()];
+  NODICS.getTenantForEnterprise = code => placements.get(code);
   SERVICE.DefaultEnterpriseProviderService = { resolveEnterpriseTenant: async code => placements.get(code) };
   SERVICE.DefaultLoggerService = { ...SERVICE.DefaultLoggerService, hasPrivateCaptureProtection: () => true };
   SERVICE.DefaultStoreService = { get: async input => {
@@ -118,6 +120,12 @@ async function verifyStore() {
   const owner = SERVICE.DefaultStorePlacementService;
   const { entries } = require("./evidence/owner-sample-replay/storePlacementReceiverApprovals.json").policies[0];
   const tenant = "default";
+  const platform = params => {
+    const command = commands("store", tenant, "default", params);
+    Object.assign(command.actor.authData, { authenticationMethod: "PASSWORD",
+      userGroups: ["platformAdministratorUserGroup"], permissions: ["*"] });
+    return command;
+  };
   const invoke = (caller, storeCode) => {
     const { tenant, principalEnterpriseCode, serviceId, ...runtimeScope } = caller;
     return owner.placement({ tenant, payload: { contractVersion: 2, storeCode }, authData: { tenant, entCode: principalEnterpriseCode,
@@ -134,14 +142,38 @@ async function verifyStore() {
       placements.set(enterpriseCode, tenant);
       stores.set(storeCode, { tenant, code: storeCode, status: "ACTIVE", active: true, enterpriseRef: enterpriseCode,
         revision: 1, marketplaceCatalogVersion: "pinned" });
-      const admin = commands("store", tenant, "default", { purpose, storeCode });
+      const reader = commands("store", tenant, enterpriseCode, { purpose, storeCode });
+      const view = await reader.read();
+      assert.equal(view.canChange, false);
+      await assert.rejects(reader.update(view, enterpriseCode));
+      const admin = platform({ purpose, storeCode });
+      await assert.rejects(commands("store", tenant, "sibling", { purpose, storeCode }).read());
       await assert.rejects(invoke(caller, storeCode));
       const first = await admin.read();
+      assert.equal(first.canChange, true);
+      const original = admin.actor.authData;
+      admin.actor.authData = { ...original, userGroups: ["adminGroup", "runtimeConfigAdminUserGroup"],
+        entCode: enterpriseCode, permissions: ["commerce.store.read", "runtime.config.update"] };
+      assert.equal((await admin.read()).canChange, false);
+      await assert.rejects(admin.update(first, enterpriseCode));
+      admin.actor.authData = original;
       assert.equal(first.enabled, false);
       await assert.rejects(admin.update(first, "wrong"));
       await assert.rejects(admin.update(first, enterpriseCode, true, { caller }));
       const active = await admin.update(first, enterpriseCode);
       assert.equal(active.enabled, true);
+      assert.equal((await invoke(caller, storeCode)).store.enterpriseCode, enterpriseCode);
+      reader.actor.authData.permissions.push("commerce.salesChannel.manage");
+      const merchant = await reader.read();
+      assert.equal(merchant.canChange, true);
+      assert.equal(merchant.participation, true);
+      assert.equal(active.participation, undefined);
+      await assert.rejects(reader.update(active, enterpriseCode, false));
+      const pause = await reader.update(merchant, enterpriseCode, false);
+      await assert.rejects(invoke(caller, storeCode));
+      assert.equal((await admin.read()).enabled, true);
+      await assert.rejects(reader.update(merchant, enterpriseCode, false));
+      await reader.update(pause, enterpriseCode, true);
       assert.equal((await invoke(caller, storeCode)).store.enterpriseCode, enterpriseCode);
       await assert.rejects(invoke({ ...caller, assignmentCode: "wrong" }, storeCode));
       await assert.rejects(admin.update(first, enterpriseCode, false));
@@ -151,8 +183,14 @@ async function verifyStore() {
   await assert.rejects(invoke(staged, "agoraApparelStore"));
   await assert.rejects(commands("store", tenant, "default", { purpose: "other", storeCode: "circaMainStore" }).read());
   const storeCode = "circaMainStore";
-  const admin = commands("store", tenant, "default", { purpose: "listing", storeCode });
+  const former = commands("store", tenant, stores.get(storeCode).enterpriseRef, { purpose: "listing", storeCode });
+  const admin = platform({ purpose: "listing", storeCode });
   const active = await admin.read();
+  former.actor.authData.permissions.push("commerce.salesChannel.manage");
+  const pending = await former.read();
+  stores.get(storeCode).revision++;
+  await assert.rejects(former.update(pending, active.selection, false));
+  const updated = await former.read();
   const before = SERVICE.DefaultStoreService.get;
   let withdrawn;
   SERVICE.DefaultStoreService.get = async input => {
@@ -161,13 +199,18 @@ async function verifyStore() {
     return before(input);
   };
   await assert.rejects(invoke(staged, storeCode));
+  await assert.rejects(former.update(updated, active.selection, false));
+  assert.equal((await former.read()).canChange, false);
   await admin.update(withdrawn, active.selection);
+  await assert.rejects(former.update(updated, active.selection, false));
   stores.get(storeCode).enterpriseRef = "default";
   await assert.rejects(invoke(staged, storeCode));
-  const transfer = await admin.read();
+  await assert.rejects(former.read());
+  const successor = platform({ purpose: "listing", storeCode });
+  const transfer = await successor.read();
   assert.equal(transfer.enabled, false);
-  await assert.rejects(admin.update(transfer, active.selection));
-  assert.equal((await admin.update(transfer, "default")).enabled, true);
+  await assert.rejects(successor.update(transfer, active.selection));
+  assert.equal((await successor.update(transfer, "default")).enabled, true);
   assert.equal((await invoke(staged, storeCode)).store.enterpriseCode, "default");
 }
 
@@ -179,9 +222,11 @@ async function verifyDigital() {
   const initial = await admin.read();
   await assert.rejects(owner.redemptionDecision(employee()));
   await assert.rejects(admin.update(initial, "ANY"));
-  for (const permission of admin.actor.authData.permissions) {
-    await assert.rejects(admin.read({ ...admin.actor.authData, permissions: admin.actor.authData.permissions.filter(p => p !== permission) }));
-  }
+  const permission = routes("digitalCore").inspectOwnerAccess.permission;
+  assert.equal(permission, "commerce.digital.bundle.configure");
+  assert.deepEqual(await admin.read({ ...admin.actor.authData, permissions: [permission] }), initial);
+  await assert.rejects(admin.read({ ...admin.actor.authData,
+    permissions: admin.actor.authData.permissions.filter(p => p !== permission) }));
   await assert.rejects(admin.read({ ...admin.actor.authData, tokenType: "service" }));
   const entry = require("./evidence/owner-sample-replay/defaultEnterpriseMerchantRedemption.json").policies[0].entries[0];
   const fresh = await admin.update(initial, entry.outletPolicy);
@@ -268,6 +313,59 @@ test("Commerce resolves each private decision only under its owning receiver", a
   for (const [name, instances] of Object.entries(providers)) {
     for (const view of registry.alignRoleNavigation(name, instances)) {
       assert.equal(view.navigation.filter(row => row.backendWorkspace?.workspaceCode === name + ".ownerAccess").length, 1);
+    }
+  }
+});
+
+test("own Commerce operations use employee placement even when no service lookup is allowed", async () => {
+  const tenant = "dedicated", code = "shop", storeCode = "selectedStore";
+  for (const server of ["commerceServer", "commerceStagedServer"]) {
+    await projection.resolve({ projectRoot, frameworkRoot, environment: "kickoffLocal", server });
+    CONFIG.setProperties(structuredClone(CONFIG.getProperties()), tenant);
+    const provider = SERVICE.DefaultEnterpriseProviderService;
+    controls.clear();
+    historical.clear();
+    installDoubles();
+    SERVICE.DefaultEnterpriseProviderService = provider;
+    placements.set(code, tenant);
+    stores.set(storeCode, { tenant, code: storeCode, status: "ACTIVE", active: true, enterpriseRef: code,
+      revision: 1, marketplaceCatalogVersion: "pinned" });
+    for (const name of server === "commerceServer" ? ["digitalCore", "store"] : ["product"]) {
+      const admin = commands(name, tenant, code, name === "store" ? { purpose: "cart", storeCode } : {});
+      const { authData } = admin.actor;
+      admin.actor.authToken = "employee-fixture";
+      let reads = 0, revoked = false, revokeAt;
+      SERVICE.DefaultAuthorizationProviderService.authorizeToken = async ({ authToken }) => {
+        assert.equal(authToken, admin.actor.authToken);
+        if (revoked) throw Error("Withdrawn");
+        return { code: "SUC_SYS_00000", result: structuredClone(authData) };
+      };
+      SERVICE.DefaultModuleService.invokeModule = async call => {
+        assert.equal(call.apiName, "/identity/scopes/me");
+        assert.equal(call.authToken, admin.actor.authToken);
+        assert.equal(call.header["x-enterprise-code"], code);
+        if (++reads === revokeAt) revoked = true;
+        return { code: "SUC_PRFL_00000", data: { principalCode: authData.loginId, principalType: "human",
+          enterprise: { code }, scopes: [], deniedScopes: [], scopeCount: 0 } };
+      };
+      await assert.rejects(admin.read());
+      assert.equal(reads, 0);
+      authData.permissions.push("profile.scope.read");
+      const first = await admin.read();
+      assert.equal(reads, 1);
+      await assert.rejects(admin.read({ ...authData, permissions: ["profile.scope.read"] }));
+      if (name === "store") {
+        assert.equal(first.canChange, false);
+        continue;
+      }
+      const selection = name === "product" ? "catalogue" : "STORE_REQUIRED";
+      const before = structuredClone(controls);
+      revokeAt = reads + 2;
+      await assert.rejects(admin.update(first, selection));
+      assert(revoked);
+      assert.deepEqual(controls, before);
+      revoked = false;
+      assert.equal((await admin.update(first, selection)).enabled, true);
     }
   }
 });

@@ -31,7 +31,6 @@ const {
 } = require("./helpers/configuration");
 const coreProperties = require("../modules/kickoffCore/config/properties");
 const metadata = require("../modules/kickoffCore/package.json");
-const dockerLocalAvailable = fs.existsSync(path.join(__dirname, "../envs/kickoffDockerLocal/package.json"));
 const environment = "kickoffLocal";
 
 require("node:test")(
@@ -104,7 +103,7 @@ require("node:test")(
     const effective = loadRuntime("commerceServer", "kickoffLocal");
     assert.equal(declared?.reservationDecisions, undefined);
     assert.equal(declared?.api, undefined);
-    assert.deepEqual(owner.callers, []);
+    assert.equal(owner.callers, undefined);
     assert.deepEqual(effective.loyalty.reservationDecisions, owner);
     assert.equal(effective.loyalty?.api?.readEvidence, undefined);
     const sample = reviewedReceiverApproval("commerceReceiverApprovals", "COMMERCE");
@@ -131,7 +130,7 @@ require("node:test")(
     }));
     assert.deepEqual(policies.find(policy => policy.scopeCode === "readEvidence").entries, readEntries);
     for (const server of ["commerceStagedServer", "wasteServer", "platformServer"]) {
-      assert.deepEqual(loadRuntime(server).loyalty?.reservationDecisions?.callers || [], [], server);
+      assert.equal(loadRuntime(server).loyalty?.reservationDecisions?.callers, undefined, server);
     }
 
   },
@@ -289,7 +288,8 @@ require("node:test")(
     assert.deepEqual(
       result.properties.runtimeIdentity,
       {
-        ...require("../envs/kickoffLocal/wcmsOnlineServer/package.json").nodics.runtimeIdentity,
+        instanceCode: require("../envs/kickoffLocal/wcmsOnlineServer/package.json").nodics.runtimeIdentity.instanceCode,
+        remoteModules: ["backoffice", "profile"],
         projectCode: "nodics.kickoff",
         environmentCode: "kickoffLocal",
         serverCode: "wcmsOnlineServer",
@@ -547,11 +547,10 @@ require("node:test")(
 );
 
 require("node:test")(
-  "Local Platform explicitly delegates only its registration Communication operations",
+  "Local Platform discovers one Communication endpoint without activating its implementation",
   () => {
     const local = loadRuntime("platformServer", "kickoffLocal");
-    const identity = require("../envs/kickoffLocal/platformServer/package.json")
-      .nodics.runtimeIdentity;
+    const identity = local.runtimeIdentity;
     assert.equal(
       identity.remoteModules.filter((name) => name === "commsApi").length,
       1,
@@ -574,16 +573,16 @@ require("node:test")(
 );
 
 require("node:test")(
-  "Local Commerce delegates reward payment only to its remote Loyalty owner",
+  "Commerce targets Operational Loyalty over its API without duplicating locally supplied module scope",
   () => {
     const runtime = loadRuntime("commerceServer", "kickoffLocal");
-    assert.equal(
-      runtime.runtimeIdentity.remoteModules.filter(
-        (name) => name === "loyaltyApi",
-      ).length,
-      1,
-    );
-    assert.equal(activeModuleNames(runtime).includes("loyaltyApi"), true);
+    const target = runtime.loyaltyRewardProvider.loyaltyTarget;
+    assert.equal(target.moduleName, "loyaltyApi");
+    assert.deepEqual(target.targetAuthority, { publication: "OPERATIONAL" });
+    for (const name of ["loyaltyCore", target.moduleName]) {
+      assert.ok(activeModuleNames(runtime).includes(name));
+      assert.ok(!runtime.runtimeIdentity.remoteModules.includes(name));
+    }
   },
 );
 
@@ -593,7 +592,7 @@ require("node:test")(
     const { moduleConfiguration } = require("./helpers/configuration");
     const local = loadRuntime("processServer", "kickoffLocal");
     assert.equal(local.process.runtime.internalStarts.enabled, undefined);
-    assert.deepEqual(local.process.runtime.internalStarts.allowedDefinitions, []);
+    assert.equal(local.process.runtime.internalStarts.allowedDefinitions, undefined);
     const authored = require("../envs/kickoffLocal/processServer/config/properties");
     assert.equal(authored.process?.runtime?.internalStarts, undefined);
     assert.equal(
@@ -623,12 +622,12 @@ require("node:test")(
       moduleConfiguration(local, "profile").abstractEndpoint.httpPort,
       4300,
     );
-    const declaration = require(
-      path.join(
-        frameworkRoot,
-        "nodics.platform/modules/profile/config/properties",
-      ),
-    ).process.actionAdapters.definitions[action];
+    const profile = require(path.join(frameworkRoot, "nodics.platform/modules/profile/config/properties"));
+    const registry = require(path.join(frameworkRoot,
+      "nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService"));
+    const source = profile.process.actionAdapters.definitions[action];
+    assert.equal(source.remote.moduleName, undefined);
+    const declaration = registry.selectedAction(action, "profile", source);
     assert.equal(declaration.remote.moduleName, "profile");
     assert.deepEqual(declaration.remote.targetAuthority, { publication: "OPERATIONAL" });
     assert.equal(declaration.remote.runtimeRole, undefined);
@@ -895,7 +894,7 @@ const administration = {
 };
 
 assert.deepEqual(metadata.nodics.owns, ["configuration", "llm"]);
-assert.deepEqual(metadata.nodics.runtime, {
+assert.deepEqual(require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/utils/utils")).getModuleRuntime(metadata), {
   router: false,
   publish: false,
   web: false,
@@ -1262,13 +1261,14 @@ require("node:test")(
   "Local publication callback and operational Commerce activation preserve destination authority",
   () => {
     const processRuntime = loadRuntime("processServer");
-    assert.ok(processRuntime.runtimeIdentity.remoteModules.includes("cms"));
-    assert.ok(
-      processRuntime.runtimeIdentity.remoteModules.includes("editorial"),
+    assert.deepEqual(
+      require("../envs/kickoffLocal/processServer/package.json").nodics.runtimeIdentity.remoteModules,
+      undefined,
     );
-    assert.ok(
-      processRuntime.runtimeIdentity.remoteModules.includes("rulesApi"),
-    );
+    assert.deepEqual(processRuntime.runtimeIdentity.remoteModules, [
+      "backoffice", "cms", "digitalCore", "editorial", "inventory", "media",
+      "pricing", "product", "profile", "promotion", "rulesApi", "tax",
+    ]);
     assert.ok(
       processRuntime.data.dataReleases.contributions.some(
         (contribution) =>
@@ -1743,101 +1743,6 @@ require("node:test")(
         assert.equal(effective.cms.publication.enabled, null);
         assertNoKickoffCoreData();
         assert.equal(effective.runtimeRole.publication, "STAGED");
-      }
-    }
-  },
-);
-
-require("node:test")(
-  "Docker Commerce inherits schema participation for each Agora selection",
-  { skip: !dockerLocalAvailable && "Docker Local is deferred" },
-  () => {
-    const bindings = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService",
-      ),
-    );
-    const participants = {
-      domainCommerceCore: ["sharedModules", "domainCommerceCore"],
-      agoraCatalog: ["domains", "apparel"],
-    };
-    const expectedParticipants = {
-      all: ["agoraCatalog"],
-      none: [],
-      apparel: ["agoraCatalog"],
-    };
-    for (const server of ["commerceServer", "commerceStagedServer"]) {
-      const declaration = require(
-        path.join(
-          __dirname,
-          "../envs/kickoffDockerLocal",
-          server,
-          "config/properties",
-        ),
-      );
-      const before = structuredClone(declaration.database);
-      for (const [name, [field, includes]] of Object.entries(participants)) {
-        assert.equal(declaration.database[name], undefined);
-        before[name] = { $config: "selected", name: "agora", field, includes };
-      }
-      for (const selection of [
-        "all",
-        "none",
-        "apparel",
-      ]) {
-        const variables = {
-          NODICS_AGORA_DOMAINS: selection,
-          NODICS_MONGODB_URI: "mongodb://cfg04.invalid:27017",
-        };
-        const context = { environmentVariables: variables };
-        assert.deepEqual(
-          bindings.resolve({ database: before }, coreProperties, context),
-          bindings.resolve(
-            { database: declaration.database },
-            coreProperties,
-            context,
-          ),
-          server +
-            "/" +
-            selection +
-            " preserves resolved database contribution",
-        );
-        const effective = loadRuntime(server, "kickoffDockerLocal", variables);
-        const modules = activeModuleNames(effective);
-        for (const name of Object.keys(participants)) {
-          const selected = expectedParticipants[selection].includes(name);
-          assert.equal(
-            modules.includes(name),
-            selected,
-            server + "/" + selection + "/" + name,
-          );
-          if (!selected) {
-            assert.equal(effective.database[name], undefined);
-            continue;
-          }
-          assert.ok(
-            effective.database[name],
-            name + " gets schema-derived participation",
-          );
-          const consumer = databaseConfiguration(effective, name);
-          assert.equal(consumer.master.URI, variables.NODICS_MONGODB_URI);
-          assert.equal(
-            consumer.master.databaseName,
-            declaration.database.default.mongodb.master.databaseName,
-          );
-          effective.database[name] = {
-            mongodb: { master: { databaseName: "cfg04LaterOverride" } },
-          };
-          assert.equal(
-            databaseConfiguration(effective, name).master.databaseName,
-            "cfg04LaterOverride",
-          );
-          assert.equal(
-            effective.database.default.mongodb.master.databaseName,
-            declaration.database.default.mongodb.master.databaseName,
-          );
-        }
       }
     }
   },

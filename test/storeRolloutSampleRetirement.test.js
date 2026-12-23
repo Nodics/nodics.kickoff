@@ -20,7 +20,6 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
-const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
@@ -34,32 +33,30 @@ test("retired rollout sources reproduce original receipts and cannot replace an 
   await projection.resolve({ projectRoot: root, frameworkRoot, environment: "kickoffLocal", server: "commerceServer" });
   const imports = SERVICE.DefaultDataReleaseService, owner = SERVICE.DefaultPublicationDeliverySelectionService;
   const selector = { moduleName: pins.moduleName, sectionCode: pins.sectionCode };
-  assert.throws(() => imports.discoverManifestRelease(selector, "sample"));
+  assert.throws(() => imports.discoverManifestRelease(selector, "sample"), { code: "ERR_IMP_00004" });
   assert(!imports.discoverReleases("sample").some(r => r.releaseCode === "kickoffCore:publicationDeliveryPolicyDrafts"));
-  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "nodics-rollout-replay-"));
-  t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
-  const getRawModule = NODICS.getRawModule, repository = SERVICE.DefaultPublicationDeliveryPolicyService;
-  t.after(() => { NODICS.getRawModule = getRawModule; SERVICE.DefaultPublicationDeliveryPolicyService = repository; });
+  const repository = SERVICE.DefaultPublicationDeliveryPolicyService;
+  t.after(() => { SERVICE.DefaultPublicationDeliveryPolicyService = repository; });
+  // Isolate the owner at its payload boundary. No retired module enters live discovery.
+  let receipt;
+  t.mock.method(imports, "readContributionPayload", async (contribution, installer, name) => {
+    assert.deepEqual(contribution, receipt.release);
+    assert.equal(installer, receipt.release.installer);
+    assert.equal(name, receipt.name);
+    return JSON.parse(receipt.bytes);
+  });
   const seen = [];
   for (const pin of pins.releases) {
-    const ownerRoot = path.join(scratch, pin.releaseChecksum), data = path.join(ownerRoot, "data");
     const [[member, checksum]] = Object.entries(pin.section.files);
     const bytes = fs.readFileSync(path.join(evidence, pin.evidenceFile));
     assert.equal(hash(bytes), checksum);
     assert.equal(imports.releaseFileChecksum({ [member]: checksum }, []), pin.releaseChecksum);
-    fs.mkdirSync(path.dirname(path.join(data, member)), { recursive: true });
-    fs.writeFileSync(path.join(data, member), bytes);
-    fs.writeFileSync(path.join(data, "manifest.json"), JSON.stringify({ contractVersion: 2, module: pins.moduleName,
-      sections: { [pins.sectionCode]: pin.section } }));
-    NODICS.getRawModule = function(name, ...args) {
-      const actual = getRawModule.call(this, name, ...args);
-      return name === pins.moduleName ? { ...actual, path: ownerRoot } : actual;
-    };
-    const release = imports.discoverManifestRelease(selector, "sample");
-    assert.equal(release.checksum, pin.releaseChecksum);
-    assert.equal(release.version, pin.section.version);
+    const release = { ...pin.section, ...selector, releaseCode: pins.moduleName + ":" + pins.sectionCode,
+      checksum: pin.releaseChecksum };
+    receipt = { release: structuredClone(release), bytes, name: path.basename(member) };
     assert.equal(imports.validateDestination(release), true);
     const request = { tenant: "default", contribution: release };
+    await assert.rejects(owner.draftRecords({ ...request, tenant: "another" }));
     const drafts = await owner.draftRecords(request);
     seen.push([release.version, release.checksum, drafts.reduce((n, row) => n + row.stores.length, 0)]);
     // Represent an independently approved later revision, including a Store that has since been revoked.

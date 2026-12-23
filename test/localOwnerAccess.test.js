@@ -73,8 +73,8 @@ function admin(wallet, params) {
   const folder = path.join(frameworkRoot, wallet ? "nodics.loyalty" : "nodics.waste", "modules", api, "src");
   const {inspectOwnerAccess: read, changeOwnerAccess: write} = require(path.join(folder,"router/routers"))[api].ownerAccess;
   const authData = { principalType: "human", tokenType: "access", entCode: "default", tenant: "default",
-    loginId: "operator", authVersion: 1, authenticationMethod: "PASSWORD", userGroups: [...new Set(["adminGroup",...read.accessGroups])],
-    permissions: [read.permission,"profile.enterpriseAccess.assign","import.sample.run"] };
+    loginId: "operator", authVersion: 1, authenticationMethod: "PASSWORD", userGroups: wallet ? ["adminGroup", ...read.accessGroups] : ["platformAdministratorUserGroup"],
+    permissions: wallet ? [read.permission] : ["*"] };
   const request = { tenant: authData.tenant, authData, authorization: "signed-request", httpRequest: { params } };
   global.CONTROLLER ||= {};
   global.CONTROLLER[read.controller] = require(path.join(folder,"controller","d"+read.controller.slice(1)));
@@ -99,6 +99,8 @@ async function project(server, service, count) {
 
 test("Local Wallet enrolls only the exact beneficiary under fresh Profile and independent program checks", async () => {
   await project("commerceServer","DefaultLoyaltyWalletBackofficeCapabilityService",1);
+  NODICS.getActiveEnterprises = () => ["default"];
+  NODICS.getTenantForEnterprise = code => code === "default" ? "default" : undefined;
   storage(SERVICE.DefaultRuntimeReceiverApprovalService,"LoyaltyWallet");
   const owner = SERVICE.DefaultLoyaltyEnterpriseTestCreditService;
   const [original] = require("./evidence/owner-sample-replay/circaLocalRetailTestProvisioningApproval.json").policies;
@@ -161,6 +163,20 @@ test("Local Waste derives exact qualifications, controls each effect and recheck
     const draft=await generate.inspect();
     assert.equal(draft.enabled,false);
     assert.equal(draft.selection,row.code);
+    for (const access of [generate, consume]) {
+      const before = await access.inspect();
+      const actor = access.request.authData;
+      const editor = structuredClone(actor);
+      Object.assign(actor, { userGroups: ["adminGroup"], permissions: ["waste.review.approve"] });
+      assert.deepEqual(await access.inspect(), {
+        enterpriseCode: actor.entCode, enabled: false, selection: row.code, canChange: false,
+      });
+      await assert.rejects(access.change(before));
+      actor.permissions = [];
+      await assert.rejects(access.inspect());
+      Object.assign(actor, editor);
+      assert.deepEqual(await access.inspect(), before);
+    }
     await assert.rejects(generate.change(draft,{selection:"other"}));
     await assert.rejects(generate.change(draft,{providerService:"injected"}));
     const enabled=await generate.change(draft);

@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module circa.ewaste/data/sample-v001/network-locations/headers/location/sampleCollectionCentreLocationHeader @description Imports demo collection-centre map locations into the Location authority. @layer data-header @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/network-locations/headers/location/sampleCollectionCentreLocationHeader
+ * @description Imports demo collection-centre map locations into the Location authority.
+ * @layer data
+ * @owner circa.ewaste
+ * @override Keep the importer mapping aligned with the owner schema and paired Sample records.
+ */
 module.exports = {
     locationCore: {
         sampleCollectionCentreLocationData: {

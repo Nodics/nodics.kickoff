@@ -52,7 +52,7 @@ const circaItemTypes = sampleRecords("eWasteItemTypeData");
 
 assert.equal(pkg.nodics.kind, "content-pack");
 assert.equal(pkg.name, "circa.ewaste");
-assert.equal(pkg.nodics.runtime.router, false);
+assert.equal(require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/utils/utils")).getNodicsMetadata(pkg).runtime.router, false);
 assert.equal(manifest.contractVersion, 2);
 assert.equal(manifest.module, "circa.ewaste");
 assert.equal(section.dataType, "sample");

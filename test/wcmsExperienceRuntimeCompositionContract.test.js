@@ -53,12 +53,12 @@ const loadProperties = server => configuration.loadRuntime(server);
 const projectConfiguration = require(path.join(configuration.frameworkRoot,
     'nodics.foundation/modules/nTooling/src/service/project/defaultProjectConfigurationProbeService'));
 
-test('Local WCMS runtimes load WCMS Experience through WCMS plus Discovery module groups', () => {
+test('Local WCMS runtimes load WCMS Experience with its Discovery dependencies', () => {
     for (const definition of runtimeDefinitions) {
         const packageJson = loadPackage(definition.server);
         assert.equal(packageJson.nodics.kind, 'server');
         assert.deepEqual(packageJson.nodics.extends, [
-            { functionalModule: 'wcms' }, 'discovery',
+            { functionalModule: 'wcms' },
             ...(definition.role === 'WCMS_STAGED' ? ['docs'] : [])
         ]);
 

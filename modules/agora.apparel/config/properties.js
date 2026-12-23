@@ -13,13 +13,9 @@
 
 /**
  * @module agora.apparel/config/properties
- * @description Selects the owner-backed Sample profile for agora.apparel.
+ * @description Reserves optional customer overrides. The selected Sample recipe supplies the storefront profile.
  * @layer config
  * @owner agora.apparel
  * @override Project, environment, server, node, tenant, or customer layers may override these defaults through Nodics configuration layering.
  */
-module.exports = {
-  backofficeApplicationInitialization: {
-    profiles: { agoraapparel: {} },
-  },
-};
+module.exports = {};

@@ -11,7 +11,7 @@
 
 "use strict";
 // Frozen reviewed fixture, not deployed authority or configuration-derived access.
-const runtimePermissions = require("./fixtures/kickoffNativeRuntimePermissions.json");
+const { permissions: runtimePermissions } = require("./helpers/runtimeAssignments");
 
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
@@ -22,11 +22,8 @@ const proposal = require("../modules/circa.ewaste/test/fixtures/circaMonetaryOut
 
 test("Pricing admission retains reviewed issuer scopes without selecting integrated coupon redemption", () => {
   const p = loadRuntime("commerceServer", "kickoffLocal"), policy = p.pricing.merchantEvidence;
-  assert.equal(policy.qualified, undefined);
-  assert.equal(policy.businessCallers.enabled, undefined);
+  assert.equal(policy, undefined);
   assert.equal(p.runtimeRole.publication, "OPERATIONAL");
-  assert.equal(policy.businessCallers.runtimeRole, undefined);
-  assert.deepEqual(policy.businessCallers.callers, []);
   const entries = reviewedReceiverApproval("commerceReceiverApprovals").policies
     .find(item => item.moduleName === "pricing" && item.scopeCode === "merchantEvidence").entries;
   assert.deepEqual(entries.map(row => row.enterpriseCode), proposal.issuerPacks.map(row => row.issuerEnterpriseCode));

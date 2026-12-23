@@ -15,6 +15,9 @@
  * @layer config
  * @owner wasteServer
  * @override Later deployment layers may extend these receiver choices. Implementing modules supply the defaults and enforce admission.
+ * @property {Object} database Selects the local database names for this receiver while inheriting connection defaults.
+ * @property {Object} servers Sets this receiver’s HTTP and HTTPS listener ports within the local environment.
+ * @property {Object} copilot Admits the OpenAI adapter for Waste without replacing its model and connection defaults.
  */
 module.exports = {
   database: {

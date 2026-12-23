@@ -11,7 +11,13 @@
 
 'use strict';
 
-/** @module circa.ewaste/data/sample-v001/network-points/records/waste/sampleCollectionCentrePointData @description Demo collection-centre records contributed by Waste Collection. @layer data @owner circa.ewaste */
+/**
+ * @module circa.ewaste/data/sample-v001/network-points/records/waste/sampleCollectionCentrePointData
+ * @description Demo collection-centre records contributed by Waste Collection.
+ * @layer data
+ * @owner circa.ewaste
+ * @override Provide project records in a separate Sample using the same owner mapping and stable centre codes.
+ */
 const centres = [
     ['YOU_AND_CO', 'You&Co Collection Centre'],
     ['AVERDA_NADD_AL_HAMAR', 'Averda Recycling Center - Nadd Al Hamar'],

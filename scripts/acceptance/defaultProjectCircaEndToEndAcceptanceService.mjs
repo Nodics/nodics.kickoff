@@ -20,8 +20,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { inspectCircaDigitalBundlePublicationPrerequisite } from "./prerequisites/circaDigitalBundlePublicationPrerequisite.mjs";
-import { inspectCircaCouponReminderDeliveryPrerequisite } from "./prerequisites/circaCouponReminderDeliveryPrerequisite.mjs";
-import { inspectCircaWriteRecoveryResiliencePrerequisite } from "./prerequisites/circaWriteRecoveryResiliencePrerequisite.mjs";
+import { acceptanceNames as reminderProfiles, inspectCircaCouponReminderDeliveryPrerequisite } from "./prerequisites/circaCouponReminderDeliveryPrerequisite.mjs";
 
 const require = createRequire(import.meta.url);
 const runtimeStart = require("nodics.foundation/modules/nTooling/src/service/project/defaultProjectRuntimeStartService");
@@ -29,207 +28,69 @@ const acceptance = await import(pathToFileURL(path.join(resolveExecutionRoots().
   "nodics.foundation/modules/nTooling/src/service/project/defaultProjectAcceptanceService.mjs")).href);
 export const ACCEPTANCE_STATUSES = acceptance.ACCEPTANCE_STATUSES;
 export const redactText = acceptance.redactAcceptanceText;
-export const classifyScenario = acceptance.classifyAcceptanceScenario;
-export const classifyOwnerOperation = acceptance.classifyAcceptanceOwnerOperation;
+const restartAdapter = "scripts/acceptance/adapters/circaCommunicationRuntimeRestartAdapter.mjs";
+const biddingAdapter = "scripts/acceptance/adapters/circaBiddingRepublishAdapter.mjs";
+const reminderPrerequisite = "circa-coupon-reminder-delivery";
 
+function suite(owner, command, mutation, args, prerequisite, dependsOn = []) {
+  return Object.freeze({ owner, command, mutation, arguments: Object.freeze(args), prerequisite, dependsOn: Object.freeze(dependsOn) });
+}
 
+/** Exact project inputs for each approved operation. The Framework owns command dispatch and validation. */
 export const OWNER_OPERATIONS = Object.freeze({
-  "enterprise-actor-owner": Object.freeze({
-    owner: "Profile",
-    command: "acceptance:enterprise-actor-owner",
-    arguments: ["--execute", "--selection=scripts/acceptance/fixtures/circa-enterprise-actor-owner.json"],
-    mutation: "OWNER_API_WRITE",
-    sourcePrerequisite:
-      "Circa has no reviewed disposable membership, explicit related-Enterprise grant, foreign-tenant probe and matching project selection JSON.",
-  }),
-  "profile-runtime-grant-observation": Object.freeze({
-    owner: "Profile",
-    command: "acceptance:runtime-grants",
-    arguments: [],
-    mutation: "READ_ONLY",
-  }),
-  "waste-backoffice-observation": Object.freeze({
-    owner: "Waste",
-    command: "acceptance:waste-backoffice",
-    arguments: [],
-    mutation: "READ_ONLY",
-  }),
-  "waste-management-journey": Object.freeze({
-    owner: "Waste",
-    command: "acceptance:waste-management",
-    arguments: ["--execute"],
-    mutation: "OWNER_API_WRITE",
-  }),
-  "commerce-publication": Object.freeze({
-    owner: "Product",
-    command: "acceptance:commerce-publication",
-    arguments: ["--execute", "--approve-publications", "--acceptance=circaCommercePublication"],
-    mutation: "OWNER_API_WRITE",
-  }),
-  "loyalty-reward-checkout": Object.freeze({
-    owner: "Loyalty Reward Provider",
-    command: "acceptance:loyalty-reward-checkout",
-    arguments: ["--execute", "--acceptance=circaLoyaltyRewardCheckout"],
-    mutation: "OWNER_API_WRITE",
-  }),
-  "coupon-acquisition": Object.freeze({
-    owner: "Checkout Core",
-    command: "acceptance:coupon-acquisition",
-    arguments: ["--execute", "--acceptance=circaCouponAcquisition"],
-    mutation: "OWNER_API_WRITE",
-    sourcePrerequisite:
-      "Circa has coupon products and a customer reward wallet, but no reviewed customer-owned certificate holdings and three-case acquisition profile for REWARDS, CERTIFICATES and BOTH.",
-  }),
-  "coupon-redemption": Object.freeze({
-    owner: "Checkout Core",
-    command: "acceptance:coupon-redemption",
-    arguments: ["--execute", "--acceptance=circaCouponRedemption"],
-    mutation: "OWNER_API_WRITE",
-    sourcePrerequisite:
-      "Circa has merchant outlets and staff identities, but no reviewed purchased coupon order, entitlement and receipt state or matching redemption profile.",
-  }),
-  "loyalty-participant-transfer": Object.freeze({
-    owner: "Loyalty Wallet",
-    command: "acceptance:loyalty-participant-transfer",
-    arguments: ["--execute", "--selection=scripts/acceptance/fixtures/circa-loyalty-participant-transfer.json"],
-    mutation: "OWNER_API_WRITE",
-    // Wallet provisioning, funding and policy selection are separate governed setup.
-    // The owner runner admits fresh participant sessions, wallets, balances and limits.
-  }),
-  "digital-whole-bundle-gift": Object.freeze({
-    owner: "Digital Core",
-    command: "acceptance:digital-whole-bundle-gift",
-    arguments: ["--execute", "--acceptance=circaDigitalWholeBundleGift"],
-    mutation: "OWNER_API_WRITE",
-    sourcePrerequisite:
-      "Circa has no reviewed whole-bundle gift profile backed by eight distinct eligible and unreserved owner components.",
-  }),
-  "digital-fixed-bundle-sale": Object.freeze({
-    owner: "Digital Core",
-    command: "acceptance:digital-fixed-bundle-sale",
-    arguments: ["--execute", "--acceptance=circaDigitalFixedBundleSale"],
-    mutation: "OWNER_API_WRITE",
-    sourcePrerequisite:
-      "Circa has no reviewed fixed-bundle sale profile backed by an existing Digital manifest, Product listing and Cart.",
-  }),
-  "digital-bundle-publication": Object.freeze({
-    owner: "Digital Core",
-    command: "acceptance:digital-bundle-publication",
-    arguments: ["--execute", "--acceptance=circaDigitalBundlePublication"],
-    mutation: "OWNER_API_WRITE",
-    prerequisite: "circa-digital-bundle-publication",
-  }),
-  "bidding-auction": Object.freeze({
-    owner: "Bidding",
-    command: "acceptance:bidding-auction",
-    arguments: ["--execute", "--selection=scripts/acceptance/fixtures/circa-bidding-auction.json",
-      "--republish-adapter=scripts/acceptance/adapters/circaBiddingRepublishAdapter.mjs"],
-    mutation: "OWNER_API_WRITE",
-    sourcePrerequisite:
-      "Circa has no installed auction projections, funded bidder holdings, short Local grace selection and qualified failed-award condition for the reviewed fixture.",
-  }),
-  "commerce-search-ranking": Object.freeze({
-    owner: "Commerce Search",
-    command: "acceptance:commerce-search-ranking",
-    arguments: ["--execute", "--acceptance=circaCommerceSearchRanking"],
-    mutation: "READ_ONLY",
-    prerequisite: "commerce-read-profile",
-  }),
-  "digital-coupon-reminder-source": Object.freeze({
-    owner: "Digital Core",
-    command: "acceptance:digital-coupon-reminder-source",
-    arguments: ["--execute", "--acceptance=circaDigitalCouponReminderSource"],
-    mutation: "READ_ONLY",
-    prerequisite: "circa-coupon-reminder-delivery",
-  }),
-  "coupon-reminder-cron-execution": Object.freeze({
-    owner: "Cron",
-    command: "acceptance:cronjob-execution",
-    arguments: ["--execute", "--acceptance=circaCouponExpiryReminderCron"],
-    mutation: "OWNER_API_WRITE",
-    prerequisite: "circa-coupon-reminder-delivery",
-    dependsOn: ["digital-coupon-reminder-source"],
-  }),
-  "coupon-reminder-communication-exercise": Object.freeze({
-    owner: "Communication",
-    command: "acceptance:communication-source-delivery",
-    arguments: ["--execute", "--acceptance=circaCouponExpiryReminderCommunication", "--phase=exercise"],
-    mutation: "OWNER_API_WRITE",
-    prerequisite: "circa-coupon-reminder-delivery",
-    dependsOn: ["coupon-reminder-cron-execution"],
-  }),
+  "enterprise-actor-owner": suite("Profile", "acceptance:enterprise-actor-owner", "OWNER_API_WRITE",
+    ["--execute", "--selection=scripts/acceptance/fixtures/circa-enterprise-actor-owner.json"], "profile-selection"),
+  "waste-backoffice-observation": suite("Waste", "acceptance:waste-backoffice", "READ_ONLY", []),
+  "waste-management-journey": suite("Waste", "acceptance:waste-management", "OWNER_API_WRITE", ["--execute"]),
+  "commerce-publication": suite("Product", "acceptance:commerce-publication", "OWNER_API_WRITE",
+    ["--execute", "--approve-publications", "--acceptance=circaCommercePublication"], "staged-profile"),
+  "loyalty-reward-checkout": suite("Loyalty Reward Provider", "acceptance:loyalty-reward-checkout", "OWNER_API_WRITE",
+    ["--execute", "--acceptance=circaLoyaltyRewardCheckout"], "platform-profile"),
+  "coupon-acquisition": suite("Checkout Core", "acceptance:coupon-acquisition", "OWNER_API_WRITE",
+    ["--execute", "--acceptance=circaCouponAcquisition"], "commerce-profile"),
+  "coupon-redemption": suite("Checkout Core", "acceptance:coupon-redemption", "OWNER_API_WRITE",
+    ["--execute", "--acceptance=circaCouponRedemption"], "commerce-profile"),
+  "loyalty-participant-transfer": suite("Loyalty Wallet", "acceptance:loyalty-participant-transfer", "OWNER_API_WRITE",
+    ["--execute", "--selection=scripts/acceptance/fixtures/circa-loyalty-participant-transfer.json"], "loyalty-selection"),
+  "digital-whole-bundle-gift": suite("Digital Core", "acceptance:digital-whole-bundle-gift", "OWNER_API_WRITE",
+    ["--execute", "--acceptance=circaDigitalWholeBundleGift"], "commerce-profile"),
+  "digital-fixed-bundle-sale": suite("Digital Core", "acceptance:digital-fixed-bundle-sale", "OWNER_API_WRITE",
+    ["--execute", "--acceptance=circaDigitalFixedBundleSale"], "commerce-profile", ["loyalty-reward-checkout"]),
+  "digital-bundle-publication": suite("Digital Core", "acceptance:digital-bundle-publication", "OWNER_API_WRITE",
+    ["--execute", "--acceptance=circaDigitalBundlePublication"], "circa-digital-bundle-publication",
+    ["waste-backoffice-observation", "waste-management-journey", "commerce-publication"]),
+  "bidding-auction": suite("Bidding", "acceptance:bidding-auction", "OWNER_API_WRITE",
+    ["--execute", "--selection=scripts/acceptance/fixtures/circa-bidding-auction.json",
+      `--republish-adapter=${biddingAdapter}`], "bidding-selection"),
+  "commerce-search-ranking": suite("Commerce Search", "acceptance:commerce-search-ranking", "READ_ONLY",
+    ["--execute", "--acceptance=circaCommerceSearchRanking"], "commerce-profile"),
+  "digital-coupon-reminder-source": suite("Digital Core", "acceptance:digital-coupon-reminder-source", "READ_ONLY",
+    ["--execute", `--acceptance=${reminderProfiles.digital}`], reminderPrerequisite),
+  "coupon-reminder-cron-execution": suite("Cron", "acceptance:cronjob-execution", "OWNER_API_WRITE",
+    ["--execute", `--acceptance=${reminderProfiles.cron}`], reminderPrerequisite, ["digital-coupon-reminder-source"]),
+  "coupon-reminder-communication-exercise": suite("Communication", "acceptance:communication-source-delivery", "OWNER_API_WRITE",
+    ["--execute", `--acceptance=${reminderProfiles.communication}`, "--phase=exercise"], reminderPrerequisite,
+    ["coupon-reminder-cron-execution"]),
   "coupon-reminder-communication-restart": Object.freeze({
-    owner: "nTooling topology",
-    adapter: "scripts/acceptance/adapters/circaCommunicationRuntimeRestartAdapter.mjs",
-    mutation: "RUNTIME_RESTART",
-    prerequisite: "circa-coupon-reminder-delivery",
-    dependsOn: ["coupon-reminder-communication-exercise"],
+    owner: "nTooling topology", adapter: restartAdapter, mutation: "RUNTIME_RESTART", prerequisite: reminderPrerequisite,
+    dependsOn: Object.freeze(["coupon-reminder-communication-exercise"]),
   }),
-  "coupon-reminder-communication-inspect": Object.freeze({
-    owner: "Communication",
-    command: "acceptance:communication-source-delivery",
-    arguments: ["--execute", "--acceptance=circaCouponExpiryReminderCommunication", "--phase=inspect"],
-    mutation: "READ_ONLY",
-    prerequisite: "circa-coupon-reminder-delivery",
-    dependsOn: ["coupon-reminder-communication-restart"],
-  }),
-  "coupon-acquisition-report": Object.freeze({
-    owner: "Promotion",
-    command: "acceptance:coupon-acquisition-report",
-    arguments: ["--execute", "--acceptance=circaCouponAcquisitionReport"],
-    mutation: "OWNER_API_WRITE",
-    sourcePrerequisite:
-      "Circa has no reviewed acquisition-report profile backed by an authorized channel refresh and protected projection.",
-  }),
-  "coupon-offer-lifecycle": Object.freeze({
-    owner: "Promotion",
-    command: "acceptance:coupon-offer-lifecycle",
-    arguments: ["--execute", "--acceptance=circaCouponOfferLifecycle"],
-    mutation: "OWNER_API_WRITE",
-    sourcePrerequisite:
-      "Circa has no reviewed lifecycle selection bound to canonical Promotion and Commerce operations for configured stock, owner allowance and participation withdrawal.",
-  }),
-  "coupon-catalogue-availability": Object.freeze({
-    owner: "Product",
-    command: "acceptance:coupon-catalogue-availability",
-    arguments: ["--execute", "--acceptance=circaCouponCatalogueAvailability"],
-    mutation: "READ_ONLY",
-    prerequisite: "commerce-read-profile",
-  }),
-  "commercial-agreement": Object.freeze({
-    owner: "Commercial Agreement",
-    command: "acceptance:commercial-agreement",
-    arguments: ["--execute", "--acceptance=circaCommercialAgreement"],
-    mutation: "READ_ONLY",
-    prerequisite: "commerce-read-profile",
-  }),
-  "capability-registry": Object.freeze({
-    owner: "BackOffice",
-    command: "acceptance:capability-registry",
-    arguments: ["--execute"],
-    mutation: "OWNER_API_WRITE",
-  }),
-  "functional-journey": Object.freeze({
-    owner: "nTooling composition",
-    command: "acceptance:functional",
-    arguments: ["--execute"],
-    mutation: "OWNER_API_WRITE",
-  }),
-  "write-recovery-resilience": Object.freeze({
-    owner: "nTooling composition",
-    command: "acceptance:write-recovery-resilience",
-    arguments: [
-      "--execute",
-      "--selection=scripts/acceptance/fixtures/circa-write-recovery-resilience.json",
-      "--approve-fault-injection",
-      "--approve-restarts",
-    ],
-    appendRunId: true,
-    approvedOperations: Object.freeze([]),
-    mutation: "OWNER_API_WRITE_AND_RUNTIME_RESTART",
-    prerequisite: "circa-write-recovery-resilience",
-    dependsOn: ["capability-registry", "functional-journey"],
-  }),
+  "coupon-reminder-communication-inspect": suite("Communication", "acceptance:communication-source-delivery", "READ_ONLY",
+    ["--execute", `--acceptance=${reminderProfiles.communication}`, "--phase=inspect"], reminderPrerequisite,
+    ["coupon-reminder-communication-restart"]),
+  "coupon-acquisition-report": suite("Promotion", "acceptance:coupon-acquisition-report", "OWNER_API_WRITE",
+    ["--execute", "--acceptance=circaCouponAcquisitionReport"], "commerce-profile"),
+  "coupon-offer-lifecycle": suite("Promotion", "acceptance:coupon-offer-lifecycle", "OWNER_API_WRITE",
+    ["--execute", "--acceptance=circaCouponOfferLifecycle"], "commerce-profile"),
+  "coupon-catalogue-availability": suite("Product", "acceptance:coupon-catalogue-availability", "READ_ONLY",
+    ["--execute", "--acceptance=circaCouponCatalogueAvailability"], "commerce-profile"),
+  "commercial-agreement": suite("Commercial Agreement", "acceptance:commercial-agreement", "READ_ONLY",
+    ["--execute", "--acceptance=circaCommercialAgreement"], "commerce-profile"),
+  "capability-registry": suite("BackOffice", "acceptance:capability-registry", "OWNER_API_WRITE", ["--execute"]),
+  "functional-journey": suite("nTooling composition", "acceptance:functional", "OWNER_API_WRITE", ["--execute"]),
+  "write-recovery-resilience": suite("nTooling composition", "acceptance:write-recovery-resilience", "OWNER_API_WRITE_AND_RUNTIME_RESTART",
+    ["--execute", "--selection=scripts/acceptance/fixtures/circa-write-recovery-resilience.json", "--run-id={runId}"],
+    "write-recovery-resilience", ["capability-registry", "functional-journey"]),
 });
 
 const scenario = (packets, operations, gap, externalBoundary = null) => Object.freeze({
@@ -238,8 +99,7 @@ const scenario = (packets, operations, gap, externalBoundary = null) => Object.f
 
 /** Project-only map from the approved E01-E17 plan to existing owner evidence. */
 export const CIRCA_SCENARIOS = Object.freeze({
-  E01: scenario("P01", ["enterprise-actor-owner"],
-    "Profile now owns the exact actor/owner suite, but Circa lacks the reviewed disposable membership, explicit related-Enterprise grant, foreign-tenant probe and project selection required for live execution."),
+  E01: scenario("P01", ["enterprise-actor-owner"], null),
   E02: scenario("P02", ["loyalty-participant-transfer"], null),
   E03: scenario("P03-P04", ["waste-backoffice-observation", "waste-management-journey", "commerce-publication",
     "digital-bundle-publication"],
@@ -247,12 +107,9 @@ export const CIRCA_SCENARIOS = Object.freeze({
   E04: scenario("P03", ["digital-whole-bundle-gift"], null),
   E05: scenario("P05", ["loyalty-reward-checkout", "digital-fixed-bundle-sale"], null),
   E06: scenario("P06", ["bidding-auction"], null),
-  E07: scenario("P07-P08", ["coupon-acquisition"],
-    "Checkout Core now owns the exact three-consideration acquisition and finality suite, but Circa lacks reviewed customer-owned certificate holdings and the matching project profile."),
-  E08: scenario("P08-P10", ["coupon-offer-lifecycle", "coupon-catalogue-availability"],
-    "Promotion and Product now own the exact lifecycle and catalogue suites, but Circa lacks reviewed lifecycle offers, sold-out catalogue state and the canonical Promotion operations adapter required for live execution."),
-  E09: scenario("P09", ["coupon-redemption"],
-    "Checkout Core now owns staff-recorded redemption, outlet authority and replay evidence, but Circa lacks reviewed purchased coupon state and the matching project profile."),
+  E07: scenario("P07-P08", ["coupon-acquisition"], null),
+  E08: scenario("P08-P10", ["coupon-offer-lifecycle", "coupon-catalogue-availability"], null),
+  E09: scenario("P09", ["coupon-redemption"], null),
   E10: scenario("P10-P11", ["commerce-search-ranking"], null),
   E11: scenario("P12", [],
     "No installed Loyalty partner-conversion runner is qualified for this deployment.",
@@ -263,16 +120,16 @@ export const CIRCA_SCENARIOS = Object.freeze({
   E13: scenario("P13", ["coupon-acquisition-report"], null),
   E14: scenario("P14", ["commercial-agreement"], null),
   E15: scenario("P15", ["waste-management-journey"],
-    "No installed Waste Carbon runner proves holdings allocation, reservation and transfer against kickoffLocal.",
+    "The shared Waste journey cannot prove Carbon allocation, reservation or transfer. The separate Carbon simulation requires its own selection.",
     "Positive carbon issuance and allocation require separately qualified registry/provider evidence."),
   E16: scenario("P16", ["waste-management-journey"],
-    "No installed Waste Reward runner proves payment-evidence qualification and contributor reward release.",
+    "The shared Waste journey cannot prove payment evidence or contributor reward release. The separate Reward simulation requires its own selection.",
     "Positive material-value release requires qualified recycler-payment evidence."),
   E17: scenario("P17", ["capability-registry", "functional-journey", "write-recovery-resilience"],
     "The recovery operation checks its selected owner commands. E17 also requires coverage across all write journeys, session refresh, permission changes and notification privacy."),
 });
 
-const SCENARIO_CODES = Object.freeze(Object.keys(CIRCA_SCENARIOS));
+const SCENARIO_CODES = Object.keys(CIRCA_SCENARIOS).filter(code => CIRCA_SCENARIOS[code].operations.length);
 const OPERATION_CODES = Object.freeze(Object.keys(OWNER_OPERATIONS));
 
 /** Returns CLI help without resolving configuration, credentials or runtimes. */
@@ -291,18 +148,31 @@ export function helpText() {
     "operations execute once per coordinator run. The coordinator never retries a",
     "failed or uncertain owner command and never imports or funds wallets. E12",
     "performs its separately approved topology restart only after Communication",
-    "exercise succeeds; it never invents jobs, receipts or provider qualification.",
-    "E17 delegates to nTooling only after source proves at least two distinct",
-    "owners expose genuine fault and reconciliation contracts.",
+    "exercise succeeds. Reminder delivery requires all three owner profiles.",
+    "E11 is report-only. No external partner conversion is executed.",
+    "E03 shares Waste with E15/E16. A failed prerequisite blocks related writes.",
+    "An approved E03 with Carbon components first reads the participant's current",
+    "holdings. Missing or synthetic lots cannot establish registry qualification.",
+    "E17 also requires the reviewed recovery selection, at least two owners,",
+    "--approve-fault-injection, --approve-restarts and --approve-operation=<code>",
+    "for every recovery operation. No fault or restart approval is inferred.",
     "",
-    `Scenarios: ${SCENARIO_CODES.join(", ")}`,
+    `Scenarios with owner operations: ${SCENARIO_CODES.join(", ")}`,
     `Operations: ${OPERATION_CODES.join(", ")}`,
   ].join("\n");
 }
 
 /** Parses only coordinator controls; business policy remains capability-owned. */
 export function parseArguments(argv = []) {
-  return acceptance.parseAcceptanceScenarioArguments(argv, scenarioSelection);
+  const isRecoveryControl = arg => arg === "--approve-fault-injection" || arg === "--approve-restarts" ||
+    arg.startsWith("--approve-operation=");
+  const parsed = acceptance.parseAcceptanceScenarioArguments(argv.filter(arg => !isRecoveryControl(arg)), scenarioSelection);
+  const controls = argv.filter(isRecoveryControl);
+  if (controls.length && (!parsed.execute || !parsed.scenarios.includes("E17") ||
+      !parsed.approvals.includes("write-recovery-resilience"))) {
+    throw new Error("Recovery approvals require explicit E17 execution and --approve=write-recovery-resilience");
+  }
+  return { ...parsed, recoveryControls: controls };
 }
 
 /** Resolves only roots already supplied by the nTooling project executor. */
@@ -320,33 +190,98 @@ export function executeOwnerOperation(operation, context, spawn) {
 /** Runs either a framework owner command or the one explicit project runtime boundary step. */
 export async function executeCoordinatorOperation(operation, context) {
   if (operation.adapter) {
-    const file = path.resolve(context.projectRoot, operation.adapter);
-    const relative = path.relative(context.projectRoot, file);
-    if (relative.startsWith("..") || path.isAbsolute(relative) ||
-        operation.adapter !== "scripts/acceptance/adapters/circaCommunicationRuntimeRestartAdapter.mjs") {
-      throw new Error("UNAPPROVED_CIRCA_ACCEPTANCE_ADAPTER");
-    }
+    if (operation.adapter !== restartAdapter) throw new Error("UNAPPROVED_CIRCA_ACCEPTANCE_ADAPTER");
+    const file = acceptance.acceptanceProjectFile(context.projectRoot, operation.adapter, "Restart adapter");
     const adapter = await import(pathToFileURL(file).href);
     return adapter.restartCircaCommunicationRuntime(context);
   }
   return executeOwnerOperation(operation, context);
 }
 
-const PROJECT_PREREQUISITES = Object.freeze({
-  "commerce-read-profile": (roots, operation) => acceptance.inspectReadOnlyAcceptanceProfile(
-    roots, operation, scenarioSelection.environment, "COMMERCE"),
-  "circa-digital-bundle-publication": inspectCircaDigitalBundlePublicationPrerequisite,
-  "circa-coupon-reminder-delivery": inspectCircaCouponReminderDeliveryPrerequisite,
-  "circa-write-recovery-resilience": inspectCircaWriteRecoveryResiliencePrerequisite,
-});
-
-/** Coordinates selected scenarios and returns redacted, bounded evidence. */
 const scenarioSelection = Object.freeze({ scenarios: CIRCA_SCENARIOS, operations: OWNER_OPERATIONS,
   label: "Circa E2E", ownerLabel: "Circa", reportLabel: "Circa E01-E17", operationNamespace: "circa-e2e", environment: "kickoffLocal" });
+
+function ownerSelection(moduleFile, validator) {
+  return async ({ projectRoot, frameworkRoot }, operation) => {
+    const owner = await import(pathToFileURL(path.join(frameworkRoot, moduleFile)).href);
+    const selectionPath = operation.arguments.find(arg => arg.startsWith("--selection=")).slice("--selection=".length);
+    try {
+      owner[validator](acceptance.readAcceptanceSelection(projectRoot, selectionPath));
+      return { ready: true };
+    } catch (error) {
+      return { ready: false, reasonCode: error.code === "ENOENT" ? "OWNER_SELECTION_REQUIRED" : "OWNER_SELECTION_INVALID",
+        evidence: { selectionPath } };
+    }
+  };
+}
+
+async function inspectBidding(roots, operation) {
+  try {
+    const file = acceptance.acceptanceProjectFile(roots.projectRoot, biddingAdapter, "Product adapter");
+    const adapter = await import(pathToFileURL(file).href);
+    if (!operation.arguments.includes(`--selection=${adapter.BIDDING_SELECTION}`)) return { ready: false, reasonCode: "CIRCA_BIDDING_SELECTION_MISMATCH" };
+    const { selection } = await adapter.resolveRepublishPlacement(roots);
+    const { inspectBiddingAuctionWindow } = await import(pathToFileURL(path.join(roots.frameworkRoot,
+      "nodics.commerce/modules/bidding/src/service/acceptance/defaultBiddingAuctionAcceptanceService.mjs")).href);
+    const { projectRuntimeAcceptanceContext } = await import(pathToFileURL(path.join(roots.frameworkRoot,
+      "nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs")).href);
+    const receiver = projectRuntimeAcceptanceContext(roots.projectRoot, roots.configuration, { role: "COMMERCE" }, process.env, []);
+    return inspectBiddingAuctionWindow(selection, receiver.properties.bidding);
+  } catch {
+    return { ready: false, reasonCode: "CIRCA_BIDDING_SELECTION_OR_PLACEMENT_REQUIRED" };
+  }
+}
+
+async function inspectRecovery({ projectRoot, frameworkRoot }, operation, parsed) {
+  const owner = await import(pathToFileURL(path.join(frameworkRoot,
+    "nodics.foundation/modules/nTooling/src/service/project/defaultWriteRecoveryResilienceAcceptanceService.mjs")).href);
+  const controls = owner.parseWriteRecoveryArguments(operation.arguments);
+  const result = owner.inspectWriteRecoverySelection({ projectRoot, ...controls, runId: parsed.runId,
+    environment: scenarioSelection.environment });
+  if (result.ready && (!controls.approveFaultInjection || !controls.approveRestarts)) {
+    return { ...result, ready: false, reasonCode: "WRITE_RECOVERY_EXPLICIT_APPROVALS_REQUIRED" };
+  }
+  return result;
+}
+
+/** Coordinates selected scenarios and returns redacted, bounded evidence. */
 export async function runCircaEndToEndAcceptance(parsed, dependencies = {}) {
-  return acceptance.runAcceptanceScenarios(parsed, scenarioSelection, { ...dependencies,
+  const recovery = OWNER_OPERATIONS["write-recovery-resilience"];
+  const operations = { ...OWNER_OPERATIONS, "write-recovery-resilience": {
+    ...recovery, arguments: [...recovery.arguments, ...(parsed.recoveryControls || [])],
+  } };
+  let reminder, deployment;
+  const configured = async roots => {
+    if (roots.configuration) return roots;
+    if (!deployment) {
+      const { readProjectEnvironmentConfiguration } = await import(pathToFileURL(path.join(roots.frameworkRoot,
+        "nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs")).href);
+      deployment = readProjectEnvironmentConfiguration(roots.projectRoot, scenarioSelection.environment);
+    }
+    return { ...roots, configuration: deployment };
+  };
+  const profile = role => async (roots, operation) =>
+    acceptance.inspectAcceptanceProfile(await configured(roots), operation, scenarioSelection.environment, role);
+  return acceptance.runAcceptanceScenarios(parsed, { ...scenarioSelection, operations }, { ...dependencies,
     roots: dependencies.roots || resolveExecutionRoots(dependencies.environment),
-    prerequisites: PROJECT_PREREQUISITES,
+    prerequisites: {
+      "profile-selection": ownerSelection(
+        "nodics.platform/modules/profile/src/service/acceptance/defaultEnterpriseActorOwnerAcceptanceService.mjs",
+        "validateEnterpriseActorOwnerAcceptanceSelection"),
+      "loyalty-selection": ownerSelection(
+        "nodics.loyalty/modules/loyaltyWallet/src/service/acceptance/defaultLoyaltyParticipantTransferAcceptanceService.mjs",
+        "validateLoyaltyParticipantTransferAcceptanceSelection"),
+      "bidding-selection": async (roots, operation) => inspectBidding(await configured(roots), operation),
+      "commerce-profile": profile("COMMERCE"),
+      "staged-profile": profile("COMMERCE_STAGED"),
+      "platform-profile": profile("PLATFORM"),
+      "circa-digital-bundle-publication": async roots => inspectCircaDigitalBundlePublicationPrerequisite(await configured(roots), {
+        execute: parsed.execute && CIRCA_SCENARIOS.E03.operations.every(code => parsed.approvals.includes(code)),
+        environment: dependencies.environment, fetch: dependencies.fetch,
+      }),
+      [reminderPrerequisite]: async roots => reminder ??= inspectCircaCouponReminderDeliveryPrerequisite(await configured(roots)),
+      "write-recovery-resilience": inspectRecovery,
+    },
     executeOperation: dependencies.executeOperation || executeCoordinatorOperation });
 }
 

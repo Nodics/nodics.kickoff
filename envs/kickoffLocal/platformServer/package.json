@@ -84,9 +84,6 @@
     ],
     "runtimeModuleRoots": [
       "nodics.platform",
-      "nodics.localization",
-      "nodics.discovery",
-      "nodics.copilot",
       "nodics.waste",
       "nodics.loyalty",
       "nodics.commerce",
@@ -95,42 +92,22 @@
       "nodics.location",
       "nodics.process",
       "nodics.wcms",
-      "nodics.docs",
       "nodics.accelerators/modules/agora",
       "nodics.accelerators/modules/nexus",
       "nodics.accelerators/modules/waste",
       "nodics.accelerators/modules/domainCommerceCore"
     ],
     "runtimeModule": true,
-    "loadableByNodicsModuleLoader": true,
     "owns": [
       "configuration",
       "llm"
     ],
-    "runtime": {
-      "router": false,
-      "publish": false,
-      "web": false
-    },
     "displayName": "Platform Server",
-    "runtimeAliases": [
-      "profile",
-      "backoffice"
-    ],
     "runtimeIdentity": {
-      "instanceCode": "kickoff-local-platform-1",
-      "remoteModules": [
-        "workflow",
-        "publish",
-        "cms",
-        "editorial",
-        "commsApi",
-        "digitalCore"
-      ]
+      "instanceCode": "kickoff-local-platform-1"
     },
     "runtimeTooling": {
       "code": "platform",
-      "script": "start:platform",
       "order": 0,
       "readinessTimeoutMs": 180000
     }

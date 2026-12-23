@@ -18,7 +18,7 @@ the effective deployment graph and owner records.
 | [Project root](../../config/properties.js) | Empty extension point. The shared [Native Local environment](../../envs/kickoffLocal/config/properties.js) also exports an empty properties object. |
 | [Module group](../../modules/config/properties.js), [Kickoff API](../../modules/kickoffApi/config/properties.js) and [Kickoff Integration](../../modules/kickoffInt/config/properties.js) | Empty extension points. Their standard pre- and postscripts remain available for project-specific hooks. |
 | [Kickoff Core](../../modules/kickoffCore/config/properties.js) | Selects the project documentation pack, setup profile and publication baseline on Platform and the two WCMS receivers. |
-| [Agora Apparel](../../modules/agora.apparel/config/properties.js) | Selects one owner-backed BackOffice Sample profile by code. The empty profile object selects the recipe. Its defaults come from the accelerator owner. |
+| [Agora Apparel](../../modules/agora.apparel/config/properties.js) | Empty extension point. nImport discovers the selected pack’s sealed preparation recipe. Store uses its profile key. Explicit denials and replacements take precedence. |
 | [Circa eWaste](../../modules/circa.ewaste/config/properties.js) | Supplies the reference application's identity, artwork, reviewed preparation and sealed observation descriptor. BackOffice, eWaste and nPublish consume these declarations. |
 
 The project root, structural group and five customer modules currently contribute no pre- or postscript steps. The Native deployment selects its receivers through their package metadata. A project or runtime selection alone grants no import, publication or caller authority. [Native Local composition](../../envs/kickoffLocal/README.md)
