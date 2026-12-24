@@ -16,13 +16,13 @@
  * @owner nodics.kickoff
  * @override Change the selected deployment in tests. Never copy permissions out of an installed credential.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const path = require("node:path");
 
 if (require.main === module) {
   // The Framework probe installs process globals. Keep them outside the owner's test doubles.
   const { frameworkRoot } = require("./configuration");
-  const probe = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const probe = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   probe.resolve({ frameworkRoot, projectRoot: path.resolve(__dirname, "../.."), environment: "kickoffLocal",
     server: "platformServer" }).then(() => {
     const graph = SERVICE.DefaultDeploymentModuleOwnershipService.runtimeTopology();

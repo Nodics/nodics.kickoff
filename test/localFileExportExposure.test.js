@@ -14,13 +14,14 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/localFileExportExposure @description Protects the exact Local export selection and WCMS delivery admission. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { test } = require("node:test");
 
 test("Native export and WCMS delivery use exact receiver selections and owner defaults", (t) => {
   const { loadEnvironment, loadRuntime, frameworkRoot } = require("./helpers/configuration");
-  const pipeline = require(path.join(frameworkRoot, "nodics.foundation/modules/nRouter/src/service/request/defaultRequestHandlerPipelineService"));
+  const pipeline = require(ownerArtifact(frameworkRoot, 'router', 'defaultRequestHandlerPipelineService'));
   const onlineDenials = ["schemaApi", "schemaMaintenance", "dataImport", "mediaManagement"];
   const initialConfig = global.CONFIG;
   t.after(() => {

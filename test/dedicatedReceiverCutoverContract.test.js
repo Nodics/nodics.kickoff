@@ -14,13 +14,13 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/dedicatedReceiverCutoverContract @description Verifies detached Sample qualification and exact signed receiver coverage through the real nImport and nAuth owners. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
 const { assertNoKickoffCoreData, frameworkRoot, reviewedReceiverApproval } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 
 const selections = [
   ["processServer", "processEngagementActivationApprovals",
@@ -174,8 +174,7 @@ test("retired dedicated Samples are absent from fresh setup and preserve replay,
 
 test("Online Samples retire while HTTP and co-located import admission stay closed", async () => {
   await projection.resolve({ projectRoot, frameworkRoot, environment: "kickoffLocal", server: "wcmsOnlineServer" });
-  const { dataReleases } = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/router/routers")).import;
+  const { dataReleases } = require(ownerArtifact(frameworkRoot, 'import', 'routers', 'router')).import;
   const router = SERVICE.DefaultRequestHandlerPipelineService;
   for (const route of [dataReleases.preflightSample, dataReleases.executeSample]) {
     assert.equal(router.getApiExposureCategory(route), "dataImport");

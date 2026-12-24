@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaPublicationPlan @description Verifies Circa source publication coverage and consumes canonical Product/digital owners with isolated ports; not installed activation or supply qualification. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -33,10 +34,7 @@ const rows = (name) =>
   );
 const owner = (domain, service) =>
   require(
-    path.join(
-      frameworkRoot,
-      `nodics.commerce/modules/baseCommerce/modules/${domain}/src/service/${service}`,
-    ),
+    ownerArtifact(frameworkRoot, domain, service),
   );
 const scope = { tenant: "default", enterpriseCode: "GREENPERKS_ONLINE" };
 
@@ -145,7 +143,7 @@ test("financial pins match real owner exact-version capture and retention with i
   };
   global.CONFIG = {
     get: () => ({
-      couponOffers: require(path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/promotion/config/properties")).promotion.couponOffers,
+      couponOffers: require(ownerArtifact(frameworkRoot, "promotion", "properties", "config")).promotion.couponOffers,
       publication: { runtimeRole: "STAGED", sourceVersioningQualified: true },
     }),
   };
@@ -302,10 +300,7 @@ test("real Product projections expose malformed digital metadata as unavailable 
     "defaultProductLocalizationPolicyService",
   );
   const digital = require(
-    path.join(
-      frameworkRoot,
-      "nodics.commerce/modules/digitalCommerce/modules/digitalCore/src/service/defaultDigitalCommerceCheckoutService",
-    ),
+    ownerArtifact(frameworkRoot, 'digitalCore', 'defaultDigitalCommerceCheckoutService'),
   );
   const calls = [];
   global.CONFIG = {
@@ -315,7 +310,7 @@ test("real Product projections expose malformed digital metadata as unavailable 
         : key === "product"
           ? {
               localization: {
-                ...require(path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/product/config/properties")).product.localization,
+                ...require(ownerArtifact(frameworkRoot, "product", "properties", "config")).product.localization,
                 supportedLocales: ["en", "ar"],
               },
               publication: {
@@ -327,10 +322,7 @@ test("real Product projections expose malformed digital metadata as unavailable 
   global.SERVICE = {
     DefaultProductLocalizationPolicyService: localization,
     DefaultCouponOfferService: require(
-      path.join(
-        frameworkRoot,
-        "nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultCouponOfferService",
-      ),
+      ownerArtifact(frameworkRoot, 'promotion', 'defaultCouponOfferService'),
     ),
     DefaultDigitalCommerceCheckoutService: digital,
     DefaultPromotionOperationService: {
@@ -471,7 +463,7 @@ test("Native Local selects the reviewed Circa publications and separates issuer 
   const runtime = loadRuntime("platformServer", "kickoffLocal", {});
   const profile = applicationProfile(runtime, "circa");
   const moduleSteps = require("../data/sample-v001/application-preparation/recipe.json").dataPackages;
-  const initializer = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+  const initializer = require(ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'));
   const deployment = initializer.deploymentPropertyContext({
     projectRoot: path.resolve(__dirname, "../../.."),
     frameworkRoot,
@@ -510,10 +502,7 @@ test("Native Local selects the reviewed Circa publications and separates issuer 
     );
   }
   const initialization = require(
-    path.join(
-      frameworkRoot,
-      "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService",
-    ),
+    ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'),
   );
   const prior = global.CLASSES;
   try {
@@ -631,8 +620,7 @@ test("Native Local selects the reviewed Circa publications and separates issuer 
 test("Native Local publication selection inherits all five selected owners and their Process prerequisites", async () => {
   const platform = loadRuntime("platformServer", "kickoffLocal", {});
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal", {});
-  const projection = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   await projection.resolve({
     projectRoot: path.resolve(__dirname, "../../.."),
     frameworkRoot,

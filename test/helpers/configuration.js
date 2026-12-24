@@ -17,16 +17,15 @@
  * @override Place a project-specific fixture in the project test tree and import it from the tests that require it.
  */
 "use strict";
+const { createProjectConfigurationTestHarness, selectedFramework, ownerArtifact } =
+  require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 /** Customer fixture coordinates only; configuration consumers and loader mechanics are framework-owned. */
 const path = require("node:path");
 const fs = require("node:fs");
 const { createHash } = require("node:crypto");
 const assert = require("node:assert/strict");
 const projectRoot = path.resolve(__dirname, "../..");
-const runtimeStart = require("nodics.foundation/modules/nTooling/src/service/project/defaultProjectRuntimeStartService");
-const frameworkRoot = runtimeStart.resolveFrameworkRoot(projectRoot, process.env);
-const { createProjectConfigurationTestHarness } = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nTooling/test/helpers/projectConfiguration"));
+const frameworkRoot = selectedFramework(projectRoot);
 const harness = createProjectConfigurationTestHarness({ projectRoot, frameworkRoot });
 
 /** Guard against restoring retired releases or conventional Sample folders. */
@@ -71,8 +70,7 @@ function reviewedCommunicationTemplates() {
 }
 /** Projects authored rows through Pricing as nImport does before writing to the fixture's generated storage. */
 async function importedPriceRows(books, rows, tenant) {
-  const owner = require(path.join(frameworkRoot,
-    "nodics.commerce/modules/baseCommerce/modules/pricing/src/service/defaultPricingRowImportService"));
+  const owner = require(ownerArtifact(frameworkRoot, 'pricing', 'defaultPricingRowImportService'));
   const previous = global.SERVICE;
   global.SERVICE = { ...previous, DefaultPriceBookService: {
     get: async ({ tenant: partition, query }) => {

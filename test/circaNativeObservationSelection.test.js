@@ -13,14 +13,15 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/circaNativeObservationSelection @description Verifies only the reviewed native customer observation selection; framework tests own generic authorization behavior. @owner nodics.kickoff @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { assertNoKickoffCoreData, loadRuntime, applicationProfile, activeModuleNames, frameworkRoot } = require("./helpers/configuration");
-const observer = require(path.join(frameworkRoot, "nodics.foundation/modules/nPublish/src/service/defaultPublicationSetupObservationService"));
-const projection = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const observer = require(ownerArtifact(frameworkRoot, 'publish', 'defaultPublicationSetupObservationService'));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 const root = path.resolve(__dirname, "..");
 const receivers = ["platformServer", "processServer", "commerceServer", "commerceStagedServer",
   "wcmsStagedServer", "wasteServer"];
@@ -475,8 +476,7 @@ test("Native revision 24 restores the exact credential-preserving installed empl
   const member = name => require("node:child_process").execFileSync("tar",
     ["-xOzf", archive, "nodics.kickoff/modules/circa.ewaste/data/" + name]);
   const section = JSON.parse(member("manifest.json")).sections.operations;
-  const reader = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
+  const reader = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
   const pin = plan.stages.find(item => item.code === "circa.ewaste:operations").release;
   assert.equal(reader.releaseFileChecksum(section.files, pin.prerequisites), pin.checksum);
   const source = "sample-v001/operations/headers/circaOperationsHeader.js";
@@ -501,10 +501,8 @@ test("revision 17 to 18 retains its reviewed checksum differences", () => {
 });
 
 test("each native receiver admits its pinned source on the resolved deployment graph", async () => {
-  const projection = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-  const initializer = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+  const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
+  const initializer = require(ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'));
   for (const server of receivers) {
     await projection.resolve({ projectRoot: root, frameworkRoot, server, environment: "kickoffLocal" });
     const owner = SERVICE.DefaultPublicationSetupObservationService;
@@ -572,8 +570,7 @@ test("complete role setup is inherited once and keeps definitions before additiv
   const campaigns = basePackages.filter(step => /(?:Budget|Issuance)$/.test(step.code));
   assert.equal(campaigns.length, 6);
   for (const { code } of campaigns) assert.equal(profile.dataPackages.filter(step => step.code === code).length, 1);
-  const backoffice = require(path.join(frameworkRoot,
-    "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
+  const backoffice = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
   const steps = backoffice.preparationSteps(profile);
   assert.equal(new Set(steps.map(step=>step.code)).size,steps.length);
   const identity = steps.find(step => step.code === "circa.ewaste:operations");
@@ -635,7 +632,7 @@ test("Native revision 25 changes only the 35 approved copy successors and pins t
 });
 
 test("native Platform inherits the BackOffice import timeout outside the sealed profile", () => {
-  const ownerDefaults = require(path.join(frameworkRoot, "nodics.platform/modules/backoffice/config/properties"))
+  const ownerDefaults = require(ownerArtifact(frameworkRoot, "backoffice", "properties", "config"))
     .backofficeApplicationInitialization;
   const authored = require("../envs/kickoffLocal/platformServer/config/properties").backofficeApplicationInitialization;
   const runtime = loadRuntime("platformServer", "kickoffLocal");

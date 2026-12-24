@@ -14,6 +14,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaReferenceCompatibility @description Checks current Circa Sample overrides against neutral eWaste Core and preserves the pinned preset for replay. @owner circa.ewaste @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
@@ -45,10 +46,7 @@ const core = {
   ),
 };
 const policy = require(
-  path.join(
-    frameworkRoot,
-    "nodics.waste/modules/wasteCore/src/service/defaultWasteDataContributionPolicyService",
-  ),
+  ownerArtifact(frameworkRoot, 'wasteCore', 'defaultWasteDataContributionPolicyService'),
 );
 const dataRoot = path.resolve(__dirname, "../data");
 const sample = name => Object.values(require(path.join(dataRoot, "sample-v001/waste/records", name)));

@@ -36,6 +36,12 @@ to the existing implementing framework module or accelerator. Genuine partner
 projects remain extensible: an e-waste partner can create its own application and
 customize `eWaste` and `nodics.waste` through supported contracts.
 
+For example, an Agora retailer can add a project module and a check for its
+own integration. Use nTooling to run supplied commands and keep only unique
+steps, input selections and thin shortcuts in the project. The customer
+project contract covers this under “Partner extension and script ownership”.
+A missing extension belongs with its Nodics owner for review.
+
 Profile owns standard bootstrap users, access mechanics and runtime assignments;
 implementing modules contribute permissions and business-area access definitions.
 Axis presents business area + No access / View / Edit / Full control + Scope,
@@ -102,18 +108,18 @@ bootstrap credentials and trusted local TLS.
 
 ```sh
 npm ci
-npm run configure:framework -- --environment=kickoffLocal
-npm run topology:preflight
-npm run topology:start
+npm exec -- nodics project:validate --environment=kickoffLocal
+npm exec -- nodics project:run topology:preflight
+npm exec -- nodics project:run topology:start
 ```
 
-From a second terminal run `npm run topology:status` to check all seven
-receivers. Use `npm run topology:stop` to stop this checkout's supervised
+From a second terminal run `npm exec -- nodics project:run topology:status` to check all seven
+receivers. Use `npm exec -- nodics project:run topology:stop` to stop this checkout's supervised
 processes. For an individual launch, run
 `npm exec -- nodics start --environment=kickoffLocal --server=platformServer`.
 Use the exact server directory name for another receiver. Wait for Platform
-before starting dependent servers. Use `npm run prepare:runtime -- platformServer`
-for focused preparation. The `configure:framework` command validates the
+before starting dependent servers. Use `node test/runtime-prepare.test.js platformServer`
+for focused preparation. The `project:validate` command validates the
 project and selected environment.
 
 If the journey starts from an AI coding tool such as Codex, Claude Code, GitHub
@@ -146,18 +152,17 @@ project installs; update package dependency coordinates and layered properties
 when the framework checkout moves.
 
 Customers and partner developers should run Nodics lifecycle checks from their
-project repository. Kickoff exposes project-local aliases such as
-`npm run nodics:clean`, `npm run nodics:build`, and
-`npm run release:check`, but those aliases delegate to the framework-owned
-`nTooling` bridge resolved from the declared framework package dependency. Do
+project repository. The installed nTooling bridge supplies
+`npm exec -- nodics clean`, `npm exec -- nodics build` and
+`npm exec -- nodics release:check`. Do
 not copy framework clean, build, release, security-boundary, or framework
 publication-qualification implementation into customer projects.
 
-`npm run release:check` prints the selected directories. With explicit
-`-- --execute`, the Framework runs its configured gate first. Kickoff then
+`npm exec -- nodics release:check` prints the selected directories. With explicit
+`--execute`, the Framework runs its configured gate first. Kickoff then
 runs `npm ci`, `npm audit --omit=dev` and `npm test`. To check the Framework
 publication interruption contracts alone, run
-`npm run qualification:publishing-interruption-contracts`.
+`npm exec -- nodics project:run qualification:publishing-interruption-contracts`.
 
 The canonical project identity is `package.json.name`. Do not create
 `nodics.project.json`; project command aliases are discovered from environment
@@ -168,10 +173,15 @@ The selected reference receivers request optional content through `referencePack
 `kickoffCore` supplies project documentation. Acceptance commands read project
 fixtures from `test/fixtures/acceptance.json` and Native evidence from
 `test/fixtures/acceptance/kickoffLocal.json`. Data packs are declared by
-each module's `data/manifest.json`. Runtime startup facts are discovered from
+each module's `data/manifest.json`. The Circa coordinator belongs to eWaste.
+This project selects auction and transfer fixtures in `scripts/acceptance/fixtures`.
+Use `npm exec -- nodics project:run acceptance:circa-end-to-end --help` to view
+the owner command. The separate Apparel renderer integration takes this
+checkout as an explicit input to the storefront's `test:reference`.
+Runtime startup facts are discovered from
 the selected environment server packages under
-`envs/<environment>/*Server`. Each `package.json` forwarder calls a command
-available through the nTooling project registry. Use the Process, Waste and
+`envs/<environment>/*Server`. The installed nTooling registry supplies the
+project commands directly. Use the Process, Waste and
 Commerce starts for their respective co-hosted Engagement, Location and Loyalty
 modules. WCMS Staged and Online have distinct starts. Generated projects keep
 their own deployment facts and inherit execution, validation and lifecycle
@@ -196,11 +206,26 @@ Kickoff run against that exact Framework commit before promotion.
 Current cleanup decisions and remaining work are tracked in the
 [ownership audit and remediation record](test/evidence/final-ownership-audit.md).
 
-`test:qualification` covers Native deployment contracts, including effective configuration inheritance.
-`npm test` includes the customer Commerce suite and the Circa module suite through
-`test:agora-commerce` and `test:circa`. Framework release suites retain the generic
-owner contracts; customer checks do not replace them. Local development can run
-these focused aliases without starting servers or Docker. The full offline selection covers 128 authored test files exactly once.
+The `qualification` suite covers Native deployment contracts, including effective configuration inheritance.
+The root exposes three npm scripts. `npm test` runs the full offline plan.
+`npm run test:native-local` runs the smaller CI plan. Both end with runtime
+preparation. The HTTP probe stays separate. The [suite selections](test/suites.json)
+preserve test order, process boundaries and qualification concurrency.
+Run one group with `npm exec -- nodics test:suite --suite=project:qualification`
+or replace `qualification` with `documentation`, `identity-authority`,
+`agora-commerce`, `multi-domain`, `circa`, `data-ownership` or `prepare`.
+To list installed Framework operations run `npm exec -- nodics project:validate --list-commands`.
+
+Use `npm exec -- nodics project:run <command>` from this checkout for owner
+commands. The Commerce journey and Waste discovery targets are `acceptance:commerce-journey`
+and `acceptance:waste-backoffice`. The same syntax accepts
+`acceptance:loyalty-reward-checkout`, `acceptance:runtime-grants`,
+`acceptance:editorial-live`, `acceptance:capability-registry` and
+`acceptance:functional`. Pass command options directly after the name.
+Keep execution and publication approval explicit. For focused offline Waste checks,
+use `node --test modules/circa.ewaste/test/circaWastePolicyContract.test.js`
+or `node --test test/wasteRuntimeCompositionContract.test.js`.
+
 The remaining live HTTP probe has its own `npm run test:waste-http` command.
 
 When the stack is running, open Axis at <https://localhost:3100> and use the
@@ -217,19 +242,19 @@ Kickoff documentation should explain project setup, local bootstrap, sample
 customization, environment/server topology, and project-owned data. It should
 not document reusable framework behavior as if Kickoff owns it.
 
-Run `npm run test:agora-commerce` for offline checks. The live Apparel
+Run `npm exec -- nodics test:suite --suite=project:agora-commerce` for offline checks. The live Apparel
 journey installs data, approves publication and exercises checkout. Only
 after reviewing that scope and starting the required backends, run
-`npm run qualification:agora-commerce:live -- --execute --approve-publications`.
+`npm exec -- nodics project:run qualification:commerce-live --execute --approve-publications`.
 
 Choose each Local operation separately. The first two commands below authorize
 publication and can change retained data. Only run a command with approval for
 its effects on this deployment.
 
 ```text
-npm run acceptance:local -- --execute --approve-publications
-npm run acceptance:guided-initialization -- --execute --approve-publications
-npm run acceptance:capability-registry -- --execute
+npm exec -- nodics project:run acceptance:local --execute --approve-publications
+npm exec -- nodics project:run acceptance:guided-initialization --execute --approve-publications
+npm exec -- nodics project:run acceptance:capability-registry --execute
 ```
 
 `acceptance:local` verifies the running split Local stack through Nodics APIs.
@@ -252,11 +277,12 @@ technical modules, temporarily exercises Process registration and Axis
 activation, proves the capabilities enter Axis only after activation, and
 restores the original functional-module lifecycle state.
 
-After local acceptance, use the project-owned deployment qualification pack:
+After local acceptance, preview the Framework qualification plan from the project.
+The second command executes its Local checks and requires a running deployment.
 
 ```text
-npm run qualification:deployment
-npm run qualification:deployment:local
+npm exec -- nodics project:run qualification:deployment
+npm exec -- nodics project:run qualification:deployment:local
 ```
 
 The first command prints a non-mutating plan. The second runs the strict
@@ -319,12 +345,13 @@ Kickoff configuration follows the framework classification contract:
   and any earlier `temp/media/` location.
 
 
-Application Builder inherits Commerce and Apparel templates from their owners.
-A project without a `nodics.applicationBuilder` declaration starts with Commerce
-and can select Apparel. Kickoff's `package.json` keeps its Store, catalogs,
-AE market, frontend, renderer, backend role, proposed origin and pack choices.
-Only `agora.apparel` and `nexus.web` opt into Builder. The Circa Sample stays
-outside this catalogue. Select an explicit frontend root or `--frontend-code`
+Application Builder reads standard Commerce and Apparel templates from the
+installed Framework. Keep the project free of repeated presets, frontend and
+runtime lists. Standard plans use starter Store, market and catalog values.
+A partner can supply different market answers or a custom composition when
+generating a project. For Apparel, choose `--sample-data=true` to include the
+single reference pack discovered from its extension hierarchy and manifest.
+Discovery leaves it unselected by default. Select an explicit frontend root or `--frontend-code`
 when the experience workspace has multiple storefronts. A plan leaves runtime
 activation, import, CORS, build permission and deployment acceptance unchanged.
 

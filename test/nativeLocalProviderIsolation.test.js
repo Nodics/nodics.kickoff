@@ -18,6 +18,7 @@
  */
 "use strict";
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -58,8 +59,7 @@ test("Local Waste inherits adapter defaults and opts in to OpenAI", async contex
   assert.deepEqual(authored.copilot.providers.adapters, { openai: { enabled: true } });
 
   const providers = path.join(frameworkRoot, "nodics.copilot/modules/copilotProviders/modules");
-  const resolver = require(path.join(providers,
-    "copilotProvider/src/service/defaultCopilotSecretResolverService"));
+  const resolver = require(ownerArtifact(frameworkRoot, 'copilotProvider', 'defaultCopilotSecretResolverService'));
   const openaiDefaults = require(path.join(providers, "openAiProvider/config/properties"))
     .copilot.providers.adapters.openai;
   const ollamaDefaults = require(path.join(providers, "ollamaProvider/config/properties"))
@@ -91,9 +91,7 @@ test("Local Waste inherits adapter defaults and opts in to OpenAI", async contex
 test("native Local auth and Profile refresh keep the derived Redis namespace", async () => {
   const declared = require("../envs/kickoffLocal/config/properties");
   assert.equal(declared.cache, undefined);
-  const storage = foundation(
-    "nCache/cache/src/service/config/defaultCacheConfigurationService",
-  );
+  const storage = require(ownerArtifact(frameworkRoot, "cache", "defaultCacheConfigurationService"));
   for (const server of servers) {
     const properties = loadRuntime(server);
     for (const moduleName of server === "platformServer"
@@ -140,23 +138,17 @@ test("native Local's real layered search loader isolates every enabled static in
       else delete String.prototype[name];
     }),
   );
-  const files = foundation("nConfig/src/service/defaultFilesLoaderService");
+  const files = require(ownerArtifact(frameworkRoot, 'config', 'defaultFilesLoaderService'));
   files.LOG = log;
   const schemaLoader = {
-    ...foundation(
-      "nSearch/search/src/service/schema/defaultSearchSchemaHandlerService",
-    ),
+    ...require(ownerArtifact(frameworkRoot, "search", "defaultSearchSchemaHandlerService")),
     LOG: log,
   };
   const elasticSchema = {
-    ...foundation(
-      "nSearch/elastic/src/service/schema/defaultElasticSearchSchemaHandlerService",
-    ),
+    ...require(ownerArtifact(frameworkRoot, "elastic", "defaultElasticSearchSchemaHandlerService")),
     LOG: log,
   };
-  const searchOwner = foundation(
-    "nSearch/search/src/service/config/defaultSearchConfigurationService",
-  );
+  const searchOwner = require(ownerArtifact(frameworkRoot, "search", "defaultSearchConfigurationService"));
   const physicalNames = {
     discoveryDocumentProjection: "kickofflocal_discoverydocumentprojection",
     productLocalized: "kickofflocal_productlocalized",
@@ -176,12 +168,9 @@ test("native Local's real layered search loader isolates every enabled static in
     // The project probe stops before database.postInit registers the bootstrap tenant.
     NODICS.addActiveTenant(tenant);
     global.ENUMS = {};
-    foundation("nConfig/src/service/defaultEnumService").loadEnums();
+    require(ownerArtifact(frameworkRoot, 'config', 'defaultEnumService')).loadEnums();
     global.UTILS = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nConfig/src/utils/utils",
-      ),
+      ownerArtifact(frameworkRoot, 'config', 'utils', 'utils'),
     );
     global.CLASSES = { SearchError: Error };
     const schemas = files.loadFiles("/src/schemas/schemas.js");
@@ -239,9 +228,7 @@ test("native Local's real layered search loader isolates every enabled static in
       ({ moduleName, indexName }) => moduleName + "/" + indexName,
     ).sort();
     assert.deepEqual(expectedIndexes, actual, server + ": index configuration retains the reviewed scope");
-    const reset = foundation(
-      "nSystem/src/service/operations/defaultLocalResetProviderService",
-    ).policy();
+    const reset = require(ownerArtifact(frameworkRoot, "system", "defaultLocalResetProviderService")).policy();
     assert.deepEqual(reset.searchIndexes, [], server + ": live reset has no selected index scope");
     if (server.startsWith("wcms")) {
       assert.equal(

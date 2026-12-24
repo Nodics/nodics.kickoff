@@ -11,7 +11,7 @@
 
 /**
  * @module kickoffLocal/processServer/config/properties
- * @description Selects the employee-mail composition, Process databases and listener ports, and denies the Nexus browser origin.
+ * @description Selects the employee-mail composition, Process databases and listener ports. Communication and Nexus reuse the Engagement database.
  * @owner processServer
  * @layer config
  * @override Later deployment layers may extend these receiver choices. Implementing modules supply the defaults and enforce admission.

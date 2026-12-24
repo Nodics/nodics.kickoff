@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaBoundedHumanRoles @description Verifies approved exact human roles and real additive Profile adoption without native calls. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test"), assert = require("node:assert/strict"), path = require("node:path");
 const fs = require("node:fs"), crypto = require("node:crypto");
 const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
@@ -80,8 +81,7 @@ test("real nImport descriptor inspection accepts the new independent contributio
   t.after(() => { global.CONFIG = previous; });
   const runtime = loadRuntime("platformServer");
   global.CONFIG = { get: key => runtime[key] };
-  const releases = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
+  const releases = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
   for (const [code, section] of Object.entries(require("../data/manifest.json").sections).filter(([code]) => ["circaLocalDemoCreditStaffAssignment", "circaLocalOpeningStaffAssignments"].includes(code))) {
     const release = releases.inspectManifest({ name: "circa.ewaste", index: "3100.90" }, "sample",
       path.join(data, "manifest.json"), section, code, true);
@@ -143,7 +143,7 @@ test(`real Profile additive adoption preserves state, CAS and no-op replay for $
       assert.equal(read.authData, authData); return ok([{ _id: "enterprise", code: instruction.enterpriseCode, active: true }]);
     } },
   };
-  const real = require(path.join(frameworkRoot, "nodics.platform/modules/profile/src/service/employee/defaultEmployeeService"));
+  const real = require(ownerArtifact(frameworkRoot, 'profile', 'defaultEmployeeService'));
   const owner = { ...real, get: async read => {
     assert.equal(read.tenant, "default");
       assert.equal(read.authData, authData); return ok([structuredClone(current)]);

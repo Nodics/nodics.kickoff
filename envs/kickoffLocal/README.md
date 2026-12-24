@@ -101,7 +101,7 @@ launch input. Profile inserts missing records and preserves retained credentials
 Each runtime still authenticates against its own approved deployment assignment.
 
 The development Mac’s `dev.nodics.kickoff-local-backend` user LaunchAgent runs
-`npm run topology:start` with the explicit launch attestation
+`npm exec -- nodics project:run topology:start` with the explicit launch attestation
 `NODICS_PRIVATE_CAPTURE_QUALIFIED=true`. nConfig owns the binding and its false
 fallback. Set the attestation only after checking preload, APM, proxy and direct
 capture paths. Requalify it when those paths change. An unqualified deployment
@@ -112,7 +112,7 @@ part of the next planned supervised restart to adopt the renamed input.
 
 Profile authenticates the shared apiAdmin credential for every trusted runtime.
 The canonical loader graph supplies exact placement and requested module scope.
-`npm run acceptance:runtime-grants` inspects the service Employee and selected
+`npm exec -- nodics project:run acceptance:runtime-grants` inspects the service Employee and selected
 runtime identities. Successful startup independently verifies token issuance.
 
 The Commerce owner selects its Store placement route for the Operational receiver.

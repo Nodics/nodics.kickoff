@@ -16,12 +16,12 @@
  * @module nodics.kickoff/test/LocalPublishingRouteSecurityMatrix
  * @description Freezes the Local browser/runtime security boundary without making Kickoff the framework security authority.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 const helpers = require('./helpers/configuration');
-const router = require(path.join(helpers.frameworkRoot,
-    'nodics.foundation/modules/nRouter/src/service/request/defaultRequestHandlerPipelineService'));
+const router = require(ownerArtifact(helpers.frameworkRoot, 'router', 'defaultRequestHandlerPipelineService'));
 
 const axis = 'http://localhost:3100';
 const nexus = 'http://localhost:3200';
@@ -127,6 +127,7 @@ async function projectWithoutEWaste(projectRoot, frameworkRoot, servers) {
     const assert = require('node:assert/strict');
     const fs = require('node:fs');
     const path = require('node:path');
+    const { ownerArtifact } = require(path.join(frameworkRoot, 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration'));
     const environment = 'kickoffLocal';
     const waste = path.join(projectRoot, 'envs', environment, 'wasteServer');
     assert(fs.existsSync(path.join(frameworkRoot, 'nodics.accelerators/modules/waste/modules/eWaste/package.json')));
@@ -143,8 +144,7 @@ async function projectWithoutEWaste(projectRoot, frameworkRoot, servers) {
         return typeof options === 'string' || options?.encoding ? content : Buffer.from(content);
     };
 
-    const probe = require(path.join(frameworkRoot,
-        'nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
+    const probe = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
     const result = {};
     for (const server of servers) {
         const projected = await probe.resolve({ projectRoot, frameworkRoot, environment, server,

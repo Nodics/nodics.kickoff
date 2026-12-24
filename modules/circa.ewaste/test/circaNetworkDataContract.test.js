@@ -14,6 +14,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaNetworkDataContract @description Verifies collection-centre samples stay linked and split by runtime authority. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -108,7 +109,7 @@ for (const scope of centreScopes) assert(pointCodes.has(scope.scopeCode), scope.
 
 const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 // An imported persona has no implicit point grant. Resolve the exact point or its operating Enterprise.
-const access = require(path.join(framework, 'nodics.waste/modules/wasteCore/src/service/defaultWasteOperationalAccessService'));
+const access = require(ownerArtifact(framework, 'wasteCore', 'defaultWasteOperationalAccessService'));
 const employee = require('../data/sample-v001/network-operators/records/circaNetworkOperatorData').record0;
 assert.deepEqual(employee.userGroups, ['wasteCentreOperatorUserGroup']);
 for (const point of pointRecords) {
@@ -161,7 +162,7 @@ require('node:test')('selected Circa network imports into canonical schemas with
         if (originalEnums === undefined) delete global.ENUMS;
         else global.ENUMS = originalEnums;
     });
-    const { ContactType } = require(path.join(framework, 'nodics.platform/modules/profile/src/utils/enums'));
+    const { ContactType } = require(ownerArtifact(framework, 'profile', 'enums', 'utils'));
     global.ENUMS = { ContactType: Object.fromEntries(ContactType.definition.map(key => [key, { key }])) };
     const state = createHarness({
         'circa.ewaste': { name: 'circa.ewaste', path: moduleRoot, index: '3100.90' },

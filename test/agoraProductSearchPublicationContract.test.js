@@ -7,6 +7,7 @@
 
 "use strict";
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
@@ -34,8 +35,8 @@ const agoraProductRoot = path.join(
   "commerce/records",
 );
 
-const localizationPolicy = require(path.join(productRoot, "src/service/defaultProductLocalizationPolicyService"));
-const searchPublication = require(path.join(productRoot, "src/service/defaultProductSearchPublicationService"));
+const localizationPolicy = require(ownerArtifact(frameworkRoot, 'product', 'defaultProductLocalizationPolicyService'));
+const searchPublication = require(ownerArtifact(frameworkRoot, 'product', 'defaultProductSearchPublicationService'));
 const publicationFixture = require(path.join(productRoot, "test/helpers/searchPublication"));
 const products = require(
   path.join(agoraProductRoot, "agoraApparelProductData"),

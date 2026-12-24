@@ -19,6 +19,7 @@
 
 
 /** Verifies the reference runtimes select the framework's remote Editorial protocol. */
+import { ownerArtifact } from 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration.js';
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createRequire } from "node:module";
@@ -42,11 +43,10 @@ test("Native Process inherits transport and discovers actions from their Framewo
   assert.deepEqual(config.process.actionAdapters.allowedActions, ["nodics.process.noop"]);
   assert.deepEqual(config.process.remoteActions.targets, {});
   assert.equal(config.editorialProcessAdapter, undefined);
-  const cms = require(path.join(frameworkRoot, "nodics.wcms/modules/cms/config/properties"));
+  const cms = require(ownerArtifact(frameworkRoot, "cms", "properties", "config"));
   assert.equal(cms.process.actionAdapters.definitions["cms.applyPublicationDecision"].moduleName, "cms");
-  const editorial = require(path.join(frameworkRoot, "nodics.wcms/modules/editorial/config/properties"));
-  const registry = require(path.join(frameworkRoot,
-    "nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService"));
+  const editorial = require(ownerArtifact(frameworkRoot, "editorial", "properties", "config"));
+  const registry = require(ownerArtifact(frameworkRoot, 'workflow', 'defaultProcessActionAdapterRegistryService'));
   for (const operation of ["applyDecision", "publishApproved"]) {
     const key = "editorial." + operation;
     const declaration = editorial.process.actionAdapters.definitions[key];
@@ -69,10 +69,7 @@ test("Kickoff consumes neutral Editorial graphs without assigning a queue", () =
     ),
   );
   const owner = require(
-    path.join(
-      frameworkRoot,
-      "nodics.process/modules/workflow/src/service/definition/defaultProcessDefinitionContributionService.js",
-    ),
+    ownerArtifact(frameworkRoot, 'workflow', 'defaultProcessDefinitionContributionService.js'),
   );
   const environment = "kickoffLocal";
   const config = loadRuntime("processServer", environment);
@@ -117,16 +114,17 @@ test("Native owner recipe discovery never automatically installs an EXPLICIT Edi
   const probe = `
     const path = require('node:path');
     const input = JSON.parse(process.argv[1]);
+    const { ownerArtifact } = require(path.join(input.frameworkRoot, 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration'));
     (async () => {
-      await require(path.join(input.frameworkRoot, 'nodics.foundation/modules/nTooling/src/service/project/defaultProjectConfigurationProbeService')).resolve(input);
+      await require(ownerArtifact(input.frameworkRoot, 'nTooling', 'defaultProjectConfigurationProbeService')).resolve(input);
       global.CLASSES.NodicsError = class extends Error { constructor(code, message) { super(message); this.code = code; } };
-      const registration = require(path.join(input.frameworkRoot, 'nodics.foundation/modules/nService/src/service/module/defaultModuleRegistrationAgentService'));
-      const releases = require(path.join(input.frameworkRoot, 'nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService'));
+      const registration = require(ownerArtifact(input.frameworkRoot, 'nService', 'defaultModuleRegistrationAgentService'));
+      const releases = require(ownerArtifact(input.frameworkRoot, 'import', 'defaultDataReleaseService'));
       global.SERVICE = { ...global.SERVICE,
-        DefaultProcessActionAdapterRegistryService: require(path.join(input.frameworkRoot, 'nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService')),
-        DefaultProcessDefinitionContributionService: require(path.join(input.frameworkRoot, 'nodics.process/modules/workflow/src/service/definition/defaultProcessDefinitionContributionService')),
-        DefaultSchemaAuthoringPolicyService: require(path.join(input.frameworkRoot, 'nodics.foundation/modules/nDatabase/database/src/service/schema/defaultSchemaAuthoringPolicyService')),
-        DefaultCustomerRegistrationService: require(path.join(input.frameworkRoot, 'nodics.platform/modules/profile/src/service/customer/defaultCustomerRegistrationService')) };
+        DefaultProcessActionAdapterRegistryService: require(ownerArtifact(input.frameworkRoot, 'workflow', 'defaultProcessActionAdapterRegistryService')),
+        DefaultProcessDefinitionContributionService: require(ownerArtifact(input.frameworkRoot, 'workflow', 'defaultProcessDefinitionContributionService')),
+        DefaultSchemaAuthoringPolicyService: require(ownerArtifact(input.frameworkRoot, 'database', 'defaultSchemaAuthoringPolicyService')),
+        DefaultCustomerRegistrationService: require(ownerArtifact(input.frameworkRoot, 'profile', 'defaultCustomerRegistrationService')) };
       // Only persistence ports are isolated; discovery, selection and profile construction are the actual owners.
       const service = { ...releases, getInstallations: async () => [],
         executePreparedPlan: async (request, plan) => ({ plannedCodes: plan.releases.map(release => release.releaseCode) }) };

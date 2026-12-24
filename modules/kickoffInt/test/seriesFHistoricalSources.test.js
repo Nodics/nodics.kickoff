@@ -16,6 +16,7 @@
  * @layer test
  * @override Register new owner fixtures separately and retain both historical release identities.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +27,7 @@ const exact = require('../../../test/helpers/exactFixtureSource');
 const members = require('../../../test/fixtures/ownerSourceReplay.json');
 const materialize = require('./fixtures/series-f-local/materialize.cjs');
 const importRoot = path.join(frameworkRoot, 'nodics.foundation/modules/nData/nImport/import');
-const owner = Object.create(require(path.join(importRoot, 'src/service/release/defaultDataReleaseService')));
+const owner = Object.create(require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService')));
 owner.configuration = () => require(path.join(importRoot, 'config/properties')).data.dataReleases;
 owner.error = (code, message) => Object.assign(new Error(message), { code });
 const project = path.resolve(__dirname, '../../..');

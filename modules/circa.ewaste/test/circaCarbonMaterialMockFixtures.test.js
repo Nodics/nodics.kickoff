@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test @description Source fixture and isolated owner-contract checks; no live storage, authentication or earning. @owner circa.ewaste @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -25,8 +26,7 @@ const ownerRoot = path.join(frameworkRoot, "nodics.waste/modules/wasteReward");
 const ref = (module, schema, code) => ({ module, schema, code });
 const load = name => Object.values(require(path.join(root, "sample-v001/material-value-mock/records", name)))[0];
 
-const approvalService = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
+const approvalService = require(ownerArtifact(frameworkRoot, 'auth', 'defaultRuntimeReceiverApprovalService'));
 const createReleaseHarness = require(path.join(frameworkRoot,
   "nodics.accelerators/modules/waste/modules/eWaste/test/fixtures/referenceReleaseHarness"));
 
@@ -53,7 +53,7 @@ async function adoptSimulationApproval(owner, key, defaults) {
     checksum: retired[key].releaseChecksum };
   const payload = approvalSample(key);
   const authority = { code: "WASTE", publication: "OPERATIONAL" };
-  const runtimeModule = { rawSchema: require(path.join(frameworkRoot, `nodics.waste/modules/${owner}/src/schemas/schemas`))[owner] };
+  const runtimeModule = { rawSchema: require(ownerArtifact(frameworkRoot, owner, 'schemas', 'schemas'))[owner] };
   const records = new Map();
   const configuration = { ...defaults, runtimeRole: authority, environment: { class: "LOCAL" },
     identityGovernance: { principalPolicy: { serviceGroup: "serviceAccountUserGroup" } } };
@@ -77,8 +77,7 @@ async function adoptSimulationApproval(owner, key, defaults) {
       projectCode: NODICS.getEnvironmentName(), environmentCode: NODICS.getSelectedEnvironmentName(),
       serverCode: NODICS.getServerName(), runtimeRole: authority, modules: [owner], remoteModules: []
     }] },
-    DefaultSecuredRequestPipelineService: require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nRouter/src/service/request/defaultSecuredRequestPipelineService")),
+    DefaultSecuredRequestPipelineService: require(ownerArtifact(frameworkRoot, 'router', 'defaultSecuredRequestPipelineService')),
     DefaultDataReleaseService: {
       matchesContributionTenant: releaseService.matchesContributionTenant,
       readContributionPayload: async (release, installer, filename) => {
@@ -222,7 +221,7 @@ test("E15 owner resolves the reviewed Carbon record and preserves its original q
   assert.deepEqual(allocation.ownerRef, ref("profile", "customer", "circa-customer"));
   assert.deepEqual(allocation.contributionRef, ref("wasteSubmission", "wasteSubmission", "CIRCA_SUB_EWA-1042"));
   const hash = crypto.createHash("sha256").update(JSON.stringify(["wasteCarbon", "wasteCarbonMockEvidence", row.code])).digest("hex");
-  const { run } = await import(path.join(frameworkRoot, "nodics.waste/modules/wasteCarbon/src/service/acceptance/defaultWasteCarbonHttpAcceptanceService.mjs"));
+  const { run } = await import(ownerArtifact(frameworkRoot, 'wasteCarbon', 'defaultWasteCarbonHttpAcceptanceService.mjs'));
   const result = await run({ selection: {
     contractVersion: 1, approvalReference: "source-test-only", environmentCode: "kickoffLocal",
     localDemo: true, isolatedPartition: true, baseUrl: "http://127.0.0.1:4370", tenant: "default", enterpriseCode: "default", runCode: "circa-e15-source-test",
@@ -247,10 +246,10 @@ test("E15 owner resolves the reviewed Carbon record and preserves its original q
   assert(sourceSubmission);
   f.put("wasteSubmission", sourceSubmission, "default");
   f.put("wasteCarbonMockEvidence", row, "default");
-  const holding = require(path.join(carbonRoot, "src/service/defaultWasteCarbonHoldingService"));
+  const holding = require(ownerArtifact(frameworkRoot, 'wasteCarbon', 'defaultWasteCarbonHoldingService'));
   global.ENUMS = f.enums;
   global.SERVICE = { ...f.services, DefaultWasteCarbonHoldingService: holding,
-    DefaultWasteCarbonMockProviderService: require(path.join(carbonRoot, "src/service/defaultWasteCarbonMockProviderService")) };
+    DefaultWasteCarbonMockProviderService: require(ownerArtifact(frameworkRoot, 'wasteCarbon', 'defaultWasteCarbonMockProviderService')) };
   await adoptSimulationApproval("wasteCarbon", "circaCarbonSimulationApproval", require(path.join(carbonRoot, "config/properties")));
   const saved = await holding.synchronize({ tenant: "default", authData: { tenant: "default", principalType: "service",
     serviceId: "unit-test-only", permissions: ["carbon.evidence.record"] }, payload: { evidenceRef: row.qualificationRef } });
@@ -268,9 +267,9 @@ test("E16 source rows satisfy owner allocation and payment coverage without any 
       "wasteSubmission", "wasteReceipt", "wasteAsset", "wasteMaterialValuePolicy", "wasteMaterialValueMockEvidence",
       "wasteMaterialValueBatch", "wasteMaterialValueContributionClaim", "wasteMaterialValuePaymentClaim"
     ]);
-    const assessment = require(path.join(ownerRoot, "src/service/defaultWasteMaterialValueAssessmentService"));
-    const provider = require(path.join(ownerRoot, "src/service/defaultWasteMaterialValueMockProviderService"));
-    const settlement = require(path.join(ownerRoot, "src/service/defaultWasteMaterialValueSettlementService"));
+    const assessment = require(ownerArtifact(frameworkRoot, 'wasteReward', 'defaultWasteMaterialValueAssessmentService'));
+    const provider = require(ownerArtifact(frameworkRoot, 'wasteReward', 'defaultWasteMaterialValueMockProviderService'));
+    const settlement = require(ownerArtifact(frameworkRoot, 'wasteReward', 'defaultWasteMaterialValueSettlementService'));
     global.SERVICE = { ...f.services, DefaultWasteMaterialValueAssessmentService: assessment, DefaultWasteMaterialValueMockProviderService: provider };
     const rows = [
       ["wasteSubmission", load("circaMaterialMockSubmissionData")],
@@ -282,7 +281,7 @@ test("E16 source rows satisfy owner allocation and payment coverage without any 
     for (const [schema, row] of rows) {
       assert.equal(row.metadata.synthetic, true);
       const ownerModule = schema === "wasteSubmission" ? "wasteSubmission" : schema === "wasteReceipt" ? "wasteReceipt" : "wasteReward";
-      const definition = require(path.join(frameworkRoot, `nodics.waste/modules/${ownerModule}/src/schemas/schemas`))[ownerModule][schema].definition;
+      const definition = require(ownerArtifact(frameworkRoot, ownerModule, 'schemas', 'schemas'))[ownerModule][schema].definition;
       for (const [field, property] of Object.entries(definition)) if (property.required) assert.notEqual(row[field], undefined, `${schema}.${field}`);
       f.put(schema, row, "default");
     }

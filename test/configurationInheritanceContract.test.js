@@ -15,6 +15,7 @@
  * @layer test
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/configurationInheritanceContract @description Protects project default activation, deployment overrides and configuration ownership. @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -60,8 +61,7 @@ require("node:test")(
 require("node:test")(
   "Only Waste loads the eWaste impact chain and the retained profile selects it",
   async () => {
-    const dispatcher = require(path.join(frameworkRoot,
-      "nodics.waste/modules/wasteImpact/src/service/defaultWasteImpactCalculationService"));
+    const dispatcher = require(ownerArtifact(frameworkRoot, 'wasteImpact', 'defaultWasteImpactCalculationService'));
     const { circa_CIRCA_EWASTE_ESTIMATE } = require("../modules/circa.ewaste/data/sample-v001/waste-policy/records/eWasteImpactProfileData");
     const { circaWasteImpactProviderPolicy } = require("../modules/circa.ewaste/data/sample-v001/impact-provider-policy/records/circaWasteImpactProviderPolicyData");
     const profile = { ...circa_CIRCA_EWASTE_ESTIMATE, ...circaWasteImpactProviderPolicy };
@@ -96,9 +96,7 @@ require("node:test")(
 require("node:test")(
   "Local Loyalty uses the exact signed reservation and evidence Sample",
   () => {
-    const owner = require(path.join(
-      frameworkRoot, "nodics.loyalty/modules/loyaltyWallet/config/properties",
-    )).loyalty.reservationDecisions;
+    const owner = require(ownerArtifact(frameworkRoot, "loyaltyWallet", "properties", "config")).loyalty.reservationDecisions;
     const declared = require("../envs/kickoffLocal/commerceServer/config/properties").loyalty;
     const effective = loadRuntime("commerceServer", "kickoffLocal");
     assert.equal(declared?.reservationDecisions, undefined);
@@ -110,8 +108,7 @@ require("node:test")(
     assert.equal(sample.tenant, "default");
     const policies = sample.policies.filter(policy => policy.moduleName === "loyaltyWallet");
     const commerce = effective.runtimeIdentity;
-    const tokens = require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nAuth/src/service/identity/defaultServiceTokenService"));
+    const tokens = require(ownerArtifact(frameworkRoot, 'auth', 'defaultServiceTokenService'));
     assert.deepEqual(policies.find(policy => policy.scopeCode === "reservationDecisions").entries, [{
       tenant: "default", entCode: "default", serviceId: "apiAdmin",
       projectCode: commerce.projectCode, environmentCode: commerce.environmentCode,
@@ -172,10 +169,7 @@ require("node:test")(
   "Digital bundle listings use approved owner data without runtime-wide enablement",
   () => {
     const owner = require(
-      path.join(
-        frameworkRoot,
-        "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties",
-      ),
+      ownerArtifact(frameworkRoot, "digitalCore", "properties", "config"),
     );
     assert.equal(owner.digitalCore.bundleListings.enabled, undefined);
     for (const server of ["commerceServer", "commerceStagedServer"]) {
@@ -259,10 +253,7 @@ require("node:test")(
   "WCMS Online discovers the canonical Axis composition policy without activating Axis",
   () => {
     const projection = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService",
-      ),
+      ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'),
     );
     const result = projection.read({
       projectRoot: path.resolve(__dirname, ".."),
@@ -271,10 +262,7 @@ require("node:test")(
       server: "wcmsOnlineServer",
     });
     const source = require(
-      path.join(
-        frameworkRoot,
-        "nodics.platform/modules/axis/config/properties",
-      ),
+      ownerArtifact(frameworkRoot, "axis", "properties", "config"),
     );
     assert.deepEqual(
       result.properties.cms.publication.baselines.axis,
@@ -296,10 +284,7 @@ require("node:test")(
       },
     );
     const configuration = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService",
-      ),
+      ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'),
     );
     const previous = global.NODICS;
     try {
@@ -622,9 +607,8 @@ require("node:test")(
       moduleConfiguration(local, "profile").abstractEndpoint.httpPort,
       4300,
     );
-    const profile = require(path.join(frameworkRoot, "nodics.platform/modules/profile/config/properties"));
-    const registry = require(path.join(frameworkRoot,
-      "nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService"));
+    const profile = require(ownerArtifact(frameworkRoot, "profile", "properties", "config"));
+    const registry = require(ownerArtifact(frameworkRoot, 'workflow', 'defaultProcessActionAdapterRegistryService'));
     const source = profile.process.actionAdapters.definitions[action];
     assert.equal(source.remote.moduleName, undefined);
     const declaration = registry.selectedAction(action, "profile", source);
@@ -698,10 +682,7 @@ require("node:test")(
   () => {
     const { execFileSync } = require("node:child_process");
     const registry = require(
-      path.join(
-        frameworkRoot,
-        "nodics.copilot/modules/copilotKnowledge/src/service/defaultCopilotKnowledgeSourceRegistryService",
-      ),
+      ownerArtifact(frameworkRoot, 'copilotKnowledge', 'defaultCopilotKnowledgeSourceRegistryService'),
     );
     const variables = { NODICS_COPILOT_AXIS_KNOWLEDGE_ENABLED: "false" };
     const probe = loadRuntime("platformServer", environment, variables)
@@ -766,7 +747,8 @@ require("node:test")(
     const options = JSON.parse(process.argv[1]);
     (async () => {
     await require(path.join(options.frameworkRoot, "nodics.foundation/modules/nTooling/test/helpers/projectRuntimePreparation.cjs"))(options);
-    const registry = require(path.join(options.frameworkRoot, "nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService"));
+    const { ownerArtifact } = require(path.join(options.frameworkRoot, 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration'));
+    const registry = require(ownerArtifact(options.frameworkRoot, 'workflow', 'defaultProcessActionAdapterRegistryService'));
     process.stdout.write(JSON.stringify({
       profileActive: NODICS.getActiveModules().includes("profile"),
       cmsActive: NODICS.getActiveModules().includes("cms"),
@@ -797,7 +779,7 @@ require("node:test")(
 );
 
 require("node:test")("Local Waste inherits disabled startup ingestion and retains explicit extension", () => {
-  const bindings = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
+  const bindings = require(ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService'));
   const local = require("../envs/kickoffLocal/wasteServer/config/properties").copilot;
   assert.equal(local.knowledge, undefined);
   assert.equal(require("../envs/kickoffLocal/config/properties").copilot, undefined);
@@ -813,10 +795,7 @@ require("node:test")(
   "Native Platform inherits Knowledge defaults and ignores retired launch selectors",
   () => {
     const bindings = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService",
-      ),
+      ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService'),
     );
     const environment = "kickoffLocal";
     const runtime = loadRuntime("platformServer", environment, {
@@ -835,10 +814,7 @@ require("node:test")(
     assert.equal(knowledge.repositoryRoots.project, path.resolve(__dirname, ".."));
     assert.equal(knowledge.repositoryRoots["nodics.axis"], undefined);
     const ownerCore = require(
-      path.join(
-        frameworkRoot,
-        "nodics.copilot/modules/copilotCore/config/properties",
-      ),
+      ownerArtifact(frameworkRoot, "copilotCore", "properties", "config"),
     ).copilot.core;
     assert.equal(
       require("../envs/kickoffLocal/platformServer/config/properties").copilot.core?.environment,
@@ -866,7 +842,7 @@ require("node:test")(
       undefined,
       "The non-runtime tooling owner supplies browser-validation defaults",
     );
-    const toolingOwner = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/config/properties"));
+    const toolingOwner = require(ownerArtifact(frameworkRoot, "nTooling", "properties", "config"));
     assert.equal(toolingOwner.tooling.acceptance.browserValidation.enabled, false);
   },
 );
@@ -894,7 +870,7 @@ const administration = {
 };
 
 assert.deepEqual(metadata.nodics.owns, ["configuration", "llm"]);
-assert.deepEqual(require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/utils/utils")).getModuleRuntime(metadata), {
+assert.deepEqual(require(ownerArtifact(frameworkRoot, 'config', 'utils', 'utils')).getModuleRuntime(metadata), {
   router: false,
   publish: false,
   web: false,
@@ -913,10 +889,7 @@ assert.equal(
   undefined,
 );
 const initializationOwner = require(
-  path.join(
-    frameworkRoot,
-    "nodics.platform/modules/backoffice/config/properties",
-  ),
+  ownerArtifact(frameworkRoot, "backoffice", "properties", "config"),
 ).backofficeApplicationInitialization;
 assert.deepEqual(initializationOwner.projectRoot, {
   $config: "path",
@@ -973,10 +946,7 @@ for (const environment of ["kickoffLocal"]) {
         assert(modules.indexOf(owner) < modules.indexOf(environment));
       }
       const defaults = require(
-        path.join(
-          frameworkRoot,
-          "nodics.waste/modules/wasteCore/config/properties",
-        ),
+        ownerArtifact(frameworkRoot, "wasteCore", "properties", "config"),
       ).waste.operations;
       assert.equal(
         runtime.waste.operations.requireDifferentApprover,
@@ -999,8 +969,7 @@ for (const environment of ["kickoffLocal"]) {
       assert.equal(server.eWaste?.journey, undefined);
       assert.equal(
         runtime.eWaste.journey.depositInstruction,
-        require(path.join(frameworkRoot,
-          "nodics.accelerators/modules/waste/modules/eWaste/config/properties")).eWaste.journey.depositInstruction,
+        require(ownerArtifact(frameworkRoot, "eWaste", "properties", "config")).eWaste.journey.depositInstruction,
       );
       if (environment === "kickoffLocal") {
         assert.equal(Object.hasOwn(runtime.eWaste.application, "enabled"), false);
@@ -1029,10 +998,7 @@ require("node:test")(
   const waste = loadRuntime("wasteServer", environment, {});
   assert.equal(
     require(
-      path.join(
-        frameworkRoot,
-        "nodics.accelerators/modules/waste/modules/eWaste/config/properties",
-      ),
+      ownerArtifact(frameworkRoot, "eWaste", "properties", "config"),
     ).eWaste.journey.arrivalRadiusMetres,
     50,
     "The implementing framework owner provides the approved default unless a deployment overrides it",
@@ -1068,8 +1034,7 @@ require("node:test")(
     "Native Local inherits the owner empty default until its method catalogue is installed",
   );
   const environmentRoot = path.join(__dirname, "../envs", environment);
-  const initializer = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+  const initializer = require(ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'));
   const environmentIndex = require(path.join(environmentRoot, "package.json")).index;
   assert.deepEqual(
     initializer.sortModules([environmentIndex, metadata.index]),
@@ -1302,10 +1267,8 @@ require("node:test")(
 require("node:test")(
   "Native Product inherits owner publication admission and transport",
   () => {
-    const bindings = require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
-    const owner = require(path.join(frameworkRoot,
-      "nodics.commerce/modules/baseCommerce/modules/product/config/properties")).product.marketplaceAuthoring;
+    const bindings = require(ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService'));
+    const owner = require(ownerArtifact(frameworkRoot, "product", "properties", "config")).product.marketplaceAuthoring;
     const local = require("../envs/kickoffLocal/commerceStagedServer/config/properties").product?.marketplaceAuthoring;
     const runtime = loadRuntime("commerceStagedServer", "kickoffLocal");
     assert(activeModuleNames(runtime).includes("product"));
@@ -1313,8 +1276,7 @@ require("node:test")(
     assert.equal(runtime.product.marketplaceAuthoring.enabled, undefined);
     assert.equal(owner.bundlePublication.enabled, null);
     assert.deepEqual(runtime.product.marketplaceAuthoring.bundlePublication, owner.bundlePublication);
-    const accelerator = require(path.join(frameworkRoot,
-      "nodics.accelerators/modules/waste/modules/eWaste/config/properties")).product.marketplaceAuthoring;
+    const accelerator = require(ownerArtifact(frameworkRoot, "eWaste", "properties", "config")).product.marketplaceAuthoring;
     for (const key of ["storeSource", "intentSource"]) {
       assert.equal(owner[key].connectionName, null);
       const inherited = bindings.merge(owner[key], accelerator[key] || {});
@@ -1333,10 +1295,7 @@ require("node:test")(
   "Local bundle Pricing inherits owner bounds on Native Commerce",
   () => {
     const owner = require(
-      path.join(
-        frameworkRoot,
-        "nodics.commerce/modules/baseCommerce/modules/pricing/config/properties",
-      ),
+      ownerArtifact(frameworkRoot, "pricing", "properties", "config"),
     ).pricing.bundleListings;
     assert.equal(require("../envs/kickoffLocal/commerceServer/config/properties").pricing?.bundleListings, undefined);
     assert.equal(owner.enabled, null);
@@ -1352,10 +1311,8 @@ require("node:test")(
 require("node:test")(
   "Local Product publication inherits neutral owner fields and retains selected authority",
   () => {
-    const bindings = require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
-    const loader = require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+    const bindings = require(ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService'));
+    const loader = require(ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'));
     const ownerRoot = path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/product");
     const owner = require(path.join(ownerRoot, "config/properties")).product.publication;
     const ownerIndex = require(path.join(ownerRoot, "package.json")).index;
@@ -1384,25 +1341,15 @@ require("node:test")(
   async () => {
     const { merge } = require("./helpers/configuration");
     const loader = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService",
-      ),
+      ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'),
     );
     const files = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nConfig/src/service/defaultFilesLoaderService",
-      ),
+      ownerArtifact(frameworkRoot, 'config', 'defaultFilesLoaderService'),
     );
     const provider = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nSearch/elastic/src/service/schema/defaultElasticSearchSchemaHandlerService",
-      ),
+      ownerArtifact(frameworkRoot, 'elastic', 'defaultElasticSearchSchemaHandlerService'),
     );
-    const search = require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nSearch/search/src/service/config/defaultSearchConfigurationService"));
+    const search = require(ownerArtifact(frameworkRoot, 'search', 'defaultSearchConfigurationService'));
     const indexes = {
       product: ["productLocalized", "productSearchProjection"],
       commerceSearchCore: ["commerceSearchRuleProjection"],
@@ -1535,16 +1482,10 @@ require("node:test")(
   "Publication bridge mechanics inherit without selecting deployment authority",
   () => {
     const bindings = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService",
-      ),
+      ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService'),
     );
     const owner = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nPublish/config/properties",
-      ),
+      ownerArtifact(frameworkRoot, "publish", "properties", "config"),
     ).publish;
     for (const server of ["commerceStagedServer", "wcmsStagedServer"]) {
       const declaration = require(
@@ -1611,10 +1552,7 @@ require("node:test")(
   "Kickoff adopts owner transport defaults and preserves deployment policy",
   () => {
     const bindings = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService",
-      ),
+      ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService'),
     );
     const cases = [
       [

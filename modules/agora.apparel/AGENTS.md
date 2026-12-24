@@ -46,11 +46,10 @@ Resolve source roots from the release manifest and run the Kickoff
 Do not copy another Agora application's media into this pack to satisfy a binding.
 
 
-This module explicitly participates in Application Builder through
-`nodics.applicationBuilder.dataPack: true` in its package metadata. The owning
-customer project declares frontend, domain and preset choices. Preserve the
-module's existing import-manifest and content ownership rules; Builder metadata
-does not import, publish or validate this module's live data.
+Builder recognizes this reference content pack from its existing group and
+direct capability extensions, data ownership and explicit Sample release.
+Keep those facts with their owners. No project pack list is needed. Choosing
+Sample data for a starter leaves import and publication to Axis.
 
 Acceptance scenarios now use the existing project testing scope:
 `test/fixtures/acceptance.json` contains common reference inputs, and

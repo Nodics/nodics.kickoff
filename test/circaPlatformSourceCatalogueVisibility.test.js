@@ -14,12 +14,12 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/circaPlatformSourceCatalogueVisibility @description Verifies Local Platform consumes exact framework-owned Circa prerequisite sources without capability activation. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { applicationProfile, frameworkRoot, loadRuntime } = require("./helpers/configuration");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 const projectRoot = path.resolve(__dirname, "..");
 
 const expected = [
@@ -62,8 +62,7 @@ test("Circa preparation selects Platform access data without activating Commerce
 test("native receivers discover and admit Circa Init sources and their exact prerequisites", async () => {
   const platform = loadRuntime("platformServer", "kickoffLocal");
   const profile = applicationProfile(platform, "circa");
-  const backoffice = require(path.join(frameworkRoot,
-    "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
+  const backoffice = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
   const steps = backoffice.preparationSteps(profile).filter(step => step.required && step.dataType === "init");
   for (const [server, role] of [["platformServer", "PLATFORM"], ["processServer", "PROCESS"]]) {
     await projection.resolve({ projectRoot, frameworkRoot, environment: "kickoffLocal", server });

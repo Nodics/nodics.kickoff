@@ -24,9 +24,6 @@
       "agora",
       "agoraCore",
       "agoraWeb"
-    ],
-    "applicationBuilder": {
-      "dataPack": true
-    }
+    ]
   }
 }

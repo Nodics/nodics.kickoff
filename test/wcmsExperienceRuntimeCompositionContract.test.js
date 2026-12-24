@@ -7,6 +7,7 @@
 
 'use strict';
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const test = require('node:test');
@@ -50,8 +51,7 @@ const discoveryModules = [
 
 const loadPackage = server => require(path.join(projectRoot, 'envs/kickoffLocal', server, 'package.json'));
 const loadProperties = server => configuration.loadRuntime(server);
-const projectConfiguration = require(path.join(configuration.frameworkRoot,
-    'nodics.foundation/modules/nTooling/src/service/project/defaultProjectConfigurationProbeService'));
+const projectConfiguration = require(ownerArtifact(configuration.frameworkRoot, 'nTooling', 'defaultProjectConfigurationProbeService'));
 
 test('Local WCMS runtimes load WCMS Experience with its Discovery dependencies', () => {
     for (const definition of runtimeDefinitions) {

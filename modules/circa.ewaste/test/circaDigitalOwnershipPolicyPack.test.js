@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaDigitalOwnershipPolicyPack @description Tests policy source and original snapshot refusal through canonical owners using isolated read ports, never installed or live evidence. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
@@ -21,9 +22,9 @@ const crypto = require("node:crypto");
 const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const data = path.resolve(__dirname, "../data");
 const root = "sample-v001/operations/asset-policy/";
-const owner = require(path.join(framework, "nodics.waste/modules/wasteCore/src/service/defaultWasteDataContributionPolicyService"));
-const schema = require(path.join(framework, "nodics.waste/modules/wasteCore/src/schemas/schemas"));
-const sale = require(path.join(framework, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteDigitalSaleService"));
+const owner = require(ownerArtifact(framework, 'wasteCore', 'defaultWasteDataContributionPolicyService'));
+const schema = require(ownerArtifact(framework, 'wasteCore', 'schemas', 'schemas'));
+const sale = require(ownerArtifact(framework, 'eWaste', 'defaultEWasteDigitalSaleService'));
 const proposal = require("./fixtures/circaDemoPolicyProposal.json");
 const selection = require("./fixtures/circaDigitalOwnershipPolicySelections.json");
 const manifest = require("../data/manifest.json");

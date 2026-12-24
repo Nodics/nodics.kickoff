@@ -16,15 +16,15 @@
  * @layer test
  * @override Exercise project-specific behavior in the contributing module’s tests and retain the nodics.kickoff owner checks.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { assertNoKickoffCoreData, frameworkRoot, loadRuntime, activeModuleNames} = require('./helpers/configuration');
 const projectRoot = path.resolve(__dirname, '..');
-const foundation = path.join(frameworkRoot, 'nodics.foundation/modules');
-const probe = require(path.join(foundation, 'nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
-const graph = require(path.join(foundation, 'nConfig/src/service/defaultDeploymentModuleOwnershipService'));
-const provider = require(path.join(foundation, 'nService/src/service/authentication/defaultInternalAuthenticationProviderService'));
+const probe = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
+const graph = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentModuleOwnershipService'));
+const provider = require(ownerArtifact(frameworkRoot, 'nService', 'defaultInternalAuthenticationProviderService'));
 test('each enabled native runtime requests its installed placement without a Kickoff grant pack', async () => {
     assertNoKickoffCoreData();
     await probe.resolve({projectRoot, frameworkRoot, environment:'kickoffLocal', server:'platformServer'});
@@ -43,7 +43,7 @@ test('each enabled native runtime requests its installed placement without a Kic
 
 test('fresh Profile Init covers the exact standard operations and honors narrowed and revoked assignments', async () => {
     const profile = path.join(frameworkRoot, 'nodics.platform/modules/profile');
-    const identity = name => require(path.join(profile, 'src/service/identity', name));
+    const identity = name => require(ownerArtifact(frameworkRoot, 'profile', name));
     const auth = identity('defaultRuntimeAuthorizationService');
     const access = identity('defaultDeploymentAccessService');
     const groups = require(path.join(profile, 'data/init-v001/records/identity/profileUserGroupData'));
@@ -61,7 +61,7 @@ test('fresh Profile Init covers the exact standard operations and honors narrowe
     const available = new Set([...permissions, ...person.userGroupPermissions]);
     const manifest = require(path.join(profile, 'data/manifest.json')).sections['init-v001'];
     const catalogue = new Set();
-    const owner = require(path.join(foundation, 'nConfig/src/utils/utils'));
+    const owner = require(ownerArtifact(frameworkRoot, 'config', 'utils', 'utils'));
     const resolve = owner.createInstalledSourceResolver({ framework: frameworkRoot, project: projectRoot });
     for (const dependency of manifest.prerequisites) {
         const root = resolve(dependency.moduleName).path;

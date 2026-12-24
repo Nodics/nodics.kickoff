@@ -14,19 +14,20 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/wasteManagementAcceptanceCommandContract @description Checks customer adoption of framework-owned Waste gates without copying their invariants. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const projectRoot = path.resolve(__dirname, '..');
 const { frameworkRoot } = require('./helpers/configuration');
 const environment = require('./helpers/configuration').loadEnvironment();
-const { projectRuntime } = require(path.join(frameworkRoot, 'nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs'));
+const { projectRuntime } = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectEnvironmentConfigurationService.mjs'));
 const waste = projectRuntime(environment, { role: 'WASTE' });
 assert.equal(waste.server, 'wasteServer');
 assert.equal(waste.port, 4370);
 assert(fs.existsSync(path.join(projectRoot, 'modules/circa.ewaste/data/manifest.json')), 'Customer fixtures stay customer-owned');
 // Read the actual indexed nConfig graph without starting providers or building models.
-const probe = require(path.join(frameworkRoot, 'nodics.foundation/modules/nTooling/src/service/project/defaultProjectConfigurationProbeService'));
+const probe = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectConfigurationProbeService'));
 const effective = probe.read({ projectRoot, frameworkRoot, environment: environment.environment, server: waste.server });
 assert(effective.modules.includes(environment.environment), 'Selected environment must be indexed');
 assert(effective.modules.includes(waste.server), 'Selected Waste server must be indexed');
@@ -48,7 +49,7 @@ for (const name of ['nodics.loyalty', 'loyaltyCore', 'promotion', 'commerceServe
 
 assert.equal(effective.properties.waste.projectOverlay, undefined);
 assert.equal(effective.properties.waste.accelerator, undefined);
-const tooling = require(path.join(frameworkRoot, 'nodics.foundation/modules/nTooling/src/service/defaultToolingCommandService'));
+const tooling = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultToolingCommandService'));
 const modules = tooling.collectModules(projectRoot, tooling.collectModules(frameworkRoot, []));
 const owners = modules.filter(module => module.name === 'circa.ewaste');
 assert.equal(owners.length, 1);
@@ -59,7 +60,7 @@ assert.equal(section.destinationRole, 'WASTE');
 assert.equal(section.dataType, 'sample');
 assert.equal(section.sourceRoot, 'sample-v001');
 assert.equal(section.selectionPolicy, 'EXPLICIT');
-const policy = require(path.join(frameworkRoot, 'nodics.waste/modules/wasteCore/src/service/defaultWasteDataContributionPolicyService'));
+const policy = require(ownerArtifact(frameworkRoot, 'wasteCore', 'defaultWasteDataContributionPolicyService'));
 policy.validateManifestSection(section);
 const headerFiles = Object.keys(section.files).filter(file => file.includes('/headers/'));
 assert.equal(headerFiles.length, 1);

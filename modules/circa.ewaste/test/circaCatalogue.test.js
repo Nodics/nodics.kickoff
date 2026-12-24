@@ -12,18 +12,14 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaCatalogue @description Checks reference adoption of Product browsing and eWaste Store selection, not generic catalogue algorithms. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const path = require("node:path");
 const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
-const marketplace = require(path.join(frameworkRoot,
-  "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteMarketplaceService"));
-const experienceOwner = require(path.join(frameworkRoot,
-  "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteExperienceService"));
-const moduleTransport = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nService/src/service/module/defaultModuleService"));
-const productDefaults = require(path.join(frameworkRoot,
-  "nodics.commerce/modules/baseCommerce/modules/product/config/properties")).product;
+const marketplace = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteMarketplaceService'));
+const experienceOwner = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteExperienceService'));
+const moduleTransport = require(ownerArtifact(frameworkRoot, 'nService', 'defaultModuleService'));
+const productDefaults = require(ownerArtifact(frameworkRoot, "product", "properties", "config")).product;
 
 test("Native Local selects Circa Store while inheriting Product browse policy and governed checkout terms", async (t) => {
   const runtime = loadRuntime("wasteServer");

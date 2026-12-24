@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaMonetaryOutletPack @description Verifies approved fictional outlet source packs against canonical owner contracts using isolated ports; no native import or qualification. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
@@ -25,8 +26,7 @@ const manifest = require("../data/manifest.json");
 const { historicalSection } = require("./helpers/releasePortability");
 const dataRoot = path.resolve(__dirname, "../data");
 const sha = value => crypto.createHash("sha256").update(value).digest("hex");
-const owner = (domain, name) => require(path.join(frameworkRoot,
-  `nodics.commerce/modules/baseCommerce/modules/${domain}/src/service/${name}`));
+const owner = (domain, name) => require(ownerArtifact(frameworkRoot, domain, name));
 const issuerTitle = pack => ({ greenperks: "GreenPerks", renewworks: "RenewWorks", loopcycle: "LoopCycle" })[pack.slug];
 const rows = (pack, name) => Object.values(require(path.join(dataRoot,
   `sample-v001/merchant-outlets/${pack.slug}/commerce/records/circaLocal${issuerTitle(pack)}Outlet${name}Data.js`)));
@@ -81,8 +81,7 @@ test("ordinary goods pass real placement preflight without adding missing Produc
   const previous = { CONFIG: global.CONFIG, NODICS: global.NODICS, SERVICE: global.SERVICE, CLASSES: global.CLASSES };
   t.after(() => Object.assign(global, previous));
   const runtime = loadRuntime("commerceStagedServer", "kickoffLocal");
-  const imports = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
+  const imports = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
   global.CONFIG = { get: key => runtime[key] };
   global.NODICS = { getRawModule: () => ({ path: path.resolve(__dirname, "..") }) };
   global.SERVICE = { DefaultInventoryOperationService: owner("inventory", "defaultInventoryOperationService") };
@@ -317,13 +316,9 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
   const savedGlobals = { CONFIG: global.CONFIG, SERVICE: global.SERVICE, CLASSES: global.CLASSES };
   t.after(() => Object.assign(global, savedGlobals));
   const runtime = loadRuntime("platformServer", "kickoffLocal");
-  const initialization = require(path.join(frameworkRoot,
-    "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
-  const observer = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nPublish/src/service/defaultPublicationSetupObservationService"));
-  const imports = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
-  const config = runtime.backofficeApplicationInitialization;
+  const initialization = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
+  const observer = require(ownerArtifact(frameworkRoot, 'publish', 'defaultPublicationSetupObservationService'));
+  const imports = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
   const profile = applicationProfile(runtime, "circa");
   const steps = initialization.preparationSteps(profile);
   const publications = steps.filter(step => step.type === "GOVERNED_PUBLICATIONS");
@@ -350,10 +345,12 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
   const predecessor = require("./evidence/setup-observation/history/circa-native-reviewed-revision-3.json");
   const previousObservation = require("./evidence/setup-observation/history/circa-native-reviewed-revision-7.json");
   const selectedPlan = runtime.publish.setup.observation.plans["circa-native-reviewed"];
-  const plan = JSON.parse(fs.readFileSync(path.resolve(__dirname, "..", selectedPlan.path), "utf8"));
+  const bytes = fs.readFileSync(path.resolve(__dirname, "..", selectedPlan.path));
+  assert.equal(sha(bytes), selectedPlan.checksum);
+  const plan = JSON.parse(bytes);
   assert.equal(predecessor.revision, 3);
   assert.equal(previousObservation.revision, 7);
-  assert.equal(plan.revision, 32);
+  assert.equal(path.basename(selectedPlan.path), "circa-native-reviewed-revision-" + plan.revision + ".json");
   assert(plan.revision > previousObservation.revision);
   const retained = require("./evidence/setup-observation/history/circa-native-reviewed-revision-4.json");
   const historical = require("./evidence/setup-observation/history/circa-native-reviewed-revision-18.json");
@@ -369,8 +366,7 @@ test("native fresh setup exposes all goods and bounded role stages and rejects t
       assert.notEqual(current.release.checksum, original.release.checksum);
     }
   }
-  const projector = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const projector = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   await projector.resolve({ projectRoot: path.resolve(__dirname, "../../.."), frameworkRoot,
     environment: "kickoffLocal", server: "platformServer" });
   const loadedObserver = SERVICE.DefaultPublicationSetupObservationService;
@@ -445,8 +441,7 @@ test("inert setup steps and outlet-only delivery declarations consume current ow
   t.after(() => Object.assign(global, prior));
   assert.equal(selection.selectionOnly, true);
   assert.equal(selection.declarationsAreOutletOnly, true);
-  const initialization = require(path.join(frameworkRoot,
-    "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
+  const initialization = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
   assert.deepEqual(selection.steps.map(step => step.code).sort(), sectionCodes.map(code => "circa.ewaste:" + code).sort());
   for (const [index, step] of selection.steps.entries()) {
     const normalized = initialization.normalizePreparationStep(step, index);

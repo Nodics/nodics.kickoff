@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/projectAcceptanceFixtures @description Customer bootstrap, documentation and deployment selections only. @owner nodics.kickoff @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const {
@@ -22,7 +23,7 @@ const {
   loadEnvironment,
 } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const commandInputs = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs"));
+const commandInputs = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectEnvironmentConfigurationService.mjs'));
 const declaredInputs = require("./fixtures/acceptance.json");
 const acceptanceFor = (server, environment = "kickoffLocal", variables = {}) =>
   commandInputs.projectRuntimeAcceptance(projectRoot, loadEnvironment(environment), { server }, variables);
@@ -118,12 +119,17 @@ const policyRoots = [
   ["promotion", localCircaPromotionRoots, apparelPromotionRoots],
 ];
 for (const [selection, apparelSelected] of [
-  ["all", true], ["none", false], ["apparel", true],
+  ["all", true], ["none", false], ["apparel", true], ["commerce", false],
 ]) {
   const variables = { NODICS_AGORA_DOMAINS: selection };
   const runtime = loadRuntime("commerceServer", "kickoffLocal", variables);
   const catalogActive = activeModuleNames(runtime).includes("agoraCatalog");
   assert.equal(catalogActive, apparelSelected);
+  const profile = loadEnvironment("kickoffLocal");
+  const platform = commandInputs.projectRuntime(profile, { role: "PLATFORM" });
+  const inputs = commandInputs.readProjectAcceptanceInputs(projectRoot, profile, platform, {}, {}, variables, ["commerceLive"]);
+  assert.deepEqual(inputs.commerceLive.releaseModules, catalogActive ? ["agora.apparel"] : []);
+
   const storesFor = (domain) => policies.find(policy => policy.ownerModule === domain && rolloutTenant === "default")
     .stores.filter(({ composition }) => {
       if (!composition) return true;
@@ -148,10 +154,7 @@ for (const [selection, apparelSelected] of [
 }
 assert.equal(
   require(
-    path.join(
-      frameworkRoot,
-      "nodics.commerce/modules/baseCommerce/modules/pricing/config/properties",
-    ),
+    ownerArtifact(frameworkRoot, "pricing", "properties", "config"),
   ).pricing.publication.delivery?.rowReleases,
   undefined,
 );
@@ -206,13 +209,7 @@ for (const role of ["COMMERCE", "COMMERCE_STAGED"]) {
     "frameworkdocs",
     "axisdocs",
   ]);
-  assert.deepEqual(selection.journeyCommands, [
-    { command: "acceptance:agora-commerce-data", args: ["--execute-install"] },
-    {
-      command: "acceptance:agora-commerce-publication",
-      args: ["--execute", "--approve-publications"],
-    },
-  ]);
+  assert.equal(selection.journeyCommands, undefined);
   assert.deepEqual(selection.documentationPackCodes, [
     "nodicsDocumentation",
     "axisDocumentation",
@@ -298,8 +295,7 @@ assert.deepEqual(acceptanceFor("commerceStagedServer", "kickoffLocal", { NODICS_
 const customized = acceptanceFor("commerceStagedServer", "kickoffLocal", targetBindings).commercePublication.catalogs;
 assert.deepEqual(customized.map(row => row.catalogVersion), ["agoraApparelStaged"]);
 require("node:test")("Native resolves the saleable Apparel catalogue in release order", async () => {
-  const ownerPath = path.join(frameworkRoot,
-    "nodics.commerce/modules/baseCommerce/modules/product/src/service/acceptance/defaultCommercePublicationAcceptanceService.mjs");
+  const ownerPath = ownerArtifact(frameworkRoot, 'product', 'defaultCommercePublicationAcceptanceService.mjs');
   const { resolveCommercePublicationFixtures } = await import(require("node:url").pathToFileURL(ownerPath));
   const { catalogs } = resolveCommercePublicationFixtures(source, {
     projectRoot, configuration: loadEnvironment("kickoffLocal"),

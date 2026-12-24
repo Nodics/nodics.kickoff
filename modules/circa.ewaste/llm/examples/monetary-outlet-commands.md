@@ -70,7 +70,7 @@ missing owner evidence must refuse. No real payment or physical delivery ran.
 ## Source Verification
 
 ```sh
-npm run domains:manifests -- --module=circa.ewaste --check
+npm exec -- nodics project:run domains:manifests --module=circa.ewaste --check
 node --test modules/circa.ewaste/test/circaMonetaryOutletPack.test.js modules/circa.ewaste/test/circaMonetaryOutletProposal.test.js modules/circa.ewaste/test/circaPublicationPlan.test.js test/circaNativeObservationSelection.test.js
 git diff --check
 ```

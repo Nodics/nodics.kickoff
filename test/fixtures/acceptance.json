@@ -226,24 +226,6 @@
         "axisdocs"
       ]
     },
-    "journeyCommands": {
-      "$config": "replace",
-      "value": [
-        {
-          "command": "acceptance:agora-commerce-data",
-          "args": [
-            "--execute-install"
-          ]
-        },
-        {
-          "command": "acceptance:agora-commerce-publication",
-          "args": [
-            "--execute",
-            "--approve-publications"
-          ]
-        }
-      ]
-    },
     "documentationPackCodes": {
       "$config": "replace",
       "value": [

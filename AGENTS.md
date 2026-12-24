@@ -29,6 +29,10 @@
   `nodics.foundation/modules/nSetup/llm/contracts/customer-project-mode-contract.md`.
   Classify generic framework capability, domain accelerator and customer
   application ownership before placing functionality, data or documentation.
+- Apply its “Partner extension and script ownership” section to scripts, hooks,
+  tests and generators. Keep shortcuts and project-only work here. Use published
+  nTooling commands for standard work. Raise missing extension points with the
+  owner instead of copying logic or importing private Framework files.
 - Nodics Kickoff may default to the sample layout where it sits parallel to
   `nodics.ai`, but customer projects may live in any workspace layout.
 - Consume the Nodics framework through declared package dependencies and/or an
@@ -93,10 +97,10 @@ When started from a repository URL, the AI tool must:
    a local customer workspace;
 6. never commit generated customer-local output into this source repository.
 
-For an already linked and prepared checkout, use the selected project
-scripts. Run `npm run topology:preflight` before `npm run topology:start`.
-Check `npm run topology:status`. For a single runtime use its declared
-start alias. See the [project guide](README.md) for first setup. Confirm
+For an already linked and prepared checkout, use the installed project
+bridge. Run `npm exec -- nodics project:run topology:preflight` before `npm exec -- nodics project:run topology:start`.
+Check `npm exec -- nodics project:run topology:status`. For a single runtime use its discovered
+start command. See the [project guide](README.md) for first setup. Confirm
 the intended workspace before an Installer operation.
 
 ## AI operating role
@@ -155,7 +159,11 @@ reusable mechanics to their implementing owners. A previous audit, equal-value
 pin or source-shaped test is not a blanket exception. Preserve qualification,
 approval, tenant isolation and simulation safeguards during correction.
 
-Keep root npm forwarders aligned with nTooling's derived project command map.
+Use the installed nTooling command registry for ordinary owner operations.
+Keep npm aliases for project selections and documented entry points consumed
+by operators, automation or CI. Do not repeat the registry in package scripts.
+Keep exact offline file selections under test/suites.json. Keep live HTTP
+and destructive operations outside the offline test graph.
 Discover backend start commands from current environment server packages.
 Co-hosted capabilities use their hosting runtime's start command.
 
@@ -232,12 +240,13 @@ use independent fixtures in their framework owners, and generic test consumers
 delegate to the framework rather than copying loader or policy mechanics here.
 
 
-Application Builder inherits Commerce and Apparel templates from their owners.
-A project without a `nodics.applicationBuilder` declaration starts with Commerce
-and can select Apparel. Kickoff's `package.json` keeps its Store, catalogs,
-AE market, frontend, renderer, backend role, proposed origin and pack choices.
-Only `agora.apparel` and `nexus.web` opt into Builder. The Circa Sample stays
-outside this catalogue. Select an explicit frontend root or `--frontend-code`
+Application Builder reads standard Commerce and Apparel templates from the
+installed Framework. Keep the project free of repeated presets, frontend and
+runtime lists. Standard plans use starter Store, market and catalog values.
+A partner can supply different market answers or a custom composition when
+generating a project. For Apparel, choose `--sample-data=true` to include the
+single reference pack discovered from its extension hierarchy and manifest.
+Discovery leaves it unselected by default. Select an explicit frontend root or `--frontend-code`
 when the experience workspace has multiple storefronts. A plan leaves runtime
 activation, import, CORS, build permission and deployment acceptance unchanged.
 
@@ -272,7 +281,7 @@ Trace owners and consumers first. Change affected code, configuration readers,
 fixtures, tests and docs together. Review dependency APIs, clean installation
 and production advisories. Use this repository's workflow commands locally.
 Install the nTooling pre-push check from a trusted Framework root with
-`npm run release:check -- --install-hook --repository=/absolute/path/to/checkout`.
+`npm exec -- nodics release:check --install-hook --repository=/absolute/path/to/checkout`.
 Fix failures at the owner. Never bypass a hook, suppress an audit, loosen a
 permission or weaken a test. Check scheduled dependency reports where applicable.
 Push development first. Only fast-forward master separately to the exact current

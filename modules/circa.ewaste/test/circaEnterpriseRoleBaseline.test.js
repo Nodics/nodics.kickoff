@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaEnterpriseRoleBaseline @description Verifies complete bounded role composition, dependency closure and additive adoption without live imports. @owner circa.ewaste @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test"), assert = require("node:assert/strict"), path = require("node:path");
 const baseline = require("./enterpriseRoleBaselineFixture");
 const rows = Object.values(require("../data/sample-v001/staff-access/records/circaCommerceStaffAssignmentData"));
@@ -74,7 +75,7 @@ test("initial Enterprise admins compose existing capability groups after init90 
     }
   }
   assert.equal(employees.filter(row => adminCodes.includes(row.code)).length, 7);
-  const backoffice = require(path.join(baseline.roots.backoffice, "src/service/defaultBackofficeApplicationInitializationService"));
+  const backoffice = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
   const steps = backoffice.preparationSteps(applicationProfile(loadRuntime("platformServer", "kickoffLocal"), "circa"));
   const identity = steps.find(step => step.code === "circa.ewaste:operations");
   const assignments = steps.find(step => step.code === "circa.ewaste:circaCommerceStaffAssignments");
@@ -128,7 +129,7 @@ test("real Profile adoption appends the full group union once and rejects identi
   t.after(() => Object.assign(global, saved));
   global.CONFIG = { get: () => ({}) };
   global.CLASSES = { NodicsError: class extends Error { constructor(code) { super(code); this.code = code; } } };
-  const service = require(path.join(frameworkRoot, "nodics.platform/modules/profile/src/service/employee/defaultEmployeeService"));
+  const service = require(ownerArtifact(frameworkRoot, 'profile', 'defaultEmployeeService'));
   const ok = result => ({code:"SUC_FIND_00000", count:result.length, result});
   const authData = {userGroups:["original-import-owner"]};
   const instructions = rows.filter(r => r.code.endsWith("-administrator"));
@@ -171,7 +172,7 @@ test("real Profile adoption appends the full group union once and rejects identi
 });
 
 test("actual nImport resolves the complete Init graph before the separate Sample assignment", async t => {
-  const projector = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const projector = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   const input = { projectRoot: path.resolve(__dirname, "../../.."), frameworkRoot, environment: "kickoffLocal",
     server: "platformServer", includeApplicationProfiles: true };
   const globals = ["NODICS", "CONFIG", "CLASSES", "SERVICE", "UTILS", "ENUMS", "PIPELINE", "FACADE", "CONTROLLER", "TEST", "_"];

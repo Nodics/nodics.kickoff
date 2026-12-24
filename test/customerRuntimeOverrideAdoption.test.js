@@ -14,6 +14,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/customerRuntimeOverrideAdoption @description Verifies customer deployment override placement without starting runtimes or resolving providers. @owner nodics.kickoff @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -26,11 +27,9 @@ const environment = "kickoffLocal";
 
 test("Native Local retains its seven backend receivers and effective API/CORS restrictions", () => {
   const { activeModuleNames, corsOrigins, frameworkRoot, loadRuntime } = require("./helpers/configuration");
-  const configUtils = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/utils/utils"));
+  const configUtils = require(ownerArtifact(frameworkRoot, 'config', 'utils', 'utils'));
   const resolveSelector = configUtils.createConfigurationSelectorReader({ framework: frameworkRoot, project: root });
-  const router = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nRouter/src/service/defaultHttpHardeningService"));
+  const router = require(ownerArtifact(frameworkRoot, 'router', 'defaultHttpHardeningService'));
   const directory = path.join(root, "envs", environment);
   const servers = fs.readdirSync(directory).filter((name) => {
     const file = path.join(directory, name, "package.json");
@@ -114,11 +113,9 @@ test("Native environment and server layers inherit the resolved policies selecte
   }
   const { frameworkRoot, loadRuntime } = require("./helpers/configuration");
   assert.equal(loadRuntime("platformServer", local).backofficeRegistry.store.mode, "memory");
-  const reminders = require(path.join(frameworkRoot,
-    "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties")).digitalCore.couponReminders;
+  const reminders = require(ownerArtifact(frameworkRoot, "digitalCore", "properties", "config")).digitalCore.couponReminders;
   assert.equal(properties(local, "commerceServer").digitalCore?.couponReminders?.leadTimeSeconds, undefined);
-  const promotionDefaults = require(path.join(frameworkRoot,
-    "nodics.commerce/modules/baseCommerce/modules/promotion/config/properties")).promotion;
+  const promotionDefaults = require(ownerArtifact(frameworkRoot, "promotion", "properties", "config")).promotion;
   const commerce = loadRuntime("commerceServer", local);
   const staged = loadRuntime("commerceStagedServer", local);
   assert.equal(commerce.digitalCore.couponReminders.leadTimeSeconds, reminders.leadTimeSeconds);
@@ -131,8 +128,7 @@ test("only Native Commerce selects the Card simulator and both placements inheri
   const { frameworkRoot, loadRuntime } = require("./helpers/configuration");
   const commerce = loadRuntime("commerceServer", "kickoffLocal");
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal");
-  const defaults = require(path.join(frameworkRoot,
-    "nodics.commerce/modules/payment/modules/paymentProviders/modules/stripeProvider/config/properties.js"));
+  const defaults = require(ownerArtifact(frameworkRoot, "stripeProvider", "properties", "config"));
   assert.equal(staged.runtimeRole.publication, "STAGED");
   assert.equal(commerce.stripeProvider, undefined);
   assert.equal(staged.stripeProvider, undefined);
@@ -151,9 +147,9 @@ test("Native employee Copilot and Waste photo metadata inherit their own provide
   const waste = loadRuntime("wasteServer", local);
   const providerRoot = path.join(frameworkRoot, "nodics.copilot/modules/copilotProviders/modules/copilotProvider");
   const defaults = require(path.join(providerRoot, "config/properties")).copilot.providers;
-  const provider = require(path.join(providerRoot, "src/service/defaultCopilotProviderService"));
-  const core = require(path.join(frameworkRoot, "nodics.copilot/modules/copilotCore/src/service/defaultCopilotOrchestrationService"));
-  const photo = require(path.join(frameworkRoot, "nodics.waste/modules/wasteSubmission/src/service/defaultWastePhotoMetadataProviderService"));
+  const provider = require(ownerArtifact(frameworkRoot, 'copilotProvider', 'defaultCopilotProviderService'));
+  const core = require(ownerArtifact(frameworkRoot, 'copilotCore', 'defaultCopilotOrchestrationService'));
+  const photo = require(ownerArtifact(frameworkRoot, 'wasteSubmission', 'defaultWastePhotoMetadataProviderService'));
 
   assert.deepEqual(properties(local, "platformServer").copilot, { api: { enabled: true } });
   assert.equal(platform.copilot.providers.enabled, defaults.enabled);
@@ -265,8 +261,7 @@ test("module-owned descriptors and guided selections resolve at their designated
   assert.equal(platform.copilot.workbench?.target, undefined);
   assert.equal(platform.copilot.core?.environment, undefined);
   const { frameworkRoot, loadRuntime } = require("./helpers/configuration");
-  const projection = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   const options = { projectRoot: root, frameworkRoot, environment, server: "platformServer" };
   const effective = await projection.resolve(options);
   // Requested names are included in runtimePlacements. Only local providers prove an owner exists.
@@ -297,8 +292,7 @@ test("module-owned descriptors and guided selections resolve at their designated
     }
   }
   // Employee image reads, public content and provider labels do not grant service authority.
-  const profile = require(path.join(frameworkRoot,
-    "nodics.platform/modules/profile/src/service/identity/defaultRuntimeAuthorizationService"));
+  const profile = require(ownerArtifact(frameworkRoot, 'profile', 'defaultRuntimeAuthorizationService'));
   const placements = SERVICE.DefaultDeploymentModuleOwnershipService.runtimePlacements();
   for (const [server, excluded] of Object.entries({
     commerceServer: ["wasteCore", "media"],
@@ -393,10 +387,8 @@ test("Local Platform inherits Strict and Secure cookies and strict bootstrap thr
 
   const temporaryProject = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "nodics-strict-bootstrap-"));
   t.after(() => fs.rmSync(temporaryProject, { recursive: true, force: true }));
-  const localCredentials = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nTooling/src/service/project/defaultProjectLocalRuntimeCredentialService"));
-  const validator = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nAuth/src/service/security/defaultAuthSecurityService"));
+  const localCredentials = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectLocalRuntimeCredentialService'));
+  const validator = require(ownerArtifact(frameworkRoot, 'auth', 'defaultAuthSecurityService'));
   const local = "kickoffLocal";
   const deployment = {
     NODICS_BOOTSTRAP_ADMIN_PASSWORD: localCredentials.randomSecret(),

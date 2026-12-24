@@ -19,12 +19,13 @@
 
 
 "use strict";
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const path = require("node:path");
 const { frameworkRoot } = require("../../../test/helpers/configuration");
 const test = require("node:test"),
   assert = require("node:assert/strict");
-const service = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteJourneyService"));
-const settings = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/config/properties")).eWaste.journey;
+const service = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteJourneyService'));
+const settings = require(ownerArtifact(frameworkRoot, "eWaste", "properties", "config")).eWaste.journey;
 const { circaJourneyPolicy } = require("../data/sample-v001/journey-policy/records/circaEWasteJourneyPolicyData");
 const policyContext = { tenant: "default" };
 function adoptJourneyPolicy() {
@@ -47,8 +48,7 @@ test("outcome policy is a separate explicit Waste adoption for the exact active 
   const [headerPath, recordPath] = Object.keys(section.files);
   const header = require(path.join(data, headerPath)).eWaste.circaEWasteJourneyOutcomePolicyData;
   const { circaJourneyOutcomePolicy } = require(path.join(data, recordPath));
-  const projector = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const projector = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   await projector.resolve({ projectRoot, frameworkRoot, environment: "kickoffLocal", server: "wasteServer" });
   const imports = SERVICE.DefaultDataReleaseService;
   const release = imports.discoverManifestRelease({ moduleName: "circa.ewaste", sectionCode: "journeyOutcomePolicy" }, "sample");
@@ -61,10 +61,8 @@ test("outcome policy is a separate explicit Waste adoption for the exact active 
   for (const [file, digest] of Object.entries(section.files))
     assert.equal(createHash("sha256").update(fs.readFileSync(path.join(data, file))).digest("hex"), digest);
 
-  const files = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/process/file/defaultFileDataImportProcessService"));
-  const models = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/process/model/defaultModelImportProcessService"));
+  const files = require(ownerArtifact(frameworkRoot, 'import', 'defaultFileDataImportProcessService'));
+  const models = require(ownerArtifact(frameworkRoot, 'import', 'defaultModelImportProcessService'));
   NODICS.getActiveTenants = () => ["default", "otherTenant"];
   const fileProcess = { ...files, LOG: { warn: () => {} } };
   assert.deepEqual(fileProcess.resolveTargetTenants({ tenant: "default" }, header), ["default"]);
@@ -105,7 +103,7 @@ test.beforeEach(() => {
   ];
   global.CONFIG = { get: () => ({ journey: settings, applicationCode: circaJourneyPolicy.code }) };
   global.SERVICE = {
-    DefaultEWasteJourneyService: require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteJourneyService")),
+    DefaultEWasteJourneyService: require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteJourneyService')),
     DefaultEWasteJourneyPolicyService: { get: async () => ({ code: "SUC_FIND_00000", count: 0, result: [] }) },
     DefaultWastePersistenceService: {
       context: (request) => ({ tenant: request.tenant || policyContext.tenant, authData: {} }),
@@ -161,8 +159,7 @@ test("outside arrival radius returns nearest three and never opens photo", async
 test("Circa submission uses its adopted review queue and owner deposit copy", async () => {
   CONFIG.get = () => ({ journey: settings, applicationCode: circaJourneyPolicy.code });
   adoptJourneyPolicy();
-  SERVICE.DefaultWasteSubmissionOperationService = require(path.join(frameworkRoot,
-    "nodics.waste/modules/wasteSubmission/src/service/defaultWasteSubmissionOperationService"));
+  SERVICE.DefaultWasteSubmissionOperationService = require(ownerArtifact(frameworkRoot, 'wasteSubmission', 'defaultWasteSubmissionOperationService'));
   draft.submittedFacts.preferredCollectionPointCode = "previous-centre";
   draft.metadata.estimate = { code: "previous-estimate" };
   await service.arrival({
@@ -228,9 +225,9 @@ test("eWaste journey consumes deployment policy and preserves trusted branded or
 });
 
 test("experience and validation share inherited defaults and later customer overrides", async () => {
-  const experienceSource = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteExperienceService"));
+  const experienceSource = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteExperienceService'));
   const experience = { ...experienceSource, settings: () => CONFIG.get("eWaste") };
-  const defaults = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/config/properties")).eWaste.journey;
+  const defaults = require(ownerArtifact(frameworkRoot, "eWaste", "properties", "config")).eWaste.journey;
   const customer = { ...settings };
   for (const key of ["maximumPositionAgeMs", "captureTimeoutMs", "nearestCentreCount"]) {
     assert.equal(require("../config/properties").eWaste.journey, undefined);
@@ -283,7 +280,7 @@ test("experience and validation share inherited defaults and later customer over
 
 test("adopted Native 200m and inherited 50m radii retain inclusive boundaries and centre precedence", async () => {
   const { loadRuntime, activeModuleNames } = require("../../../test/helpers/configuration");
-  const experienceSource = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteExperienceService"));
+  const experienceSource = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteExperienceService'));
   const experience = { ...experienceSource, settings: () => CONFIG.get("eWaste") };
   SERVICE.DefaultEWasteJourneyService = service;
   const properties = loadRuntime("wasteServer", "kickoffLocal");

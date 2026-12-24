@@ -12,6 +12,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/circaCouponReminderSelection @description Qualifies exact Local reminder selections and the immutable Process contribution without executing jobs or importing business data. @owner nodics.kickoff @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test"),
   assert = require("node:assert/strict"),
   path = require("node:path"),
@@ -59,8 +60,7 @@ test("Local reminder uses selected runtimes and IN_APP-only owner selection", ()
     process = loadRuntime("processServer", "kickoffLocal");
   const p = commerce.digitalCore.couponReminders;
   assert.equal(Object.hasOwn(p, "enabled"), false);
-  const owner = require(path.join(frameworkRoot,
-    "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties"));
+  const owner = require(ownerArtifact(frameworkRoot, "digitalCore", "properties", "config"));
   const authored = require("../envs/kickoffLocal/commerceServer/config/properties");
   assert.equal(authored.digitalCore?.couponReminders?.leadTimeSeconds, undefined);
   assert.equal(p.leadTimeSeconds, owner.digitalCore.couponReminders.leadTimeSeconds);
@@ -91,13 +91,12 @@ test("Local reminder uses selected runtimes and IN_APP-only owner selection", ()
       apiName: "/internal/coupons/reminder-dispatch-eligibility",
     },
   );
-  const digital = require(path.join(frameworkRoot, "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties"));
-  const registry = require(path.join(frameworkRoot,
-    "nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService"));
+  const digital = require(ownerArtifact(frameworkRoot, "digitalCore", "properties", "config"));
+  const registry = require(ownerArtifact(frameworkRoot, 'workflow', 'defaultProcessActionAdapterRegistryService'));
   const key = "digitalCore.couponExpirySweep";
   const action = registry.selectedAction(key, "digitalCore", digital.process.actionAdapters.definitions[key]);
   assert.equal(action.operation, "couponExpirySweep");
-  const workflowDefaults = require(path.join(frameworkRoot, "nodics.process/modules/workflow/config/properties"));
+  const workflowDefaults = require(ownerArtifact(frameworkRoot, "workflow", "properties", "config"));
   assert.deepEqual(process.process.actionAdapters.allowedActions, workflowDefaults.process.actionAdapters.allowedActions);
   assert.equal(require("../envs/kickoffLocal/processServer/config/properties").process?.actionAdapters, undefined);
   const historical = require("../modules/circa.ewaste/test/fixtures/circaE07CouponReminderContext.json");
@@ -122,18 +121,12 @@ test("optional v001 source passes actual nImport and Process graph contracts wit
     section = manifest.sections.couponReminderWorkflow;
   const releases = Object.create(
     require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService",
-      ),
+      ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'),
     ),
   );
   releases.configuration = () =>
     require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nData/nImport/import/config/properties",
-      ),
+      ownerArtifact(frameworkRoot, "import", "properties", "config"),
     ).data.dataReleases;
   releases.error = (c, m) => new Error(c + ": " + m);
   const descriptor = releases.inspectSourceManifest(
@@ -156,17 +149,11 @@ test("optional v001 source passes actual nImport and Process graph contracts wit
   global.CLASSES = { NodicsError: class extends Error {} };
   global.SERVICE = {
     DefaultProcessGraphValidationService: require(
-      path.join(
-        frameworkRoot,
-        "nodics.process/modules/workflow/src/service/designer/defaultProcessGraphValidationService",
-      ),
+      ownerArtifact(frameworkRoot, 'workflow', 'defaultProcessGraphValidationService'),
     ),
   };
   const ownerService = require(
-    path.join(
-      frameworkRoot,
-      "nodics.process/modules/workflow/src/service/definition/defaultProcessDefinitionContributionService",
-    ),
+    ownerArtifact(frameworkRoot, 'workflow', 'defaultProcessDefinitionContributionService'),
   );
   assert.equal(
     ownerService.validateContribution(descriptor, payload).length,
@@ -187,10 +174,7 @@ test("Local reminders inherit owner discovery while Process and Engagement alias
   const effectiveEndpoint = connection => commerce.servers[connection].abstractEndpoint || commerce.servers[connection].endpoint;
   assert.deepEqual(effectiveEndpoint("process"), effectiveEndpoint("engagement"));
   const defaults = require(
-    path.join(
-      frameworkRoot,
-      "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties",
-    ),
+    ownerArtifact(frameworkRoot, "digitalCore", "properties", "config"),
   ).digitalCore;
   assert.equal(
     defaults.couponReminders.delivery.communicationConnectionName,
@@ -199,10 +183,9 @@ test("Local reminders inherit owner discovery while Process and Engagement alias
 });
 
 test("Workflow metadata supplies detached Init recipes without reading an approval Sample and adoption still gates installation", async t => {
-  const fromFramework = module => require(path.join(frameworkRoot, module));
-  const probe = fromFramework("nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService");
-  const releases = fromFramework("nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService");
-  const registry = fromFramework("nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService");
+  const probe = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
+  const releases = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
+  const registry = require(ownerArtifact(frameworkRoot, 'workflow', 'defaultProcessActionAdapterRegistryService'));
   const runtime = await probe.resolve({
     projectRoot: path.resolve(__dirname, ".."), frameworkRoot, server: "processServer", environment: "kickoffLocal",
   });

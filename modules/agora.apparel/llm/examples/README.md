@@ -61,7 +61,7 @@ NODICS_LOYALTY_CHECKOUT_ADDRESS_COUNTRY="${TEST_ADDRESS_COUNTRY:?required}" \
 NODICS_LOYALTY_CHECKOUT_CUSTOMER_TOKEN="${TEST_CUSTOMER_TOKEN:?authorized customer token required}" \
 NODICS_LOYALTY_ACCEPTANCE_SERVICE_TOKEN="${TEST_LOYALTY_READ_TOKEN:?authorized Loyalty wallet and Commerce payment evidence token required}" \
 AXIS_AUTH_TOKEN="${TEST_EMPLOYEE_TOKEN:?authorized employee token required}" \
-npm run acceptance:loyalty-reward-checkout -- --execute
+npm exec -- nodics project:run acceptance:loyalty-reward-checkout --execute
 ```
 
 The limit remains an exact decimal string; do not use shell arithmetic or infer it
@@ -70,7 +70,7 @@ already-issued customer token, as documented by the framework suite. nTooling
 resolves the selected environment and semantic runtime roles normally; this
 example introduces no endpoint catalogue or credentials into project properties.
 
-Use `npm run acceptance:loyalty-reward-checkout -- --help` for inert help.
+Use `npm exec -- nodics project:run acceptance:loyalty-reward-checkout --help` for inert help.
 A complete, correlated owner API result exits 0. A missing prerequisite,
 denial or evidence mismatch exits 1. Inspect the retained cart and order
 before retrying a failed checkout. Separate Loyalty persistence checks cover

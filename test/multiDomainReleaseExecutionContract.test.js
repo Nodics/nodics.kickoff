@@ -17,13 +17,13 @@
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  */
 'use strict';
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require('node:assert/strict');
 const path = require('node:path'); const test = require('node:test');
 const projectRoot = path.resolve(__dirname, '..');
 const { frameworkRoot, loadEnvironment } = require('./helpers/configuration');
 const releaseExecution = require(path.join(frameworkRoot, 'nodics.foundation/modules/nData/nImport/import/test/helpers/releaseExecution'));
-const projection = require(path.join(frameworkRoot,
-  'nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 const apparel = require('../modules/agora.apparel/package.json').name;
 const modules = [apparel];
 const environment = 'kickoffLocal';
@@ -37,8 +37,7 @@ const operationalSamples = {
 test('Staged Sample and Media tooling read the effective owner profiles from the isolated projection', async () => {
   const selected = projection.read({ projectRoot, frameworkRoot, environment, server: 'platformServer',
     variables: { NODICS_AGORA_DOMAINS: 'all' }, includeApplicationProfiles: true });
-  const { stagedSampleReleaseCodes } = await import(path.join(frameworkRoot,
-    'nodics.foundation/modules/nData/nImport/import/src/service/acceptance/defaultStagedSampleAcceptanceService.mjs'));
+  const { stagedSampleReleaseCodes } = await import(ownerArtifact(frameworkRoot, 'import', 'defaultStagedSampleAcceptanceService.mjs'));
   assert.deepEqual(stagedSampleReleaseCodes(selected.applicationProfiles, modules, 'WCMS_STAGED').sort(), [
     'agora.apparel:agoraApparelContentCatalog',
   ]);
@@ -48,17 +47,14 @@ test('Staged Sample and Media tooling read the effective owner profiles from the
     .find(step => step.code === 'agora.apparel:agoraApparelPublicationPlan');
   assert.equal(publication.type, 'GOVERNED_PUBLICATIONS');
   assert.ok(publication.publicationPlan.items.length > 0);
-  const { mediaSeedAssets } = await import(path.join(frameworkRoot,
-    'nodics.wcms/modules/media/src/service/acceptance/defaultMediaSeedAcceptanceService.mjs'));
+  const { mediaSeedAssets } = await import(ownerArtifact(frameworkRoot, 'media', 'defaultMediaSeedAcceptanceService.mjs'));
   const manifests = modules.map(name => ({ name, path: path.join(projectRoot, 'modules', name) }));
   const media = mediaSeedAssets({ profiles: selected.applicationProfiles, modules: manifests, selectedModules: ['agora.apparel'] })
     .map(entry => ({ mediaCode: entry.asset.mediaCode, checksum: entry.checksum }));
   assert.ok(media.length > 0);
   assert.ok(media.every(entry => /^[a-f0-9]{64}$/.test(entry.checksum)));
-  const { resolveCommercePublicationFixtures } = await import(path.join(frameworkRoot,
-    'nodics.commerce/modules/baseCommerce/modules/product/src/service/acceptance/defaultCommercePublicationAcceptanceService.mjs'));
-  const { projectRuntimeAcceptance } = await import(path.join(frameworkRoot,
-    'nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs'));
+  const { resolveCommercePublicationFixtures } = await import(ownerArtifact(frameworkRoot, 'product', 'defaultCommercePublicationAcceptanceService.mjs'));
+  const { projectRuntimeAcceptance } = await import(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectEnvironmentConfigurationService.mjs'));
   const configuration = loadEnvironment(environment);
   const { commercePublication } = projectRuntimeAcceptance(projectRoot, configuration,
     { server: 'commerceStagedServer' }, { NODICS_AGORA_DOMAINS: 'apparel' });
@@ -81,21 +77,16 @@ function setup(role) {
     environment, runtimeRole: role,
   });
   const owners = {
-    WCMS_STAGED: ['nodics.foundation/modules/nCatalog', ...['cms', 'media', 'wcmsExperience']
-      .map(name => 'nodics.wcms/modules/' + name)],
-    COMMERCE_STAGED: [
-      ...['product', 'pricing', 'inventory', 'promotion', 'tax', 'commerceSearch/modules/commerceSearchCore']
-        .map(name => 'nodics.commerce/modules/baseCommerce/modules/' + name),
-      'nodics.accelerators/modules/agora/modules/agoraCatalog',
-    ],
+    WCMS_STAGED: ['catalog', 'cms', 'media', 'wcmsExperience'],
+    COMMERCE_STAGED: ['product', 'pricing', 'inventory', 'promotion', 'tax', 'commerceSearchCore', 'agoraCatalog'],
   };
   if (role === 'WCMS_STAGED') {
-    const { CatalogType } = require(path.join(frameworkRoot, 'nodics.foundation/modules/nCatalog/src/utils/enums'));
+    const { CatalogType } = require(ownerArtifact(frameworkRoot, 'catalog', 'enums', 'utils'));
     global.ENUMS = { CatalogType: Object.fromEntries(CatalogType.definition.map(key => [key, { key }])) };
   }
   const destinations = {};
   for (const directory of owners[role]) {
-    Object.entries(require(path.join(frameworkRoot, directory, 'src/schemas/schemas')))
+    Object.entries(require(ownerArtifact(frameworkRoot, directory, 'schemas', 'schemas')))
       .forEach(([name, rawSchema]) => { destinations[name] = { name, rawSchema }; });
   }
   const active = NODICS.getActiveModules();

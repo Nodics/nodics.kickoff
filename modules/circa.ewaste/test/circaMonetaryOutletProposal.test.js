@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaMonetaryOutletProposal @description Pins proposed LOCAL business values with actual pure owner arithmetic and Cart model contracts; no import, native qualification, customer grants or journey proof. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const exactFixtureSource = require("../../../test/helpers/exactFixtureSource");
@@ -23,13 +24,13 @@ const proposal = require("./fixtures/circaMonetaryOutletProposal.json");
 const manifest = require("../data/manifest.json");
 const source = Object.values(require("./fixtures/history/circaPromotionReviewedData"));
 const service = file => require(path.join(frameworkRoot, "nodics.commerce", file));
-const exact = service("modules/baseCommerce/modules/pricing/src/service/defaultExactAmountService");
-const selection = service("modules/baseCommerce/modules/pricing/src/service/defaultPriceSelectionService");
-const decision = service("modules/baseCommerce/modules/pricing/src/service/defaultPricingDecisionService");
-const benefit = service("modules/baseCommerce/modules/promotion/src/service/defaultPromotionMerchantBenefitService");
-const tax = service("modules/baseCommerce/modules/tax/src/service/defaultTaxDecisionEngineService");
-const cart = service("modules/checkout/modules/cart/src/service/defaultCartOperationService");
-const routes = service("modules/checkout/modules/cart/src/router/routers").cart.customer;
+const exact = require(ownerArtifact(frameworkRoot, 'pricing', 'defaultExactAmountService'));
+const selection = require(ownerArtifact(frameworkRoot, 'pricing', 'defaultPriceSelectionService'));
+const decision = require(ownerArtifact(frameworkRoot, 'pricing', 'defaultPricingDecisionService'));
+const benefit = require(ownerArtifact(frameworkRoot, 'promotion', 'defaultPromotionMerchantBenefitService'));
+const tax = require(ownerArtifact(frameworkRoot, 'tax', 'defaultTaxDecisionEngineService'));
+const cart = require(ownerArtifact(frameworkRoot, 'cart', 'defaultCartOperationService'));
+const routes = require(ownerArtifact(frameworkRoot, 'cart', 'routers', 'router')).cart.customer;
 const shortCode = row => row.code.replace("CIRCA_COUPON_", "").replace(/_PROMO$/, "");
 
 test("Local inherits unselected monetary benefit transport rather than pinning a Commerce alias", () => {

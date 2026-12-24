@@ -18,6 +18,7 @@
  */
 'use strict';
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -33,8 +34,7 @@ test('Circa uses its sealed viewport reference without adding an initialization 
 });
 
 test('Circa reads the Sample viewport through LocationMap with tenant-owned providers and saved overrides', async t => {
-    const projection = require(path.join(frameworkRoot,
-        'nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
+    const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
     await projection.resolve({
         projectRoot: path.resolve(__dirname, '../../..'), frameworkRoot, environment: 'kickoffLocal', server: 'wasteServer',
     });
@@ -46,8 +46,7 @@ test('Circa reads the Sample viewport through LocationMap with tenant-owned prov
         else delete global.UTILS;
     });
     global.SERVICE = Object.create(originalServices);
-    global.UTILS = { ...global.UTILS, ...require(path.join(frameworkRoot,
-        'nodics.foundation/modules/nDatabase/database/src/utils/utils')) };
+    global.UTILS = { ...global.UTILS, ...require(ownerArtifact(frameworkRoot, 'database', 'utils', 'utils')) };
     const found = result => ({ code: 'SUC_FIND_00000', count: result.length, result });
     const map = SERVICE.DefaultLocationMapConfigurationOperationService;
     const imports = SERVICE.DefaultDataReleaseService;

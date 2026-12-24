@@ -12,14 +12,13 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/runtimeDeliverySchemaAdoption @description Verifies reference-runtime adoption of the Communication-owned schema, without provisioning or activating providers. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { activeModuleNames, loadRuntime, frameworkRoot, reviewedReceiverApproval } = require("./helpers/configuration");
-const schemaOwner = require(require('node:path').join(frameworkRoot,
-  'nodics.foundation/modules/nSystem/src/service/config/defaultRuntimeConfigurationSchemaService'));
+const schemaOwner = require(ownerArtifact(frameworkRoot, 'system', 'defaultRuntimeConfigurationSchemaService'));
 
-const deliveryOwner = require(require("node:path").join(frameworkRoot,
-  "nodics.communication/modules/commsCore/src/service/defaultCommunicationRuntimeService"));
+const deliveryOwner = require(ownerArtifact(frameworkRoot, 'commsCore', 'defaultCommunicationRuntimeService'));
 
 test("Local Process adopts the delivery owner's schema without loading the Circa application", async (t) => {
   const processRuntime = loadRuntime("processServer", "kickoffLocal", {});

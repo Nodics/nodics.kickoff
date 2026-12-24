@@ -17,6 +17,7 @@
  * @override Retain each receiver, original release identity, approved subset and terminal revocation.
  */
 "use strict";
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
@@ -25,8 +26,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 
 test("Process validates new action decisions and preserves the exact historical approval and revocation", async t => {
   const projectRoot = path.resolve(__dirname, "..");

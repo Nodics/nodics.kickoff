@@ -12,6 +12,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module agora.apparel/test/apparelForwardRelease @description Verifies the consolidated prerelease baseline preserves the corrected Commerce search binding and declared record bytes. @layer test @owner agora.apparel */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const fs = require('node:fs');
@@ -101,8 +102,7 @@ test('Apparel placements select the current content and keep customer guidance s
 
 test('publication resolves every selected Product image without treating a proposed placement as approval', () => {
     const { frameworkRoot } = require('../../../test/helpers/configuration');
-    const graph = require(path.join(frameworkRoot,
-        'nodics.commerce/modules/baseCommerce/modules/product/src/service/defaultProductPublicationGraphService'));
+    const graph = require(ownerArtifact(frameworkRoot, 'product', 'defaultProductPublicationGraphService'));
     const sources = (section, file) => {
         const key = 'sample-v001/' + file + '.js';
         assert(Object.hasOwn(manifest.sections[section].files, key), key);

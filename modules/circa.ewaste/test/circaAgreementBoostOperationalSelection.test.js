@@ -13,18 +13,19 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/agreementBoostSelection @description Validates Local service-package commands and their agreement-backed ranking with canonical owners; no runtime calls. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require('node:test'), assert = require('node:assert/strict'), path = require('node:path');
 const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const base = path.join(framework, 'nodics.commerce/modules/baseCommerce/modules');
 const selected = require('./fixtures/circaAgreementBoostOperationalSelection.json');
 const prior = require('./fixtures/circaE07OperationalSelection.json');
-const agreement = require(path.join(base, 'commercialAgreement/src/service/defaultCommercialAgreementOperationService'));
-const product = require(path.join(base, 'product/src/service/defaultProductBusinessAuthoringService'));
-const pricing = require(path.join(base, 'pricing/src/service/defaultPricingAdministrativeAuthoringService'));
+const agreement = require(ownerArtifact(framework, 'commercialAgreement', 'defaultCommercialAgreementOperationService'));
+const product = require(ownerArtifact(framework, 'product', 'defaultProductBusinessAuthoringService'));
+const pricing = require(ownerArtifact(framework, 'pricing', 'defaultPricingAdministrativeAuthoringService'));
 const search = path.join(base, 'commerceSearch/modules/commerceSearchCore');
-const benefit = require(path.join(search, 'src/service/defaultCommerceSearchBenefitService'));
-const ranking = require(path.join(search, 'src/service/defaultCommerceSearchRankingService'));
-const policy = require(path.join(search, 'src/service/defaultCommerceSearchPolicyService'));
+const benefit = require(ownerArtifact(framework, 'commerceSearchCore', 'defaultCommerceSearchBenefitService'));
+const ranking = require(ownerArtifact(framework, 'commerceSearchCore', 'defaultCommerceSearchRankingService'));
+const policy = require(ownerArtifact(framework, 'commerceSearchCore', 'defaultCommerceSearchPolicyService'));
 const Enum = require(path.join(framework, 'nodics.foundation/modules/nConfig/bin/enum'));
 let settings;
 test.beforeEach(t => {
@@ -34,10 +35,10 @@ test.beforeEach(t => {
         require(path.join(base, name, 'config/properties'))), require(path.join(search, 'config/properties')));
     global.CONFIG = { get: key => settings[key] };
     global.CLASSES = { NodicsError: class extends Error { constructor(code) { super(code); } } };
-    global.ENUMS = Object.fromEntries(Object.entries(require(path.join(base, 'commercialAgreement/src/utils/enums')))
+    global.ENUMS = Object.fromEntries(Object.entries(require(ownerArtifact(framework, 'commercialAgreement', 'enums', 'utils')))
         .map(([name, value]) => [name, new Enum(value.definition)]));
-    global.NODICS = { getModule: () => ({ rawSchema: require(path.join(base, 'product/src/schemas/schemas')).product }), isModuleActive: () => true };
-    global.SERVICE = { DefaultExactAmountService: require(path.join(base, 'pricing/src/service/defaultExactAmountService')) };
+    global.NODICS = { getModule: () => ({ rawSchema: require(ownerArtifact(framework, 'product', 'schemas', 'schemas')).product }), isModuleActive: () => true };
+    global.SERVICE = { DefaultExactAmountService: require(ownerArtifact(framework, 'pricing', 'defaultExactAmountService')) };
 });
 test('two separate service packages use legitimate AED price commands and complete descriptive models', () => {
     assert.equal(selected.importable, false);

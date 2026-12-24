@@ -15,22 +15,17 @@
  * @layer test
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/kickoffLocalFreshBootstrapContract @description Prevents project-local holds from disabling the framework-owned mandatory Init startup lifecycle. @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
 const { loadRuntime, frameworkRoot, activeModuleNames } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const projection = require(path.join(
-  frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService",
-));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 
 test("kickoffLocal derives the fresh Platform Init plan from the active owners", async (t) => {
-  const defaults = require(path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/config/properties",
-  )).data.dataReleases.types.init;
+  const defaults = require(ownerArtifact(frameworkRoot, "import", "properties", "config")).data.dataReleases.types.init;
   const local = require("../envs/kickoffLocal/config/properties");
   const authoredPlatform = require("../envs/kickoffLocal/platformServer/config/properties");
   assert.equal(authoredPlatform.data, undefined);
@@ -146,15 +141,12 @@ test("kickoffLocal derives the fresh Platform Init plan from the active owners",
 });
 
 test("kickoffLocal intentionally seeds the stable proof used after fresh Init", () => {
-  const auth = require(path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nAuth/config/properties",
-  ));
+  const auth = require(ownerArtifact(frameworkRoot, "auth", "properties", "config"));
   const local = require("../envs/kickoffLocal/config/properties");
   assert.equal(auth.bootstrapIdentity, undefined);
   assert.equal(local.bootstrapIdentity, undefined);
   assert.equal(auth.defaultAuthDetail.apiKey.name, "NODICS_API_KEY");
-  const profile = require(path.join(frameworkRoot,"nodics.platform/modules/profile/config/properties"));
+  const profile = require(ownerArtifact(frameworkRoot, "profile", "properties", "config"));
   assert.deepEqual(profile.bootstrapIdentity.serviceApiKey, {$config:"ref",path:"defaultAuthDetail.apiKey"});
   const effective = loadRuntime("platformServer", "kickoffLocal", {
     NODICS_API_KEY: "stable-local-runtime-proof-for-contract-check",

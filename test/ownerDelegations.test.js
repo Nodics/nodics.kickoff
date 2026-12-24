@@ -18,15 +18,14 @@
  * @owner nodics.kickoff
  * @override Extend the expected placements when a local owner or role changes. Never enroll a real tenant here.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-const contracts = require(path.join(frameworkRoot,
-  "nodics.platform/modules/backoffice/src/service/contract/defaultBackofficeContractService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
+const contracts = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeContractService'));
 const controls = new Map();
 const historical = new Map();
 
@@ -76,28 +75,17 @@ function history(request, name, scopeCode, entries, revoked = false) {
 
 
 const { reviewedReceiverApproval } = require("./helpers/configuration");
-const folders = {
-  workflow: "nodics.process/modules/workflow",
-  copilotKnowledge: "nodics.copilot/modules/copilotKnowledge",
-  commsSchema: "nodics.communication/modules/commsApi",
-  customerReview: "nodics.engagement/modules/engagementApi",
-  customerFeedback: "nodics.engagement/modules/engagementApi",
-  pricing: "nodics.commerce/modules/baseCommerce/modules/pricing",
-  product: "nodics.commerce/modules/baseCommerce/modules/product",
-  promotion: "nodics.commerce/modules/baseCommerce/modules/promotion",
-  digitalCore: "nodics.commerce/modules/digitalCommerce/modules/digitalCore",
-  loyaltyWallet: "nodics.loyalty/modules/loyaltyApi",
-  eWaste: "nodics.accelerators/modules/waste/modules/eWaste"
+const apiOwners = {
+  commsSchema: "commsApi", customerReview: "engagementApi", customerFeedback: "engagementApi", loyaltyWallet: "loyaltyApi"
 };
 
 function admin(name, operation, tenant="default") {
-  const folder = path.join(frameworkRoot, folders[name], "src");
-  const api = path.basename(folders[name]);
-  const routes = require(path.join(folder, "router/routers"))[api];
+  const api = apiOwners[name] || name;
+  const routes = require(ownerArtifact(frameworkRoot, api, "routers", "router"))[api];
   const route = operation ? routes[name+"Participation"].change : routes.delegations.reviewDelegation;
   assert.equal(route.secured,true);
   assert.deepEqual(route.authTokenTypes,["access"]);
-  const controller = require(path.join(folder,"controller","d"+route.controller.slice(1)));
+  const controller = require(ownerArtifact(frameworkRoot, api, "d"+route.controller.slice(1), "controller"));
   global.CONTROLLER ||= {};
   global.CONTROLLER[route.controller] = controller;
   const request = { tenant, authData:{tenant, entCode:"default",tokenType:"access",
@@ -598,7 +586,7 @@ test("each audience and channel stays private to its receiver and tenant on firs
         request.authData.userGroups=["adminGroup","runtimeConfigAdminUserGroup"];
         if (name === "commsSchema") await assert.rejects(call());
         else {
-          request.authData.permissions = [require(path.join(frameworkRoot,folders[name],"src/router/routers"))
+          request.authData.permissions = [require(ownerArtifact(frameworkRoot, apiOwners[name] || name, "routers", "router"))
             .engagementApi[name+"Participation"].read.permission];
           assert.equal((await call()).canChange, false);
         }
@@ -850,8 +838,7 @@ test("dedicated Engagement participation is bound to the selected audience and c
 });
 
 test("Service access menus respect the signed actor on the exact publication side", async () => {
-  const registry = require(path.join(frameworkRoot,
-    "nodics.platform/modules/backoffice/src/service/registry/defaultBackofficeCapabilityRegistryService"));
+  const registry = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeCapabilityRegistryService'));
   const registrations = {};
   for (const [server, owners] of [
     ["commerceServer", [["pricing", undefined], ["promotion", "receiver"]]],

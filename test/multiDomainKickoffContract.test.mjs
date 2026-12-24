@@ -16,6 +16,7 @@
  * @owner nodics.kickoff
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  */
+import { ownerArtifact } from 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration.js';
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -26,10 +27,7 @@ const require = createRequire(import.meta.url);
 const root = path.resolve(import.meta.dirname, "..");
 const { frameworkRoot, loadRuntime, applicationProfile } = require("./helpers/configuration");
 const { resolveDomainComposition } = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs",
-  ),
+  ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectEnvironmentConfigurationService.mjs'),
 );
 const apparel = {
   framework: "agora",

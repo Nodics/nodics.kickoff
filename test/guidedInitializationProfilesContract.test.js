@@ -18,13 +18,14 @@
  */
 
 "use strict";
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 /** Exercises operator-visible Kickoff setup through canonical nConfig projection and nImport catalogue/plan owners. */
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
 const projectRoot = path.resolve(__dirname, "..");
 const {loadEnvironment, frameworkRoot, moduleConfiguration} = require("./helpers/configuration");
-const probe = require(path.join(frameworkRoot,"nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const probe = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 
 const resolveRuntime = (server) => probe.resolve({
   projectRoot,
@@ -40,8 +41,8 @@ const resolveRuntime = (server) => probe.resolve({
 
 test("operator entry points resolve complete plans on the selected Local runtime", async () => {
   const topology = loadEnvironment("kickoffLocal");
-  const tooling = await import(path.join(frameworkRoot,"nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs"));
-  const {locationSetupRuntime} = await import(path.join(frameworkRoot,"nodics.platform/modules/backoffice/src/service/acceptance/defaultApplicationBootstrapAcceptanceService.mjs"));
+  const tooling = await import(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectEnvironmentConfigurationService.mjs'));
+  const {locationSetupRuntime} = await import(ownerArtifact(frameworkRoot, 'backoffice', 'defaultApplicationBootstrapAcceptanceService.mjs'));
   const bootstrap = tooling.projectRuntimeAcceptance(projectRoot, topology, {role:"PLATFORM"}).applicationBootstrap;
   const guided = tooling.projectRuntimeAcceptance(projectRoot, topology, {role:"WCMS_STAGED"}).guidedInitialization;
   const staged = tooling.projectRuntime(topology, guided.runtime);

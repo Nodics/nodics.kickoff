@@ -13,10 +13,11 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/localAuctionCheckoutContext @description Exact Native auction tax context shared by Commerce and Waste. @layer test @owner nodics.kickoff */
-const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path');
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
+const test=require('node:test'),assert=require('node:assert/strict');
 const {loadRuntime,frameworkRoot}=require('./helpers/configuration');
 test('Checkout and Waste read the approved owner terms without a deployment Cart jurisdiction',()=>{
- const defaults=require(path.join(frameworkRoot,'nodics.commerce/modules/checkout/modules/checkoutCore/config/properties')).checkoutCore.auction;
+ const defaults=require(ownerArtifact(frameworkRoot, "checkoutCore", "properties", "config")).checkoutCore.auction;
  const local=loadRuntime('commerceServer','kickoffLocal');
  const waste=loadRuntime('wasteServer','kickoffLocal');
  const staged=loadRuntime('commerceStagedServer','kickoffLocal');

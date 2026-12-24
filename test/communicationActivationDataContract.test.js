@@ -20,21 +20,16 @@
 
 "use strict";
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("assert");
 const path = require("node:path");
 const test = require("node:test");
 const { loadRuntime, frameworkRoot, reviewedReceiverApproval, reviewedCommunicationTemplates } = require("./helpers/configuration");
 const agent = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nService/src/service/module/defaultModuleRegistrationAgentService",
-  ),
+  ownerArtifact(frameworkRoot, 'nService', 'defaultModuleRegistrationAgentService'),
 );
 const catalogue = require(
-  path.join(
-    frameworkRoot,
-    "nodics.platform/modules/backoffice/src/service/registry/defaultFunctionalModuleCatalogueService",
-  ),
+  ownerArtifact(frameworkRoot, 'backoffice', 'defaultFunctionalModuleCatalogueService'),
 );
 test("Native Platform inherits owner Communication activation packages", t => {
   const properties = loadRuntime("platformServer", "kickoffLocal");
@@ -55,8 +50,7 @@ test("Native Platform inherits owner Communication activation packages", t => {
 
 /** Project-specific SMTP adoption checks use the existing effective-runtime harness. */
 async function selectedSmtpTransport(runtime) {
-  const delivery = require(path.join(frameworkRoot,
-    "nodics.communication/modules/commsCore/src/service/defaultCommunicationRuntimeService"));
+  const delivery = require(ownerArtifact(frameworkRoot, 'commsCore', 'defaultCommunicationRuntimeService'));
   const decision = reviewedReceiverApproval("processCommunicationDeliverySelections")
     .policies.find(policy => policy.scopeCode === "employeeSmtpDelivery");
   const globals = { CONFIG: global.CONFIG, NODICS: global.NODICS, SERVICE: global.SERVICE };
@@ -203,10 +197,7 @@ test("Approved Local capture uses the existing SMTP owner with only approved tes
     approvedLocalCaptureRecipients,
   );
   const provider = require(
-    path.join(
-      frameworkRoot,
-      "nodics.communication/modules/smtpCommsProvider/src/service/defaultSmtpCommunicationProviderService",
-    ),
+    ownerArtifact(frameworkRoot, 'smtpCommsProvider', 'defaultSmtpCommunicationProviderService'),
   );
   const selected = { ...runtime.smtpCommsProvider, ...await selectedSmtpTransport(runtime) };
   const options = provider.smtpOptions(selected, runtime.runtimeConfiguration.credentials.employeeMail);
@@ -259,10 +250,7 @@ test("Resolved Kickoff email settings are accepted by the existing provider with
   global.CONFIG = { get: (key) => runtime[key] };
   try {
     const provider = require(
-      path.join(
-        frameworkRoot,
-        "nodics.communication/modules/smtpCommsProvider/src/service/defaultSmtpCommunicationProviderService",
-      ),
+      ownerArtifact(frameworkRoot, 'smtpCommsProvider', 'defaultSmtpCommunicationProviderService'),
     );
     const owner = {
       ...provider,
@@ -286,10 +274,7 @@ test("Enabling employee SMTP without required inputs does not claim readiness", 
   global.CONFIG = { get: (key) => runtime[key] };
   try {
     const provider = require(
-      path.join(
-        frameworkRoot,
-        "nodics.communication/modules/smtpCommsProvider/src/service/defaultSmtpCommunicationProviderService",
-      ),
+      ownerArtifact(frameworkRoot, 'smtpCommsProvider', 'defaultSmtpCommunicationProviderService'),
     );
     assert.equal((await provider.health(undefined, await selectedSmtpTransport(runtime))).status, "UNCONFIGURED");
   } finally {
@@ -299,10 +284,7 @@ test("Enabling employee SMTP without required inputs does not claim readiness", 
 /** Actual nConfig discovery is required for resource adoption, not a duplicated path resolver. */
 function employeeTemplateRuntime() {
   const probe = require(
-    path.join(
-      frameworkRoot,
-      "nodics.foundation/modules/nTooling/src/service/project/defaultProjectConfigurationProbeService",
-    ),
+    ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectConfigurationProbeService'),
   );
   return probe.resolve({
     projectRoot: path.resolve(__dirname, ".."),
@@ -316,16 +298,10 @@ test("Local deployment adopts Profile resource defaults without activating Profi
   try {
     const runtime = await employeeTemplateRuntime();
     const templates = require(
-      path.join(
-        frameworkRoot,
-        "nodics.communication/modules/commsCore/src/service/defaultCommunicationTemplateService",
-      ),
+      ownerArtifact(frameworkRoot, 'commsCore', 'defaultCommunicationTemplateService'),
     );
     const profile = require(
-      path.join(
-        frameworkRoot,
-        "nodics.platform/modules/profile/config/properties",
-      ),
+      ownerArtifact(frameworkRoot, "profile", "properties", "config"),
     );
     const declarations = [
       profile.enterpriseManagement.registration.mail,
@@ -410,10 +386,7 @@ test("Local employee verification resources render HTML/text without credential 
   try {
     const runtime = (await employeeTemplateRuntime()).properties.communication;
     const templates = require(
-      path.join(
-        frameworkRoot,
-        "nodics.communication/modules/commsCore/src/service/defaultCommunicationTemplateService",
-      ),
+      ownerArtifact(frameworkRoot, 'commsCore', 'defaultCommunicationTemplateService'),
     );
     for (const code of [
       "profile.employee.emailVerification",
@@ -448,10 +421,7 @@ test("Local resources retain source/purpose/channel authorization before any int
   try {
     await employeeTemplateRuntime();
     const runtime = require(
-      path.join(
-        frameworkRoot,
-        "nodics.communication/modules/commsCore/src/service/defaultCommunicationRuntimeService",
-      ),
+      ownerArtifact(frameworkRoot, 'commsCore', 'defaultCommunicationRuntimeService'),
     );
     const { entries: admittedSources } = reviewedReceiverApproval("processCommunicationApprovals").policies
       .find(({ scopeCode }) => scopeCode === "intentSources");
@@ -472,16 +442,10 @@ test("Local resources retain source/purpose/channel authorization before any int
         },
       },
       DefaultCommunicationCoreService: require(
-        path.join(
-          frameworkRoot,
-          "nodics.communication/modules/commsCore/src/service/defaultCommunicationCoreService",
-        ),
+        ownerArtifact(frameworkRoot, 'commsCore', 'defaultCommunicationCoreService'),
       ),
       DefaultCommunicationTemplateService: require(
-        path.join(
-          frameworkRoot,
-          "nodics.communication/modules/commsCore/src/service/defaultCommunicationTemplateService",
-        ),
+        ownerArtifact(frameworkRoot, 'commsCore', 'defaultCommunicationTemplateService'),
       ),
     };
     const owner = {
@@ -551,7 +515,7 @@ test("Local Process placement resolves the Framework employee Communication conn
   const previous = global.CONFIG;
   t.after(() => { global.CONFIG = previous; });
   global.CONFIG = { get: key => local[key] };
-  const recovery = require(path.join(frameworkRoot, "nodics.platform/modules/profile/src/service/employee/defaultEmployeeRecoveryService"));
+  const recovery = require(ownerArtifact(frameworkRoot, 'profile', 'defaultEmployeeRecoveryService'));
   const connection = local.enterpriseManagement.accessAssignments.registrationVerification.connectionName;
   assert.equal(Object.hasOwn(local.profileEmployeeRecovery.mail, "connectionName"), false);
   assert.equal(connection, recovery.policy().mail.connectionName);
@@ -561,7 +525,7 @@ test("Local Process placement resolves the Framework employee Communication conn
 });
 
 test("Local employee verification inherits Framework challenge and proof lifetimes", () => {
-  const defaults = require(path.join(frameworkRoot, "nodics.communication/modules/commsVerification/config/properties")).communicationVerification;
+  const defaults = require(ownerArtifact(frameworkRoot, "commsVerification", "properties", "config")).communicationVerification;
   const selected = require("../envs/kickoffLocal/processServer/config/properties").communicationVerification;
   assert.equal(selected, undefined);
   const local = loadRuntime("processServer", "kickoffLocal", {});

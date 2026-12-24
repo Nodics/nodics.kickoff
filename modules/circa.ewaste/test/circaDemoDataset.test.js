@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaDemoDataset @description Checks unified demo data identity, relationships, catalogue terms, manifest integrity and setup selection. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -184,8 +185,7 @@ test("predefined customer and staff personas retain distinct active identities a
 });
 
 test("canonical scope matching gives integrated administrator all 21 fixtures without widening granular reviewers", () => {
-  const access = require(path.join(frameworkRoot,
-    "nodics.waste/modules/wasteCore/src/service/defaultWasteOperationalAccessService"));
+  const access = require(ownerArtifact(frameworkRoot, 'wasteCore', 'defaultWasteOperationalAccessService'));
   const staff = records("operations", "circaOperationalEmployeeData");
   const scopes = records("operations", "circaOperationalScopeData");
   const points = records("waste", "circaWasteCollectionPointData");
@@ -291,12 +291,9 @@ test("Local selected role dependencies are fresh and ordered and the historical 
   t.after(() => { global.CONFIG = previous; });
   const runtime = loadRuntime("platformServer", "kickoffLocal");
   global.CONFIG = { get: key => runtime[key] };
-  const initialization = require(path.join(frameworkRoot,
-    "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
-  const observer = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nPublish/src/service/defaultPublicationSetupObservationService"));
-  const importer = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
+  const initialization = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
+  const observer = require(ownerArtifact(frameworkRoot, 'publish', 'defaultPublicationSetupObservationService'));
+  const importer = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
   const profile = applicationProfile(runtime, "circa");
   const steps = initialization.preparationSteps(profile);
   const order = initialization.preparationGroups(profile, {}, steps.filter(step => step.phase === "BEFORE_PUBLICATION"))

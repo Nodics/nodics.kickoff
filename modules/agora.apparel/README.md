@@ -1,7 +1,7 @@
 # agora.apparel
 
 The `nodics.referenceDemo` ownership gate runs through nTooling project validation
-and `npm run test:data-ownership`. The preparation recipe describes the application. Each Sample data release requires explicit selection. Setup and publication use the existing owner approvals.
+and `npm exec -- nodics test:suite --suite=project:data-ownership`. The preparation recipe describes the application. Each Sample data release requires explicit selection. Setup and publication use the existing owner approvals.
 
 Agora Apparel reference demo data/composition ONLY: product and content
 catalogs, branding, optional sample identities/accounts/assignments and explicit
@@ -35,7 +35,7 @@ The content pack contains Apparel media and merchandising, with shared
 commerce/rendering contracts retained. Active release roots and versions come
 from `data/manifest.json`. All retained content roots are checked for foreign
 assets, orphan files and missing page/media references by
-`npm run test:data-ownership` at the Kickoff root.
+`npm exec -- nodics test:suite --suite=project:data-ownership` at the Kickoff root.
 
 See [data ownership](llm/contracts/data-ownership-contract.md) for cleanup,
 publication and previously imported runtime-record boundaries.
@@ -68,11 +68,10 @@ See the [operational pack contract](llm/contracts/operational-pack.md) for exact
 quantities, lifecycle, overrides, replay and current qualification limits.
 
 
-This module explicitly participates in Application Builder through
-`nodics.applicationBuilder.dataPack: true` in its package metadata. The owning
-customer project declares frontend, domain and preset choices. Preserve the
-module's existing import-manifest and content ownership rules; Builder metadata
-does not import, publish or validate this module's live data.
+Builder recognizes this reference content pack from its existing group and
+direct capability extensions, data ownership and explicit Sample release.
+Keep those facts with their owners. No project pack list is needed. Choosing
+Sample data for a starter leaves import and publication to Axis.
 
 
 The selected content pack supplies dashboard artwork through the sealed

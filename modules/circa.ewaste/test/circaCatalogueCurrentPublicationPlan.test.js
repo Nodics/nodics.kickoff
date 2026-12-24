@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaCatalogueCurrentPublicationPlan @description Checks the effective customer catalogue against canonical setup status with isolated owner evidence ports, not native publication proof. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test"),
   assert = require("node:assert/strict");
 const path = require("node:path"),
@@ -107,7 +108,7 @@ function fixture(t) {
           ? config
           : undefined,
   };
-  global.UTILS = require(path.join(frameworkRoot, "nodics.foundation/modules/nDatabase/database/src/utils/utils"));
+  global.UTILS = require(ownerArtifact(frameworkRoot, 'database', 'utils', 'utils'));
   global.CLASSES = {
     NodicsError: class extends Error {
       constructor(code) {
@@ -197,10 +198,7 @@ function fixture(t) {
   };
   const service = Object.create(
     require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nPublish/src/service/defaultPublicationSetupService",
-      ),
+      ownerArtifact(frameworkRoot, 'publish', 'defaultPublicationSetupService'),
     ),
   );
   return {

@@ -17,6 +17,7 @@
  * @override Retain both version identities, source bytes and historical receiver checks.
  */
 "use strict";
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");
@@ -24,8 +25,7 @@ const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
 const pins = require("./evidence/owner-sample-replay/promotionReportChannelRelease.json");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 
 test("fresh Commerce omits the channel Sample and the historical versions replay only their exact catalogue", async t => {
   const projectRoot = path.resolve(__dirname, "..");

@@ -12,14 +12,14 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaTelegramLaunch @description Checks deployment channel bindings select eWaste and Profile with no project host adapter. @owner circa.ewaste @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { loadRuntime, corsOrigins, frameworkRoot } = require("../../../test/helpers/configuration");
-const channel = require(path.join(frameworkRoot,
-  "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteChannelAuthenticationService"));
+const channel = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteChannelAuthenticationService'));
 const manifest = require("../data/manifest.json");
 
 test("Local Circa channel and Profile enrollment reuse the same application metadata", async t => {

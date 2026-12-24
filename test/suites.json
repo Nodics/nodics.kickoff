@@ -1,0 +1,180 @@
+{
+  "agora-commerce": [
+    "modules/agora.apparel/test/loyaltyCheckoutFixtures.test.mjs",
+    "modules/agora.apparel/test/apparelForwardRelease.test.js",
+    "modules/agora.apparel/test/apparelCatalogAndRendererContract.test.js",
+    "test/agoraProductCatalogReleaseExecutionContract.test.js",
+    "test/agoraProductSearchPublicationContract.test.js",
+    "test/agoraCommerceSearchPublicationContract.test.js",
+    "test/agoraDemoSellingContextContract.test.js",
+    "test/agoraWcmsExperienceDataContract.test.js"
+  ],
+  "circa": [
+    {
+      "module": "circa.ewaste"
+    }
+  ],
+  "data-ownership": [
+    "test/mediaSampleUseReview.test.js",
+    "test/referenceDemoOwnership.test.js",
+    "test/agoraDataOwnershipContract.test.js",
+    "test/agoraCommerceReleaseAdmission.test.js",
+    "modules/agora.apparel/test/apparelOperationalPack.test.js",
+    "test/circaCommercePublicationAcceptanceConfig.test.mjs",
+    "test/circaEnterpriseTestProgram.test.js"
+  ],
+  "documentation": [
+    {
+      "tool": "docs:check"
+    },
+    {
+      "suite": "documentation-files"
+    }
+  ],
+  "documentation-files": [
+    "test/documentationContract.test.js",
+    "test/documentationReaderProjection.test.js"
+  ],
+  "full": [
+    {
+      "tool": "quality:ownership"
+    },
+    {
+      "suite": "documentation"
+    },
+    {
+      "suite": "data-ownership"
+    },
+    {
+      "suite": "qualification"
+    },
+    {
+      "suite": "identity-authority"
+    },
+    {
+      "suite": "agora-commerce"
+    },
+    {
+      "suite": "multi-domain"
+    },
+    {
+      "suite": "circa"
+    },
+    {
+      "suite": "prepare"
+    }
+  ],
+  "identity-authority": [
+    "test/runtimeAssignmentDataPack.test.js",
+    "test/circaNativeObservationSelection.test.js",
+    "test/circaMonetaryNativeAdoption.test.js",
+    "test/commerceOwnershipEvidenceAdoption.test.js",
+    "test/runtimeEnterpriseResolutionAdoption.test.js",
+    "test/capabilityAccessActivation.test.js",
+    "test/circaCouponRecipientExposureSelection.test.js",
+    "test/employeeRecoverySelection.test.js",
+    "test/localFileExportExposure.test.js"
+  ],
+  "multi-domain": [
+    "test/multiDomainKickoffContract.test.mjs",
+    "test/multiDomainReleaseExecutionContract.test.js"
+  ],
+  "native-files": [
+    "test/circaNativeObservationSelection.test.js",
+    "test/circaPlatformSourceCatalogueVisibility.test.js",
+    "test/customerRuntimeOverrideAdoption.test.js",
+    "test/kickoffLocalFreshBootstrapContract.test.js",
+    "test/localPublishingRouteSecurityMatrix.test.js",
+    "test/localResetCoverageContract.test.js",
+    "test/publicationOwnershipAdoption.test.js",
+    "test/runtimeConfigurationOwnerSelection.test.js"
+  ],
+  "native-local": [
+    {
+      "tool": "project:validate",
+      "environment": "kickoffLocal"
+    },
+    {
+      "tool": "quality:ownership"
+    },
+    {
+      "tool": "docs:check",
+      "environment": "kickoffLocal"
+    },
+    {
+      "suite": "native-files"
+    },
+    {
+      "suite": "prepare"
+    }
+  ],
+  "prepare": [
+    {
+      "node": "test/runtime-prepare.test.js"
+    }
+  ],
+  "qualification": [
+    {
+      "suite": "qualification-files",
+      "concurrency": 2
+    },
+    {
+      "node": "test/dataLifecycleClassificationContract.test.mjs"
+    },
+    {
+      "node": "test/guidedInitializationProfilesContract.test.js"
+    },
+    {
+      "node": "test/localPublishingContractFreeze.test.mjs"
+    },
+    {
+      "node": "test/localTopologyLifecycle.test.mjs"
+    }
+  ],
+  "qualification-files": [
+    "test/cmsFreshSourceOwnership.test.js",
+    "test/acceptanceInfrastructureContract.test.mjs",
+    "test/circaEndToEndAcceptanceCoordinator.test.mjs",
+    "test/projectAcceptanceFixtures.test.js",
+    "test/configurationInheritanceContract.test.js",
+    "test/publicationOwnershipAdoption.test.js",
+    "test/applicationConfigurationOwnershipContract.test.js",
+    "test/moduleConfigurationOwnership.test.js",
+    "test/localPublishingRouteSecurityMatrix.test.js",
+    "test/communicationActivationDataContract.test.js",
+    "test/dedicatedReceiverCutoverContract.test.js",
+    "test/loyaltyRuntimeCompositionContract.test.js",
+    "test/wasteRuntimeCompositionContract.test.js",
+    "test/circaPublicationPreparationPrerequisites.test.js",
+    "test/localResetCoverageContract.test.js",
+    "test/locationRuntimeTopologyContract.test.js",
+    "test/nativeLocalProviderIsolation.test.js",
+    "test/nexusAcceleratorIntegrationContract.test.js",
+    "test/runtimeDeliverySchemaAdoption.test.js",
+    "test/wasteManagementAcceptanceCommandContract.test.js",
+    "test/wcmsExperienceRuntimeCompositionContract.test.js",
+    "modules/kickoffInt/test/editorialProcessAdapterContract.test.mjs",
+    "test/circaBiddingAuctionAcceptanceFixture.test.mjs",
+    "test/circaCouponReminderSelection.test.js",
+    "test/cmsPublicationApprovalPreparation.test.js",
+    "test/localAuctionCheckoutContext.test.js",
+    "test/localLoyaltyAuctionSelection.test.js",
+    "test/localLoyaltyReadEvidenceSelection.test.js",
+    "test/nexusLocalSetupTarget.test.js",
+    "modules/kickoffInt/test/seriesFHistoricalSources.test.js",
+    "test/circaPlatformSourceCatalogueVisibility.test.js",
+    "test/commerceOwnerAccess.test.js",
+    "test/customerRuntimeOverrideAdoption.test.js",
+    "test/kickoffLocalFreshBootstrapContract.test.js",
+    "test/localOwnerAccess.test.js",
+    "test/ownerDelegations.test.js",
+    "test/ownerSampleReleaseReplay.test.js",
+    "test/ownerSettingsRetirement.test.js",
+    "test/promotionReportChannelSampleRetirement.test.js",
+    "test/publisherEnterpriseDelegation.test.js",
+    "test/runtimeConfigurationOwnerSelection.test.js",
+    "test/storeRolloutSampleRetirement.test.js",
+    "test/wcmsOwnerAccess.test.js",
+    "test/workflowActionApprovalReplay.test.js"
+  ]
+}

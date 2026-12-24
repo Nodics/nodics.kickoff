@@ -18,6 +18,7 @@
  */
 "use strict";
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { activeModuleNames, frameworkRoot, loadEnvironment, loadRuntime } = require("./helpers/configuration");
@@ -74,8 +75,7 @@ for (const group of ["communication", "nexus"]) {
 
 /** Verifies the customer-selected Local topology without starting runtimes. */
 async function verifyConsolidatedTopology() {
-  const projection = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   const { ownershipEvidence } = await projection.resolve({
     projectRoot, frameworkRoot, environment: "kickoffLocal", server: "wasteServer",
   });
@@ -93,10 +93,7 @@ async function verifyConsolidatedTopology() {
   assert.ok(waste?.authorityClaims.some(claim => claim.authorityContext === "wasteCore.wasteAsset"));
 
   const { consumeRuntime } = await import(
-    path.join(
-      frameworkRoot,
-      "nodics.foundation/modules/nTooling/src/service/project/defaultProjectLocalResetMaintenanceService.mjs",
-    )
+    ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectLocalResetMaintenanceService.mjs')
   );
   const scopes = [];
   for (const { server, env } of environment.topology.groups.backends) {

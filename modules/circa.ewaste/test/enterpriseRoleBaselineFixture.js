@@ -17,9 +17,10 @@
  * @layer test
  * @override Place a project-specific fixture in the project test tree and import it from the tests that require it.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const { frameworkRoot } = require("../../../test/helpers/configuration");
-const modules = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/src/service/context/defaultModuleLlmContextUtilsService")).scanModules(frameworkRoot);
+const modules = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultModuleLlmContextUtilsService')).scanModules(frameworkRoot);
 const roots = Object.fromEntries(modules.map(m => [m.name, m.path]));
 roots["circa.ewaste"] = path.resolve(__dirname, "..");
 const importRoot = roots.import;

@@ -13,12 +13,13 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaDeploymentPortability @description Verifies the current baseline and explicit deployment boundaries; historical bytes are not current source. @owner circa.ewaste @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const manifest = require("../data/manifest.json");
 const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
-const releases = require(path.join(frameworkRoot, "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
+const releases = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
 
 test("current sources form one v001 baseline with exact checksums and no retained predecessors", () => {
   assert.equal(manifest.retainedRoots, undefined);

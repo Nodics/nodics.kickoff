@@ -14,13 +14,14 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/agoraCommerceReleaseAdmission @description Prevents live stock and coupon snapshots from re-entering any Agora Staged catalog release. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { frameworkRoot } = require("./helpers/configuration");
-const releases = require(path.join(frameworkRoot, "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
-const inventory = require(path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/inventory/src/service/defaultInventoryOperationService"));
-const promotion = require(path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultPromotionOperationService"));
+const releases = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
+const inventory = require(ownerArtifact(frameworkRoot, 'inventory', 'defaultInventoryOperationService'));
+const promotion = require(ownerArtifact(frameworkRoot, 'promotion', 'defaultPromotionOperationService'));
 
 test("Apparel publishes catalog policy without operational records", (t) => {
   const root = path.resolve(__dirname, "../modules/agora.apparel/data");

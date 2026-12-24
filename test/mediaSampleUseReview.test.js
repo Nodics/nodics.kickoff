@@ -17,15 +17,15 @@
  * @layer test
  * @description Exercises the Media owner's reference decisions against the actual shipped files using in-memory service doubles.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 const { frameworkRoot } = require('./helpers/configuration');
-const service = path.join(frameworkRoot, 'nodics.wcms/modules/media/src/service');
-const lifecycle = require(path.join(service, 'storage/defaultMediaLifecycleCoordinationService'));
-const library = require(path.join(service, 'defaultMediaLibraryService'));
+const lifecycle = require(ownerArtifact(frameworkRoot, 'media', 'defaultMediaLifecycleCoordinationService'));
+const library = require(ownerArtifact(frameworkRoot, 'media', 'defaultMediaLibraryService'));
 const samples = [
   ['agora.apparel', 'agora-cms-media', ['content/records/agoraApparelSharedMediaReferenceData', 'content/records/agoraApparelSharedMediaReferenceData001'], 89],
   ['circa.ewaste', 'circa-media', ['media-intake/records/circaPendingMediaUseData'], 48],

@@ -12,6 +12,9 @@ on:
       - development
       - master
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: Verify reference runtime on Node ${{ matrix.node-version }}
@@ -33,6 +36,7 @@ jobs:
       - name: Checkout Kickoff
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           path: nodics.kickoff
       - name: Select exact Framework revision
         id: framework
@@ -51,6 +55,7 @@ jobs:
       - name: Checkout selected Nodics framework commit
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: Nodics/nodics.ai
           ref: ${{ steps.framework.outputs.sha }}
           path: nodics.ai

@@ -20,7 +20,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { createRequire } from "node:module";
-import { advanceRepublish } from "../scripts/acceptance/adapters/circaBiddingRepublishAdapter.mjs";
+import { ownerArtifact, selectedFramework } from 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration.js';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const selected = selectedFramework(fileURLToPath(new URL('..', import.meta.url)));
+const owner = await import(pathToFileURL(ownerArtifact(selected, 'bidding', 'defaultBiddingRepublishAcceptanceService.mjs')).href);
+const source = { moduleName: 'circa.ewaste', selectionPath: 'scripts/acceptance/fixtures/circa-bidding-auction.json' };
+const advanceRepublish = (evidence, inputs) => owner.advanceRepublish(evidence, { ...inputs, ...source });
 
 const require = createRequire(import.meta.url);
 const fixtureUrl = new URL("../scripts/acceptance/fixtures/circa-bidding-auction.json", import.meta.url);
@@ -137,6 +142,16 @@ test("republish adapter refuses malformed evidence, remote targets and uncertain
       publicationCode: evidence.replacementPublicationCode,
     } });
   };
+  const inputs = { ...source, environment: local, fetch };
+  await assert.rejects(owner.prepareRepublish(fixture, {
+    ...inputs, environment: { ...local, NODICS_ENVIRONMENT: "missing" },
+  }), /Select an available environment/);
+  await assert.rejects(owner.prepareRepublish({ ...fixture, storeCode: "anotherStore" }, inputs),
+    /BIDDING_REPUBLISH_CASE_REQUIRED/);
+  const prepared = await owner.prepareRepublish(fixture, inputs);
+  assert.equal(typeof prepared, "function");
+  await assert.rejects(advanceRepublish(evidence, { ...inputs, original: { selection: fixture, placement: {} } }),
+    /BIDDING_EXACT_PLACEMENT_REQUIRED/);
   await assert.rejects(advanceRepublish({ ...evidence, extra: true }, { environment: local, fetch }),
     /EXACT_PRODUCT_REPUBLISH_EVIDENCE_REQUIRED/);
   await assert.rejects(advanceRepublish(evidence, {
@@ -175,7 +190,7 @@ test("Product republish rejects unrelated cases and a different Online Store", a
     { productCode: fixture.cases.lifecycle.listing.productCode },
     { previousPublicationCode: fixture.cases.noBid.listing.publicationCode },
     { replacementPublicationCode: fixture.cases.manualSelection.listing.publicationCode },
-  ]) await assert.rejects(advanceRepublish({ ...evidence, ...change }, { environment, fetch }), /CIRCA_BIDDING_REPUBLISH_CASE_REQUIRED/);
+  ]) await assert.rejects(advanceRepublish({ ...evidence, ...change }, { environment, fetch }), /BIDDING_REPUBLISH_CASE_REQUIRED/);
   assert.equal(calls, 0);
   await assert.rejects(advanceRepublish(evidence, { environment, fetch }), /PRODUCT_REPLACEMENT_PUBLICATION_UNCONFIRMED/);
   assert.equal(calls, 2);

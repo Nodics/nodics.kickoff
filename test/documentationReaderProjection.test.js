@@ -17,6 +17,7 @@
  * @owner nodics.kickoff
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @description Verifies effective reader bindings against optional installed-source manifests, without running imports. */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { beforeEach, test } = require("node:test");
@@ -36,13 +37,11 @@ beforeEach(t => {
 
 test("every selected documentation profile has its own reachable reader binding", () => {
   const config = loadRuntime("platformServer", "kickoffLocal");
-  const modules = path.join(frameworkRoot, "nodics.platform/modules");
-  const backoffice = path.join(modules, "backoffice/src/service");
-  const registry = require(path.join(backoffice, "registry/defaultBackofficeRegistryService"));
-  const validator = require(path.join(backoffice, "contract/defaultBackofficeContractService"));
+  const registry = require(ownerArtifact(frameworkRoot, "backoffice", "defaultBackofficeRegistryService"));
+  const validator = require(ownerArtifact(frameworkRoot, "backoffice", "defaultBackofficeContractService"));
   const catalogue = {
-    backoffice: require(path.join(backoffice, "defaultBackofficeBackofficeCapabilityService")).getCapability(),
-    axis: require(path.join(modules, "axis/src/service/defaultAxisBackofficeCapabilityService")).getCapability(),
+    backoffice: require(ownerArtifact(frameworkRoot, "backoffice", "defaultBackofficeBackofficeCapabilityService")).getCapability(),
+    axis: require(ownerArtifact(frameworkRoot, 'axis', 'defaultAxisBackofficeCapabilityService')).getCapability(),
   };
   const initialization = config.backofficeApplicationInitialization;
   const documentation = Object.fromEntries(Object.entries(initialization.profiles).filter(([, profile]) =>
@@ -54,9 +53,9 @@ test("every selected documentation profile has its own reachable reader binding"
     getEnvironmentPath: () => path.resolve(__dirname, ".."),
     getNodicsHome: () => path.join(frameworkRoot, "nodics.foundation"),
   };
-  const importer = require(path.join(frameworkRoot, "nodics.foundation/modules/nData/nImport/import/src/service/contentPack/defaultContentPackService"));
+  const importer = require(ownerArtifact(frameworkRoot, 'import', 'defaultContentPackService'));
   global.SERVICE = { DefaultBackofficeContractService: validator, DefaultContentPackService: importer };
-  const setup = require(path.join(backoffice, "defaultBackofficeApplicationInitializationService"));
+  const setup = require(ownerArtifact(frameworkRoot, "backoffice", "defaultBackofficeApplicationInitializationService"));
   const profile = initialization.profiles.kickoffdocs;
   const baseline = config.cms.publication.baselines.kickoffdocs;
   assert.equal(profile.siteCode, undefined);
@@ -147,10 +146,10 @@ test("normal selected documentation packs freeze the imported reader menu into t
     getEnvironmentPath: () => path.resolve(__dirname, ".."),
     getNodicsHome: () => path.join(frameworkRoot, "nodics.foundation"),
   };
-  const importer = require(path.join(frameworkRoot, "nodics.foundation/modules/nData/nImport/import/src/service/contentPack/defaultContentPackService"));
+  const importer = require(ownerArtifact(frameworkRoot, 'import', 'defaultContentPackService'));
   global.SERVICE = { DefaultContentPackService: importer };
-  const baselines = require(path.join(frameworkRoot, "nodics.wcms/modules/cms/src/service/publication/defaultCmsPublicationBaselineService"));
-  const publisher = require(path.join(frameworkRoot, "nodics.wcms/modules/cms/src/service/publication/defaultCmsPublicationManifestOrchestrationService"));
+  const baselines = require(ownerArtifact(frameworkRoot, 'cms', 'defaultCmsPublicationBaselineService'));
+  const publisher = require(ownerArtifact(frameworkRoot, 'cms', 'defaultCmsPublicationManifestOrchestrationService'));
   for (const [profile, pack, guide, title, landing] of [
     ["frameworkdocs", "nodicsDocumentation", "framework", "Nodics Framework", "/docs/framework"],
     ["docs-foundation", "nodicsDocumentationFoundation", "framework", "Nodics Framework", "/docs/framework"],

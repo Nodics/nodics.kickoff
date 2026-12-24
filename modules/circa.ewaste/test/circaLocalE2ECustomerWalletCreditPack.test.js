@@ -18,20 +18,15 @@
  * @owner circa.ewaste
  * @layer test
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const manifest = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/manifest.json");
 const payload = require("../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data/sample-v001/operations/loyalty-e2e-credit/records/loyaltyCredits.json");
 const { applicationProfile, frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
-const releases = require(path.join(
-  frameworkRoot,
-  "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService",
-));
-const loyaltyDefaults = require(path.join(
-  frameworkRoot,
-  "nodics.loyalty/modules/loyaltyWallet/config/properties",
-));
+const releases = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
+const loyaltyDefaults = require(ownerArtifact(frameworkRoot, "loyaltyWallet", "properties", "config"));
 const sourceRoot = path.resolve(__dirname, "../../../test/evidence/owner-sample-replay/owner-settings/circa.ewaste/data");
 const sectionCode = "circaLocalE2ECustomerWalletCredit";
 

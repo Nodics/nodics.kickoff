@@ -17,6 +17,7 @@
  * @layer test
  * @override Exercise project-specific behavior in the contributing module’s tests and retain the nodics.kickoff owner checks.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const path = require("node:path");
 const { activeModuleNames, frameworkRoot, loadRuntime } = require("./helpers/configuration");
 const { registerSourceOwnershipTests } = require(
@@ -37,7 +38,7 @@ require("node:test").test("Native Online selects only Axis publication baselines
   ]);
 
   const runtime = loadRuntime("wcmsOnlineServer", "kickoffLocal");
-  const owner = require(path.join(frameworkRoot, "nodics.platform/modules/axis/config/properties")).cms.publication.baselines;
+  const owner = require(ownerArtifact(frameworkRoot, "axis", "properties", "config")).cms.publication.baselines;
   for (const [code, descriptor] of Object.entries(owner)) {
     assert.deepEqual(runtime.cms.publication.baselines[code], descriptor, code);
   }
@@ -73,8 +74,7 @@ require("node:test").test("Native Staged website selections use their owning imm
     "circa.ewaste": path.join(repoRoot, "modules/circa.ewaste"),
     "agora.apparel": path.join(repoRoot, "modules/agora.apparel"),
   };
-  const projection = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   const { properties: runtime, modules } = await projection.resolve({
     projectRoot: repoRoot, frameworkRoot, environment, server: "wcmsStagedServer",
     variables: { NODICS_AGORA_DOMAINS: "all" },
@@ -195,24 +195,14 @@ require("node:test").test(
   "fresh Apparel draft saves owned references while shared Agora content stays read-only",
   async () => {
     const assert = require("node:assert/strict");
-    const cmsRoot = path.join(frameworkRoot, "nodics.wcms/modules/cms");
     const designer = require(
-      path.join(
-        cmsRoot,
-        "src/service/designer/defaultCmsDesignerCompositionService",
-      ),
+      ownerArtifact(frameworkRoot, 'cms', 'defaultCmsDesignerCompositionService'),
     );
     const access = require(
-      path.join(
-        cmsRoot,
-        "src/service/designer/defaultCmsDesignerAccessService",
-      ),
+      ownerArtifact(frameworkRoot, 'cms', 'defaultCmsDesignerAccessService'),
     );
     const security = require(
-      path.join(
-        frameworkRoot,
-        "nodics.foundation/modules/nRouter/src/service/request/defaultSecuredRequestPipelineService",
-      ),
+      ownerArtifact(frameworkRoot, 'router', 'defaultSecuredRequestPipelineService'),
     );
     const header = require("../modules/agora.apparel/data/sample-v001/content/headers/agoraApparelContentHeader");
     const recordsDir = path.join(
@@ -268,10 +258,7 @@ require("node:test").test(
       global.SERVICE = {
         DefaultCmsDesignerAccessService: access,
         DefaultCmsDesignerCompositionService: designer,
-        DefaultCmsDesignerReadService: require(path.join(
-          frameworkRoot,
-          "nodics.wcms/modules/cms/src/service/designer/defaultCmsDesignerReadService",
-        )),
+        DefaultCmsDesignerReadService: require(ownerArtifact(frameworkRoot, 'cms', 'defaultCmsDesignerReadService')),
         DefaultSecuredRequestPipelineService: security,
         DefaultIdentityGovernanceService: {
           getSystemAuthData: () => ({

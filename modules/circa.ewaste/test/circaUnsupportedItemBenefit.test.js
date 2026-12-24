@@ -12,12 +12,11 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaUnsupportedItemBenefit @description Verifies all Circa source ITEM campaigns consume the canonical typed eligibility guard, independently of monetary selection; no installed issuance or fulfillment. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
-const path = require("node:path");
 const { test } = require("node:test");
 const { frameworkRoot } = require("../../../test/helpers/configuration");
-const promotion = require(path.join(frameworkRoot,
-  "nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultPromotionOperationService"));
+const promotion = require(ownerArtifact(frameworkRoot, 'promotion', 'defaultPromotionOperationService'));
 const campaigns = Object.values(require("../data/sample-v001/commerce/records/circaPromotionData"))
   .filter(row => row.actions?.benefitType === "ITEM");
 

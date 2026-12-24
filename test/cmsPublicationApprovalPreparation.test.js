@@ -13,12 +13,13 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/cmsPublicationApprovalPreparation @description Exercises fresh approval discovery, the sealed CMS graph and deterministic pending-publication replay with in-memory Process persistence. @owner nodics.kickoff @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const projection = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 
 test("Native Process discovers the CMS approval definition and creates one review task on replay", async () => {
   await projection.resolve({ frameworkRoot, projectRoot, environment: "kickoffLocal", server: "processServer" });
@@ -133,7 +134,7 @@ test("Native Process discovers the CMS approval definition and creates one revie
     const body = {...request.publicationApproval, authToken: employee};
     request.httpRequest.body = body;
     request.body = body;
-    const controller = require(path.join(frameworkRoot, "nodics.process/modules/workflow/src/controller/defaultProcessOperationsController"));
+    const controller = require(ownerArtifact(frameworkRoot, 'workflow', 'defaultProcessOperationsController', 'controller'));
     const scopedController = {...controller, invoke: (operation, input) => {
       assert.equal(operation, "startPublicationApproval");
       assert.equal(Object.hasOwn(input.httpRequest.body, "authToken"), false);

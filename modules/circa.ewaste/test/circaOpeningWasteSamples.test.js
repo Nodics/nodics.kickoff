@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaOpeningWasteSamples @description Tests actual projected Waste schema and release admission, source seals, owner boundaries and retry using in-memory repositories. @owner circa.ewaste @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -21,7 +22,7 @@ const projectRoot = path.resolve(__dirname, "../../..");
 const codes = ["waste", "waste-opening-impact", "waste-opening-assets"].map(code => "circa.ewaste:" + code);
 
 test("Native Local selects reviewed opening estimates then assets before the Circa catalogue", () => {
-  const initialization = require(path.join(frameworkRoot, "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
+  const initialization = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
   const profile = applicationProfile(loadRuntime("platformServer", "kickoffLocal"), "circa");
   const steps = initialization.preparationSteps(profile).sort((a, b) => a.order - b.order);
   const selected = steps.filter(step => codes.includes(step.code));
@@ -32,7 +33,7 @@ test("Native Local selects reviewed opening estimates then assets before the Cir
 });
 
 test("native Waste admits the real source and owner-specific opening installers recover partial progress", async () => {
-  await require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"))
+  await require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'))
     .resolve({ frameworkRoot, projectRoot, environment: "kickoffLocal", server: "wasteServer" });
   assert.equal(Object.hasOwn(CONFIG.get("database"), "eWaste"), false);
   assert.equal(SERVICE.DefaultDatabaseConfigurationService.getDatabaseActiveModules().includes("eWaste"), false);

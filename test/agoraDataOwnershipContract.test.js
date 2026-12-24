@@ -18,6 +18,7 @@
  */
 "use strict";
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -28,7 +29,7 @@ const kickoffCoreProperties = require(path.join(root, "modules", "kickoffCore", 
 
 test("project baseline adopts framework validation for v001 files, checksums and dependency pins", () => {
   const { frameworkRoot } = require("./helpers/configuration");
-  const owner = require(path.join(frameworkRoot, "nodics.foundation/modules/nTooling/src/service/project/defaultProjectDataManifestService"));
+  const owner = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectDataManifestService'));
   const result = owner.validateUnreleasedBaseline({ projectRoot: root, dependencyRoots: [frameworkRoot] });
   assert.equal(result.effects, false);
   for (const section of result.sections) assert.equal(section.version, '0.0.0', section.module + ':' + section.section);
@@ -91,7 +92,7 @@ test.describe("Agora Apparel Sample", () => {
 
   test("every release file has a manifest owner", () => {
     const { frameworkRoot } = require("./helpers/configuration");
-    const releasePolicy = require(path.join(frameworkRoot, "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
+    const releasePolicy = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
     const retainedRoots = releasePolicy.validateRetainedRoots(dataRoot, manifest);
     const declared = new Set(
       Object.values(manifest.sections).flatMap((section) =>

@@ -7,6 +7,7 @@
 
 'use strict';
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const test = require('node:test');
@@ -27,7 +28,7 @@ const components = require(path.join(recordsRoot, 'agoraApparelSharedComponentDa
 const placements = require(path.join(recordsRoot, 'agoraApparelExperiencePlacementData'));
 const { frameworkRoot } = require('./helpers/configuration');
 const experienceRoot = path.join(frameworkRoot, 'nodics.wcms/modules/wcmsExperience');
-const resolver = require(path.join(experienceRoot, 'src/service/defaultWcmsExperienceResolverService'));
+const resolver = require(ownerArtifact(frameworkRoot, 'wcmsExperience', 'defaultWcmsExperienceResolverService'));
 const defaults = require(path.join(experienceRoot, 'config/properties'));
 
 const placementValues = Object.values(placements);
@@ -97,7 +98,7 @@ test('Apparel Designer requires registered types and Inventory enforces the sele
         .filter(file => file.endsWith(suffix + '.js'))
         .flatMap(file => Object.values(require(path.join(data, file))));
     const cmsRoot = path.join(frameworkRoot, 'nodics.wcms/modules/cms');
-    const designer = Object.create(require(path.join(cmsRoot, 'src/service/designer/defaultCmsDesignerCompositionService')));
+    const designer = Object.create(require(ownerArtifact(frameworkRoot, 'cms', 'defaultCmsDesignerCompositionService')));
     const previousGlobals = { SERVICE: global.SERVICE, CONFIG: global.CONFIG };
     t.after(() => {
         for (const [key, value] of Object.entries(previousGlobals)) {
@@ -108,7 +109,7 @@ test('Apparel Designer requires registered types and Inventory enforces the sele
     global.CONFIG = { get: key => require(path.join(cmsRoot, 'config/properties'))[key] };
     global.SERVICE = {
         DefaultCmsTypeCode2RendererService: { get() {} },
-        DefaultCmsDesignerReadService: require(path.join(cmsRoot, 'src/service/designer/defaultCmsDesignerReadService')),
+        DefaultCmsDesignerReadService: require(ownerArtifact(frameworkRoot, 'cms', 'defaultCmsDesignerReadService')),
     };
     const request = { tenant: 'default' };
     for (const registered of [false, true]) {
@@ -143,7 +144,7 @@ test('Apparel Designer requires registered types and Inventory enforces the sele
         }
     }
     const warehouse = Object.values(require('../modules/agora.apparel/data/sample-v001/commerce/records/agoraApparelWarehouseData'))[0];
-    const inventory = require(path.join(frameworkRoot, 'nodics.commerce/modules/baseCommerce/modules/inventory/src/service/defaultInventoryPublicationService'));
+    const inventory = require(ownerArtifact(frameworkRoot, 'inventory', 'defaultInventoryPublicationService'));
     const scope = { tenant: warehouse.tenant, enterpriseCode: warehouse.enterpriseCode };
     const capture = (row, request) => inventory.capturePolicy('warehouse', { ...row, versionId: 0 }, request);
     const withStoreFields = { ...warehouse, fulfillmentTypes: ['SHIP_TO_HOME'], storeCode: 'agoraApparelStore', pickupEnabled: false };

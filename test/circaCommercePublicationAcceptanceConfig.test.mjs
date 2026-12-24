@@ -16,6 +16,7 @@
  * @layer test
  * @owner nodics.kickoff
  */
+import { ownerArtifact } from 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration.js';
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
@@ -28,10 +29,8 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const sourceInputs = require("./fixtures/acceptance.json");
 const nativeInputs = require("./fixtures/acceptance/kickoffLocal.json");
 const publicationPlan = require("../modules/circa.ewaste/data/sample-v001/publication/catalogue/records/publicationPlan.json");
-const owner = await import(pathToFileURL(path.join(frameworkRoot,
-  "nodics.commerce/modules/baseCommerce/modules/product/src/service/acceptance/defaultCommercePublicationAcceptanceService.mjs")));
-const tooling = await import(pathToFileURL(path.join(frameworkRoot,
-  "nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs")));
+const owner = await import(pathToFileURL(ownerArtifact(frameworkRoot, 'product', 'defaultCommercePublicationAcceptanceService.mjs')));
+const tooling = await import(pathToFileURL(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectEnvironmentConfigurationService.mjs')));
 
 test("catalogue assertions and retained receipts live in testing scope rather than startup properties", () => {
   const source = sourceInputs.circaCommercePublication;

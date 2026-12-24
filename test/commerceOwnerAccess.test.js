@@ -18,17 +18,15 @@
  * @owner nodics.kickoff
  * @override Extend the expected placements when a local owner or role changes. Never enroll a real tenant here.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-const contracts = require(path.join(frameworkRoot,
-  "nodics.platform/modules/backoffice/src/service/contract/defaultBackofficeContractService"));
-const registry = require(path.join(frameworkRoot,
-  "nodics.platform/modules/backoffice/src/service/registry/defaultBackofficeCapabilityRegistryService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
+const contracts = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeContractService'));
+const registry = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeCapabilityRegistryService'));
 const controls = new Map();
 const historical = new Map();
 
@@ -59,9 +57,8 @@ function storage(owner, prefix) {
   };
 }
 
-const folders = { store: "baseCommerce/modules/store", product: "baseCommerce/modules/product", digitalCore: "digitalCommerce/modules/digitalCore" };
 const services = { store: "Store", product: "Product", digitalCore: "DigitalCommerce" };
-const routes = name => require(path.join(frameworkRoot, "nodics.commerce/modules", folders[name], "src/router/routers"))[name].ownerAccess;
+const routes = name => require(ownerArtifact(frameworkRoot, name, "routers", "router"))[name].ownerAccess;
 const principal = (tenant, entCode, permission) => ({ tenant, authData: { tenant, entCode, principalType: "human", loginId: "operator",
   userGroups: ["adminGroup"], tokenType: "access", permissions: [permission] } });
 
@@ -69,8 +66,7 @@ const principal = (tenant, entCode, permission) => ({ tenant, authData: { tenant
 function commands(name, tenant, enterprise, params = {}) {
   const { inspectOwnerAccess: inspect, changeOwnerAccess: change } = routes(name);
   const actor = principal(tenant, enterprise, inspect.permission);
-  const controller = require(path.join(frameworkRoot, "nodics.commerce/modules", folders[name], "src/controller",
-    "d" + inspect.controller.slice(1)));
+  const controller = require(ownerArtifact(frameworkRoot, name, "d" + inspect.controller.slice(1), "controller"));
   assert.equal(inspect.controller, change.controller);
   assert.equal(inspect.permission, change.permission);
   for (const route of [inspect, change]) {

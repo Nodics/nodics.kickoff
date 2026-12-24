@@ -18,6 +18,7 @@
  */
 
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
@@ -30,10 +31,7 @@ const manifest = manifestEnvelope.sections.documentation;
 const configuration = require("./helpers/configuration");
 const frameworkRoot = configuration.frameworkRoot;
 const documentationContract = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nTooling/src/service/defaultApplicationDocumentationContractService",
-  ),
+  ownerArtifact(frameworkRoot, 'nTooling', 'defaultApplicationDocumentationContractService'),
 );
 const catalogue = documentationContract.validateDataRelease(root);
 assert.equal(manifest.contentPath, "docs-v001");
@@ -151,7 +149,7 @@ const wasteVerificationCopies = [
   ...searchMetadataRecords.map((record) => record.searchText),
 ].filter(
   (text) =>
-    typeof text === "string" && text.includes("`test:waste-overlay` proves"),
+    typeof text === "string" && text.includes("`circaWastePolicyContract.test.js` proves"),
 );
 assert.strictEqual(
   wasteVerificationCopies.length,
@@ -167,7 +165,7 @@ for (const text of wasteVerificationCopies) {
   );
   for (const clause of [
     "prints a plan without API calls",
-    "npm run acceptance:waste-management -- --execute",
+    "npm exec -- nodics project:run acceptance:waste-management --execute",
     "authorized employee",
     "NODICS_WASTE_IMPACT_SERVICE_TOKEN",
     "service-only `waste.impact.calculate`",
@@ -232,8 +230,8 @@ assert.equal(configuration.loadEnvironment("kickoffLocal").topology.groups.backe
 assert.doesNotMatch(nativeRuntime, /Current native source declares ten|all ten selected (?:ports|backends)/i);
 assert.doesNotMatch(nativeRuntime, /envs\/kickoffLocal\/src\/search\/indexes\.js/);
 const setup = documentsById.get("kickoff.local-setup-to-live").body;
-assert.ok(setup.includes("npm run configure:framework -- --environment=kickoffLocal"));
-assert.doesNotMatch(setup, /npm run docs:check\s*\n\s*npm run docs:check/);
+assert.ok(setup.includes("npm exec -- nodics project:validate --environment=kickoffLocal"));
+assert.doesNotMatch(setup, /npm exec -- nodics project:run docs:check\s*\n\s*npm exec -- nodics project:run docs:check/);
 const runtimeDocument = documentsById.get("kickoff.local-runtime");
 const runtimeMetadata = pageMetadataRecords.find(
   (page) => page.documentId === runtimeDocument.id,
@@ -249,23 +247,14 @@ assert.strictEqual(
 assert.strictEqual(runtimeMetadata.wordCount, runtimeMetadata.sourceWordCount);
 
 const importDefaults = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/config/properties",
-  ),
+  ownerArtifact(frameworkRoot, "import", "properties", "config"),
 );
 const contentPackService = documentationContract.documentationSourceService(root);
 const documentationService = require(
-  path.join(
-    frameworkRoot,
-    "nodics.wcms/modules/cms/src/service/documentation/defaultCmsDocumentationGovernanceService",
-  ),
+  ownerArtifact(frameworkRoot, 'cms', 'defaultCmsDocumentationGovernanceService'),
 );
 const initializationService = require(
-  path.join(
-    frameworkRoot,
-    "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService",
-  ),
+  ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'),
 );
 const effective = configuration.merge(
   {},
@@ -466,14 +455,17 @@ assert.equal(documentationContract.releaseChecksum(originalMembers), inlineRepla
 const priorHashes = Object.fromEntries(Object.entries(manifest.generatedHashes)
   .map(([file, hash]) => [file, inlineReplay.members["data/" + file]?.documentedSha256 || hash]));
 assert.equal(documentationContract.releaseChecksum(priorHashes), inlineReplay.currentReleaseChecksum);
-assert.equal(manifest.releaseChecksum, "195595de7856dbcfb1b5600d982bdb9a7255d945de137841bf971f78dcc9aa0c");
+assert.equal(manifest.releaseChecksum, "fa4ca15cf72992c6e2e8e00f4178eba35b7d9de6d979ff520437f4408d5ad1e0");
 const scripts = require("../package.json").scripts;
+const projectCommands = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectCommandService')).resolveCommands(root);
 for (const document of catalogue.documents) {
+  for (const match of document.body.matchAll(/npm exec -- nodics project:run ([a-z][a-z0-9-]*:[a-z0-9:-]+)/gu))
+    assert.ok(Object.hasOwn(projectCommands, match[1]), document.id + " must reference an available command: " + match[1]);
   for (const match of document.body.matchAll(/npm run ([a-z][a-z0-9-]*:[a-z0-9:-]+)/gu))
     assert.ok(Object.hasOwn(scripts, match[1]), document.id + " must reference an available project script: " + match[1]);
 }
-assert.ok(checklist.body.includes("npm run qualification:agora-commerce:live -- --execute --approve-publications"));
-assert.ok(documentsById.get("kickoff.functional-journeys").body.includes("npm run acceptance:functional -- --execute"));
+assert.ok(checklist.body.includes("npm exec -- nodics project:run qualification:commerce-live --execute --approve-publications"));
+assert.ok(documentsById.get("kickoff.functional-journeys").body.includes("npm exec -- nodics project:run acceptance:functional --execute"));
 const predecessor = require("./fixtures/kickoffDocumentationRelease001.json").sections.documentation;
 const oldCleanup = "docs-v001/records/documentation/kickoffDocumentationLegacyNavigationCleanupData.js";
 assert.equal(

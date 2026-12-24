@@ -17,6 +17,7 @@
  * @override Keep predecessor paths and byte pins exact when extending historical evidence.
  */
 "use strict";
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
@@ -26,7 +27,7 @@ const { frameworkRoot } = require("./helpers/configuration");
 const root = path.join(__dirname, "..");
 const evidence = path.join(__dirname, "evidence/owner-sample-replay");
 const pins = require("./evidence/owner-sample-replay/publicationDeliveryPolicyReleasePins.json");
-const projection = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 
 test("retired rollout sources reproduce original receipts and cannot replace an approval or a revoked Store on replay", async t => {

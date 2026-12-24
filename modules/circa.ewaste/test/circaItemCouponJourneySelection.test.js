@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaItemCouponJourneySelection @description Verifies source-pinned application selections against actual Commerce records and inert owner-runner refusal; no native invocation or funding. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -59,8 +60,8 @@ test("fixture is nonimportable and every source pin matches existing immutable b
 
 test("Historical Circa run codes preserve their reviewed prefix and command bounds without granting current Order admission", async () => {
   const policy = require("./helpers/deploymentPolicy").runtime("commerceServer", "kickoffLocal").order;
-  const dispute = require(path.join(frameworkRoot, "nodics.commerce/modules/checkout/modules/order/src/service/defaultOrderDisputeService"));
-  const merchant = require(path.join(frameworkRoot, "nodics.commerce/modules/digitalCommerce/modules/digitalCore/src/service/defaultDigitalCommerceMerchantService"));
+  const dispute = require(ownerArtifact(frameworkRoot, 'order', 'defaultOrderDisputeService'));
+  const merchant = require(ownerArtifact(frameworkRoot, 'digitalCore', 'defaultDigitalCommerceMerchantService'));
   const fail = message => { throw new Error(message); };
   const longest = Math.max(...[...fixture.selection.itemCases, fixture.selection.refundCase].map(c => c.caseCode.length));
   assert.equal(longest, 20);
@@ -182,7 +183,7 @@ test("GP-A01 unused refund is a separate 50-POINTS purchase before the 6280-POIN
   assert(!s.itemCases.some(c => c.caseCode === s.refundCase.caseCode));
   assert.deepEqual(s.refundCase, { caseCode: "GP-A01-UNUSED-REFUND", productCode: original.productCode,
     sku: original.sku, promotionCode: original.promotionCode, expectedTotal: "50" });
-  const exact = require(path.join(frameworkRoot, "nodics.commerce/modules/baseCommerce/modules/pricing/src/service/defaultExactAmountService"));
+  const exact = require(ownerArtifact(frameworkRoot, 'pricing', 'defaultExactAmountService'));
   assert.equal(s.itemCases.reduce((sum, c) => exact.add(sum, c.expectedTotal), "0"), "6280");
   assert.equal(fixture.expectedTerms.itemSpendPoints, "6280");
   assert.equal(fixture.expectedTerms.unusedRefundFloatPoints, "50");
@@ -219,8 +220,7 @@ test("factory produces fresh JSON objects without authority, credentials or muta
 });
 
 test("current owner runner rejects the obsolete aggregate selection before any HTTP or checkpoint", async () => {
-  const runner = await import(pathToFileURL(path.join(frameworkRoot,
-    "nodics.commerce/modules/checkout/modules/checkoutCore/src/service/acceptance/defaultCouponJourneyHttpAcceptanceService.mjs")).href);
+  const runner = await import(pathToFileURL(ownerArtifact(frameworkRoot, 'checkoutCore', 'defaultCouponJourneyHttpAcceptanceService.mjs')).href);
   const s = create(options());
   const sessions = Object.fromEntries([
     ["customer", s.customer.enterpriseCode], ["greenperksCafeOperator", "GREENPERKS_RETAIL"],

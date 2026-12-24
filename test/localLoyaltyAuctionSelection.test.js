@@ -13,10 +13,11 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/localLoyaltyAuctionSelection @description Verifies the Native Wallet uses its owner transports and preserves signed admission. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path');
 const {loadRuntime,frameworkRoot}=require('./helpers/configuration');
-const wallet=require(path.join(frameworkRoot,'nodics.loyalty/modules/loyaltyWallet/config/properties')).loyalty;
-const service=require(path.join(frameworkRoot,'nodics.loyalty/modules/loyaltyWallet/src/service/defaultLoyaltyAuctionFundsService'));
+const wallet=require(ownerArtifact(frameworkRoot, "loyaltyWallet", "properties", "config")).loyalty;
+const service=require(ownerArtifact(frameworkRoot, 'loyaltyWallet', 'defaultLoyaltyAuctionFundsService'));
 
 test('Native Loyalty inherits the transports for governed auction funding without an operation switch',async()=>{
   const overrides=require('../envs/kickoffLocal/commerceServer/config/properties').loyalty;
@@ -29,7 +30,7 @@ test('Native Loyalty inherits the transports for governed auction funding withou
   assert.equal(local.loyalty.auctions.biddingEvidence.apiName,'/auctions/funds-evidence');
   assert.equal(local.loyalty.auctions.checkoutEvidence.moduleName,'checkoutCore');
   assert.equal(local.loyalty.auctions.checkoutEvidence.apiName,'/checkout/auction-funds/evidence');
-  const projection=require(path.join(frameworkRoot,'nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
+  const projection=require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   await projection.resolve({frameworkRoot,projectRoot:path.resolve(__dirname,'..'),environment:'kickoffLocal',server:'commerceServer'});
   for(const target of [local.loyalty.auctions.biddingEvidence,local.loyalty.auctions.checkoutEvidence]){
     assert.equal(target.connectionName,undefined);

@@ -12,16 +12,14 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaDocumentationDataContract @description Verifies preserved Circa guides are CMS data in the initial release, without inventing publication or guide-depth qualification. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { frameworkRoot } = require("../../../test/helpers/configuration");
 const contract = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nTooling/src/service/defaultApplicationDocumentationContractService",
-  ),
+  ownerArtifact(frameworkRoot, 'nTooling', 'defaultApplicationDocumentationContractService'),
 );
 
 test("Circa preserves four source-reviewed staged guides with optional import and declared graph checksums", () => {

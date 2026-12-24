@@ -12,6 +12,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/moduleConfigurationOwnership @description Checks owner inheritance and retained project composition without introducing runtime defaults or live side effects. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
@@ -24,32 +25,20 @@ const {
   assertNoKickoffCoreData,
 } = require("./helpers/configuration");
 const binding = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService",
-  ),
+  ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService'),
 );
 const core = require("../modules/kickoffCore/config/properties");
 const circa = require("../modules/circa.ewaste/config/properties");
 const backoffice = require(
-  path.join(
-    frameworkRoot,
-    "nodics.platform/modules/backoffice/config/properties",
-  ),
+  ownerArtifact(frameworkRoot, "backoffice", "properties", "config"),
 );
 const ewaste = require(
-  path.join(
-    frameworkRoot,
-    "nodics.accelerators/modules/waste/modules/eWaste/config/properties",
-  ),
+  ownerArtifact(frameworkRoot, "eWaste", "properties", "config"),
 );
 
 test("root project command forwarders resolve to the existing nTooling registry", () => {
   const root = path.resolve(__dirname, "..");
-  const tooling = require(path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nTooling/src/service/command/defaultProjectCommandService",
-  ));
+  const tooling = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectCommandService'));
   const commands = tooling.resolveCommands(root);
   for (const [name, script] of Object.entries(require("../package.json").scripts)) {
     const forwarder = /^nodics project:run ([a-z][a-z0-9:-]*)(?:\s|$)/.exec(script);
@@ -60,16 +49,10 @@ test("root project command forwarders resolve to the existing nTooling registry"
 
 test("Commerce inherits Product locales and Process inherits retry bounds without widening activation", () => {
   const product = require(
-    path.join(
-      frameworkRoot,
-      "nodics.commerce/modules/baseCommerce/modules/product/config/properties",
-    ),
+    ownerArtifact(frameworkRoot, "product", "properties", "config"),
   ).product;
   const workflow = require(
-    path.join(
-      frameworkRoot,
-      "nodics.process/modules/workflow/config/properties",
-    ),
+    ownerArtifact(frameworkRoot, "workflow", "properties", "config"),
   ).process;
   const environment = "kickoffLocal";
   const source = require(`../envs/${environment}/config/properties`);
@@ -172,8 +155,7 @@ test("reference roles omit unconsumed locales and retired refund selections", ()
 
 test("root config and empty extension hooks retain explicit project boundaries", () => {
   assert(
-    require("../package.json")
-      .scripts["test:qualification"].split(/\s+/)
+    require("./suites.json")["qualification-files"]
       .includes("test/moduleConfigurationOwnership.test.js"),
     "Configuration ownership adoption must remain reachable through qualification",
   );
@@ -245,14 +227,14 @@ test("project declarations omit extracted mechanics while retaining deployment a
   ]) {
     const owner = require(path.join(frameworkRoot, ownerRoot, "package.json"));
     assert.equal(owner.name, name);
-    const initializer = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+    const initializer = require(ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'));
     const project = require("../modules/kickoffCore/package.json");
     assert.deepEqual(initializer.sortModules([project.index, owner.index]), [owner.index, project.index]);
   }
 });
 
 test("customer capabilities load before every environment receiver", () => {
-  const initializer = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"));
+  const initializer = require(ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'));
   const project = require("../modules/kickoffCore/package.json");
   for (const server of require("node:fs").readdirSync(path.join(__dirname, "../envs/kickoffLocal")).filter(name => name.endsWith("Server"))) {
     const indexes = [project.index, require("../modules/agora.apparel/package.json").index,
@@ -270,17 +252,14 @@ test("Copilot context defaults are inherited by the selected customer deployment
   const selected = platform.copilot;
   assert.equal(selected.core.environment, "kickoffLocal");
   assert.equal(Object.hasOwn(selected.core, "customerProject"), false);
-  const orchestration = require(path.join(frameworkRoot,
-    "nodics.copilot/modules/copilotCore/src/service/defaultCopilotOrchestrationService"));
+  const orchestration = require(ownerArtifact(frameworkRoot, 'copilotCore', 'defaultCopilotOrchestrationService'));
   const previousConfig = global.CONFIG;
   const previousService = global.SERVICE;
   try {
     global.CONFIG = { get: key => platform[key] };
     global.SERVICE = {
-      DefaultCopilotPolicyService: require(path.join(frameworkRoot,
-        "nodics.copilot/modules/copilotPolicy/src/service/defaultCopilotPolicyService")),
-      DefaultSecuredRequestPipelineService: require(path.join(frameworkRoot,
-        "nodics.foundation/modules/nRouter/src/service/request/defaultSecuredRequestPipelineService")),
+      DefaultCopilotPolicyService: require(ownerArtifact(frameworkRoot, 'copilotPolicy', 'defaultCopilotPolicyService')),
+      DefaultSecuredRequestPipelineService: require(ownerArtifact(frameworkRoot, 'router', 'defaultSecuredRequestPipelineService')),
     };
     const request = {
       tenant: "default",
@@ -301,11 +280,11 @@ test("Copilot context defaults are inherited by the selected customer deployment
   assert.equal(selected.knowledge.ingestion.startup.logSummary, false);
   assert.equal(selected.api.enabled, true);
   assert.equal(selected.providers.enabled, null);
-  const provider = require(path.join(frameworkRoot, "nodics.copilot/modules/copilotProviders/modules/copilotProvider/src/service/defaultCopilotProviderService"));
+  const provider = require(ownerArtifact(frameworkRoot, 'copilotProvider', 'defaultCopilotProviderService'));
   assert.equal(selected.providers.default.adapter, undefined);
   assert.equal(provider.selectDefaultAdapter(selected.providers), "ollama");
   assert.equal(selected.providers.adapters.ollama.enabled, true);
-  const knowledge = require(path.join(frameworkRoot, "nodics.copilot/modules/copilotKnowledge/src/service/defaultCopilotKnowledgeRuntimeService"));
+  const knowledge = require(ownerArtifact(frameworkRoot, 'copilotKnowledge', 'defaultCopilotKnowledgeRuntimeService'));
   const authored = require("../envs/kickoffLocal/platformServer/config/properties").copilot.knowledge;
   assert.equal(authored, undefined);
   assert.equal(selected.knowledge.ingestion.enabled, false);
@@ -318,8 +297,7 @@ test("Copilot context defaults are inherited by the selected customer deployment
 });
 
 test("BackOffice context bindings retain customer descriptor ownership", () => {
-  const setup = require(path.join(frameworkRoot,
-    "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
+  const setup = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
   const previous = global.CONFIG;
   const profileIdentity = properties => {
     try {
@@ -353,16 +331,12 @@ test("BackOffice context bindings retain customer descriptor ownership", () => {
 test("reference publication catalogue inherits the existing Product pagination consumer without changing its requests", async () => {
   const consumer = await import(
     pathToFileURL(
-      path.join(
-        frameworkRoot,
-        "nodics.commerce/modules/baseCommerce/modules/product/src/service/acceptance/defaultCommercePublicationAcceptanceService.mjs",
-      ),
+      ownerArtifact(frameworkRoot, 'product', 'defaultCommercePublicationAcceptanceService.mjs'),
     ).href
   );
   const projectRoot = path.resolve(__dirname, "..");
   const configuration = require("./helpers/configuration").loadEnvironment("kickoffLocal");
-  const tooling = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs"));
+  const tooling = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectEnvironmentConfigurationService.mjs'));
   const selection = tooling.projectRuntimeAcceptance(projectRoot, configuration, { role: "COMMERCE_STAGED" });
   const [catalog] = consumer.resolveCommercePublicationFixtures(selection.commercePublication, {
     projectRoot, configuration,
@@ -406,9 +380,7 @@ test("reference publication catalogue inherits the existing Product pagination c
 test("Local Enterprise test funding and provisioning inherit Wallet's governed admission", () => {
   const loyalty = loadRuntime("commerceServer", "kickoffLocal").loyalty;
   const local = loyalty.enterpriseTestCredits;
-  const owner = require(path.join(
-    frameworkRoot, "nodics.loyalty/modules/loyaltyWallet/config/properties",
-  )).loyalty.enterpriseTestCredits;
+  const owner = require(ownerArtifact(frameworkRoot, "loyaltyWallet", "properties", "config")).loyalty.enterpriseTestCredits;
   assert.deepEqual(local, { ...owner, platformAdministratorEvidencePath: loyalty.transfers.platformAdministratorEvidencePath });
   assert.equal(local.enabled, null);
   assert.equal(local.provisioningEnabled, null);

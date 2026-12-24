@@ -18,19 +18,16 @@
  * @owner nodics.kickoff
  * @override Extend the expected placements when a local owner or role changes. Never enroll a real tenant here.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-const contracts = require(path.join(frameworkRoot,
-  "nodics.platform/modules/backoffice/src/service/contract/defaultBackofficeContractService"));
-const registry = require(path.join(frameworkRoot,
-  "nodics.platform/modules/backoffice/src/service/registry/defaultBackofficeCapabilityRegistryService"));
-const controller = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nPublish/src/controller/defaultPublicationLifecycleController"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
+const contracts = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeContractService'));
+const registry = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeCapabilityRegistryService'));
+const controller = require(ownerArtifact(frameworkRoot, 'publish', 'defaultPublicationLifecycleController', 'controller'));
 const controls = new Map();
 const historical = new Map();
 
@@ -183,7 +180,7 @@ test("only the three owner receivers admit independent default and dedicated dec
     if (!roles.has(server)) continue;
     assert.deepEqual(matches[0].backendWorkspace.ownerSelector, { runtimeRoleCode: role.code, publicationRole: role.publication });
     assert.equal(NODICS.getModule("publish").rawSchema.publishOperationControl.super, "runtimeOperationControl");
-    const routes = require(path.join(frameworkRoot, "nodics.foundation/modules/nPublish/src/router/routers")).publish.publicationEnterpriseDelegation;
+    const routes = require(ownerArtifact(frameworkRoot, 'publish', 'routers', 'router')).publish.publicationEnterpriseDelegation;
     assert.equal(Object.keys(routes).length, 3);
     for (const route of Object.values(routes)) {
       assert(route.secured);
@@ -192,7 +189,7 @@ test("only the three owner receivers admit independent default and dedicated dec
       assert.equal(route.apiExposure, "publicationLifecycle");
       assert.equal(typeof controller[route.operation], "function");
     }
-    const interceptors = require(path.join(frameworkRoot, "nodics.foundation/modules/nPublish/src/interceptors/interceptors"));
+    const interceptors = require(ownerArtifact(frameworkRoot, 'publish', 'interceptors', 'interceptors'));
     for (const [trigger, guard] of [["preGet", "guardRead"], ["preSave", "guardSave"], ["preUpdate", "guardUpdate"], ["preRemove", "fail"]]) {
       assert.equal(interceptors["publishOperationControl" + trigger].handler, "DefaultRuntimeReceiverApprovalService." + guard);
       assert.throws(() => SERVICE.DefaultRuntimeReceiverApprovalService[guard]({}));

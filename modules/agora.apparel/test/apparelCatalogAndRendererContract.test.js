@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module agora.apparel/test/apparelCatalogAndRendererContract @description Verifies the active owner policy against the Apparel catalogue and CMS renderer Sample. @layer test @owner agora.apparel */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
@@ -21,8 +22,7 @@ const packRoot = path.resolve(__dirname, "../data");
 const sections = require(path.join(packRoot, "manifest.json")).sections;
 const apparelRoot = path.join(packRoot, sections.agoraApparelCommerceCatalog.sourceRoot, "commerce/records");
 const contentRoot = path.join(packRoot, sections.agoraApparelContentCatalog.sourceRoot, "content/records");
-const apparelValidation = require(path.join(framework,
-  "nodics.accelerators/modules/agora/modules/agoraCatalog/src/service/defaultApparelProductValidationService"));
+const apparelValidation = require(ownerArtifact(framework, 'agoraCatalog', 'defaultApparelProductValidationService'));
 const values = Object.values;
 
 test("Apparel Sample variants and styles satisfy the active catalogue owner's policy", () => {

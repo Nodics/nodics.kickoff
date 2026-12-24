@@ -13,11 +13,11 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaRewardValuation @description Keeps customer rewards separate from WARM coefficients and issued credits, including unavailable assessments. @owner circa.ewaste @layer test */
-const path = require("node:path");
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const { frameworkRoot } = require("../../../test/helpers/configuration");
 const { test, beforeEach, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
-const valuation = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteWeightRewardValuationService"));
+const valuation = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteWeightRewardValuationService'));
 const { runtime } = require("./helpers/deploymentPolicy");
 const samplePolicy = {
   version: "circa-weight-rewards-v2",

@@ -16,15 +16,14 @@
  * @description Checks nonimportable Circa selectors and canonical redemption admission without live requests.
  * @layer test @owner circa.ewaste
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { frameworkRoot } = require('../../../test/helpers/configuration');
 const fixture = require('./fixtures/circaRewardCouponAcceptance.json');
 const rows = name => Object.values(require('../data/sample-v001/commerce/records/' + name));
-const owner = () => import(pathToFileURL(path.join(frameworkRoot,
-    'nodics.commerce/modules/checkout/modules/checkoutCore/src/service/acceptance/defaultCouponJourneyHttpAcceptanceService.mjs')).href);
+const owner = () => import(pathToFileURL(ownerArtifact(frameworkRoot, 'checkoutCore', 'defaultCouponJourneyHttpAcceptanceService.mjs')).href);
 
 test('minimal reward purchase selects actual customer, wallet, Product, price and issuer ITEM terms', () => {
     const p = fixture.purchase, c = fixture.redemption.selection.cases[0];

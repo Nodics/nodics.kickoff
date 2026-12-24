@@ -14,6 +14,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaWastePolicyContract @description Verifies Circa-owned Waste policy data extends eWaste without owning framework concerns. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
@@ -21,10 +22,7 @@ const path = require("node:path");
 
 const { frameworkRoot } = require("../../../test/helpers/configuration");
 const contributionPolicy = require(
-  path.join(
-    frameworkRoot,
-    "nodics.waste/modules/wasteCore/src/service/defaultWasteDataContributionPolicyService",
-  ),
+  ownerArtifact(frameworkRoot, 'wasteCore', 'defaultWasteDataContributionPolicyService'),
 );
 const moduleRoot = path.resolve(__dirname, "..");
 const dataRoot = path.join(moduleRoot, "data");
@@ -52,7 +50,7 @@ const circaItemTypes = sampleRecords("eWasteItemTypeData");
 
 assert.equal(pkg.nodics.kind, "content-pack");
 assert.equal(pkg.name, "circa.ewaste");
-assert.equal(require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/utils/utils")).getNodicsMetadata(pkg).runtime.router, false);
+assert.equal(require(ownerArtifact(frameworkRoot, 'config', 'utils', 'utils')).getNodicsMetadata(pkg).runtime.router, false);
 assert.equal(manifest.contractVersion, 2);
 assert.equal(manifest.module, "circa.ewaste");
 assert.equal(section.dataType, "sample");

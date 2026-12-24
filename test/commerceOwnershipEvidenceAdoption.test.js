@@ -10,6 +10,7 @@
  */
 
 "use strict";
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 // Frozen reviewed fixture, not deployed authority or configuration-derived access.
 const { permissions: runtimePermissions, targets: remoteTargets } = require("./helpers/runtimeAssignments");
 
@@ -39,16 +40,10 @@ class FixtureNodicsError extends Error {
 }
 
 const bootstrap = require(
-  path.join(
-    frameworkRoot,
-    "nodics.platform/modules/profile/src/service/identity/defaultMandatoryIdentityBootstrapService",
-  ),
+  ownerArtifact(frameworkRoot, 'profile', 'defaultMandatoryIdentityBootstrapService'),
 );
 const startup = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nTooling/src/service/project/defaultProjectRuntimeStartService",
-  ),
+  ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectRuntimeStartService'),
 );
 function localRuntimeIdentity(server) {
   const declared = require("../envs/kickoffLocal/" + server + "/package.json")
@@ -65,8 +60,7 @@ const selected = {
   commerce: loadRuntime("commerceServer", "kickoffLocal"),
   waste: loadRuntime("wasteServer", "kickoffLocal"),
 };
-const digitalOwnershipDefaults = require(path.join(frameworkRoot,
-  "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties"))
+const digitalOwnershipDefaults = require(ownerArtifact(frameworkRoot, "digitalCore", "properties", "config"))
   .digitalCore.digitalOwnership;
 
 test("Local capabilities keep reviewed deployment selection and inherit the Store destination", () => {
@@ -90,8 +84,7 @@ function historicalStore() {
 
 test("retired direct catalogue assignments retain only their exact signed Enterprise", () => {
   assertNoKickoffCoreData();
-  const approval = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
+  const approval = require(ownerArtifact(frameworkRoot, 'auth', 'defaultRuntimeReceiverApprovalService'));
   const samples = {
     productDirectListingCatalogueDefault: "default",
     productDirectListingCatalogueAxisSeriesF: "AXIS_SERIES_F_ACCEPTANCE",
@@ -128,8 +121,7 @@ test("governed receiver scopes retain the exact signed runtime identities withou
     "loyaltyWallet.readEvidence": "loyalty.api.readEvidence.callers",
     "eWaste.digitalOwnership": "eWaste.marketplace.digitalOwnership.businessCallers",
   };
-  const auth = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
+  const auth = require(ownerArtifact(frameworkRoot, 'auth', 'defaultRuntimeReceiverApprovalService'));
   let tuples = 0;
   const seen = new Set();
   for (const [section, server] of [["storePlacementReceiverApprovals", "commerceServer"], ["commerceReceiverApprovals", "commerceServer"],
@@ -382,10 +374,8 @@ test("native asset sale grants preserve signed deployment identities with receiv
   const previous = { NODICS: global.NODICS, CONFIG: global.CONFIG, _: global._,
     SERVICE: global.SERVICE, CLASSES: global.CLASSES, UTILS: global.UTILS };
   t.after(() => Object.assign(global, previous));
-  const nConfig = path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service");
-  const probe = require(path.join(nConfig, "defaultDeploymentConfigurationProjectionService"));
-  const adapter = require(path.join(frameworkRoot,
-    "nodics.commerce/modules/digitalCommerce/modules/digitalCore/src/service/defaultDigitalCommerceOwnershipService"));
+  const probe = require(ownerArtifact(frameworkRoot, "config", "defaultDeploymentConfigurationProjectionService"));
+  const adapter = require(ownerArtifact(frameworkRoot, 'digitalCore', 'defaultDigitalCommerceOwnershipService'));
   await probe.resolve({ projectRoot: path.resolve(__dirname, ".."), frameworkRoot,
     environment: "kickoffLocal", server: "commerceServer" });
   const original = adapter.settings();
@@ -628,10 +618,7 @@ test("the canonical Store owner enforces the exact Local placement binding befor
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal"),
     online = selected.commerce;
   const owner = require(
-    path.join(
-      frameworkRoot,
-      "nodics.commerce/modules/baseCommerce/modules/store/src/service/defaultStorePlacementService",
-    ),
+    ownerArtifact(frameworkRoot, 'store', 'defaultStorePlacementService'),
   );
   const entries = historicalStore().policies[0].entries;
   assert.equal(online.store?.placementRead, undefined);
@@ -668,7 +655,7 @@ test("the canonical Store owner enforces the exact Local placement binding befor
   let reads = 0;
   let readCode = "SUC_FIND_00000";
   global.CLASSES = { NodicsError: FixtureNodicsError };
-  global.UTILS = require(path.join(frameworkRoot, "nodics.foundation/modules/nDatabase/database/src/utils/utils"));
+  global.UTILS = require(ownerArtifact(frameworkRoot, 'database', 'utils', 'utils'));
   global.CONFIG = { get: (key) => online[key] };
   global.SERVICE = {
     DefaultModuleService: { isLocalModuleActive: (name) => name === "store" },
@@ -827,8 +814,7 @@ test("Local listing handoff reads the exact adopted Waste Store without executin
   const { circaMarketplaceOperationPolicy } = require(path.join(data,
     "sample-v001/marketplace-operation-policy/records/circaEWasteMarketplaceOperationPolicyData"));
   assert.equal(circaMarketplaceOperationPolicy.listingHandoffEnabled, true);
-  const owner = file => require(path.join(frameworkRoot,
-    "nodics.accelerators/modules/waste/modules/eWaste/src/service", file));
+  const owner = file => require(ownerArtifact(frameworkRoot, "eWaste", file));
   const listing = owner("defaultEWasteListingHandoffService");
   const digital = owner("defaultEWasteDigitalSaleService");
   const previous = { CONFIG: global.CONFIG, SERVICE: global.SERVICE };
@@ -840,8 +826,7 @@ test("Local listing handoff reads the exact adopted Waste Store without executin
     DefaultEWasteMarketplaceService: owner("defaultEWasteMarketplaceService"),
     DefaultWastePersistenceService: {
       context: ({ tenant }) => ({ tenant }),
-      fail: require(path.join(frameworkRoot,
-        "nodics.waste/modules/wasteCore/src/service/defaultWastePersistenceService")).fail,
+      fail: require(ownerArtifact(frameworkRoot, 'wasteCore', 'defaultWastePersistenceService')).fail,
     },
     DefaultEWasteMarketplaceBindingService: {
       get: async ({ tenant, query }) => {
@@ -879,10 +864,7 @@ for (const [server, remoteModule] of [
   test(`${server} retains approved remote scope and denies additions to frozen tenant scope`, () => {
     const runtime = loadRuntime(server, "kickoffLocal");
     const owner = require(
-      path.join(
-        frameworkRoot,
-        "nodics.platform/modules/profile/src/service/enterprise/defaultEnterpriseTenantProvisioningService",
-      ),
+      ownerArtifact(frameworkRoot, 'profile', 'defaultEnterpriseTenantProvisioningService'),
     );
     const identity = localRuntimeIdentity(server);
     const activeModules = activeModuleNames(runtime);
@@ -951,15 +933,10 @@ test("Local Pricing writer approvals retain exact qualified Staged/Online identi
   const staged = loadRuntime("commerceStagedServer", "kickoffLocal"),
     online = selected.commerce;
   const owner = require(
-    path.join(
-      frameworkRoot,
-      "nodics.commerce/modules/baseCommerce/modules/pricing/src/service/defaultPricingPublicationService",
-    ),
+    ownerArtifact(frameworkRoot, 'pricing', 'defaultPricingPublicationService'),
   );
-  const sourceReadiness = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nPublish/src/service/defaultPublicationSourceReadinessService"));
-  const routerExposure = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nRouter/src/service/request/defaultRequestHandlerPipelineService"));
+  const sourceReadiness = require(ownerArtifact(frameworkRoot, 'publish', 'defaultPublicationSourceReadinessService'));
+  const routerExposure = require(ownerArtifact(frameworkRoot, 'router', 'defaultRequestHandlerPipelineService'));
   const caller = (runtime, serverCode) => ({
     tenant: runtime.defaultTenant,
     principalEnterpriseCode: runtime.defaultEnterprise,
@@ -1114,8 +1091,7 @@ test("Bidding negotiation Sample augments the exact approved Store without repla
       else global[key] = before[key];
     }
   });
-  const projection = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   await projection.resolve({
     projectRoot: path.resolve(__dirname, ".."), frameworkRoot, environment: "kickoffLocal", server: "commerceServer",
   });
@@ -1204,7 +1180,7 @@ test("Bidding negotiation Sample augments the exact approved Store without repla
   assert.equal(expected.baseChecksum, original.checksum);
   assert.deepEqual((await owner.stores(input))[code].negotiation, expected.stores[0].negotiation);
   const authored = require("../envs/kickoffLocal/commerceServer/config/properties").bidding || {};
-  const defaults = require(path.join(frameworkRoot, "nodics.commerce/modules/bidding/config/properties")).bidding;
+  const defaults = require(ownerArtifact(frameworkRoot, "bidding", "properties", "config")).bidding;
   for (const key of ["amountScale", "maximumAmount", "policyVersion"]) {
     assert.equal(Object.hasOwn(authored, key), false);
     assert.equal(selected.commerce.bidding[key], defaults[key]);

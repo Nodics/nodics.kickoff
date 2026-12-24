@@ -12,13 +12,14 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module kickoff/test/referenceDemoOwnership @description Pins reference demo classification and adopts the framework ownership gate without owning its rules. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const foundation = path.join(require("./helpers/configuration").frameworkRoot, "nodics.foundation");
-const audit = require(path.join(foundation, 'modules/nTooling/src/service/quality/defaultDesignPrincipleAuditService'));
+const { frameworkRoot } = require("./helpers/configuration");
+const audit = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultDesignPrincipleAuditService'));
 
 test('both reference demos remain optional data/composition under the canonical ownership gate', () => {
     for (const moduleName of ['agora.apparel', 'circa.ewaste']) {
@@ -44,7 +45,7 @@ test('Apparel inherits Fulfillment evidence defaults without a deployment-wide o
 
 test('Fulfillment method reference is an explicit Operational owner release containing the existing Native terms', async () => {
     const { frameworkRoot } = require('./helpers/configuration');
-    const projection = require(path.join(frameworkRoot, 'nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
+    const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
     await projection.resolve({ projectRoot: path.resolve(__dirname, '..'), frameworkRoot,
         environment: 'kickoffLocal', server: 'commerceServer' });
     const source = require('../modules/agora.apparel/data/manifest').sections.agoraApparelDelivery;
@@ -65,8 +66,7 @@ test('Fulfillment method reference is an explicit Operational owner release cont
     assert.equal(role.code,'COMMERCE');
     const commerce = require('../envs/kickoffLocal/commerceServer/config/properties');
     assert.equal(commerce.fulfillmentCore?.customerShipping, undefined);
-    const schema = require(path.join(frameworkRoot,
-        'nodics.commerce/modules/fulfillment/modules/fulfillmentCore/src/schemas/schemas')).fulfillmentCore.fulfillmentCustomerMethods;
+    const schema = require(ownerArtifact(frameworkRoot, 'fulfillmentCore', 'schemas', 'schemas')).fulfillmentCore.fulfillmentCustomerMethods;
     assert.equal(schema.model, true);
     assert.equal(schema.router.enabled, false);
 });

@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaFixedExpiryOperationalInstructions @description Checks explicit reviewed new-offer instructions through existing Promotion and nImport owners; no live acceptance claim. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const fs = require("node:fs");
@@ -84,7 +85,7 @@ test("actual nImport byte reader and Promotion parser accept only the exact new 
   CONFIG.get = key => key === "promotion" ? { budgetAdmission: { maximumCampaignsPerContribution: 50 } } : get(key);
   CONFIG.get("data").dataReleases.installers.PROMOTION_CAMPAIGN_ISSUANCE = "DefaultPromotionSetupContributionService";
   SERVICE.DefaultDataReleaseService = ports.service;
-  const setup = require(path.join(framework, "nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultPromotionSetupContributionService"));
+  const setup = require(ownerArtifact(framework, 'promotion', 'defaultPromotionSetupContributionService'));
   SERVICE.DefaultPromotionSetupContributionService = setup;
   const discovered = ports.service.discoverReleases("sample");
   for (const phase of ["Budget", "Issuance"]) {

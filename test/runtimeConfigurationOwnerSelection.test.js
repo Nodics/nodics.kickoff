@@ -12,21 +12,18 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/runtimeConfigurationOwnerSelection @description Reference runtimes observe complete owner declarations and retain credential selectors only in actual consumers. @owner nodics.kickoff @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { loadRuntime, activeModuleNames, frameworkRoot } = require('./helpers/configuration');
-const schemaOwner = require(path.join(frameworkRoot, 'nodics.foundation/modules/nSystem/src/service/config/defaultRuntimeConfigurationSchemaService'));
+const schemaOwner = require(ownerArtifact(frameworkRoot, 'system', 'defaultRuntimeConfigurationSchemaService'));
 const selectorOwners = {
-    DefaultExternalIdentityService: require(path.join(frameworkRoot,
-        'nodics.platform/modules/profile/src/service/identity/defaultExternalIdentityService')),
-    DefaultCommunicationRuntimeService: require(path.join(frameworkRoot,
-        'nodics.communication/modules/commsCore/src/service/defaultCommunicationRuntimeService'))
+    DefaultExternalIdentityService: require(ownerArtifact(frameworkRoot, 'profile', 'defaultExternalIdentityService')),
+    DefaultCommunicationRuntimeService: require(ownerArtifact(frameworkRoot, 'commsCore', 'defaultCommunicationRuntimeService'))
 };
-const routerOwner = require(path.join(frameworkRoot,
-    'nodics.foundation/modules/nRouter/src/service/request/defaultRequestHandlerPipelineService'));
-const browserOwner = require(path.join(frameworkRoot,
-    'nodics.platform/modules/profile/src/service/authentication/defaultBrowserSessionService'));
+const routerOwner = require(ownerArtifact(frameworkRoot, 'router', 'defaultRequestHandlerPipelineService'));
+const browserOwner = require(ownerArtifact(frameworkRoot, 'profile', 'defaultBrowserSessionService'));
 const publicationSources = [
     'productPublicationSource',
     'pricingPublicationAuthoring',

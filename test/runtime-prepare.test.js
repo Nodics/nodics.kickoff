@@ -20,6 +20,7 @@
 
 'use strict';
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
@@ -91,10 +92,10 @@ const scenarios = Object.freeze([
             assert.equal(NODICS.isModuleActive('nodics.discovery'), false);
             assert.equal(NODICS.isModuleActive('search'), true);
             assert.equal(NODICS.isModuleActive('elastic'), true);
-            const selected = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(
+            const selected = require(ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService')).resolveDomainComposition(
         CONFIG.get('activeModules').compositions?.agora ??
-        require(path.join(coreRoot, 'modules/nConfig/src/service/DefaultFrameworkInitializerService'))
-          .modulePropertySource(path.join(coreRoot, '../nodics.accelerators/modules/agora/config/properties.js')).activeModules.compositions.agora).domains;
+        require(ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'))
+          .modulePropertySource(ownerArtifact(frameworkRoot, "agora", "properties", "config")).activeModules.compositions.agora).domains;
             assert.equal(NODICS.isModuleActive('agora.apparel'), selected.includes('apparel'));
             assert.equal(NODICS.isModuleActive('agoraCatalog'), selected.includes('apparel'));
             assert.equal(NODICS.isModuleActive('commerceServer'), false);
@@ -246,11 +247,11 @@ const scenarios = Object.freeze([
             assert.equal(CONFIG.get('search').discoveryProjection.options.enabled, true);
             assert.equal(require('./helpers/configuration').searchConfiguration(CONFIG.getProperties(), 'discoveryProjection').options.engine, 'elastic');
             const registryConfiguration = CONFIG.get('copilot').knowledge.sourceRegistry;
-            const registryService = require(path.join(frameworkRoot, 'nodics.copilot/modules/copilotKnowledge/src/service/defaultCopilotKnowledgeSourceRegistryService'));
-            const policyService = require(path.join(frameworkRoot, 'nodics.copilot/modules/copilotPolicy/src/service/defaultCopilotPolicyService'));
+            const registryService = require(ownerArtifact(frameworkRoot, 'copilotKnowledge', 'defaultCopilotKnowledgeSourceRegistryService'));
+            const policyService = require(ownerArtifact(frameworkRoot, 'copilotPolicy', 'defaultCopilotPolicyService'));
             const knowledgeSources = registryService.createRegistry(registryConfiguration.definitions, registryConfiguration, policyService).sources;
             assert.deepEqual(knowledgeSources, []);
-            const runtimeSources = require(path.join(frameworkRoot, 'nodics.copilot/modules/copilotKnowledge/src/service/defaultCopilotRuntimeKnowledgeSourceService'));
+            const runtimeSources = require(ownerArtifact(frameworkRoot, 'copilotKnowledge', 'defaultCopilotRuntimeKnowledgeSourceService'));
             const choices = runtimeSources.choices(CONFIG.get('copilot').knowledge.repositoryRoots);
             assert(choices.some(choice => choice.moduleName === 'copilotKnowledge'));
             assert(choices.some(choice => choice.moduleName === 'platformServer'));
@@ -369,16 +370,16 @@ async function prepareScenario(scenario) {
     if (NODICS.isModuleActive('pricing')) {
         assert.ok(commercePackages.some(pack => pack.code === 'pricing:administrativeAuthoringPermission'));
     }
-    const registrations = require(path.join(coreRoot, 'modules/nService/src/service/module/defaultModuleRegistrationAgentService'));
+    const registrations = require(ownerArtifact(frameworkRoot, 'nService', 'defaultModuleRegistrationAgentService'));
     for (const pack of commercePackages.filter(({ targetModule }) => targetModule === 'profile')) {
         assert.equal(registrations.activationDataTargetServer(pack), 'platformServer',
             `${pack.code} must target the Platform Profile owner`);
     }
 
-    const selectedDomains = require(path.join(coreRoot, 'modules/nConfig/src/service/defaultConfigurationBindingService')).resolveDomainComposition(
+    const selectedDomains = require(ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService')).resolveDomainComposition(
         CONFIG.get('activeModules').compositions?.agora ??
-        require(path.join(coreRoot, 'modules/nConfig/src/service/DefaultFrameworkInitializerService'))
-          .modulePropertySource(path.join(coreRoot, '../nodics.accelerators/modules/agora/config/properties.js')).activeModules.compositions.agora).domains;
+        require(ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService'))
+          .modulePropertySource(ownerArtifact(frameworkRoot, "agora", "properties", "config")).activeModules.compositions.agora).domains;
     const apparelSelected = selectedDomains.includes('apparel');
     const disabledModules = apparelSelected ? [] : ['agoraCore', 'agoraCatalog', 'agoraWeb', 'agora'];
     if (scenario.server === 'platformServer') assert.equal(Boolean(apparel), apparelSelected);
@@ -487,8 +488,8 @@ async function prepareScenario(scenario) {
         }
     }
     if (scenario.server === 'processServer') {
-        const registry = require(path.join(frameworkRoot, 'nodics.process/modules/workflow/src/service/operation/defaultProcessActionAdapterRegistryService'));
-        const releases = require(path.join(frameworkRoot, 'nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService'));
+        const registry = require(ownerArtifact(frameworkRoot, 'workflow', 'defaultProcessActionAdapterRegistryService'));
+        const releases = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
         const declaredActions = registry.availableDeployedActions().map(action => registry.actionKey(action));
         const ownerContributions = releases.processDefinitionContributions(releases.configuration(), new Set(NODICS.getActiveModules()));
         for (const domain of ['product', 'pricing', 'promotion', 'inventory', 'tax', 'media']) {

@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaCommerceForwardRelease @description Verifies the unified v001 Commerce selector and canonical owner refusal of legacy operational snapshots before dispatch. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const fs = require("node:fs");
@@ -67,8 +68,8 @@ test("retired snapshot targets remain refused by canonical owners regardless of 
   global.CONFIG = { get: key => runtime[key] };
   global.SERVICE = {
     DefaultModuleService: { isLocalModuleActive: moduleName => moduleName === "inventory" },
-    DefaultInventoryOperationService: require(path.join(framework, "nodics.commerce/modules/baseCommerce/modules/inventory/src/service/defaultInventoryOperationService")),
-    DefaultPromotionOperationService: require(path.join(framework, "nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultPromotionOperationService")),
+    DefaultInventoryOperationService: require(ownerArtifact(framework, 'inventory', 'defaultInventoryOperationService')),
+    DefaultPromotionOperationService: require(ownerArtifact(framework, 'promotion', 'defaultPromotionOperationService')),
   };
 
   for (const [moduleName, schemaName, refusal] of [

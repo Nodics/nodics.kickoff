@@ -16,6 +16,7 @@
  * @layer test
  * @owner nodics.kickoff
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -23,8 +24,7 @@ const { createHash } = require("node:crypto");
 const { test } = require("node:test");
 const { applicationProfile, loadRuntime, frameworkRoot } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 const owners = ["media", "product", "pricing", "tax", "promotion", "inventory"];
 const ownerRoot = (owner) =>
   path.join(
@@ -36,10 +36,7 @@ const ownerRoot = (owner) =>
 test("Native Local publishes the Process prerequisites before Circa and Nexus preparation", async () => {
   const platform = loadRuntime("platformServer", "kickoffLocal", {});
   const service = require(
-    path.join(
-      frameworkRoot,
-      "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService",
-    ),
+    ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'),
   );
   const steps = service.preparationSteps(applicationProfile(platform, "circa"));
   for (const code of [
@@ -167,10 +164,7 @@ test("Local selected publication providers match the workflow prerequisites, not
 test("native Circa preparation selects additive staff access without credential-bearing operations replay", () => {
   const platform = loadRuntime("platformServer", "kickoffLocal", {});
   const service = require(
-    path.join(
-      frameworkRoot,
-      "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService",
-    ),
+    ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'),
   );
   const steps = service.preparationSteps(
     applicationProfile(platform, "circa"),
@@ -202,10 +196,7 @@ test("fresh preparation separates dependent staff batches after their source imp
   const platform = loadRuntime("platformServer", "kickoffLocal", {});
   const profile = applicationProfile(platform, "circa");
   const service = require(
-    path.join(
-      frameworkRoot,
-      "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService",
-    ),
+    ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'),
   );
   const steps = service
     .preparationSteps(profile)
@@ -260,10 +251,7 @@ test("fresh preparation separates dependent staff batches after their source imp
 test("required baseline catalogue uses original authority and versions without duplicate patch selections", () => {
   const platform = loadRuntime("platformServer", "kickoffLocal", {});
   const service = require(
-    path.join(
-      frameworkRoot,
-      "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService",
-    ),
+    ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'),
   );
   const steps = service.preparationSteps(
     applicationProfile(platform, "circa"),

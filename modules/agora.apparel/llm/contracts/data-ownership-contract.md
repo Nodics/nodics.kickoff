@@ -90,7 +90,7 @@ WCMS schemas and publication operations remain framework-owned.
   identities can still serve another application. Resolve usage and retire records
   through the owning Media/WCMS lifecycle before any live deletion.
 
-Run `npm run test:data-ownership` and `npm run test:multi-domain` from the Kickoff
+Run `npm exec -- nodics test:suite --suite=project:data-ownership` and `npm exec -- nodics test:suite --suite=project:multi-domain` from the Kickoff
 root. Application data and profiles remain customer-owned.
 
 

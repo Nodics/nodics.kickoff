@@ -13,6 +13,7 @@
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/circaCouponRecipientExposureSelection @description Verifies Local Platform consumes the existing private route exposure while preserving Profile permission admission. @layer test @owner nodics.kickoff */
 "use strict";
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -25,11 +26,9 @@ test("Local Platform exposes coupon recipient route but never grants its missing
   t.after(() => saved.forEach(([key, descriptor]) => descriptor
     ? Object.defineProperty(global, key, descriptor) : delete global[key]));
   const config = loadRuntime("platformServer", "kickoffLocal");
-  const profile = path.join(frameworkRoot, "nodics.platform/modules/profile");
-  const router = path.join(frameworkRoot, "nodics.foundation/modules/nRouter/src/service/request");
-  const exposure = require(path.join(router, "defaultRequestHandlerPipelineService"));
-  const secured = require(path.join(router, "defaultSecuredRequestPipelineService"));
-  const routes = require(path.join(profile, "src/router/routers")).profile;
+  const exposure = require(ownerArtifact(frameworkRoot, 'router', 'defaultRequestHandlerPipelineService'));
+  const secured = require(ownerArtifact(frameworkRoot, 'router', 'defaultSecuredRequestPipelineService'));
+  const routes = require(ownerArtifact(frameworkRoot, 'profile', 'routers', 'router')).profile;
   const route = routes.couponNotificationRecipients.resolve;
   const category = "profileInternal";
   for (const current of [routes.giftNotificationRecipients.resolve, routes.auctionNotificationRecipients.resolve,
@@ -37,7 +36,7 @@ test("Local Platform exposes coupon recipient route but never grants its missing
     assert.deepEqual(current.apiExposure, { category, requireAdmission: true });
     assert.deepEqual(current.authTokenTypes, ["service"]);
   }
-  const declaration = require(path.join(profile, "config/properties")).apiExposure.categories[category];
+  const declaration = require(ownerArtifact(frameworkRoot, 'profile', 'properties', 'config')).apiExposure.categories[category];
   assert.deepEqual(declaration, { receiverSelectable: true });
   assert.deepEqual(config.apiExposure.categories[category], { ...declaration, receiverSelected: true });
   assert.equal(require("../envs/kickoffLocal/config/properties").apiExposure, undefined);

@@ -12,11 +12,12 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/nexusLocalSetupTarget @description Verifies selected Nexus release owners resolve the Native Process receiver without starting a runtime. @owner nodics.kickoff @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { test } = require("node:test");
 const { frameworkRoot, loadRuntime } = require("./helpers/configuration");
-const projection = require(path.join(frameworkRoot, "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 
 test("Local Nexus setup targets co-hosted Engagement through its actual Process coordinates", async () => {
   const process = loadRuntime("processServer", "kickoffLocal");

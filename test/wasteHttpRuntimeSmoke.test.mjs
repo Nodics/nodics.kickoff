@@ -17,19 +17,22 @@
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  */
 
+import { ownerArtifact } from 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration.js';
 import assert from 'node:assert/strict';
-import path from 'node:path';
 import configuration from './helpers/configuration.js';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 const { frameworkRoot } = configuration;
 process.chdir(projectRoot);
-process.env.ENV = 'kickoffLocal';
-const { assertTopologyReadiness } = await import(pathToFileURL(path.join(frameworkRoot,
-  'nodics.foundation/modules/nTooling/src/service/project/defaultProjectTopologyService.mjs')));
+const service = name => import(pathToFileURL(ownerArtifact(frameworkRoot, 'nTooling', name)));
+const { projectRuntime, readProjectEnvironmentConfiguration } = await service('defaultProjectEnvironmentConfigurationService.mjs');
+const profile = readProjectEnvironmentConfiguration(projectRoot, process.env.NODICS_ENVIRONMENT || process.env.ENV || '');
+process.env.ENV = profile.environment;
+const { assertTopologyReadiness } = await service('defaultProjectTopologyService.mjs');
 
 // Live observation only. The operator owns topology startup and shutdown.
-const results = await assertTopologyReadiness(['platform', 'waste']);
-assert.deepEqual(results.map(result => result.code), ['platform', 'waste']);
-console.log('kickoffLocal Platform/Waste supervised HTTP readiness validated');
+const receivers = ['PLATFORM', 'WASTE'].map(role => projectRuntime(profile, { role }).code);
+const results = await assertTopologyReadiness(receivers);
+assert.deepEqual(results.map(result => result.code), receivers);
+console.log(profile.environment + ' Platform/Waste supervised HTTP readiness validated');

@@ -18,6 +18,7 @@
  * @description Verifies disabled Native live reset, empty deletion scope and retained historical scope evidence.
  * @owner nodics.kickoff
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { test } = require("node:test");
@@ -25,11 +26,9 @@ const { test } = require("node:test");
 const projectRoot = path.resolve(__dirname, "..");
 const configuration = require("./helpers/configuration");
 const { frameworkRoot } = configuration;
-const foundation = path.join(frameworkRoot, "nodics.foundation/modules");
-const projection = require(path.join(foundation, "nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-const nSystem = require(path.join(foundation, "nSystem/src/service/operations/defaultLocalResetProviderService"));
-const coordinator = require(path.join(frameworkRoot,
-  "nodics.platform/modules/backoffice/src/service/operations/defaultBackofficeLocalResetCoordinatorService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
+const nSystem = require(ownerArtifact(frameworkRoot, 'system', 'defaultLocalResetProviderService'));
+const coordinator = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeLocalResetCoordinatorService'));
 const retiredScope = require("./fixtures/nativeLiveResetScopeBeforeRetirement.json");
 
 test("Native Local inherits disabled empty live reset without loading retired scope evidence", async (context) => {

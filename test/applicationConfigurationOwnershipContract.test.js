@@ -10,6 +10,7 @@
  */
 
 "use strict";
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 // Frozen reviewed fixture, not deployed authority or configuration-derived access.
 const { permissions: runtimePermissions } = require("./helpers/runtimeAssignments");
 
@@ -33,10 +34,8 @@ const {
 
 
 test("Native Circa derives the browser storefront and keeps the governed Telegram destination", async (t) => {
-  const owner = require(path.join(frameworkRoot,
-    "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteOutcomeCommunicationService"));
-  const router = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nRouter/src/service/defaultHttpHardeningService"));
+  const owner = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteOutcomeCommunicationService'));
+  const router = require(ownerArtifact(frameworkRoot, 'router', 'defaultHttpHardeningService'));
   const previous = { CONFIG: global.CONFIG, SERVICE: global.SERVICE, NODICS: global.NODICS };
   t.after(() => {
     for (const [key, value] of Object.entries(previous)) {
@@ -64,12 +63,9 @@ test("Native Circa derives the browser storefront and keeps the governed Telegra
   };
   global.SERVICE = {
     DefaultHttpHardeningService: router,
-    DefaultModuleService: require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nService/src/service/module/defaultModuleService")),
-    DefaultEWasteExperienceService: require(path.join(frameworkRoot,
-      "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteExperienceService")),
-    DefaultEWasteJourneyService: require(path.join(frameworkRoot,
-      "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteJourneyService")),
+    DefaultModuleService: require(ownerArtifact(frameworkRoot, 'nService', 'defaultModuleService')),
+    DefaultEWasteExperienceService: require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteExperienceService')),
+    DefaultEWasteJourneyService: require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteJourneyService')),
     DefaultWastePersistenceService: { context: ({ tenant }) => ({ tenant }) },
     DefaultEWasteJourneyPolicyService: { get: async ({ tenant, query, options }) => {
       assert.equal(tenant, policy.tenant);
@@ -193,8 +189,8 @@ test("Native Waste selects reviewed sale admission and canonical evidence withou
   assert.deepEqual(principalApproval.entries, ["apiAdmin"]);
   const settings = runtime.eWaste.marketplace.digitalOwnership;
   assert.equal(settings.customerEvidenceApiName, undefined);
-  const client = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/utils/utils"));
-  const route = require(path.join(frameworkRoot, "nodics.platform/modules/profile/src/router/routers")).profile.references.customerEvidence;
+  const client = require(ownerArtifact(frameworkRoot, 'eWaste', 'utils', 'utils'));
+  const route = require(ownerArtifact(frameworkRoot, 'profile', 'routers', 'router')).profile.references.customerEvidence;
   assert.deepEqual(client.saleCustomer(settings), { moduleName: "profile", methodName: route.method, apiName: route.key });
   assert.equal(client.saleCustomer({ ...settings, customerEvidenceApiName: "/other" }), undefined);
   assert.equal(runtime.eWaste.marketplace.digitalOwnership.businessCallers, undefined);
@@ -228,8 +224,7 @@ test("Native Waste selects reviewed sale admission and canonical evidence withou
   const loyalty = loadRuntime("commerceServer", "kickoffLocal");
   assert.equal(loyalty.apiExposure.categories.loyaltyInternal.enabled, true);
   assert.equal(loyalty.loyalty?.api?.readEvidence, undefined);
-  const wallet = require(path.join(frameworkRoot,
-    "nodics.loyalty/modules/loyaltyWallet/src/schemas/schemas")).loyaltyWallet;
+  const wallet = require(ownerArtifact(frameworkRoot, 'loyaltyWallet', 'schemas', 'schemas')).loyaltyWallet;
   assert.equal(wallet.loyaltyWalletRuntimeReceiverApproval.runtimeReceiverApprovalScopes.readEvidence, null);
   assert.deepEqual(
     reviewedReceiverApproval("commerceReceiverApprovals").policies
@@ -317,10 +312,8 @@ test("Local communication policy follows the selected Process runtime without ac
 test("Native Feedback follows its owner gate and Testimonial follows its registered surface", async (t) => {
   const runtime = loadRuntime("processServer", "kickoffLocal");
   const source = require("../envs/kickoffLocal/processServer/config/properties");
-  const operation = require(path.join(frameworkRoot,
-    "nodics.engagement/modules/customerFeedback/src/service/defaultCustomerFeedbackOperationService"));
-  const testimonial = require(path.join(frameworkRoot,
-    "nodics.engagement/modules/testimonial/src/service/defaultTestimonialBackofficeCapabilityService"));
+  const operation = require(ownerArtifact(frameworkRoot, 'customerFeedback', 'defaultCustomerFeedbackOperationService'));
+  const testimonial = require(ownerArtifact(frameworkRoot, 'testimonial', 'defaultTestimonialBackofficeCapabilityService'));
   const prior = { CONFIG: global.CONFIG, SERVICE: global.SERVICE };
   t.after(() => Object.assign(global, prior));
   global.CONFIG = { get: (key) => runtime[key] };
@@ -334,8 +327,7 @@ test("Native Feedback follows its owner gate and Testimonial follows its registe
   assert.equal(runtime.engagement?.capabilities?.customerReview, undefined);
   assert.equal(runtime.engagement?.capabilities?.customerFeedback, undefined);
   assert.ok(testimonial.getCapability().enabled);
-  const activation = require(path.join(frameworkRoot,
-    "nodics.engagement/modules/engagementCore/src/service/defaultEngagementCapabilityActivationService"));
+  const activation = require(ownerArtifact(frameworkRoot, 'engagementCore', 'defaultEngagementCapabilityActivationService'));
   const approval = reviewedReceiverApproval("processEngagementActivationApprovals");
   const records = new Map();
   global.SERVICE.DefaultEngagementCapabilityActivationService = activation;
@@ -372,8 +364,7 @@ test("Native Feedback follows its owner gate and Testimonial follows its registe
 test("Native application baselines follow selection and consuming role", async (t) => {
   const environment = "kickoffLocal";
   const platform = loadRuntime("platformServer", environment, { NODICS_AGORA_DOMAINS: "all" });
-  const projection = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+  const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
   const previous = process.env.NODICS_AGORA_DOMAINS;
   t.after(() => {
     if (previous === undefined) delete process.env.NODICS_AGORA_DOMAINS;
@@ -423,8 +414,7 @@ test("Native application baselines follow selection and consuming role", async (
     const profile = applicationProfile(platform, "agoraapparel");
     assert.ok(!profile || profile.enabled === false);
   }
-  const bindings = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nConfig/src/service/defaultConfigurationBindingService"));
+  const bindings = require(ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService'));
   const replacement = bindings.merge(platform, {
     backofficeApplicationInitialization: { profiles: { $config: "replace", value: { agoraapparel: {} } } },
   });
@@ -437,7 +427,7 @@ test("Native Waste policy stays role-scoped and transport stays deployment-owned
   const waste = loadRuntime("wasteServer", "kickoffLocal");
   assert.equal(waste.wasteSubmission.metadataSuggestion.enabled, null);
   const { circaJourneyPhotoPolicy } = require("../modules/circa.ewaste/data/sample-v001/journey-photo-policy/records/circaEWasteJourneyPhotoPolicyData");
-  const photo = require(path.join(frameworkRoot, "nodics.waste/modules/wasteSubmission/src/service/defaultWastePhotoMetadataProviderService"));
+  const photo = require(ownerArtifact(frameworkRoot, 'wasteSubmission', 'defaultWastePhotoMetadataProviderService'));
   const globals = { CONFIG: global.CONFIG };
   t.after(() => Object.assign(global, globals));
   global.CONFIG = { get: key => waste[key] };
@@ -450,8 +440,7 @@ test("Native Waste policy stays role-scoped and transport stays deployment-owned
   assert.equal(waste.eWaste.application.projectModuleName, "circa.ewaste");
   assert.equal(waste.eWaste.conversation.project, undefined);
   assert.equal(waste.eWaste.conversation.adapter, undefined);
-  const provider = require(path.join(frameworkRoot,
-    "nodics.copilot/modules/copilotProviders/modules/copilotProvider/src/service/defaultCopilotProviderService"));
+  const provider = require(ownerArtifact(frameworkRoot, 'copilotProvider', 'defaultCopilotProviderService'));
   const guidance = provider.getEffectiveConfiguration({ configuration: waste.copilot.providers,
     profile: waste.eWaste.conversation.profile, deriveLocalChatAdapter: true });
   assert.equal(guidance.adapterName, "ollama");
@@ -515,14 +504,14 @@ test(
     const authored = require("../envs/kickoffLocal/platformServer/config/properties");
     assert.equal(authored.copilot.providers, undefined);
     const configuration = loadRuntime("platformServer", "kickoffLocal").copilot;
-    const orchestration = require(path.join(frameworkRoot, "nodics.copilot/modules/copilotCore/src/service/defaultCopilotOrchestrationService"));
+    const orchestration = require(ownerArtifact(frameworkRoot, 'copilotCore', 'defaultCopilotOrchestrationService'));
     const providers = orchestration.providerConfiguration(configuration);
     const providerRoot = path.join(frameworkRoot, "nodics.copilot/modules/copilotProviders/modules/copilotProvider");
-    const usage = require(path.join(providerRoot, "src/service/defaultCopilotUsageService"));
+    const usage = require(ownerArtifact(frameworkRoot, 'copilotProvider', 'defaultCopilotUsageService'));
     const { platformBudget } = require(path.join(providerRoot, "data/manifest.json")).sections;
     const defaults = require(path.join(providerRoot, "data/init-v001/records/accounting/copilotBootstrapBudget.json"));
     assert.equal(usage.validate(providers.accounting), providers.accounting);
-    const provider = require(path.join(frameworkRoot, "nodics.copilot/modules/copilotProviders/modules/copilotProvider/src/service/defaultCopilotProviderService"));
+    const provider = require(ownerArtifact(frameworkRoot, 'copilotProvider', 'defaultCopilotProviderService'));
     assert.equal(providers.enabled, true);
     assert.equal(provider.selectDefaultAdapter(providers), "ollama");
     for (const key of ["tenantLimit", "enterprises", "enabled"])

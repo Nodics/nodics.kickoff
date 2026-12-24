@@ -13,13 +13,14 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaE07OperationalInstructions @description Checks two reviewed E07 source selections against canonical capture and immutable contribution readers; never calls runtime APIs. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const root = path.resolve(__dirname, "..");
 const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const owner = path.join(framework, "nodics.commerce/modules/baseCommerce/modules/promotion");
-const publication = require(path.join(owner, "src/service/defaultPromotionPublicationService"));
-const draft = require(path.join(owner, "src/service/defaultPromotionDraftService"));
+const publication = require(ownerArtifact(framework, 'promotion', 'defaultPromotionPublicationService'));
+const draft = require(ownerArtifact(framework, 'promotion', 'defaultPromotionDraftService'));
 const manifest = require("../data/manifest.json");
 const selected = require("./fixtures/circaE07OperationalSelection.json");
 const sha = value => crypto.createHash("sha256").update(value).digest("hex");
@@ -31,7 +32,7 @@ test.beforeEach(t => {
   const saved = { CONFIG: global.CONFIG, SERVICE: global.SERVICE, CLASSES: global.CLASSES, NODICS: global.NODICS };
   t.after(() => Object.assign(global, saved));
   global.CONFIG = { get: () => require(path.join(owner, "config/properties")).promotion };
-  global.SERVICE = { DefaultCouponOfferService: require(path.join(owner, "src/service/defaultCouponOfferService")) };
+  global.SERVICE = { DefaultCouponOfferService: require(ownerArtifact(framework, 'promotion', 'defaultCouponOfferService')) };
   global.CLASSES = { NodicsError: class extends Error { constructor(code) { super(code); this.code = code; } } };
 });
 
@@ -104,7 +105,7 @@ test("actual nImport reader and Promotion parser verify new bytes without import
   CONFIG.get = key => key === "promotion" ? require(path.join(owner, "config/properties")).promotion : get(key);
   CONFIG.get("data").dataReleases.installers.PROMOTION_CAMPAIGN_ISSUANCE = "DefaultPromotionSetupContributionService";
   SERVICE.DefaultDataReleaseService = ports.service;
-  const setup = require(path.join(owner, "src/service/defaultPromotionSetupContributionService"));
+  const setup = require(ownerArtifact(framework, 'promotion', 'defaultPromotionSetupContributionService'));
   SERVICE.DefaultPromotionSetupContributionService = setup;
   const releases = ports.service.discoverReleases("sample");
   for (const phase of ["Budget", "Issuance"]) {

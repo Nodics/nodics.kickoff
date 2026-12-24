@@ -19,11 +19,11 @@
 
 
 "use strict";
-const path = require("node:path");
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const { frameworkRoot } = require("../../../test/helpers/configuration");
 const test = require("node:test"),
   assert = require("node:assert/strict");
-const guidance = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteGuidanceService"));
+const guidance = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteGuidanceService'));
 let draft, providerCalls;
 test.beforeEach(() => {
   draft = {
@@ -55,7 +55,7 @@ test.beforeEach(() => {
       },
     },
     DefaultEWasteConversationService: {
-      ...require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteConversationService")),
+      ...require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteConversationService')),
     },
   };
 });

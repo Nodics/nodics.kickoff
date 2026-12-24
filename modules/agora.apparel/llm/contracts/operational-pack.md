@@ -170,7 +170,7 @@ fixtures must be labelled as such; they never qualify physical handover or goods
 ## Verification boundary
 
 Run `node --test modules/agora.apparel/test/apparelOperationalPack.test.js`,
-`npm run test:data-ownership`, and `npm run test:multi-domain` from Kickoff.
+`npm exec -- nodics test:suite --suite=project:data-ownership`, and `npm exec -- nodics test:suite --suite=project:multi-domain` from Kickoff.
 Framework Inventory tests verify atomicity, ambiguity, authority, installed-index
 checks and replay using independent generated-service ports. nImport and
 BackOffice tests verify immutable-byte qualification and ordered phases.

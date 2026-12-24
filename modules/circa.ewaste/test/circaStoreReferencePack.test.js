@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaStoreReferencePack @description Exercises isolated Store release selection, canonical nImport record handoff and fail-closed receipt boundaries without live persistence. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
@@ -207,10 +208,7 @@ test("canonical release dispatch composes actual Store records and forwards only
       };
       const initializer = {
         ...require(
-          path.join(
-            importRoot,
-            "src/service/system/defaultSystemDataImportInitializerService",
-          ),
+          ownerArtifact(framework, 'import', 'defaultSystemDataImportInitializerService'),
         ),
         LOG: { debug() {} },
       };
@@ -238,10 +236,7 @@ test("canonical release dispatch composes actual Store records and forwards only
       ]);
       const dataset = header.dataFiles.circaStoreData_js;
       const processor = require(
-        path.join(
-          importRoot,
-          "../jsImport/src/service/init/defaultJsFileDataProcessService",
-        ),
+        ownerArtifact(framework, 'jsImport', 'defaultJsFileDataProcessService'),
       );
       const records = await processor.handleFiles(
         {},
@@ -250,16 +245,10 @@ test("canonical release dispatch composes actual Store records and forwards only
       );
       assert.deepEqual(records, source);
       const modelProcessor = require(
-        path.join(
-          importRoot,
-          "src/service/process/model/defaultModelImportProcessService",
-        ),
+        ownerArtifact(framework, 'import', 'defaultModelImportProcessService'),
       );
       header.rawSchema = require(
-        path.join(
-          framework,
-          "nodics.commerce/modules/baseCommerce/modules/store/src/schemas/schemas",
-        ),
+        ownerArtifact(framework, 'store', 'schemas', 'schemas'),
       ).store;
       await modelProcessor.insertLocalSchemaModel(
         { ...input, header },
@@ -268,7 +257,7 @@ test("canonical release dispatch composes actual Store records and forwards only
     },
   });
   SERVICE.DefaultImportUtilityService = require(
-    path.join(importRoot, "src/service/import/defaultImportUtilityService"),
+    ownerArtifact(framework, 'import', 'defaultImportUtilityService'),
   );
   NODICS.getIndexedModules = () => new Map([[0, moduleOwner]]);
   NODICS.isModuleActive = () => true;
@@ -365,16 +354,10 @@ test("selecting retired snapshot release with Stores rejects the whole plan befo
     promotion: "DefaultPromotionOperationService",
   };
   SERVICE.DefaultInventoryOperationService = require(
-    path.join(
-      framework,
-      "nodics.commerce/modules/baseCommerce/modules/inventory/src/service/defaultInventoryOperationService",
-    ),
+    ownerArtifact(framework, 'inventory', 'defaultInventoryOperationService'),
   );
   SERVICE.DefaultPromotionOperationService = require(
-    path.join(
-      framework,
-      "nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultPromotionOperationService",
-    ),
+    ownerArtifact(framework, 'promotion', 'defaultPromotionOperationService'),
   );
   for (const operation of ["preflight", "execute"])
     await assert.rejects(
@@ -397,10 +380,7 @@ test("canonical accelerator guides resolve the Store move and retain matching se
     "nodics.accelerators/modules/waste/modules/eWaste",
   );
   const contract = require(
-    path.join(
-      framework,
-      "nodics.foundation/modules/nTooling/src/service/defaultApplicationDocumentationContractService",
-    ),
+    ownerArtifact(framework, 'nTooling', 'defaultApplicationDocumentationContractService'),
   );
   const release = contract.readDocumentationRelease(root, "documentation");
   const components = contract.readReleaseRecords(release, "Component").records;

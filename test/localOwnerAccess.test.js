@@ -18,15 +18,14 @@
  * @owner nodics.kickoff
  * @override Extend the expected placements when a local owner or role changes. Never enroll a real tenant here.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-const contracts = require(path.join(frameworkRoot,
-  "nodics.platform/modules/backoffice/src/service/contract/defaultBackofficeContractService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
+const contracts = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeContractService'));
 const controls = new Map();
 const historical = new Map();
 

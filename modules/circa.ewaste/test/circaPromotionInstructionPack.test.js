@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaPromotionInstructionPack @description Verifies approved Circa source terms, immutable issuer instructions and canonical owner reads without installed or live acceptance claims. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const fs = require("node:fs");
@@ -22,14 +23,14 @@ const moduleRoot = path.resolve(__dirname, "..");
 const dataRoot = path.join(moduleRoot, "data");
 const { frameworkRoot: framework } = require("../../../test/helpers/configuration");
 const promotionRoot = path.join(framework, "nodics.commerce/modules/baseCommerce/modules/promotion");
-const publication = require(path.join(promotionRoot, "src/service/defaultPromotionPublicationService"));
+const publication = require(ownerArtifact(framework, 'promotion', 'defaultPromotionPublicationService'));
 test.beforeEach(t => {
   const prior = { CONFIG: global.CONFIG, SERVICE: global.SERVICE };
   t.after(() => Object.assign(global, prior));
   global.CONFIG = { get: () => require(path.join(promotionRoot, "config/properties")).promotion };
-  global.SERVICE = { DefaultCouponOfferService: require(path.join(promotionRoot, "src/service/defaultCouponOfferService")) };
+  global.SERVICE = { DefaultCouponOfferService: require(ownerArtifact(framework, 'promotion', 'defaultCouponOfferService')) };
 });
-const setup = require(path.join(promotionRoot, "src/service/defaultPromotionSetupContributionService"));
+const setup = require(ownerArtifact(framework, 'promotion', 'defaultPromotionSetupContributionService'));
 const proposal = require("./fixtures/circaDemoPolicyProposal.json");
 const manifest = require("../data/manifest.json");
 const plan = require("../data/sample-v001/publication/records/publicationPlan.json");
@@ -178,7 +179,7 @@ test("all exact ITEM source bundles pass the canonical owner shape without claim
   global.CONFIG = { get: () => ({ merchantBenefits: { enabled: true, qualified: true, itemEvidenceService: "IsolatedItemEvidence" } }) };
   let evaluations = 0;
   global.SERVICE = { IsolatedItemEvidence: { evaluate: () => { evaluations++; throw new Error("No delivery in source test"); } } };
-  const items = require(path.join(promotionRoot, "src/service/defaultPromotionItemBenefitService"));
+  const items = require(ownerArtifact(framework, 'promotion', 'defaultPromotionItemBenefitService'));
   const campaigns = policies.filter(row => row.actions.benefitType === "ITEM");
   assert.equal(campaigns.length, 29);
   for (const row of campaigns) assert.deepEqual(items.assertPolicy(row), items.items(row.actions.items));
@@ -203,7 +204,7 @@ test("declarative signed selections map exact releases and never import the cons
 
 test("separate issuer review instructions retain exact benefit purpose in the canonical consent projection", () => {
   const review = require("./fixtures/circaIssuerConsentReviewInstructions.json");
-  const consent = require(path.join(promotionRoot, "src/service/defaultCouponSellerAuthorizationService"));
+  const consent = require(ownerArtifact(framework, 'promotion', 'defaultCouponSellerAuthorizationService'));
   assert.equal(review.operationalAuthority, false);
   assert.equal(review.grantsImported, false);
   assert.equal(review.owner, "DefaultCouponSellerAuthorizationService");
@@ -222,7 +223,7 @@ test("separate issuer review instructions retain exact benefit purpose in the ca
 });
 
 test("new source captures retain approved fixed terms and fingerprint any expiry change", () => {
-  const schema = require(path.join(promotionRoot, "src/schemas/schemas"));
+  const schema = require(ownerArtifact(framework, "promotion", "schemas", "schemas"));
   assert.equal(schema.promotion.promotion.definition.purchasedCouponPolicy.type, "object");
   for (const row of policies) {
     const scope = { tenant: row.tenant, enterpriseCode: row.enterpriseCode };
@@ -266,8 +267,8 @@ test("only the exact Online policy and authorized issuer can resolve a Sample bu
   const prior = { CONFIG: global.CONFIG, SERVICE: global.SERVICE, CLASSES: global.CLASSES };
   t.after(() => Object.assign(global, prior));
   global.CLASSES = { NodicsError: class extends Error { constructor(code) { super(code); this.code = code; } } };
-  const admission = require(path.join(promotionRoot, "src/service/defaultPromotionBudgetAdmissionService"));
-  const offers = require(path.join(promotionRoot, "src/service/defaultCouponOfferService"));
+  const admission = require(ownerArtifact(framework, 'promotion', 'defaultPromotionBudgetAdmissionService'));
+  const offers = require(ownerArtifact(framework, 'promotion', 'defaultCouponOfferService'));
   const defaults = require(path.join(promotionRoot, "config/properties")).promotion;
   global.CONFIG = { get: () => ({ ...defaults, publication: { ...defaults.publication, runtimeRole: "ONLINE" } }) };
   let records, roots;

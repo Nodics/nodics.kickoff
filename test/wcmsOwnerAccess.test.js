@@ -18,15 +18,14 @@
  * @owner nodics.kickoff
  * @override Extend the expected placements when a local owner or role changes. Never enroll a real tenant here.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
 const { frameworkRoot } = require("./helpers/configuration");
 const projectRoot = path.resolve(__dirname, "..");
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
-const controller = require(path.join(frameworkRoot,
-  "nodics.wcms/modules/media/src/controller/storage/defaultCustomerMediaController"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
+const controller = require(ownerArtifact(frameworkRoot, 'media', 'defaultCustomerMediaController', 'controller'));
 const controls = new Map();
 const historical = new Map();
 
@@ -213,7 +212,7 @@ test("WCMS protects both receivers without Samples and isolates customer intake 
   for (const server of ["wcmsStagedServer", "wcmsOnlineServer"]) {
     await projection.resolve({ projectRoot, frameworkRoot, environment: "kickoffLocal", server });
     assert.equal(NODICS.getModule("media").rawSchema.mediaOperationControl.super, "runtimeOperationControl");
-    const interceptors = require(path.join(frameworkRoot, "nodics.wcms/modules/media/src/interceptors/interceptors"));
+    const interceptors = require(ownerArtifact(frameworkRoot, 'media', 'interceptors', 'interceptors'));
     for (const [trigger, guard] of [["preGet", "guardRead"], ["preSave", "guardSave"], ["preUpdate", "guardUpdate"], ["preRemove", "fail"]]) {
       assert.equal(interceptors["mediaOperationControl" + trigger].handler, "DefaultRuntimeReceiverApprovalService." + guard);
       assert.throws(() => SERVICE.DefaultRuntimeReceiverApprovalService[guard]({}));

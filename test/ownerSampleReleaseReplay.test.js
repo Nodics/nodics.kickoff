@@ -17,6 +17,7 @@
  * @override Retain historical source and approved decision bytes when a later Sample changes its authoring format.
  */
 "use strict";
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
@@ -25,8 +26,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const test = require("node:test");
 const { assertNoKickoffCoreData, frameworkRoot, reviewedReceiverApproval } = require("./helpers/configuration");
-const approvals = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
+const approvals = require(ownerArtifact(frameworkRoot, 'auth', 'defaultRuntimeReceiverApprovalService'));
 
 const root = path.resolve(__dirname, "..");
 const archive = fs.readFileSync(path.join(__dirname, "evidence/owner-sample-replay/previous-release-zero.tar.gz"));
@@ -250,8 +250,7 @@ test("historical Circa identity and Pricing stage pins resolve from their exact 
       .trim().split("\n"));
     return { file, paths };
   });
-  const reader = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
+  const reader = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
   const identity = new Set(["circa.ewaste:profile", "circa.ewaste:operations"]);
   const prices = new Set(["circa.ewaste:commerce", "circa.ewaste:circaGreenPerksOutletCommerce",
     "circa.ewaste:circaLoopCycleOutletCommerce", "circa.ewaste:circaRenewWorksOutletCommerce"]);

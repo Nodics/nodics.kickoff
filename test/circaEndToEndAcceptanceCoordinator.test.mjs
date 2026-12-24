@@ -23,7 +23,10 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import {
+import { ownerArtifact, selectedFramework } from 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration.js';
+const projectRoot = fileURLToPath(new URL("..", import.meta.url));
+const frameworkRoot = selectedFramework(projectRoot);
+const {
   ACCEPTANCE_STATUSES,
   CIRCA_SCENARIOS,
   OWNER_OPERATIONS,
@@ -34,11 +37,11 @@ import {
   redactText,
   resolveExecutionRoots,
   runCircaEndToEndAcceptance,
-} from "../scripts/acceptance/defaultProjectCircaEndToEndAcceptanceService.mjs";
-import { inspectCircaDigitalBundlePublicationPrerequisite } from "../scripts/acceptance/prerequisites/circaDigitalBundlePublicationPrerequisite.mjs";
-import { restartCircaCommunicationRuntime } from "../scripts/acceptance/adapters/circaCommunicationRuntimeRestartAdapter.mjs";
+  inspectCircaDigitalBundlePublicationPrerequisite,
+  restartCircaCommunicationRuntime,
+} = await import(pathToFileURL(ownerArtifact(frameworkRoot, 'eWaste', 'defaultCircaAcceptanceService.mjs')).href);
 
-const roots = { projectRoot: "/project", frameworkRoot: "/framework" };
+const roots = { projectRoot: "/project", frameworkRoot: "/framework", environmentCode: 'kickoffLocal' };
 const require = createRequire(import.meta.url);
 
 test("the coordinator and its adapters honor a Framework root relative to the selected project", async t => {
@@ -55,13 +58,11 @@ test("the coordinator and its adapters honor a Framework root relative to the se
   // Neither owner module is installed in this selected checkout.
   const missingSelectedOwner = error =>
     error.code === "ERR_MODULE_NOT_FOUND" && error.message.includes(selected);
-  const { advanceRepublish } = await import("../scripts/acceptance/adapters/circaBiddingRepublishAdapter.mjs");
+  const { advanceRepublish } = await import(pathToFileURL(ownerArtifact(frameworkRoot, 'bidding', 'defaultBiddingRepublishAcceptanceService.mjs')).href);
   await assert.rejects(advanceRepublish({}, { environment }), missingSelectedOwner);
   await assert.rejects(restartCircaCommunicationRuntime(roots), missingSelectedOwner);
 });
 
-const projectRoot = fileURLToPath(new URL("..", import.meta.url));
-const frameworkRoot = require("./helpers/configuration").frameworkRoot;
 const foundationRoot = path.join(frameworkRoot, "nodics.foundation");
 const sourceRoots = { projectRoot, frameworkRoot };
 
@@ -206,6 +207,7 @@ test("owner execution delegates through the framework bridge with kickoffLocal c
   const result = executeOwnerOperation(
     OWNER_OPERATIONS["waste-backoffice-observation"],
     {
+      environmentCode: "kickoffLocal",
       projectRoot: "/project",
       frameworkRoot: "/framework",
       runId: "run-bridge",
@@ -237,6 +239,7 @@ test("Circa publication delegates to Product with the named project-owned accept
   executeOwnerOperation(
     OWNER_OPERATIONS["commerce-publication"],
     {
+      environmentCode: "kickoffLocal",
       projectRoot: "/project",
       frameworkRoot: "/framework",
       runId: "run-publication",
@@ -265,6 +268,7 @@ test("Circa checkout delegates to Loyalty with the named project-owned acceptanc
   executeOwnerOperation(
     OWNER_OPERATIONS["loyalty-reward-checkout"],
     {
+      environmentCode: "kickoffLocal",
       projectRoot: "/project",
       frameworkRoot: "/framework",
       runId: "run-loyalty-checkout",
@@ -304,7 +308,6 @@ test("new Circa owner operations retain project selections outside framework def
   assert.deepEqual(OWNER_OPERATIONS["bidding-auction"].arguments, [
     "--execute",
     "--selection=scripts/acceptance/fixtures/circa-bidding-auction.json",
-    "--republish-adapter=scripts/acceptance/adapters/circaBiddingRepublishAdapter.mjs",
   ]);
   assert.equal(
     OWNER_OPERATIONS["digital-whole-bundle-gift"].command,
@@ -387,7 +390,7 @@ test("E12 composes Digital, Cron and Communication in owner-contract order", () 
   );
   assert.equal(
     OWNER_OPERATIONS["coupon-reminder-communication-restart"].adapter,
-    "scripts/acceptance/adapters/circaCommunicationRuntimeRestartAdapter.mjs",
+    "restart-communication-topology",
   );
   assert.deepEqual(
     OWNER_OPERATIONS["coupon-reminder-communication-inspect"].arguments,
@@ -401,10 +404,7 @@ test("E12 composes Digital, Cron and Communication in owner-contract order", () 
 
 test("E12 owner commands resolve from their framework modules", () => {
   const commands = require(
-    path.join(
-      foundationRoot,
-      "modules/nTooling/src/service/command/defaultProjectCommandService",
-    ),
+    ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectCommandService'),
   ).resolveCommands(projectRoot);
   for (const command of [
     "acceptance:digital-coupon-reminder-source",
@@ -436,10 +436,7 @@ test("E17 composes the canonical nTooling recovery coordinator after baseline ev
 
 test("E17 owner command resolves from nTooling and receives the stable coordinator run id", () => {
   const commands = require(
-    path.join(
-      foundationRoot,
-      "modules/nTooling/src/service/command/defaultProjectCommandService",
-    ),
+    ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectCommandService'),
   ).resolveCommands(projectRoot);
   assert.equal(
     commands["acceptance:write-recovery-resilience"].type,
@@ -454,6 +451,7 @@ test("E17 owner command resolves from nTooling and receives the stable coordinat
   executeOwnerOperation(
     OWNER_OPERATIONS["write-recovery-resilience"],
     {
+      environmentCode: "kickoffLocal",
       projectRoot: "/project",
       frameworkRoot: "/framework",
       runId: "circa-e17-run",
@@ -800,10 +798,7 @@ test("publication prerequisites require only selected source components, never f
 
 test("E01 and E08 owner commands resolve from framework modules", () => {
   const commands = require(
-    path.join(
-      foundationRoot,
-      "modules/nTooling/src/service/command/defaultProjectCommandService",
-    ),
+    ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectCommandService'),
   ).resolveCommands(projectRoot);
   for (const command of [
     "acceptance:enterprise-actor-owner",
@@ -818,10 +813,7 @@ test("E01 and E08 owner commands resolve from framework modules", () => {
 
 test("E07 and E09 resolve their exact Checkout Core owner commands", () => {
   const commands = require(
-    path.join(
-      foundationRoot,
-      "modules/nTooling/src/service/command/defaultProjectCommandService",
-    ),
+    ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectCommandService'),
   ).resolveCommands(projectRoot);
   for (const command of [
     "acceptance:coupon-acquisition",
@@ -980,10 +972,7 @@ test("Circa participant transfer fixture selects canonical demo owners and the L
   const loyaltyRoot = path.join(frameworkRoot, "nodics.loyalty");
   const owner = await import(
     pathToFileURL(
-      path.join(
-        loyaltyRoot,
-        "modules/loyaltyWallet/src/service/acceptance/defaultLoyaltyParticipantTransferAcceptanceService.mjs",
-      ),
+      ownerArtifact(frameworkRoot, 'loyaltyWallet', 'defaultLoyaltyParticipantTransferAcceptanceService.mjs'),
     ).href
   );
   assert.deepEqual(
@@ -1249,7 +1238,7 @@ test("all Circa operations use owner commands or the explicit topology restart",
       (operation) =>
         operation.command?.startsWith("acceptance:") ||
         operation.adapter ===
-          "scripts/acceptance/adapters/circaCommunicationRuntimeRestartAdapter.mjs",
+          "restart-communication-topology",
     ),
     true,
   );
@@ -1274,7 +1263,7 @@ test("E17 never infers fault, restart or checkpoint approval from a selected pla
   assert.throws(() => parseArguments(["--scenario=E01", "--approve-restarts"]), /Recovery approvals require/);
   const calls = [];
   const inspect = controls => runCircaEndToEndAcceptance(parseArguments([...argv, ...controls]), {
-    roots: { projectRoot: isolated, frameworkRoot },
+    roots: { projectRoot: isolated, frameworkRoot, environmentCode: "kickoffLocal" },
     executeOperation: async operation => { calls.push(operation); return { exitCode: 0 }; },
   });
   const approvals = ["--approve-operation=first", "--approve-operation=second"];

@@ -18,6 +18,7 @@
  * @layer test
  * @override Preserve exact predecessor members and the original server and role for every projection.
  */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +27,7 @@ const { createHash } = require('node:crypto');
 const { assertNoKickoffCoreData, frameworkRoot } = require('./helpers/configuration');
 const projectRoot = path.resolve(__dirname, '..');
 const evidence = path.join(__dirname, 'evidence/owner-sample-replay/owner-settings');
-const projection = require(frameworkRoot + '/nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService');
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 
 test('retired Circa decisions remain digest-exact only in evidence', () => {
   const archived = path.join(evidence, 'circa.ewaste/data');
@@ -256,10 +257,9 @@ test('Apparel imports only Store choices and honors reviewed changes, withdrawal
 
 /** Exercise the private first-use command without a network listener or an installed write. */
 test('Store review keeps actor, tenant, original receipt, independent permissions and withdrawals',async () => {
-  const framework = value => require(frameworkRoot + '/' + value);
-  const auth = framework('nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService');
-  const order = { ...framework('nodics.commerce/modules/checkout/modules/order/src/service/defaultOrderReviewPolicyService') };
-  const bidding = { ...framework('nodics.commerce/modules/bidding/src/service/defaultBiddingStorePolicyService') };
+  const auth = require(ownerArtifact(frameworkRoot, 'auth', 'defaultRuntimeReceiverApprovalService'));
+  const order = { ...require(ownerArtifact(frameworkRoot, 'order', 'defaultOrderReviewPolicyService')) };
+  const bidding = { ...require(ownerArtifact(frameworkRoot, 'bidding', 'defaultBiddingStorePolicyService')) };
   const original = { decisions:{ DISPUTE:{ stores:[{storeCode:'retained'}],applicationStores:[] } } };
   order.read = async () => structuredClone(original);
   bidding.originalStores = async () => ({});
@@ -464,10 +464,10 @@ test('each active decision workspace matches its exact signed route, role and pe
       const moduleName=name==='loyaltyWallet'?'loyaltyApi':name==='commsSchema'?'commsApi':name;
       const api=NODICS.getRawModule(moduleName);
       await SERVICE.DefaultFrameworkInitializerService.loadControllers(api);
-      const definition=require(path.join(api.path,'src/router/routers.js'))[moduleName].reviewSettings;
+      const definition=require(ownerArtifact(frameworkRoot, moduleName, 'routers', 'router'))[moduleName].reviewSettings;
       const service=name==='commsSchema'?SERVICE.DefaultCommsSchemaAccessBackofficeCapabilityService:SERVICE['Default'+name[0].toUpperCase()+name.slice(1)+'BackofficeCapabilityService'];
       const capability=await service.getCapability();
-      const registry=require(path.join(frameworkRoot,'nodics.platform/modules/backoffice/src/service/contract/defaultBackofficeContractService'));
+      const registry=require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeContractService'));
       assert(registry.validateBackofficeMetadata(capability));
       const items=capability.navigation.filter(x=>x.backendWorkspace?.workspaceCode?.startsWith(name+'.review.'));
       assert.deepEqual(items.map(x=>x.backendWorkspace.viewCode),expected);

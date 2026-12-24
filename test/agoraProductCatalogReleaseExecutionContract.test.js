@@ -7,6 +7,7 @@
 
 "use strict";
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
@@ -32,7 +33,7 @@ async function service() {
   const foundation = (file) => require(path.join(frameworkRoot, "nodics.foundation/modules", file));
   const prepare = foundation("nTooling/test/helpers/projectRuntimePreparation.cjs");
   const runtime = await prepare({ projectRoot, frameworkRoot, environment: "kickoffLocal", server: "commerceStagedServer" });
-  const files = foundation("nConfig/src/service/defaultFilesLoaderService");
+  const files = require(ownerArtifact(frameworkRoot, 'config', 'defaultFilesLoaderService'));
   files.LOG = { debug() {}, info() {}, warn() {}, error() {} };
   const schemas = files.loadFiles("/src/schemas/schemas.js");
   assert(runtime.modules.includes("agora.apparel"), "Agora Apparel must be active in Commerce Staged");

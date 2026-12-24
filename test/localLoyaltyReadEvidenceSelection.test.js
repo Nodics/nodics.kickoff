@@ -14,11 +14,11 @@
  * @layer test
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/localLoyaltyReadEvidenceSelection @description Source-only Local selection acceptance through the real Loyalty endpoint controller/facade and runtime guard. Generated persistence is read-only stubbed; no JWT or installed-runtime claim. @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { frameworkRoot, loadRuntime, reviewedReceiverApproval } = require("./helpers/configuration");
-const foundation = path.join(frameworkRoot, "nodics.foundation");
 const root = path.join(frameworkRoot, "nodics.loyalty");
 const owner = relative => require(path.join(root, relative));
 owner("modules/loyaltyWallet/test/helpers/runtimeEnums")();
@@ -31,7 +31,7 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
   global.CONFIG = { get: key => config[key] };
   global.NODICS = { getEnvironmentName: () => "nodics.kickoff", getSelectedEnvironmentName: () => "kickoffLocal",
     getServerName: () => "commerceServer",
-    getModule: name => ({ rawSchema: owner("modules/loyaltyWallet/src/schemas/schemas")[name] }) };
+    getModule: name => ({ rawSchema: require(ownerArtifact(frameworkRoot, 'loyaltyWallet', 'schemas', 'schemas'))[name] }) };
   global.CLASSES = { NodicsError: class extends Error { constructor(code, message) { super(message); this.code = code; } } };
   const authData = { tokenType: "service", principalType: "service", serviceId: "apiAdmin", principalId: "apiAdmin",
     tenant: "default", entCode: "default", runtimeInstanceId: "kickoff-local-commerce-1",
@@ -40,12 +40,12 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
     modules: ["loyaltyApi"], permissions: ["loyalty.wallet.read"], userGroups: [], groups: [] };
   global.SERVICE = {
     DefaultModuleService: { isLocalModuleActive: name => name === "loyaltyWallet" },
-    DefaultServiceTokenService: require(path.join(foundation, "modules/nAuth/src/service/identity/defaultServiceTokenService")),
-    DefaultRuntimeReceiverApprovalService: require(path.join(foundation, "modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService")),
+    DefaultServiceTokenService: require(ownerArtifact(frameworkRoot, 'auth', 'defaultServiceTokenService')),
+    DefaultRuntimeReceiverApprovalService: require(ownerArtifact(frameworkRoot, 'auth', 'defaultRuntimeReceiverApprovalService')),
     DefaultIdentityGovernanceService: { getSystemAuthData: () => ({ isSystem: true }) },
-    DefaultLoyaltyAmountService: owner("modules/loyaltyCore/src/service/defaultLoyaltyAmountService"),
-    DefaultLoyaltyRewardOperationService: owner("modules/loyaltyWallet/src/service/defaultLoyaltyRewardOperationService"),
-    DefaultLoyaltyReadEvidenceService: owner("modules/loyaltyWallet/src/service/defaultLoyaltyReadEvidenceService"),
+    DefaultLoyaltyAmountService: require(ownerArtifact(frameworkRoot, 'loyaltyCore', 'defaultLoyaltyAmountService')),
+    DefaultLoyaltyRewardOperationService: require(ownerArtifact(frameworkRoot, 'loyaltyWallet', 'defaultLoyaltyRewardOperationService')),
+    DefaultLoyaltyReadEvidenceService: require(ownerArtifact(frameworkRoot, 'loyaltyWallet', 'defaultLoyaltyReadEvidenceService')),
     DefaultLoggerService: { hasPrivateCaptureProtection: () => true },
   };
   const approvalOwner = SERVICE.DefaultRuntimeReceiverApprovalService;
@@ -53,7 +53,7 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
   const approval = reviewedReceiverApproval(release).policies.find(
     row => row.moduleName === "loyaltyWallet" && row.scopeCode === "readEvidence");
   const { section } = require("./evidence/owner-sample-replay/retiredOperatorReleases.json")[release];
-  const importer = require(path.join(foundation, "modules/nData/nImport/import/src/service/release/defaultDataReleaseService"));
+  const importer = require(ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'));
   const adoptionSource = { moduleName: "kickoffCore", releaseCode: "kickoffCore:" + release, version: section.version,
     checksum: importer.releaseFileChecksum(section.files, []) };
   const receiver = { project: "nodics.kickoff", environment: "kickoffLocal", server: "commerceServer",
@@ -75,9 +75,9 @@ test("Local Commerce exact Retail/Online ledger endpoint reads retain owner/prov
     },
   };
   global.FACADE = { DefaultLoyaltyInternalFacade: owner("modules/loyaltyApi/src/facade/defaultLoyaltyInternalFacade") };
-  const controller = owner("modules/loyaltyApi/src/controller/defaultLoyaltyInternalController");
-  const route = owner("modules/loyaltyApi/src/router/routers").loyaltyApi.internal.ledgerEvidence;
-  const security = require(path.join(foundation, "modules/nRouter/src/service/request/defaultSecuredRequestPipelineService"));
+  const controller = require(ownerArtifact(frameworkRoot, 'loyaltyApi', 'defaultLoyaltyInternalController', 'controller'));
+  const route = require(ownerArtifact(frameworkRoot, 'loyaltyApi', 'routers', 'router')).loyaltyApi.internal.ledgerEvidence;
+  const security = require(ownerArtifact(frameworkRoot, 'router', 'defaultSecuredRequestPipelineService'));
   assert.equal(route.key, "/reward-ledger-evidence");
   assert.equal(route.permission, "loyalty.wallet.read");
   assert.equal(route.requestPrivacy.sensitive, true);

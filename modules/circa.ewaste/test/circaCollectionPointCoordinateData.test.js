@@ -18,6 +18,7 @@
  */
 "use strict";
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -29,10 +30,7 @@ test("Circa active data sources are claimed by current manifests with matching p
   const root = path.resolve(__dirname, "../data");
   const manifest = require("../data/manifest.json");
   const releasePolicy = require(
-    path.join(
-      frameworkRoot,
-      "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService",
-    ),
+    ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'),
   );
   releasePolicy.validateRetainedRoots(root, manifest);
   const claimed = new Map([
@@ -63,10 +61,7 @@ const { frameworkRoot } = require("../../../test/helpers/configuration");
 const networkLocations = require("../data/sample-v001/network-locations/records/location/sampleCollectionCentreLocationData");
 
 const { distance } = require(
-  path.join(
-    frameworkRoot,
-    "nodics.location/modules/locationCore/src/service/defaultLocationDistanceService",
-  ),
+  ownerArtifact(frameworkRoot, 'locationCore', 'defaultLocationDistanceService'),
 );
 
 test("Motor City sample collection point stays at First Avenue Mall coordinates", () => {

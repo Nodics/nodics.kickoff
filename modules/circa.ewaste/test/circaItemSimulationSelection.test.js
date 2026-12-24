@@ -12,14 +12,13 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaItemSimulationSelection @description Checks inherited standard staff-recording selection and refusal of unselected integrated delivery for 29 unchanged application bundles; not live redemption acceptance. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
-const path = require("node:path");
 const { test } = require("node:test");
 const { loadRuntime, frameworkRoot } = require("../../../test/helpers/configuration");
-const service = file => require(path.join(frameworkRoot, file));
-const itemOwner = service("nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultPromotionItemBenefitService");
-const simulator = service("nodics.commerce/modules/fulfillment/modules/fulfillmentCore/src/service/defaultFulfillmentItemSimulationService");
-const boundary = service("nodics.commerce/modules/fulfillment/modules/fulfillmentCore/src/service/defaultFulfillmentItemDeliveryEvidenceService");
+const itemOwner = require(ownerArtifact(frameworkRoot, 'promotion', 'defaultPromotionItemBenefitService'));
+const simulator = require(ownerArtifact(frameworkRoot, 'fulfillmentCore', 'defaultFulfillmentItemSimulationService'));
+const boundary = require(ownerArtifact(frameworkRoot, 'fulfillmentCore', 'defaultFulfillmentItemDeliveryEvidenceService'));
 const campaigns = Object.values(require("../data/sample-v001/commerce/records/circaPromotionData"))
   .filter(row => row.actions?.benefitType === "ITEM");
 
@@ -82,7 +81,7 @@ test("native Commerce preserves coupon and ownership admission and inherits Prom
     assert.equal(p.promotion.merchantBenefits.qualified, false);
     assert.equal(p.promotion.merchantBenefits.pricedSource.qualified, false);
     assert.equal(p.digitalCore.merchantRedemption.pricedProvider.qualified, false);
-    assert.equal(p.pricing.merchantEvidence.qualified, undefined);
+    assert.equal(p.pricing.merchantEvidence, undefined);
     assert.equal(p.apiExposure.categories.commerceMerchantPricing.receiverSelected, selected);
     assert.equal(p.digitalCore.digitalOwnership.enabled, null);
     assert.equal(operational.digitalCore, undefined);

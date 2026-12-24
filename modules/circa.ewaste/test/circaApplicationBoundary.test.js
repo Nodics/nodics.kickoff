@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaApplicationBoundary @description Verifies inert Circa composition selects canonical owners and ordered setup releases without project adapters. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const { frameworkRoot } = require("../../../test/helpers/configuration");
 const test = require("node:test"),
   assert = require("node:assert/strict");
@@ -33,7 +34,7 @@ test("Circa setup consumes the linked collection network releases in dependency 
     ["circa.ewaste:network-locations", "wasteServer", "WASTE", "sample"],
     ["circa.ewaste:network-points", "wasteServer", "WASTE", "sample"],
   ];
-  const service = require(path.join(frameworkRoot, "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
+  const service = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
   const steps = service.preparationSteps(profile);
   let previousOrder = 0;
   for (const [code, targetServer, targetRuntimeRole, dataType] of dependencies) {
@@ -72,7 +73,7 @@ test("the single Circa demo requires identity, operations and rewards without by
   const media = packages.find((item) => item.code === "circa.ewaste:media");
   assert.equal(media.manifestModule, "circa.ewaste");
   assert.match(media.manifestPath, /^data\/sample-v001\//);
-  const preparation = require(path.join(frameworkRoot, "nodics.platform/modules/backoffice/src/service/defaultBackofficeApplicationInitializationService"));
+  const preparation = require(ownerArtifact(frameworkRoot, 'backoffice', 'defaultBackofficeApplicationInitializationService'));
   const steps = preparation.preparationSteps(applicationProfile(loadRuntime("platformServer"), "circa"));
   assert(steps.every((item) => item.required !== false));
   assert.equal(
@@ -88,7 +89,7 @@ test("the single Circa demo requires identity, operations and rewards without by
 test("demo module contributes no executable service, controller or route", () => {
   assert.equal(fs.existsSync(path.join(__dirname, "../src")), false);
   const { frameworkRoot, loadRuntime } = require("../../../test/helpers/configuration");
-  const { applicationCode } = require(path.join(frameworkRoot, "nodics.accelerators/modules/waste/modules/eWaste/src/utils/utils"));
+  const { applicationCode } = require(ownerArtifact(frameworkRoot, 'eWaste', 'utils', 'utils'));
   assert.equal(config.eWaste.application.code, "CIRCA_EWASTE");
   const runtime = loadRuntime("wasteServer");
   assert.equal(runtime.eWaste.applicationCode, undefined);

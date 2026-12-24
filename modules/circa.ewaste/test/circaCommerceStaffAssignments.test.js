@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaCommerceStaffAssignments @description Pins predefined additive demo responsibilities, owner import operation and immutable release bytes without assigning live staff. @layer test @owner circa.ewaste */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
@@ -103,8 +104,7 @@ test("actual nImport service resolution refuses an unavailable additive owner op
   });
   global.CLASSES = { DataImportError: class extends Error { constructor(code, message) { super(message); this.code = code; } } };
   global.SERVICE = { DefaultEmployeeService: { saveAll: () => assert.fail("No generic employee replacement fallback") } };
-  const importer = require(path.join(frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/process/model/defaultModelImportProcessService"));
+  const importer = require(ownerArtifact(frameworkRoot, 'import', 'defaultModelImportProcessService'));
   const options = header.profile.circaCommerceStaffAssignmentData.options;
   await assert.rejects(importer.ensureLocalSchemaService({ header: { options } }), { code: "ERR_IMP_00003" });
 });
@@ -134,7 +134,7 @@ test("persisted owner role definitions admit every predefined instruction throug
   t.after(() => Object.assign(global, previous));
   global.CONFIG = { get: name => runtime[name] };
   global.CLASSES = { NodicsError: class extends Error { constructor(code) { super(code); this.code = code; } } };
-  const realOwner = require(path.join(profileRoot, "src/service/employee/defaultEmployeeService"));
+  const realOwner = require(ownerArtifact(frameworkRoot, 'profile', 'defaultEmployeeService'));
   const adopted = instructions.map(row => ({ _id: row.code, code: row.code, loginId: row.loginId,
     active: true, principalType: "human", password: "unchanged-native-password-reference", authVersion: 8,
     metadata: { enterpriseCode: row.enterpriseCode }, userGroups: ["employeeUserGroup", ...row.groupCodes] }));

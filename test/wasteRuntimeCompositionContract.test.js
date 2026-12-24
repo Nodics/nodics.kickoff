@@ -17,6 +17,7 @@ const path = require('node:path');
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module test/wasteRuntimeCompositionContract @description Verifies Kickoff owns a separate local Waste Management server that composes framework Waste and accelerator presets. @layer test @owner nodics.kickoff */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 
 const projectRoot = path.resolve(__dirname, '..');
 
@@ -52,7 +53,7 @@ async function main() {
     assert.equal(NODICS.getSelectedEnvironmentName(), 'kickoffLocal');
     assert.equal(NODICS.getServerName(), 'wasteServer');
     assert.equal(CONFIG.get('runtimeRole').code, 'WASTE');
-    const media = require(path.join(frameworkRoot, 'nodics.wcms/modules/media/config/properties')).media;
+    const media = require(ownerArtifact(frameworkRoot, "media", "properties", "config")).media;
     assert.equal(CONFIG.get('eWaste').preparation.maximumPhotoBytes, media.customerUploads.maximumBytes);
     assert.equal(NODICS.isModuleActive('media'), false);
     assert.equal(CONFIG.get('runtimeRole').roles, undefined, 'Functional ownership comes from the selected module graph');

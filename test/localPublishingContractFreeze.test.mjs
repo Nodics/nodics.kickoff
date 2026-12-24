@@ -17,6 +17,7 @@
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  */
 
+import { ownerArtifact } from 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration.js';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -29,22 +30,13 @@ const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const frameworkRoot = configuration.frameworkRoot;
 const require = createRequire(import.meta.url);
 const probe = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nTooling/src/service/project/defaultProjectConfigurationProbeService.js",
-  ),
+  ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectConfigurationProbeService.js'),
 );
 const contentPacks = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/contentPack/defaultContentPackService.js",
-  ),
+  ownerArtifact(frameworkRoot, 'import', 'defaultContentPackService.js'),
 );
 const baselines = require(
-  path.join(
-    frameworkRoot,
-    "nodics.wcms/modules/cms/src/service/publication/defaultCmsPublicationBaselineService.js",
-  ),
+  ownerArtifact(frameworkRoot, 'cms', 'defaultCmsPublicationBaselineService.js'),
 );
 const releases = [
   {
@@ -90,8 +82,7 @@ const releases = [
   },
 ];
 
-const projection = require(path.join(frameworkRoot,
-  "nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService"));
+const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
 const supportedEnvironments = ["kickoffLocal"];
 const environmentArgument = process.argv.slice(2);
 assert.ok(environmentArgument.length <= 1, "Pass at most one --environment selection");

@@ -12,18 +12,18 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaLoyaltyCheckoutFixtures @description Verifies the Circa-owned Loyalty Reward checkout selection and its effective local configuration. @owner circa.ewaste @layer test */
+import { ownerArtifact } from 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration.js';
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const require = createRequire(import.meta.url);
 const projectRoot = fileURLToPath(new URL("../../..", import.meta.url));
-const foundation = path.join(require("../../../test/helpers/configuration").frameworkRoot, "nodics.foundation");
+const { frameworkRoot } = require("../../../test/helpers/configuration");
 const application = require("../config/properties");
 const declared = require("../../../test/fixtures/acceptance.json").circaLoyaltyRewardCheckout;
-const { readProjectAcceptanceInputs } = await import(path.join(foundation, "modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs"));
+const { readProjectAcceptanceInputs } = await import(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectEnvironmentConfigurationService.mjs'));
 const products = Object.values(
   require("../data/sample-v001/commerce/records/circaProductData"),
 );
@@ -94,10 +94,7 @@ test("Circa fixture selects a current digital coupon with a bounded POINTS price
 
 test("Native command inputs supply the Circa fixture outside startup properties", () => {
   const probe = require(
-    path.join(
-      foundation,
-      "modules/nTooling/src/service/project/defaultProjectConfigurationProbeService",
-    ),
+    ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectConfigurationProbeService'),
   );
   const result = probe.read({
     projectRoot,

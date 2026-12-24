@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test @description Source-only mock sample selection and actual runtime inheritance; no installed adoption. @owner circa.ewaste @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -27,7 +28,7 @@ const hash = file => crypto.createHash("sha256").update(fs.readFileSync(path.joi
 test("E11 Native Commerce inherits Wallet admission for governed Local simulation", () => {
   const shared = require("../../../envs/kickoffLocal/config/properties");
   const commerce = require("../../../envs/kickoffLocal/commerceServer/config/properties");
-  const owner = require(path.join(frameworkRoot, "nodics.loyalty/modules/loyaltyWallet/config/properties")).loyalty.partnerRewardConversion;
+  const owner = require(ownerArtifact(frameworkRoot, "loyaltyWallet", "properties", "config")).loyalty.partnerRewardConversion;
   assert.equal(shared.loyalty?.partnerRewardConversion, undefined);
   assert.equal(commerce.loyalty?.partnerRewardConversion, undefined);
   assert.equal(owner.mock.enabled, null);

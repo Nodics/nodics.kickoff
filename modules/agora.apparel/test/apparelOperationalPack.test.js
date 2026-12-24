@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module agora.apparel/test/apparelOperationalPack @description Verifies complete source coverage and explicit Online ownership of Apparel opening instructions, not live stock or campaign acceptance. @layer test @owner agora.apparel */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -28,8 +29,7 @@ const dataRoot = path.resolve(__dirname, '../data');
 test('Order projects retained Store decisions only for active Apparel ownership', t => {
     const previous = global.SERVICE;
     t.after(() => { global.SERVICE = previous; });
-    const owner = require(path.join(frameworkRoot,
-        'nodics.commerce/modules/checkout/modules/order/src/service/defaultOrderReviewPolicyService'));
+    const owner = require(ownerArtifact(frameworkRoot, 'order', 'defaultOrderReviewPolicyService'));
     assertNoKickoffCoreData();
     const { decisions } = require('../../../test/evidence/owner-sample-replay/axis-administration/kickoffCore/data/sample-v001/order/records/operational/orderReviewPolicy.json');
     for (const selection of ['apparel', 'none']) {
@@ -123,10 +123,10 @@ test('campaign instructions pin exact initial policy and bounded coupon intents 
     const originalService = global.SERVICE, originalConfig = global.CONFIG;
     t.after(() => { global.SERVICE = originalService; global.CONFIG = originalConfig; });
     const promotionRoot = path.join(frameworkRoot, 'nodics.commerce/modules/baseCommerce/modules/promotion');
-    const owner = require(path.join(promotionRoot, 'src/service/defaultCouponOfferService'));
+    const owner = require(ownerArtifact(frameworkRoot, 'promotion', 'defaultCouponOfferService'));
     global.SERVICE = { ...originalService, DefaultCouponOfferService: owner };
     global.CONFIG = { get: key => require(path.join(promotionRoot, 'config/properties'))[key] };
-    const publication = require(path.join(frameworkRoot, 'nodics.commerce/modules/baseCommerce/modules/promotion/src/service/defaultPromotionPublicationService'));
+    const publication = require(ownerArtifact(frameworkRoot, 'promotion', 'defaultPromotionPublicationService'));
     const rows = Object.values(require('../data/sample-v001/commerce/records/agoraApparelPromotionData'));
     const payload = JSON.parse(fs.readFileSync(path.join(dataRoot, 'sample-v001/operations/records/promotionSetup.json')));
     assert.equal(payload.campaigns.length, rows.length); assert.equal(payload.couponBatches.length, rows.length);
@@ -162,8 +162,7 @@ test('campaign instructions pin exact initial policy and bounded coupon intents 
 });
 
 test('selected detached Apparel instructions require current nImport qualification', async () => {
-    const projection = require(path.join(frameworkRoot,
-        'nodics.foundation/modules/nConfig/src/service/defaultDeploymentConfigurationProjectionService'));
+    const projection = require(ownerArtifact(frameworkRoot, 'config', 'defaultDeploymentConfigurationProjectionService'));
     const projectRoot = path.resolve(__dirname, '../../..');
     const project = selection => projection.resolve({ projectRoot, frameworkRoot, environment: 'kickoffLocal',
         server: 'commerceServer', variables: { NODICS_AGORA_DOMAINS: selection } });

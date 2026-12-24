@@ -13,6 +13,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaLocalDemoCreditPack @description Verifies the separate reviewed credit contribution without treating source selection as installed financial acceptance. @owner circa.ewaste @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test"),
   assert = require("node:assert/strict"),
   fs = require("node:fs"),
@@ -27,10 +28,7 @@ const {
   loadRuntime,
 } = require("../../../test/helpers/configuration");
 const releases = require(
-  path.join(
-    frameworkRoot,
-    "nodics.foundation/modules/nData/nImport/import/src/service/release/defaultDataReleaseService",
-  ),
+  ownerArtifact(frameworkRoot, 'import', 'defaultDataReleaseService'),
 );
 const sourceRoot = path.resolve(__dirname, "../data");
 
@@ -210,8 +208,7 @@ test("Retired Retail decisions replay independently outside current Sample disco
     assert.equal(policy.moduleName, "loyaltyWallet");
     assert.equal(policy.action, "ADOPT");
     assert.deepEqual(policy.entries, [{ enterpriseCode: "GREENPERKS_RETAIL", programCode: "circa", rewardTypeCode: "points" }]);
-    const receiver = require(path.join(frameworkRoot,
-      "nodics.foundation/modules/nAuth/src/service/identity/defaultRuntimeReceiverApprovalService"));
+    const receiver = require(ownerArtifact(frameworkRoot, 'auth', 'defaultRuntimeReceiverApprovalService'));
     assert.equal(receiver.digest(policy.entries), policy.digest);
     return section;
   });

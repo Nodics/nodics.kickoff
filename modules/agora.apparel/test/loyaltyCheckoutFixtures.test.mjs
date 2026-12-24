@@ -12,19 +12,19 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module agora.apparel/test/loyaltyCheckoutFixtures @description Verifies application product selections and external fixture bindings. @owner agora.apparel @layer test */
+import { ownerArtifact } from 'nodics.foundation/modules/nTooling/test/helpers/projectConfiguration.js';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const require = createRequire(import.meta.url);
 const projectRoot = fileURLToPath(new URL('../../..', import.meta.url));
-const foundation = path.join(require("../../../test/helpers/configuration").frameworkRoot, "nodics.foundation");
-const bindings = require(path.join(foundation, 'modules/nConfig/src/service/defaultConfigurationBindingService'));
+const { frameworkRoot } = require("../../../test/helpers/configuration");
+const bindings = require(ownerArtifact(frameworkRoot, 'config', 'defaultConfigurationBindingService'));
 const application = require('../config/properties');
 const declared = require('../../../test/fixtures/acceptance.json').loyaltyRewardCheckout.value;
-const { readProjectAcceptanceInputs } = await import(path.join(foundation, 'modules/nTooling/src/service/project/defaultProjectEnvironmentConfigurationService.mjs'));
+const { readProjectAcceptanceInputs } = await import(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectEnvironmentConfigurationService.mjs'));
 const externalFields = [
   ['customerCode', 'NODICS_LOYALTY_CHECKOUT_CUSTOMER_CODE', 'isolated-test-customer'],
   ['walletCode', 'NODICS_LOYALTY_CHECKOUT_WALLET_CODE', 'isolated-test-wallet'],
@@ -71,7 +71,7 @@ test('application fixture never supplies defaults for absent external values', (
 });
 
 test('Platform command inputs resolve the fixture externally without startup properties', () => {
-  const probe = require(path.join(foundation, 'modules/nTooling/src/service/project/defaultProjectConfigurationProbeService'));
+  const probe = require(ownerArtifact(frameworkRoot, 'nTooling', 'defaultProjectConfigurationProbeService'));
   const result = probe.read({ projectRoot, environment: 'kickoffLocal', server: 'platformServer', variables });
   assert.ok(result.modules.includes('agora.apparel'));
   const inputs = readProjectAcceptanceInputs(projectRoot, { environment: "kickoffLocal" }, { server: "platformServer" }, result.properties.tooling?.acceptance || {}, result.properties, variables);

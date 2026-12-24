@@ -7,6 +7,7 @@
 
 "use strict";
 
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const test = require("node:test");
@@ -27,22 +28,13 @@ const commerceSearchRoot = path.join(
 );
 const properties = require(path.join(commerceSearchRoot, "config/properties"));
 const publication = require(
-  path.join(
-    commerceSearchRoot,
-    "src/service/defaultCommerceSearchPublicationService",
-  ),
+  ownerArtifact(frameworkRoot, 'commerceSearchCore', 'defaultCommerceSearchPublicationService'),
 );
 const builder = require(
-  path.join(
-    commerceSearchRoot,
-    "src/service/defaultCommerceSearchProjectionBuilderService",
-  ),
+  ownerArtifact(frameworkRoot, 'commerceSearchCore', 'defaultCommerceSearchProjectionBuilderService'),
 );
 const ranking = require(
-  path.join(
-    commerceSearchRoot,
-    "src/service/defaultCommerceSearchRankingService",
-  ),
+  ownerArtifact(frameworkRoot, 'commerceSearchCore', 'defaultCommerceSearchRankingService'),
 );
 const agoraDataRoot = path.join(projectRoot, "modules/agora.apparel/data");
 const agoraCommerceRelease = require(path.join(agoraDataRoot, "manifest.json"))
@@ -64,8 +56,8 @@ test.beforeEach(() => {
   indexed = [];
   history = [];
   global.UTILS = {
-    ...require(path.join(frameworkRoot, "nodics.foundation/modules/nDatabase/database/src/utils/utils")),
-    ...require(path.join(frameworkRoot, "nodics.foundation/modules/nSearch/search/src/utils/utils")),
+    ...require(ownerArtifact(frameworkRoot, 'database', 'utils', 'utils')),
+    ...require(ownerArtifact(frameworkRoot, 'search', 'utils', 'utils')),
   };
   global.CONFIG = {
     get: (key) =>
@@ -75,8 +67,7 @@ test.beforeEach(() => {
     constructor(code) { super(code); this.code = code; }
   } };
   global.SERVICE = {
-    DefaultCommerceSearchPolicyService: require(path.join(
-      commerceSearchRoot, "src/service/defaultCommerceSearchPolicyService")),
+    DefaultCommerceSearchPolicyService: require(ownerArtifact(frameworkRoot, 'commerceSearchCore', 'defaultCommerceSearchPolicyService')),
     DefaultCommerceSearchPublicationService: publication,
     DefaultCommerceSearchProjectionBuilderService: builder,
     DefaultCommerceSearchRuleVersionService: {

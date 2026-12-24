@@ -12,6 +12,7 @@
 /**
  * @override Extend the owner’s test scenarios with project-specific cases and retain the existing assertions.
  * @module circa.ewaste/test/circaResolvedComposition @description Protects resolved deployment choices while reusable protocol metadata moves to framework owners. @owner circa.ewaste @layer test */
+const { ownerArtifact } = require('nodics.foundation/modules/nTooling/test/helpers/projectConfiguration');
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
@@ -82,7 +83,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
           if (!modules.includes("wasteImpact")) {
             assert.equal(runtime.wasteImpact, undefined, "Inactive owners contribute no copied provider defaults");
           } else {
-            const dispatcher = framework("nodics.waste/modules/wasteImpact/src/service/defaultWasteImpactCalculationService");
+            const dispatcher = require(ownerArtifact(frameworkRoot, 'wasteImpact', 'defaultWasteImpactCalculationService'));
             assert.equal(runtime.wasteImpact.calculation.providerProfile, null);
             const { circaWasteImpactProviderPolicy } =
               reviewedRecord("circa.ewaste", "impactProviderPolicy", "wasteImpact", "WASTE");
@@ -105,8 +106,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
         }
         let expected = structuredClone(original);
         if (selector === "digitalCore.merchantRedemption" && modules.includes("digitalCore")) {
-          const defaults = require(path.join(frameworkRoot,
-            "nodics.commerce/modules/digitalCommerce/modules/digitalCore/config/properties")).digitalCore.merchantRedemption;
+          const defaults = require(ownerArtifact(frameworkRoot, "digitalCore", "properties", "config")).digitalCore.merchantRedemption;
           const ownerRoot = "nodics.commerce/modules/digitalCommerce/modules/digitalCore";
           const labels = framework(ownerRoot + "/data/backoffice/digitalWorkspacePresentationData").merchantRedemption;
           const { presentation: overrides, ...policy } = get(runtime, selector);
@@ -118,7 +118,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
           expectedPolicy.storeScope.qualified = defaults.storeScope.qualified;
           assert.deepEqual(policy, expectedPolicy, selector);
 
-          const merchant = framework(ownerRoot + "/src/service/defaultDigitalCommerceMerchantService");
+          const merchant = require(ownerArtifact(frameworkRoot, 'digitalCore', 'defaultDigitalCommerceMerchantService'));
           const workspace = await merchant.workspace.call({ ...merchant,
             staff: async request => request,
             redemptionDecision: async () => ({ storeRequired: false }),
@@ -130,7 +130,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
         }
         if (selector === "eWaste.journeys") expected = null;
         if (selector === "eWaste.channelAuthentication") {
-          const channel = framework("nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteChannelAuthenticationService");
+          const channel = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteChannelAuthenticationService'));
           const { circaJourneyPolicy } = reviewedRecord("circa.ewaste", "journeyPolicy", "eWaste", "WASTE");
           const { circaJourneyChannelPolicy } = reviewedRecord("circa.ewaste", "journeyChannelPolicy", "eWaste", "WASTE");
           const row = { ...circaJourneyPolicy, ...circaJourneyChannelPolicy };
@@ -140,7 +140,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
           assert.equal(row.tenant, request.tenant);
           assert.deepEqual(get(runtime, selector), { enabled: null, timeoutMs: expected.timeoutMs, channels: {} });
           global.SERVICE = {
-            DefaultEWasteJourneyService: framework("nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteJourneyService"),
+            DefaultEWasteJourneyService: require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteJourneyService')),
             DefaultWastePersistenceService: { context: ({ tenant }) => ({ tenant }) },
             DefaultEWasteJourneyPolicyService: {
               get: async ({ tenant, query }) => {
@@ -158,10 +158,10 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
           continue;
         }
         if (selector === "eWaste.outcomeCommunication") {
-          const communication = framework("nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteOutcomeCommunicationService");
+          const communication = require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteOutcomeCommunicationService'));
           global.SERVICE = {
-            DefaultHttpHardeningService: framework("nodics.foundation/modules/nRouter/src/service/defaultHttpHardeningService"),
-            DefaultModuleService: framework("nodics.foundation/modules/nService/src/service/module/defaultModuleService"),
+            DefaultHttpHardeningService: require(ownerArtifact(frameworkRoot, 'router', 'defaultHttpHardeningService')),
+            DefaultModuleService: require(ownerArtifact(frameworkRoot, 'nService', 'defaultModuleService')),
           };
           assert.equal(communication.inAppDetailDestination(), expected.detailLinks.IN_APP.url);
           expected.connectionName = null;
@@ -174,7 +174,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
           assert.equal(enabled, null);
           assert.equal(detailLinks.TELEGRAM.url, null);
           global.SERVICE.DefaultEWasteExperienceService =
-            framework("nodics.accelerators/modules/waste/modules/eWaste/src/service/defaultEWasteExperienceService");
+            require(ownerArtifact(frameworkRoot, 'eWaste', 'defaultEWasteExperienceService'));
           global.SERVICE.DefaultEWasteJourneyService = { readPolicy: async () => row };
           assert.deepEqual(await communication.settingsFor({ tenant: row.tenant }), expected, selector);
           continue;
@@ -201,7 +201,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
             : null;
         }
         if (selector === "waste.operations" && expected.profileTarget?.runtimeRole === "PLATFORM") {
-          const scope = framework("nodics.waste/modules/wasteCore/src/service/defaultWasteOperationalAccessService");
+          const scope = require(ownerArtifact(frameworkRoot, 'wasteCore', 'defaultWasteOperationalAccessService'));
           let invocation;
           global.SERVICE = { DefaultModuleService: { invokeModule: async options => {
             invocation = options;
@@ -238,7 +238,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
           assert.deepEqual(catalogue.methods, original.methods);
           assert.deepEqual(catalogue.returnMethods, original.returnMethods);
           const ownerRoot = "nodics.commerce/modules/fulfillment/modules/fulfillmentCore";
-          const owner = framework(ownerRoot + "/src/service/defaultFulfillmentOperationService");
+          const owner = require(ownerArtifact(frameworkRoot, 'fulfillmentCore', 'defaultFulfillmentOperationService'));
           const request = { tenant: catalogue.tenant, authData: { tenant: catalogue.tenant } };
           const deliverable = { methods: original.methods, returnMethods: original.returnMethods };
           const empty = { methods: [], returnMethods: [] };
@@ -246,7 +246,7 @@ for (const snapshot of snapshots.filter(prior => prior.environment === "kickoffL
           const previous = global.SERVICE;
           try {
             global.SERVICE = {
-              DefaultFulfillmentReturnExecutionService: framework(ownerRoot + "/src/service/defaultFulfillmentReturnExecutionService"),
+              DefaultFulfillmentReturnExecutionService: require(ownerArtifact(frameworkRoot, 'fulfillmentCore', 'defaultFulfillmentReturnExecutionService')),
               DefaultFulfillmentCustomerMethodsService: { get: async input => {
                 assert.equal(input.tenant, catalogue.tenant);
                 assert.deepEqual(input.query, { tenant: catalogue.tenant, code: catalogue.code });
@@ -308,9 +308,9 @@ test("Profile enrollment selects the logical Telegram credential for the active 
   const { enterpriseCode, credentialReference } = JSON.parse(input);
   const applicationCode = manifest.module;
   const enterprise = { code: enterpriseCode, active: true, tenant: { code: "default", active: true } };
-  const schemaOwner = framework("nodics.foundation/modules/nSystem/src/service/config/defaultRuntimeConfigurationSchemaService");
-  const enrollment = framework("nodics.platform/modules/profile/src/service/identity/defaultExternalApplicationEnrollmentService");
-  const identity = framework("nodics.platform/modules/profile/src/service/identity/defaultExternalIdentityService");
+  const schemaOwner = require(ownerArtifact(frameworkRoot, 'system', 'defaultRuntimeConfigurationSchemaService'));
+  const enrollment = require(ownerArtifact(frameworkRoot, 'profile', 'defaultExternalApplicationEnrollmentService'));
+  const identity = require(ownerArtifact(frameworkRoot, 'profile', 'defaultExternalIdentityService'));
   const globals = Object.fromEntries(
     ["CONFIG", "NODICS", "SERVICE", "CLASSES", "_", "UTILS"].map(key => [key, global[key]]),
   );
@@ -322,7 +322,7 @@ test("Profile enrollment selects the logical Telegram credential for the active 
     getCustomHome: () => projectRoot,
     getNodicsHome: () => path.join(frameworkRoot, "nodics.foundation"),
   };
-  global.UTILS = framework("nodics.foundation/modules/nDatabase/database/src/utils/utils");
+  global.UTILS = require(ownerArtifact(frameworkRoot, 'database', 'utils', 'utils'));
   global._ = requireFoundation("lodash");
   global.CLASSES = { NodicsError: class extends Error {
     constructor(code) {
@@ -332,7 +332,7 @@ test("Profile enrollment selects the logical Telegram credential for the active 
   } };
   let row;
   global.SERVICE = {
-    DefaultFrameworkInitializerService: framework("nodics.foundation/modules/nConfig/src/service/DefaultFrameworkInitializerService"),
+    DefaultFrameworkInitializerService: require(ownerArtifact(frameworkRoot, 'config', 'DefaultFrameworkInitializerService')),
     DefaultModuleService: { isLocalModuleActive: name => activeModuleNames(platform).includes(name) },
     DefaultEnterpriseService: { retrieveEnterprise: async code => code === enterpriseCode ? enterprise : undefined },
     DefaultIdentityGovernanceService: { getSystemAuthData: () => ({ isSystem: true }) },
@@ -369,16 +369,10 @@ test("Profile enrollment selects the logical Telegram credential for the active 
 
 test("Framework owns the provider descriptor and generic credential schema", () => {
   const profile = require(
-    path.join(
-      frameworkRoot,
-      "nodics.platform/modules/profile/config/properties",
-    ),
+    ownerArtifact(frameworkRoot, "profile", "properties", "config"),
   );
   const owner = require(
-    path.join(
-      frameworkRoot,
-      "nodics.accelerators/modules/waste/modules/eWaste/config/properties",
-    ),
+    ownerArtifact(frameworkRoot, "eWaste", "properties", "config"),
   );
   const demo = require("../config/properties");
   assert.equal(profile.profileExternalIdentity.enabled, false);
@@ -396,10 +390,7 @@ test("Framework owns the provider descriptor and generic credential schema", () 
     /circa|greenperks|renewworks|loopcycle/i,
   );
   const order = require(
-    path.join(
-      frameworkRoot,
-      "nodics.commerce/modules/checkout/modules/order/config/properties",
-    ),
+    ownerArtifact(frameworkRoot, "order", "properties", "config"),
   );
   assert.equal(order.order.refunds.enabled, undefined);
   assert.equal(demo.runtimeConfigurationSchemas, undefined);
